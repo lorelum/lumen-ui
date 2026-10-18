@@ -43,3 +43,9 @@ Lorelum 旧资产的 `design/tokens.css` 将品牌绿定义为 `#35b88f`。Linen
 `src/theme.css` 是 CSS 入口，`src/foundation.css` 维护语义映射，`src/presets/linen.css` 维护亮暗值。颜色、基础圆角和面板、弹层、控件阴影都从这里提供；组件不判断预设名。构建按原文合并 CSS，保留 Tailwind 的指令；UI 包复制此产物与元数据，独立组件包无需再安装主题包。
 
 字体栈优先 Inter Variable / Inter，并为中文保留系统字体。主题不附带字体下载；example 使用 `@fontsource-variable/inter` 自托管，字体采用 OFL-1.1 许可。
+
+## 外观参数
+
+`appearanceStyle(settings)` 将 preset、mode、color 和 radius 转成作用域根上的 CSS 变量。`defaultAppearance` 是默认参数；`colorSchemes` 提供品牌绿、森林绿、中性灰三种颜色方案，`radiusOptions` 提供 8、16、24 三档。默认品牌绿直接继承 Linen CSS，不在 JavaScript 中维护第二份默认色值。
+
+这些是 Linen 内的参数，不是新的预设。默认 16px 保留胶囊控件，其他档位通过 `--control-radius` 调整控件圆角，同时调整面板基础半径。模式仍由主题根上的 dark 类决定。偏好持久化与 iframe 通信由应用负责。

@@ -1,0 +1,67 @@
+---
+title: 安装配置
+description: 安装组件，接入 Tailwind，并在应用内设置主题作用域。
+---
+
+## 安装组件包
+
+开发联调可以使用工作区依赖，跨仓可以安装本地生成的 tgz。下面以 scoped 组件包为例，具体版本由项目的依赖管理确定。
+
+```sh
+bun add ./lorelum-lum-ui-0.0.1-alpha.0.tgz react react-dom
+bun add -d tailwindcss @tailwindcss/vite
+```
+
+在组件仓库运行 `bun run pack` 可以生成 tgz；跨仓接入时将安装命令中的路径替换为实际收到的文件。组件包与文档站分开分发。
+
+## Vite 配置
+
+在现有 Vite 配置中加入 Tailwind 插件，保留项目其他插件。
+
+```ts
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+
+export default defineConfig({ plugins: [react(), tailwindcss()] });
+```
+
+## 引入样式
+
+在应用 CSS 中引入主题，并扫描安装包产物。下面的扫描路径以 CSS 文件位于 src 目录为例。
+
+```css
+@import "tailwindcss";
+@import "@lorelum/lum-ui/theme.css";
+@source "../node_modules/@lorelum/lum-ui/dist";
+```
+
+主题 CSS 已包含动画规则和 Linen，不需要额外安装私有主题包。
+
+## 使用组件
+
+```tsx
+import { Button } from "@lorelum/lum-ui/components/button";
+
+export function App() {
+  return (
+    <main className="lorelum-ui bg-background text-foreground" data-preset="linen">
+      <Button onClick={() => console.log("继续")}>继续</Button>
+    </main>
+  );
+}
+```
+
+组件也可以从包根导入。按路径导入更容易看清依赖。非 scoped 包 lum-ui 使用相同 API，安装名、导入路径和 CSS 扫描路径统一替换即可。
+
+## 字体
+
+主题提供字体栈，不强制下载字体。文档与示例自托管 Inter Variable；中文使用系统字体。需要一致的英文和数字字形时，可以安装并导入字体。
+
+```sh
+bun add @fontsource-variable/inter
+```
+
+```ts
+import "@fontsource-variable/inter/wght.css";
+```

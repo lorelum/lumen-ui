@@ -1,0 +1,26 @@
+---
+title: Checkbox 复选框
+description: 表达独立开关、批量选择与部分选中状态。
+---
+
+## 预览
+
+<ComponentPreview name="checkbox" />
+
+## 基本用法
+
+```tsx
+import { Checkbox } from "@lorelum/lum-ui/components/checkbox";
+
+<Checkbox checked={checked} onCheckedChange={setChecked} aria-label="接收更新" />;
+```
+
+## 组合与状态
+
+配合 Field orientation="horizontal" 和 FieldLabel 使用。Checkbox 已组合勾选图标，不需要自行加入 Indicator。部分选中与全选由消费应用根据列表状态计算。
+
+基础控件沿用对应的原生 HTML 或 Base UI 属性。下面列出本库的主要参数及常用控制项，具体值受 TypeScript 类型检查。
+
+## 参数
+
+<PropsTable name="checkbox" />

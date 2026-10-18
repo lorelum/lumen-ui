@@ -1,0 +1,607 @@
+export interface PropDefinition {
+  name: string;
+  type: string;
+  defaultValue: string;
+  description: string;
+}
+export const componentProps = {
+  button: [
+    {
+      name: "variant",
+      type: '"default" | "outline" | "secondary" | "ghost" | "destructive" | "link"',
+      defaultValue: '"default"',
+      description: "选择主要、次要、轻量或危险操作的视觉层级。",
+    },
+    {
+      name: "size",
+      type: '"default" | "xs" | "sm" | "lg" | "icon" | "icon-xs" | "icon-sm" | "icon-lg"',
+      defaultValue: '"default"',
+      description: "文字按钮与图标按钮使用不同尺寸。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用操作；可以配合 focusableWhenDisabled 保留焦点能力。",
+    },
+    {
+      name: "render",
+      type: "ReactElement | render function",
+      defaultValue: "—",
+      description: "组合其他标签，例如链接；沿用 Base UI 的组合语义。",
+    },
+    {
+      name: "nativeButton",
+      type: "boolean",
+      defaultValue: "true",
+      description: "render 为非 button 元素时按底层组件需要配置。",
+    },
+    {
+      name: "onClick",
+      type: "MouseEventHandler<HTMLButtonElement>",
+      defaultValue: "—",
+      description: "点击时执行应用动作。",
+    },
+  ],
+  input: [
+    {
+      name: "type",
+      type: "React.HTMLInputTypeAttribute",
+      defaultValue: '"text"（浏览器默认）',
+      description: "选择文本、邮箱、日期等原生输入类型。",
+    },
+    {
+      name: "value / defaultValue",
+      type: "string | number | readonly string[]",
+      defaultValue: "—",
+      description: "分别用于受控和非受控输入。",
+    },
+    {
+      name: "placeholder",
+      type: "string",
+      defaultValue: "—",
+      description: "提供输入示例，不能替代可见标签。",
+    },
+    {
+      name: "disabled / readOnly",
+      type: "boolean",
+      defaultValue: "false",
+      description: "分别禁用输入或允许查看但不编辑。",
+    },
+    {
+      name: "aria-invalid",
+      type: 'boolean | "grammar" | "spelling"',
+      defaultValue: "—",
+      description: "表达验证错误，并显示错误边界。",
+    },
+    {
+      name: "onChange",
+      type: "ChangeEventHandler<HTMLInputElement>",
+      defaultValue: "—",
+      description: "从 event.target.value 读取输入内容。",
+    },
+  ],
+  select: [
+    {
+      name: "Select.items",
+      type: "选项数组或分组数组",
+      defaultValue: "—",
+      description: "提供 value 与 label 的映射，使 SelectValue 显示标签。",
+    },
+    {
+      name: "Select.value / defaultValue",
+      type: "Value | Value[]",
+      defaultValue: "—",
+      description: "受控值或初始值；multiple=true 时使用数组。",
+    },
+    {
+      name: "Select.multiple",
+      type: "boolean",
+      defaultValue: "false",
+      description: "允许多选，值与回调同步变为数组。",
+    },
+    {
+      name: "Select.onValueChange",
+      type: "(value, eventDetails) => void",
+      defaultValue: "—",
+      description: "接收选择结果与 Base UI 事件信息。",
+    },
+    {
+      name: "SelectTrigger.size",
+      type: '"default" | "sm"',
+      defaultValue: '"default"',
+      description: "控制触发器高度。",
+    },
+    {
+      name: "SelectContent.alignItemWithTrigger",
+      type: "boolean",
+      defaultValue: "true",
+      description: "是否将选中项与触发器对齐。",
+    },
+    {
+      name: "SelectContent.portalContainer",
+      type: "HTMLElement | RefObject | null",
+      defaultValue: "body",
+      description: "局部主题时传入同一主题根内的容器。",
+    },
+    {
+      name: "SelectItem.value",
+      type: "Value",
+      defaultValue: "必填",
+      description: "选项的实际值。",
+    },
+  ],
+  checkbox: [
+    {
+      name: "checked / defaultChecked",
+      type: "boolean",
+      defaultValue: "false",
+      description: "受控勾选状态或初始状态。",
+    },
+    {
+      name: "onCheckedChange",
+      type: "(checked: boolean, eventDetails) => void",
+      defaultValue: "—",
+      description: "接收新的勾选值。",
+    },
+    {
+      name: "indeterminate",
+      type: "boolean",
+      defaultValue: "false",
+      description: "显示部分选中状态，适合多选父项。",
+    },
+    {
+      name: "disabled / readOnly",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用操作或禁止修改。",
+    },
+    {
+      name: "name / value",
+      type: "string",
+      defaultValue: "—",
+      description: "参与原生表单提交。",
+    },
+    {
+      name: "required",
+      type: "boolean",
+      defaultValue: "false",
+      description: "使用原生表单必填规则。",
+    },
+  ],
+  card: [
+    {
+      name: "Card.variant",
+      type: '"default" | "soft" | "plain"',
+      defaultValue: '"default"',
+      description: "边界与轻阴影、柔和底色或无外框。",
+    },
+    {
+      name: "Card.size",
+      type: '"default" | "sm"',
+      defaultValue: '"default"',
+      description: "控制内部统一间距。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "组合 Header、Content、Footer 等部分。",
+    },
+    {
+      name: "className",
+      type: "string",
+      defaultValue: "—",
+      description: "用于宽度、网格与布局，不覆写颜色和字体。",
+    },
+    {
+      name: "CardAction.children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "放在 CardHeader 内，作为右侧动作区域。",
+    },
+  ],
+  badge: [
+    {
+      name: "variant",
+      type: '"default" | "secondary" | "success" | "warning" | "destructive" | "outline" | "ghost" | "link"',
+      defaultValue: '"default"',
+      description: "区分状态与呈现层级。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "简短而明确的文字，不能仅靠颜色表达状态。",
+    },
+    {
+      name: "render",
+      type: "ReactElement | render function",
+      defaultValue: "span",
+      description: "可替换底层元素，沿用 Base UI useRender。",
+    },
+    {
+      name: "className",
+      type: "string",
+      defaultValue: "—",
+      description: "用于布局与间距。",
+    },
+  ],
+  avatar: [
+    {
+      name: "Avatar.size",
+      type: '"default" | "sm" | "lg"',
+      defaultValue: '"default"',
+      description: "头像及分组计数的尺寸。",
+    },
+    {
+      name: "AvatarImage.src / alt",
+      type: "string",
+      defaultValue: "—",
+      description: "图片地址与替代文字。",
+    },
+    {
+      name: "AvatarImage.onLoadingStatusChange",
+      type: "(status) => void",
+      defaultValue: "—",
+      description: "状态为 idle、loading、loaded 或 error。",
+    },
+    {
+      name: "AvatarFallback.delay",
+      type: "number",
+      defaultValue: "0",
+      description: "延迟显示回退内容，单位毫秒。",
+    },
+    {
+      name: "AvatarFallback.children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "图片不可用时显示姓名缩写等内容。",
+    },
+  ],
+  progress: [
+    {
+      name: "value",
+      type: "number | null",
+      defaultValue: "必填",
+      description: "当前值；null 表示不确定进度。",
+    },
+    {
+      name: "min / max",
+      type: "number",
+      defaultValue: "0 / 100",
+      description: "值的有效范围。",
+    },
+    {
+      name: "ProgressLabel.children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "描述进度对应的任务。",
+    },
+    {
+      name: "ProgressValue.children",
+      type: "ReactNode | (formattedValue, value) => ReactNode",
+      defaultValue: "格式化百分比",
+      description: "自定义数值显示。",
+    },
+    {
+      name: "className",
+      type: "string",
+      defaultValue: "—",
+      description: "设置宽度或外部布局。",
+    },
+  ],
+  dialog: [
+    {
+      name: "Dialog.open / defaultOpen",
+      type: "boolean",
+      defaultValue: "false",
+      description: "受控或初始打开状态。",
+    },
+    {
+      name: "Dialog.onOpenChange",
+      type: "(open: boolean, eventDetails) => void",
+      defaultValue: "—",
+      description: "打开、关闭或取消动作时的状态回调。",
+    },
+    {
+      name: "Dialog.modal",
+      type: "boolean",
+      defaultValue: "true",
+      description: "控制模态行为及背景交互。",
+    },
+    {
+      name: "DialogContent.portalContainer",
+      type: "HTMLElement | RefObject | null",
+      defaultValue: "body",
+      description: "决定弹层挂载位置，局部主题需传同树容器。",
+    },
+    {
+      name: "DialogContent.showCloseButton",
+      type: "boolean",
+      defaultValue: "true",
+      description: "显示右上角关闭按钮。",
+    },
+    {
+      name: "DialogFooter.showCloseButton",
+      type: "boolean",
+      defaultValue: "false",
+      description: "在底部增加关闭按钮。",
+    },
+  ],
+  "dropdown-menu": [
+    {
+      name: "DropdownMenu.open / defaultOpen",
+      type: "boolean",
+      defaultValue: "false",
+      description: "菜单打开状态。",
+    },
+    {
+      name: "DropdownMenu.onOpenChange",
+      type: "(open: boolean, eventDetails) => void",
+      defaultValue: "—",
+      description: "响应触发、Esc、外部点击与菜单项操作。",
+    },
+    {
+      name: "DropdownMenuContent.side / align",
+      type: "方向 / 对齐枚举",
+      defaultValue: '"bottom" / "start"',
+      description: "菜单相对触发器的位置。",
+    },
+    {
+      name: "DropdownMenuContent.sideOffset",
+      type: "number",
+      defaultValue: "4",
+      description: "菜单与触发器间距。",
+    },
+    {
+      name: "DropdownMenuContent.portalContainer",
+      type: "HTMLElement | RefObject | null",
+      defaultValue: "body",
+      description: "局部主题的弹层挂载容器。",
+    },
+    {
+      name: "DropdownMenuItem.variant",
+      type: '"default" | "destructive"',
+      defaultValue: '"default"',
+      description: "危险操作使用独立颜色与明确文案。",
+    },
+    {
+      name: "DropdownMenuItem.disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁止该操作。",
+    },
+    {
+      name: "DropdownMenuItem.onClick",
+      type: "MouseEventHandler",
+      defaultValue: "—",
+      description: "执行所选操作。",
+    },
+  ],
+  field: [
+    {
+      name: "Field.orientation",
+      type: '"vertical" | "horizontal" | "responsive"',
+      defaultValue: '"vertical"',
+      description: "垂直、水平或随容器调整的布局。",
+    },
+    {
+      name: "Field.data-invalid",
+      type: "boolean",
+      defaultValue: "false",
+      description: "标记整组字段无效；控件同时使用 aria-invalid。",
+    },
+    {
+      name: "Field.data-disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "标记禁用字段；控件同时设置 disabled。",
+    },
+    {
+      name: "FieldLegend.variant",
+      type: '"legend" | "label"',
+      defaultValue: '"legend"',
+      description: "区分字段集标题与标签式呈现。",
+    },
+    {
+      name: "FieldError.errors",
+      type: "Array<{ message?: string } | undefined>",
+      defaultValue: "—",
+      description: "去重并展示验证错误信息。",
+    },
+    {
+      name: "FieldError.children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "直接传入的错误信息优先显示。",
+    },
+  ],
+  label: [
+    {
+      name: "htmlFor",
+      type: "string",
+      defaultValue: "—",
+      description: "对应输入控件的 id。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "可见字段名称。",
+    },
+    {
+      name: "className",
+      type: "string",
+      defaultValue: "—",
+      description: "用于布局。",
+    },
+  ],
+  separator: [
+    {
+      name: "orientation",
+      type: '"horizontal" | "vertical"',
+      defaultValue: '"horizontal"',
+      description: "分隔方向；垂直时外层需提供高度。",
+    },
+    {
+      name: "className",
+      type: "string",
+      defaultValue: "—",
+      description: "控制布局尺寸与间距。",
+    },
+    {
+      name: "render",
+      type: "ReactElement | render function",
+      defaultValue: "div",
+      description: "继承 Base UI 的元素组合能力。",
+    },
+  ],
+  empty: [
+    {
+      name: "Empty.children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "组合标题、说明、图形与动作区域。",
+    },
+    {
+      name: "EmptyMedia.variant",
+      type: '"default" | "icon"',
+      defaultValue: '"default"',
+      description: "原始媒体或带底色的图标区域。",
+    },
+    {
+      name: "EmptyTitle.children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "简短描述空状态。",
+    },
+    {
+      name: "EmptyDescription.children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "说明原因或下一步。",
+    },
+    {
+      name: "EmptyContent.children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "放入可实际执行的操作。",
+    },
+  ],
+  tabs: [
+    {
+      name: "Tabs.value / defaultValue",
+      type: "TabValue",
+      defaultValue: "0（Base UI 默认）",
+      description: "受控值或初始选中值，建议显式设置。",
+    },
+    {
+      name: "Tabs.onValueChange",
+      type: "(value, eventDetails) => void",
+      defaultValue: "—",
+      description: "提供新值、原因及切换方向。",
+    },
+    {
+      name: "Tabs.orientation",
+      type: '"horizontal" | "vertical"',
+      defaultValue: '"horizontal"',
+      description: "标签页排列方向。",
+    },
+    {
+      name: "TabsList.variant",
+      type: '"default" | "line"',
+      defaultValue: '"default"',
+      description: "分段胶囊或下划线样式。",
+    },
+    {
+      name: "TabsTrigger.value",
+      type: "TabValue",
+      defaultValue: "必填",
+      description: "与对应 Content 的 value 相同。",
+    },
+    {
+      name: "TabsTrigger.disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "不可用的标签。",
+    },
+    {
+      name: "TabsContent.value",
+      type: "TabValue",
+      defaultValue: "必填",
+      description: "指定面板与标签的对应关系。",
+    },
+  ],
+  table: [
+    {
+      name: "Table.children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "组合 Header、Body、Footer、Caption。",
+    },
+    {
+      name: "TableHead.scope",
+      type: '"col" | "row" | "colgroup" | "rowgroup"',
+      defaultValue: "—",
+      description: "表头的对应范围。",
+    },
+    {
+      name: "TableCell.colSpan / rowSpan",
+      type: "number",
+      defaultValue: "1（浏览器默认）",
+      description: "合并单元格。",
+    },
+    {
+      name: "TableRow.data-state",
+      type: "string",
+      defaultValue: "—",
+      description: "使用 selected 标记已选中行。",
+    },
+    {
+      name: "className",
+      type: "string",
+      defaultValue: "—",
+      description: "控制宽度、对齐和布局。",
+    },
+  ],
+  chart: [
+    {
+      name: "ChartContainer.config",
+      type: "ChartConfig",
+      defaultValue: "必填",
+      description: "按数据 key 定义 label、icon，以及 color 或亮暗 theme。",
+    },
+    {
+      name: "ChartContainer.children",
+      type: "ResponsiveContainer children",
+      defaultValue: "必填",
+      description: "放入 Recharts 的图表根组件。",
+    },
+    {
+      name: "ChartContainer.initialDimension",
+      type: "{ width: number; height: number }",
+      defaultValue: "{ width: 320, height: 200 }",
+      description: "图表测量前的初始尺寸。",
+    },
+    {
+      name: "ChartTooltipContent.indicator",
+      type: '"dot" | "line" | "dashed"',
+      defaultValue: '"dot"',
+      description: "提示中数据系列的标记。",
+    },
+    {
+      name: "ChartTooltipContent.hideLabel / hideIndicator",
+      type: "boolean",
+      defaultValue: "false",
+      description: "隐藏提示标签或标记。",
+    },
+    {
+      name: "ChartLegendContent.hideIcon",
+      type: "boolean",
+      defaultValue: "false",
+      description: "隐藏图例图标。",
+    },
+  ],
+} satisfies Record<string, PropDefinition[]>;
+export type ComponentName = keyof typeof componentProps;

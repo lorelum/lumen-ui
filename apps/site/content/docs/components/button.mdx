@@ -1,0 +1,32 @@
+---
+title: Button 按钮
+description: 触发操作或导航，支持不同视觉层级、尺寸与原生按钮属性。
+---
+
+## 预览
+
+<ComponentPreview name="button" />
+
+## 尺寸与图标
+
+文字按钮与图标按钮都提供标准尺寸，图标按钮用 aria-label 说明动作。
+
+<ComponentPreview name="button-sizes" />
+
+## 基本用法
+
+```tsx
+import { Button } from "@lorelum/lum-ui/components/button";
+
+<Button onClick={onSave}>保存</Button>;
+```
+
+## 组合与状态
+
+优先使用 variant 表达操作层级。图标按钮必须有 aria-label；按钮内图标通过 data-icon 标识位置。链接导航使用 render 组合 a，不在组件中绑定业务 Router。
+
+基础控件沿用对应的原生 HTML 或 Base UI 属性。下面列出本库的主要参数及常用控制项，具体值受 TypeScript 类型检查。
+
+## 参数
+
+<PropsTable name="button" />

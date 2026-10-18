@@ -5,7 +5,7 @@
 - 使用 Bun、严格 TypeScript、OXC。组件按需通过官方 @shadcn CLI 引入；添加前查 docs、info 和 dry-run，更新前看 diff，不批量安装、不覆盖定制源码。
 - 本库使用 Base UI 路线，保留标准组合与 API。优先语义变量、variant 和组合，不给业务另造表单框架或权限包装。
 - theme 是主题唯一源，显式 .lorelum-ui 作用域，dark 类切换暗色；主题偏好与业务状态由消费应用拥有。
-- 不引入 brand、文档站、认证、RBAC 或业务 Router。组件不发业务请求。
+- 允许 apps/site 使用 Vite、TanStack Router、Fumadocs 构建文档站。组件包不引入文档站、认证、RBAC 或业务 Router，不发业务请求。
 - React 保持外部 peer dependency，包产物不内置 React。源码 alias 不泄漏到 JS 和声明文件。
 - scoped 与 unscoped 包来自同一源码；改包名只发生在临时打包目录，不维护第二份组件。
 - 改组件后做相关类型与实际预览检查；改打包配置后安装真实 tgz 验证。不要为样式加大量单测或只断言源码文字的测试。
@@ -15,3 +15,5 @@
 - 局部主题内的 Dialog、Select、DropdownMenu 应传 portalContainer，保证弹层继承同一预设。组件保留官方 Base UI 组合方式。
 
 - 色彩以黑白为底，Lorelum 品牌绿为 #35b88f。Linen 的分区采用低饱和灰绿；品牌绿用于进度、图表、链接、选中与焦点。默认主按钮保持墨色，不把所有文本、按钮或背景统一染绿。警告与错误保留各自语义色。
+
+- 文档站使用中文 MDX，先复用 ComponentPreview、PropsTable、PreviewSurface 和 ExampleFrame。代码预览读取同一个真实示例源文件。iframe 同源嵌入 playground，不复制 Dashboard。主题仅 Linen，颜色方案和圆角是参数。

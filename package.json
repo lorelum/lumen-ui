@@ -7,13 +7,14 @@
   ],
   "type": "module",
   "scripts": {
-    "dev": "bun run --cwd apps/playground dev",
-    "build": "bun run --cwd packages/theme build && bun run --cwd packages/ui build && bun run --cwd apps/playground build",
+    "dev": "bun run --cwd apps/site dev",
+    "build": "bun run --cwd packages/theme build && bun run --cwd packages/ui build && bun run --cwd apps/playground build && bun run --cwd apps/site build",
     "typecheck": "bun run --filter \"*\" typecheck && tsc --noEmit",
     "lint": "oxlint .",
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
-    "pack": "bun run build && bun scripts/pack.ts"
+    "pack": "bun run build && bun scripts/pack.ts",
+    "dev:example": "bun run --cwd apps/playground dev"
   },
   "devDependencies": {
     "@types/bun": "1.4.2",

@@ -1,0 +1,33 @@
+---
+title: Field 表单字段
+description: 统一标签、控件、说明、错误与字段分组。
+---
+
+## 预览
+
+<ComponentPreview name="field" />
+
+## 基本用法
+
+```tsx
+import { FieldGroup, Field, FieldLabel, FieldDescription } from "@lorelum/lum-ui/components/field";
+import { Input } from "@lorelum/lum-ui/components/input";
+
+<FieldGroup>
+  <Field>
+    <FieldLabel htmlFor="name">项目名称</FieldLabel>
+    <Input id="name" />
+    <FieldDescription>使用清晰的名称。</FieldDescription>
+  </Field>
+</FieldGroup>;
+```
+
+## 组合与状态
+
+FieldGroup 组织多个 Field，FieldSet 与 FieldLegend 组织一组相关选项。FieldLabel 的 htmlFor 与控件 id 对应。Field 负责布局与语义，不替代业务校验或表单状态库。
+
+基础控件沿用对应的原生 HTML 或 Base UI 属性。下面列出本库的主要参数及常用控制项，具体值受 TypeScript 类型检查。
+
+## 参数
+
+<PropsTable name="field" />

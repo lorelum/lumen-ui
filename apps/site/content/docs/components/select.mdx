@@ -1,0 +1,42 @@
+---
+title: Select 选择器
+description: 从一组离散选项中选择一个或多个值。
+---
+
+## 预览
+
+<ComponentPreview name="select" />
+
+## 基本用法
+
+```tsx
+import {
+  Select,
+  SelectTrigger,
+  SelectValue,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+} from "@lorelum/lum-ui/components/select";
+
+<Select items={[{ value: "active", label: "进行中" }]} defaultValue="active">
+  <SelectTrigger>
+    <SelectValue />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectGroup>
+      <SelectItem value="active">进行中</SelectItem>
+    </SelectGroup>
+  </SelectContent>
+</Select>;
+```
+
+## 组合与状态
+
+按 Select、SelectTrigger、SelectValue、SelectContent、SelectGroup、SelectItem 组合。选项必须位于 SelectGroup 内。受控组件在 onValueChange 更新应用状态；局部主题中传入 portalContainer。
+
+基础控件沿用对应的原生 HTML 或 Base UI 属性。下面列出本库的主要参数及常用控制项，具体值受 TypeScript 类型检查。
+
+## 参数
+
+<PropsTable name="select" />

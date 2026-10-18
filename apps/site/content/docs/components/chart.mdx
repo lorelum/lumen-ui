@@ -1,0 +1,32 @@
+---
+title: Chart 图表
+description: 组合 Recharts，并统一图表配色、提示与图例。
+---
+
+## 预览
+
+<ComponentPreview name="chart" />
+
+## 基本用法
+
+```tsx
+import { ChartContainer, type ChartConfig } from "@lorelum/lum-ui/components/chart";
+import { AreaChart, Area } from "recharts";
+
+const config = { tasks: { label: "已完成", color: "var(--chart-1)" } } satisfies ChartConfig;
+<ChartContainer config={config} className="h-56">
+  <AreaChart data={data}>
+    <Area dataKey="tasks" stroke="var(--color-tasks)" />
+  </AreaChart>
+</ChartContainer>;
+```
+
+## 组合与状态
+
+ChartContainer 提供 config 上下文和 ResponsiveContainer；TooltipContent、LegendContent 必须位于其中。图形直接使用 Recharts，不另建第二套图表 API。设置可测量高度，并通过语义变量为系列配色。
+
+基础控件沿用对应的原生 HTML 或 Base UI 属性。下面列出本库的主要参数及常用控制项，具体值受 TypeScript 类型检查。
+
+## 参数
+
+<PropsTable name="chart" />

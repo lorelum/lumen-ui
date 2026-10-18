@@ -1,0 +1,40 @@
+---
+title: DropdownMenu 下拉菜单
+description: 收纳与当前对象相关的操作。
+---
+
+## 预览
+
+<ComponentPreview name="dropdown-menu" />
+
+## 基本用法
+
+```tsx
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+} from "@lorelum/lum-ui/components/dropdown-menu";
+import { Button } from "@lorelum/lum-ui/components/button";
+
+<DropdownMenu>
+  <DropdownMenuTrigger render={<Button variant="outline" />}>操作</DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuGroup>
+      <DropdownMenuItem onClick={onEdit}>编辑</DropdownMenuItem>
+    </DropdownMenuGroup>
+  </DropdownMenuContent>
+</DropdownMenu>;
+```
+
+## 组合与状态
+
+菜单项必须放在 DropdownMenuGroup 内。使用 Trigger 的 render 组合 Button。复选与单选菜单分别使用 CheckboxItem 和 RadioGroup / RadioItem；菜单不替代长表单。
+
+基础控件沿用对应的原生 HTML 或 Base UI 属性。下面列出本库的主要参数及常用控制项，具体值受 TypeScript 类型检查。
+
+## 参数
+
+<PropsTable name="dropdown-menu" />

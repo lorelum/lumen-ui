@@ -1,0 +1,44 @@
+---
+title: Table 表格
+description: 用原生表格语义展示可比较的数据。
+---
+
+## 预览
+
+<ComponentPreview name="table" />
+
+## 基本用法
+
+```tsx
+import {
+  Table,
+  TableHeader,
+  TableHead,
+  TableBody,
+  TableRow,
+  TableCell,
+} from "@lorelum/lum-ui/components/table";
+
+<Table>
+  <TableHeader>
+    <TableRow>
+      <TableHead>项目</TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow>
+      <TableCell>组件库</TableCell>
+    </TableRow>
+  </TableBody>
+</Table>;
+```
+
+## 组合与状态
+
+Table 自带横向滚动容器。Header、Body、Row、Head 和 Cell 保留原生语义；排序、选择、分页和数据请求属于应用，不内置在基础表格中。
+
+基础控件沿用对应的原生 HTML 或 Base UI 属性。下面列出本库的主要参数及常用控制项，具体值受 TypeScript 类型检查。
+
+## 参数
+
+<PropsTable name="table" />

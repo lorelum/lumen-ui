@@ -1,0 +1,22 @@
+{
+  "title": "组件",
+  "pages": [
+    "button",
+    "input",
+    "select",
+    "checkbox",
+    "field",
+    "label",
+    "card",
+    "badge",
+    "avatar",
+    "progress",
+    "tabs",
+    "dialog",
+    "dropdown-menu",
+    "table",
+    "separator",
+    "empty",
+    "chart"
+  ]
+}

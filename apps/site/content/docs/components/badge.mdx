@@ -1,0 +1,26 @@
+---
+title: Badge 标签
+description: 表达简短状态或属性，颜色与文案共同承担语义。
+---
+
+## 预览
+
+<ComponentPreview name="badge" />
+
+## 基本用法
+
+```tsx
+import { Badge } from "@lorelum/lum-ui/components/badge";
+
+<Badge variant="success">已完成</Badge>;
+```
+
+## 组合与状态
+
+成功、警告、错误使用独立语义，不把品牌绿当作所有状态的颜色。Badge 默认是展示元素；需要交互时选择适当标签并补齐对应语义。
+
+基础控件沿用对应的原生 HTML 或 Base UI 属性。下面列出本库的主要参数及常用控制项，具体值受 TypeScript 类型检查。
+
+## 参数
+
+<PropsTable name="badge" />

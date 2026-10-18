@@ -4,3 +4,17 @@ export const themePresets = [
 
 export type ThemePreset = (typeof themePresets)[number]["id"];
 export const defaultThemePreset: ThemePreset = "linen";
+export {
+  colorSchemes,
+  radiusOptions,
+  defaultAppearance,
+  isAppearanceSettings,
+  appearanceStyle,
+  appearanceReady,
+} from "./appearance";
+export type {
+  AppearanceSettings,
+  AppearanceMode,
+  ColorScheme,
+  AppearanceMessage,
+} from "./appearance";

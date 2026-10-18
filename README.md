@@ -1,17 +1,18 @@
 # Lum UI
 
-基于 shadcn/ui 的 React 组件库。组件包为 `@lorelum/lum-ui`，主题源为 `@lorelum/theme`，`apps/playground` 用真实组件组成 Dashboard，供视觉与交互迭代使用。
+基于 shadcn/ui 的 React 组件库。组件包为 `@lorelum/lum-ui`，主题源为 `@lorelum/theme`，`apps/playground` 用真实组件组成 Dashboard，`apps/site` 提供 Vite + Fumadocs 文档站与 iframe 演示。
 
 ## 开发
 
 ```sh
 bun install --frozen-lockfile
-bun run dev
+bun run dev          # 文档站 http://127.0.0.1:5179
+bun run dev:example  # 独立 Dashboard
 ```
 
 Dashboard 使用固定视口高度的左右布局：桌面侧栏可收起为图标栏，顶部导航独立固定，只有右侧 main 内容滚动。窄屏使用固定的顶部导航。
 
-页面使用唯一预设 Linen；顶栏切换亮暗模式，也可以重置演示数据。侧栏可进入概览、项目和团队成员。项目支持搜索、筛选、排序、收藏、多选完成、新建与详情；待办可以勾选。项目修改只保留在页面会话中，外观偏好保存在本机。图表使用固定的 10 月样本，不连接业务服务。
+首页在 iframe 中展示 Dashboard，下方提供亮暗、颜色方案与圆角调整；文档页提供预览/代码切换、用法和参数表。页面使用唯一预设 Linen；顶栏切换亮暗模式，也可以重置演示数据。侧栏可进入概览、项目和团队成员。项目支持搜索、筛选、排序、收藏、多选完成、新建与详情；待办可以勾选。项目修改只保留在页面会话中，外观偏好保存在本机。图表使用固定的 10 月样本，不连接业务服务。
 
 ```sh
 bun run typecheck
@@ -33,6 +34,10 @@ packages/
     index.ts             # 预设名称与默认值
     theme.css            # CSS 入口
   ui/src/components/     # shadcn 组件、变体与公开 API
+apps/site/
+  content/docs/          # 中文 MDX 与组件参考
+  src/features/          # 文档预览、参数表、外观控制与 iframe
+  src/examples/          # 真实组件示例，代码模式读取同一文件
 apps/playground/src/
   app/model/             # 外观偏好
   app/views/             # 示例工具栏
@@ -62,3 +67,5 @@ Dashboard 的统计使用一条灰绿面板，表格以行分隔，图表和待�
 组件通过官方 `@shadcn` CLI 获取，采用 `base-nova` / Base UI。添加前在 `packages/ui` 运行 `info`、`docs` 和 `add --dry-run`，更新前查看 diff。CLI 指向的 `theme.css` 是导入入口，主题值按职责整理进 `foundation.css` 或具体预设。跨仓使用见 [组件使用说明](packages/ui/README.md)。
 
 根包和 playground 禁止发布。发布需要明确授权。产物、node_modules、环境文件和运行截图不纳入版本控制。自有代码标记 UNLICENSED，第三方源码遵循其原许可。
+
+文档站的开发与静态部署见 [站点说明](apps/site/README.md)，模块与预览通信设计见 [文档站规划](docs/planning/文档站.md)。

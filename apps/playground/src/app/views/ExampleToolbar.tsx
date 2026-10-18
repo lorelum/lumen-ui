@@ -4,6 +4,7 @@ import { themePresets } from "@lorelum/theme";
 
 interface Props {
   dark: boolean;
+  embedded?: boolean;
   onToggleMode: () => void;
   onReset: () => void;
   sidebarCollapsed: boolean;
@@ -12,6 +13,7 @@ interface Props {
 
 export function ExampleToolbar({
   dark,
+  embedded = false,
   onToggleMode,
   onReset,
   sidebarCollapsed,
@@ -41,15 +43,17 @@ export function ExampleToolbar({
           <RotateCcw data-icon="inline-start" />
           重置
         </Button>
-        <Button
-          variant="secondary"
-          size="icon-sm"
-          onClick={onToggleMode}
-          aria-label={dark ? "切换亮色模式" : "切换暗色模式"}
-          aria-pressed={dark}
-        >
-          {dark ? <Sun /> : <Moon />}
-        </Button>
+        {!embedded && (
+          <Button
+            variant="secondary"
+            size="icon-sm"
+            onClick={onToggleMode}
+            aria-label={dark ? "切换亮色模式" : "切换暗色模式"}
+            aria-pressed={dark}
+          >
+            {dark ? <Sun /> : <Moon />}
+          </Button>
+        )}
       </div>
     </header>
   );

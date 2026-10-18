@@ -1,0 +1,28 @@
+---
+title: Avatar 头像
+description: 使用图片、文字回退或头像组表达成员身份。
+---
+
+## 预览
+
+<ComponentPreview name="avatar" />
+
+## 基本用法
+
+```tsx
+import { Avatar, AvatarFallback } from "@lorelum/lum-ui/components/avatar";
+
+<Avatar>
+  <AvatarFallback>予</AvatarFallback>
+</Avatar>;
+```
+
+## 组合与状态
+
+每个 Avatar 都应有 AvatarFallback；有真实照片时再添加 AvatarImage。AvatarGroup 组合多人头像，AvatarGroupCount 展示额外成员数量。
+
+基础控件沿用对应的原生 HTML 或 Base UI 属性。下面列出本库的主要参数及常用控制项，具体值受 TypeScript 类型检查。
+
+## 参数
+
+<PropsTable name="avatar" />

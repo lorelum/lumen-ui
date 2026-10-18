@@ -1,0 +1,37 @@
+---
+title: Dialog 对话框
+description: 在独立的模态层中完成短流程。
+---
+
+## 预览
+
+<ComponentPreview name="dialog" />
+
+## 基本用法
+
+```tsx
+import {
+  Dialog,
+  DialogTrigger,
+  DialogContent,
+  DialogTitle,
+} from "@lorelum/lum-ui/components/dialog";
+import { Button } from "@lorelum/lum-ui/components/button";
+
+<Dialog>
+  <DialogTrigger render={<Button />}>打开</DialogTrigger>
+  <DialogContent>
+    <DialogTitle>项目详情</DialogTitle>
+  </DialogContent>
+</Dialog>;
+```
+
+## 组合与状态
+
+每个 Dialog 必须有 DialogTitle；DialogDescription 用于补充流程说明。Trigger 可以 render 组合 Button。表单用受控 open，在保存成功后关闭；局部主题中传入 portalContainer。
+
+基础控件沿用对应的原生 HTML 或 Base UI 属性。下面列出本库的主要参数及常用控制项，具体值受 TypeScript 类型检查。
+
+## 参数
+
+<PropsTable name="dialog" />

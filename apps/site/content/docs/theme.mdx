@@ -1,0 +1,54 @@
+---
+title: 主题与外观
+description: 只维护一个 Linen 预设，模式、颜色和圆角是独立的外观参数。
+---
+
+## 调整外观
+
+下面的选择与首页 Dashboard 以及组件预览共用。切换不会重新载入 iframe，也不会清空演示项目。
+
+<AppearanceControls />
+
+## 预设、模式与颜色
+
+Linen 是唯一的设计预设，决定控件形态、层次与排版关系。亮暗模式不是两套主题。品牌绿、森林绿与中性灰是预设内的颜色方案，只改变少量强调与分区色。
+
+默认主按钮保持墨色；品牌原色 #35b88f 用于进度和有限强调，文字链接使用更深的绿色。成功、警告与错误保持独立语义。
+
+## 在应用中设置
+
+```tsx
+import { appearanceStyle, defaultAppearance } from "@lorelum/lum-ui/themes";
+import type { CSSProperties } from "react";
+
+const settings = { ...defaultAppearance, mode: "dark", color: "forest", radius: 8 } as const;
+
+<section
+  className="lorelum-ui dark"
+  data-preset={settings.preset}
+  style={appearanceStyle(settings) as CSSProperties}
+>
+  {/* 放入真实组件 */}
+</section>;
+```
+
+外观设置由应用持有。需要持久化时由应用保存；组件包不会读写 localStorage。省略设置时使用 Linen 的默认配色和圆角。
+
+## 圆角
+
+提供 8px、16px、24px 三档基础圆角。默认 16px 保留胶囊控件；另外两档会同时调整控件和面板，头像、进度轨道等本来就需要圆形的元素不受影响。
+
+## 局部主题与弹层
+
+Dialog、Select 和 DropdownMenu 的内容默认挂到 body。主题根是页面内部元素时，传入该根内的容器，使弹层继承正确的颜色和模式。
+
+```tsx
+const [portal, setPortal] = useState<HTMLDivElement | null>(null);
+
+<section className="lorelum-ui" data-preset="linen">
+  <SelectContent portalContainer={portal}>{/* 选项 */}</SelectContent>
+  <div ref={setPortal} />
+</section>;
+```
+
+文档的 PreviewSurface 负责提供容器，示例通过可选的 portalContainer 参数接收；复制到自己的应用时可以保留该参数，也可以传入应用自己的容器。

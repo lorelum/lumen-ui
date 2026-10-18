@@ -1,0 +1,31 @@
+---
+title: Empty 空状态
+description: 明确解释内容为空的原因，并提供下一步动作。
+---
+
+## 预览
+
+<ComponentPreview name="empty" />
+
+## 基本用法
+
+```tsx
+import { Empty, EmptyHeader, EmptyTitle, EmptyDescription } from "@lorelum/lum-ui/components/empty";
+
+<Empty>
+  <EmptyHeader>
+    <EmptyTitle>没有找到项目</EmptyTitle>
+    <EmptyDescription>试试其他关键词。</EmptyDescription>
+  </EmptyHeader>
+</Empty>;
+```
+
+## 组合与状态
+
+建议组合 EmptyHeader、EmptyMedia、EmptyTitle、EmptyDescription 与 EmptyContent。空结果、尚未创建和权限不足应使用不同文案；不要用同一个占位句掩盖原因。
+
+基础控件沿用对应的原生 HTML 或 Base UI 属性。下面列出本库的主要参数及常用控制项，具体值受 TypeScript 类型检查。
+
+## 参数
+
+<PropsTable name="empty" />

@@ -1,0 +1,26 @@
+---
+title: Input 输入框
+description: 基础文本输入，沿用原生表单能力。
+---
+
+## 预览
+
+<ComponentPreview name="input" />
+
+## 基本用法
+
+```tsx
+import { Input } from "@lorelum/lum-ui/components/input";
+
+<Input aria-label="项目名称" placeholder="输入项目名称" />;
+```
+
+## 组合与状态
+
+表单中组合 Field、FieldLabel 和 FieldDescription。错误时在 Field 上设置 data-invalid，在输入上设置 aria-invalid，使用 FieldError 显示错误原因。
+
+基础控件沿用对应的原生 HTML 或 Base UI 属性。下面列出本库的主要参数及常用控制项，具体值受 TypeScript 类型检查。
+
+## 参数
+
+<PropsTable name="input" />

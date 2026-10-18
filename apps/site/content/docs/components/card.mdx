@@ -1,0 +1,31 @@
+---
+title: Card 卡片
+description: 用内容分区建立层级，提供边界、柔和与无外框三种呈现。
+---
+
+## 预览
+
+<ComponentPreview name="card" />
+
+## 基本用法
+
+```tsx
+import { Card, CardHeader, CardTitle, CardContent } from "@lorelum/lum-ui/components/card";
+
+<Card variant="soft">
+  <CardHeader>
+    <CardTitle>项目进展</CardTitle>
+  </CardHeader>
+  <CardContent>团队正在推进的工作。</CardContent>
+</Card>;
+```
+
+## 组合与状态
+
+使用 CardHeader 放标题和说明、CardContent 放主体、CardFooter 放收尾操作。CardAction 放在 Header 内。页面背景、数据和业务行为由使用方负责。
+
+基础控件沿用对应的原生 HTML 或 Base UI 属性。下面列出本库的主要参数及常用控制项，具体值受 TypeScript 类型检查。
+
+## 参数
+
+<PropsTable name="card" />

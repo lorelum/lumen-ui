@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { cn } from "cn";
-import { defaultThemePreset } from "@lorelum/theme";
+import { defaultThemePreset, appearanceStyle } from "@lorelum/theme";
 import { useAppearance } from "./app/model/use-appearance";
 import { ExampleToolbar } from "./app/views/ExampleToolbar";
 import { useDashboard } from "./features/dashboard/view-models/use-dashboard";
@@ -16,7 +16,11 @@ export function App() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [overlay, setOverlay] = useState<HTMLDivElement | null>(null);
   return (
-    <div className={cn("lorelum-ui", appearance.dark && "dark")} data-preset={defaultThemePreset}>
+    <div
+      className={cn("lorelum-ui", appearance.dark && "dark")}
+      data-preset={defaultThemePreset}
+      style={appearanceStyle(appearance.settings) as React.CSSProperties}
+    >
       <div className="application-shell" data-sidebar-collapsed={sidebarCollapsed}>
         <WorkspaceSidebar
           page={model.page}
@@ -26,6 +30,7 @@ export function App() {
         <div className="workspace-body">
           <div className="workspace-topbar">
             <ExampleToolbar
+              embedded={appearance.embedded}
               dark={appearance.dark}
               onToggleMode={appearance.toggleMode}
               onReset={model.resetDemo}

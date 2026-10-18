@@ -1,0 +1,29 @@
+---
+title: Progress 进度
+description: 显示可计算的完成比例，也支持不确定进度。
+---
+
+## 预览
+
+<ComponentPreview name="progress" />
+
+## 基本用法
+
+```tsx
+import { Progress, ProgressLabel, ProgressValue } from "@lorelum/lum-ui/components/progress";
+
+<Progress value={60}>
+  <ProgressLabel>文档进展</ProgressLabel>
+  <ProgressValue />
+</Progress>;
+```
+
+## 组合与状态
+
+Progress 已自动组合 Track 与 Indicator，不要再添加第二条轨道。Label 和 Value 放在 Progress 内；进度值由应用计算，不把业务计时器写进组件。
+
+基础控件沿用对应的原生 HTML 或 Base UI 属性。下面列出本库的主要参数及常用控制项，具体值受 TypeScript 类型检查。
+
+## 参数
+
+<PropsTable name="progress" />
