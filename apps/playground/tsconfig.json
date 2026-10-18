@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@lorelum/lum-ui/*": ["../../packages/ui/src/*"],
+      "@/*": ["./src/*"],
+      "@lorelum/theme": ["../../packages/theme/src/index.ts"]
+    }
+  },
+  "include": ["src", "vite.config.ts"]
+}
