@@ -1,8 +1,10 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
 @import "fumadocs-ui/css/neutral.css";
 @import "fumadocs-ui/css/preset.css";
 @import "@lorelum/lumen-ui-theme/styles.css";
 @source "../../../packages/ui/src";
+@source "../../playground/src";
+@source "./";
 
 :root {
   --color-fd-primary: #0062cc;

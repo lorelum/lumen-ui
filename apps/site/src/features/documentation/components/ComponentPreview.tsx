@@ -108,16 +108,13 @@ export function ComponentPreview({ name }: { name: string }) {
         </div>
         <button
           type="button"
-          className={buttonVariants({
-            variant: "outline",
-            size: "sm",
-            className: cn(
-              expanded
-                ? "relative mx-auto flex w-fit"
-                : "absolute bottom-4 left-1/2 -translate-x-1/2",
-              "whitespace-nowrap rounded-xl bg-[var(--color-fd-background)] px-4 py-2 text-[13px] font-medium text-[var(--color-fd-foreground)] shadow-[0_1px_3px_rgb(0_0_0_/_0.06)]",
-            ),
-          })}
+          className={cn(
+            buttonVariants({ variant: "outline", size: "sm" }),
+            expanded
+              ? "relative mx-auto flex w-fit"
+              : "absolute bottom-4 left-1/2 -translate-x-1/2",
+            "whitespace-nowrap rounded-xl bg-[var(--color-fd-background)] px-4 py-2 text-[13px] font-medium text-[var(--color-fd-foreground)] shadow-[0_1px_3px_rgb(0_0_0_/_0.06)]",
+          )}
           aria-expanded={expanded}
           aria-controls={codeId}
           aria-label={`${expanded ? "收起" : "展开"} ${name} 源码`}
