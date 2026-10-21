@@ -1,5 +1,5 @@
 {
-  "name": "lum-ui-workspace",
+  "name": "lumen-ui-workspace",
   "private": true,
   "workspaces": [
     "packages/*",

@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Progress, ProgressLabel, ProgressValue } from "@lorelum/lum-ui/components/progress";
-import { Button } from "@lorelum/lum-ui/components/button";
+import { Progress, ProgressLabel, ProgressValue } from "@lorelum/lumen-ui/components/progress";
+import { Button } from "@lorelum/lumen-ui/components/button";
 export default function ProgressExample() {
   const [value, setValue] = useState(40);
   return (
@@ -11,7 +11,7 @@ export default function ProgressExample() {
       </Progress>
       <div className="flex gap-2">
         <Button
-          variant="outline"
+          variant="secondary"
           size="sm"
           onClick={() => setValue(Math.max(0, value - 10))}
           disabled={value === 0}

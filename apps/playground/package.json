@@ -1,5 +1,5 @@
 {
-  "name": "@lum-ui/playground",
+  "name": "@lumen-ui/playground",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,8 +9,8 @@
   },
   "dependencies": {
     "@fontsource-variable/inter": "5.3.0",
-    "@lorelum/lum-ui": "workspace:*",
-    "@lorelum/theme": "workspace:*",
+    "@lorelum/lumen-ui": "workspace:*",
+    "@lorelum/lumen-ui-theme": "workspace:*",
     "cn": "0.5.0",
     "lucide-react": "1.59.0",
     "react": "19.3.1",

@@ -7,13 +7,13 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@lorelum/lum-ui/components/card";
+} from "@lorelum/lumen-ui/components/card";
 import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
-} from "@lorelum/lum-ui/components/chart";
+} from "@lorelum/lumen-ui/components/chart";
 import {
   Select,
   SelectContent,
@@ -21,7 +21,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@lorelum/lum-ui/components/select";
+} from "@lorelum/lumen-ui/components/select";
 import { activity } from "../../model/demo-data";
 import type { DateRange } from "../../model/project";
 

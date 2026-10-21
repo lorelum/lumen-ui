@@ -7,8 +7,8 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const destination = join(root, "artifacts");
 await mkdir(destination, { recursive: true });
 
-for (const name of ["@lorelum/lum-ui", "lum-ui"]) {
-  const staging = await mkdtemp(join(tmpdir(), "lum-ui-pack-"));
+for (const name of ["@lorelum/lumen-ui", "lumen-ui"]) {
+  const staging = await mkdtemp(join(tmpdir(), "lumen-ui-pack-"));
   try {
     const source = join(root, "packages/ui");
     const manifest = JSON.parse(await readFile(join(source, "package.json"), "utf8"));
@@ -17,7 +17,7 @@ for (const name of ["@lorelum/lum-ui", "lum-ui"]) {
       join(staging, "package.json"),
       JSON.stringify({ ...metadata, name }, null, 2) + "\n",
     );
-    for (const file of ["dist", "README.md", "THIRD_PARTY_NOTICES.md"]) {
+    for (const file of ["dist", "registry", "README.md", "THIRD_PARTY_NOTICES.md"]) {
       await cp(join(source, file), join(staging, file), { recursive: true });
     }
     const result = Bun.spawnSync(

@@ -1,6 +1,7 @@
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
+import { useMaterial, type MaterialInput } from "../themes";
 
 function Tabs({ className, orientation = "horizontal", ...props }: TabsPrimitive.Root.Props) {
   return (
@@ -30,14 +31,29 @@ const tabsListVariants = cva(
 
 function TabsList({
   className,
+  material,
+  style,
   variant = "default",
   ...props
-}: TabsPrimitive.List.Props & VariantProps<typeof tabsListVariants>) {
+}: TabsPrimitive.List.Props &
+  VariantProps<typeof tabsListVariants> & { material?: MaterialInput }) {
+  const surface = useMaterial(material ?? (variant === "default" ? "balanced" : undefined));
+  const baseClassName = tabsListVariants({ variant: surface.className ? null : variant });
+  const surfaceClassName: TabsPrimitive.List.Props["className"] =
+    typeof className === "function"
+      ? (state) => cn(surface.className, baseClassName, className(state))
+      : cn(surface.className, baseClassName, className);
+  const surfaceStyle: TabsPrimitive.List.Props["style"] =
+    typeof style === "function"
+      ? (state) => ({ ...surface.style, ...style(state) })
+      : { ...surface.style, ...style };
   return (
     <TabsPrimitive.List
       data-slot="tabs-list"
       data-variant={variant}
-      className={cn(tabsListVariants({ variant }), className)}
+      {...surface}
+      className={surfaceClassName}
+      style={surfaceStyle}
       {...props}
     />
   );
@@ -50,7 +66,7 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
       className={cn(
         "relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-control border border-transparent px-3.5 py-1 text-[13px] font-medium whitespace-nowrap text-foreground/60 transition-all group-data-[orientation=vertical]/tabs:w-full group-data-[orientation=vertical]/tabs:justify-start hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 aria-disabled:pointer-events-none aria-disabled:opacity-50 dark:text-muted-foreground dark:hover:text-foreground group-data-[variant=default]/tabs-list:data-active:shadow-none group-data-[variant=line]/tabs-list:data-active:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         "group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent dark:group-data-[variant=line]/tabs-list:data-active:border-transparent dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent",
-        "data-active:bg-muted data-active:text-foreground ",
+        "data-active:bg-muted data-active:text-foreground group-data-[material]/tabs-list:text-(--lumen-ink) group-data-[material]/tabs-list:hover:text-(--lumen-ink) group-data-[material]/tabs-list:data-active:bg-white/15",
         "after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-[orientation=horizontal]/tabs:after:inset-x-0 group-data-[orientation=horizontal]/tabs:after:bottom-[-5px] group-data-[orientation=horizontal]/tabs:after:h-0.5 group-data-[orientation=vertical]/tabs:after:inset-y-0 group-data-[orientation=vertical]/tabs:after:-right-1 group-data-[orientation=vertical]/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100",
         className,
       )}

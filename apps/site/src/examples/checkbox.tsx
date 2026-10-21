@@ -1,6 +1,11 @@
 import { useState } from "react";
-import { Checkbox } from "@lorelum/lum-ui/components/checkbox";
-import { Field, FieldLabel, FieldGroup, FieldDescription } from "@lorelum/lum-ui/components/field";
+import { Checkbox } from "@lorelum/lumen-ui/components/checkbox";
+import {
+  Field,
+  FieldLabel,
+  FieldGroup,
+  FieldDescription,
+} from "@lorelum/lumen-ui/components/field";
 export default function CheckboxExample() {
   const [checked, setChecked] = useState(false);
   return (

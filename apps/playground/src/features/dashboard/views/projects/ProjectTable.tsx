@@ -1,15 +1,15 @@
 import { ArrowDownWideNarrow, MoreHorizontal, Search, Star } from "lucide-react";
-import { Button } from "@lorelum/lum-ui/components/button";
+import { Button } from "@lorelum/lumen-ui/components/button";
 import {
   Card,
   CardHeader,
   CardTitle,
   CardDescription,
   CardContent,
-} from "@lorelum/lum-ui/components/card";
-import { Input } from "@lorelum/lum-ui/components/input";
-import { Checkbox } from "@lorelum/lum-ui/components/checkbox";
-import { Progress } from "@lorelum/lum-ui/components/progress";
+} from "@lorelum/lumen-ui/components/card";
+import { Input } from "@lorelum/lumen-ui/components/input";
+import { Checkbox } from "@lorelum/lumen-ui/components/checkbox";
+import { Progress } from "@lorelum/lumen-ui/components/progress";
 import {
   Table,
   TableHeader,
@@ -17,8 +17,8 @@ import {
   TableBody,
   TableRow,
   TableCell,
-} from "@lorelum/lum-ui/components/table";
-import { Tabs, TabsList, TabsTrigger } from "@lorelum/lum-ui/components/tabs";
+} from "@lorelum/lumen-ui/components/table";
+import { Tabs, TabsList, TabsTrigger } from "@lorelum/lumen-ui/components/tabs";
 import {
   Select,
   SelectTrigger,
@@ -26,21 +26,21 @@ import {
   SelectContent,
   SelectGroup,
   SelectItem,
-} from "@lorelum/lum-ui/components/select";
+} from "@lorelum/lumen-ui/components/select";
 import {
   DropdownMenu,
   DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
-} from "@lorelum/lum-ui/components/dropdown-menu";
+} from "@lorelum/lumen-ui/components/dropdown-menu";
 import {
   Empty,
   EmptyHeader,
   EmptyTitle,
   EmptyDescription,
   EmptyContent,
-} from "@lorelum/lum-ui/components/empty";
+} from "@lorelum/lumen-ui/components/empty";
 import { members } from "../../model/demo-data";
 import { projectProgress, statusLabels } from "../../model/project";
 import type { DashboardModel } from "../../view-models/use-dashboard";
@@ -67,7 +67,7 @@ export function ProjectTable({
         <CardDescription>{m.projects.length} 个项目，按团队分工持续推进</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
-        <div className="project-toolbar">
+        <div className="flex flex-wrap items-center justify-between gap-4 max-[600px]:items-stretch">
           <Tabs
             value={m.tab}
             onValueChange={(v) => {
@@ -117,7 +117,7 @@ export function ProjectTable({
             </Select>
             <DropdownMenu>
               <DropdownMenuTrigger
-                render={<Button variant="outline" size="icon" aria-label="项目排序" />}
+                render={<Button variant="secondary" size="icon" aria-label="项目排序" />}
               >
                 <ArrowDownWideNarrow />
               </DropdownMenuTrigger>
@@ -146,7 +146,7 @@ export function ProjectTable({
             <Button size="sm" onClick={m.completeSelected}>
               标记完成
             </Button>
-            <Button size="sm" variant="ghost" onClick={() => m.setSelected(new Set())}>
+            <Button size="sm" variant="clear" onClick={() => m.setSelected(new Set())}>
               取消选择
             </Button>
           </div>
@@ -196,7 +196,10 @@ export function ProjectTable({
                       />
                     </TableCell>
                     <TableCell>
-                      <button className="project-name" onClick={() => m.setDetailsId(p.id)}>
+                      <button
+                        className="cursor-pointer text-left font-medium hover:underline hover:underline-offset-4"
+                        onClick={() => m.setDetailsId(p.id)}
+                      >
                         {p.name}
                       </button>
                       <p className="mt-1 text-xs text-muted-foreground">{p.category}</p>
@@ -228,7 +231,7 @@ export function ProjectTable({
                     <TableCell>
                       <div className="flex items-center gap-1">
                         <Button
-                          variant="ghost"
+                          variant="clear"
                           size="icon-sm"
                           aria-label={`${p.starred ? "取消收藏" : "收藏"}${p.name}`}
                           aria-pressed={p.starred}
@@ -240,7 +243,7 @@ export function ProjectTable({
                           <DropdownMenuTrigger
                             render={
                               <Button
-                                variant="ghost"
+                                variant="clear"
                                 size="icon-sm"
                                 aria-label={`${p.name}的操作`}
                               />
@@ -282,7 +285,7 @@ export function ProjectTable({
               <EmptyDescription>试试其他关键词，或清除筛选条件。</EmptyDescription>
             </EmptyHeader>
             <EmptyContent>
-              <Button variant="outline" onClick={m.resetFilters}>
+              <Button variant="secondary" onClick={m.resetFilters}>
                 清除筛选
               </Button>
             </EmptyContent>

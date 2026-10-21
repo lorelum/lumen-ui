@@ -1,6 +1,7 @@
 ---
 title: Select 选择器
-description: 从一组离散选项中选择一个或多个值。
+description: 从选项列表中选择值，支持单选和多选。
+icon: ListFilter
 ---
 
 ## 预览
@@ -17,7 +18,7 @@ import {
   SelectContent,
   SelectGroup,
   SelectItem,
-} from "@lorelum/lum-ui/components/select";
+} from "@lorelum/lumen-ui/components/select";
 
 <Select items={[{ value: "active", label: "进行中" }]} defaultValue="active">
   <SelectTrigger>
@@ -33,10 +34,14 @@ import {
 
 ## 组合与状态
 
-按 Select、SelectTrigger、SelectValue、SelectContent、SelectGroup、SelectItem 组合。选项必须位于 SelectGroup 内。受控组件在 onValueChange 更新应用状态；局部主题中传入 portalContainer。
+按 Select、SelectTrigger、SelectValue、SelectContent、SelectGroup、SelectItem 组合。选项必须位于 SelectGroup 内。受控组件在 onValueChange 更新应用状态；弹层自动继承最近的 LumenProvider，需要指定挂载位置时再传入 portalContainer。
 
 基础控件沿用对应的原生 HTML 或 Base UI 属性。下面列出本库的主要参数及常用控制项，具体值受 TypeScript 类型检查。
 
 ## 参数
 
 <PropsTable name="select" />
+
+## 材质
+
+<ComponentPreview name="select-materials" />

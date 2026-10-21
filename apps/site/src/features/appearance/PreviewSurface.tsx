@@ -1,34 +1,42 @@
-import { createContext, useContext, useState, type CSSProperties, type ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { cn } from "cn";
-import { appearanceStyle } from "@lorelum/theme";
+import { appearanceStyle, LumenProvider, useLumenTheme } from "@lorelum/lumen-ui/themes";
 import { useAppearance } from "./appearance-context";
-const PortalContext = createContext<HTMLElement | null>(null);
+import tahoeFlow from "../lumen/assets/tahoe-flow.svg";
+
+export const colorPreviewBackgroundStyle: CSSProperties = {
+  background: `#0386be url("${tahoeFlow}") center / cover no-repeat`,
+};
+
 export function PreviewSurface({
   children,
   className,
+  background,
 }: {
   children: ReactNode;
   className?: string;
+  background?: "white" | "black" | "color";
 }) {
   const { settings } = useAppearance();
-  const [container, setContainer] = useState<HTMLDivElement | null>(null);
+  const mode = background === "black" ? "dark" : background === "white" ? "light" : settings.mode;
   return (
-    <div
+    <LumenProvider
       className={cn(
-        "lorelum-ui preview-surface not-prose",
-        settings.mode === "dark" && "dark",
+        "not-prose flex items-center justify-center bg-background p-8 text-foreground [&>*:not([data-slot])]:max-w-full",
+        "data-[background=white]:bg-white data-[background=black]:bg-black",
         className,
       )}
-      data-preset={settings.preset}
-      style={appearanceStyle(settings) as CSSProperties}
+      mode={mode}
+      data-background={background}
+      style={{
+        ...(appearanceStyle({ ...settings, mode }) as CSSProperties),
+        ...(background === "color" ? colorPreviewBackgroundStyle : {}),
+      }}
     >
-      <PortalContext value={container}>
-        {children}
-        <div ref={setContainer} />
-      </PortalContext>
-    </div>
+      {children}
+    </LumenProvider>
   );
 }
 export function usePreviewPortal() {
-  return useContext(PortalContext);
+  return useLumenTheme().portalContainer;
 }

@@ -1,24 +1,36 @@
 ---
-title: 开始使用
-description: 用真实组件组成界面，从一个可运行的示例开始。
+title: 介绍
+description: LumenUI 是基于 shadcn/ui 和 Base UI 的 React 组件库，提供组件、主题和表面材质。
+icon: BookOpen
 ---
 
-Lum UI 基于 shadcn/ui 与 Base UI，使用 React、TypeScript 和 Tailwind v4。唯一具名主题是 **Linen**：黑白为底，灰绿分区，绿色只承担有限强调。
+LumenUI 提供 React 组件及其样式，基于 shadcn/ui 和 Base UI，使用 TypeScript 和 Tailwind CSS v4。支持通过 shadcn CLI 安装组件源码，也可以使用 npm 组件包。
 
-## 从这里开始
+## 提供哪些功能
 
-1. 阅读[安装配置](/docs/installation)，在项目里接入样式与按需导入。
-2. 打开[首页示例](/)，在真实 Dashboard 中调整模式、颜色和圆角。
-3. 从左侧组件目录打开具体组件，切换预览/代码，阅读组合方式与参数。
+- **组件**：按钮、输入框、选择器、表格、卡片、对话框等。每篇组件文档包含交互预览、代码示例和参数表。
+- **主题**：内置 Linen，支持亮暗模式。通过 CSS 变量定制颜色、圆角等 token，也可以在局部使用不同配置。
+- **材质**：提供玻璃表面预设，可以调整透光、模糊、高光和阴影。内置组件和自定义 React 组件可以使用同一套材质配置。
 
-## 先组合，再封装
+页面布局、路由、数据请求和业务状态由应用实现，LumenUI 不包含这些功能。
 
-页面布局、文案、数据和权限留在应用。组件提供可组合的 UI 与标准状态，不绑定业务 Router，不发业务请求。
+## 安装后如何使用
 
-<ComponentPreview name="button" />
+按照 [安装](/docs/installation) 配好依赖、样式和应用根节点后，在页面中直接使用组件：
 
-## 文档怎样工作
+```tsx
+import { Button } from "@lorelum/lumen-ui";
 
-每个预览运行真实的 TSX 文件，代码页读取同一个文件。参数表按组件源码整理；弹层挂在预览的主题范围内，切换外观时保持一致。
+export function App() {
+  return <Button onClick={() => console.log("保存")}>保存</Button>;
+}
+```
 
-[组件文档编写说明](/docs/authoring)介绍如何加入新示例和参考页。
+## 查阅文档
+
+- [安装](/docs/installation)：安装依赖、配置 Vite 和引入 CSS。
+- [主题使用与定制](/docs/theme)：切换亮暗模式，修改公共 token。
+- [材质](/docs/theme/materials)：给组件添加材质，调整参数或定义预设。
+- [组件](/docs/components/button)：按需查看用法、状态和参数。
+
+[Dashboard 示例](/) 使用库里的组件组成管理界面，可以切换外观，查看实际页面效果。

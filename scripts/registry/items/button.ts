@@ -1,0 +1,85 @@
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+
+export interface RegistryFile {
+  path: string;
+  type: "registry:ui" | "registry:lib";
+  target: string;
+  content: string;
+}
+
+export interface RegistryItem {
+  $schema: string;
+  name: string;
+  type: "registry:ui";
+  title: string;
+  dependencies: string[];
+  files: RegistryFile[];
+  css: Record<string, Record<string, never>>;
+}
+
+const themeRoot = new URL("../../../packages/theme/src/", import.meta.url);
+const buttonSource = new URL("../../../packages/ui/src/components/button.tsx", import.meta.url);
+const sharedFiles = [
+  "materials/types.ts",
+  "materials/presets.ts",
+  "materials/resolve.ts",
+  "react/index.ts",
+  "react/LumenProvider.tsx",
+  "react/theme-context.ts",
+  "react/use-material.ts",
+];
+const styles = ["foundation.css", "presets/linen.css", "materials/lumen.css"];
+
+export const registrySources = [
+  buttonSource,
+  ...[...sharedFiles, ...styles].map((path) => new URL(path, themeRoot)),
+].map((url) => fileURLToPath(url));
+
+export function createButtonRegistry(): RegistryItem {
+  return {
+    $schema: "https://ui.shadcn.com/schema/registry-item.json",
+    name: "button",
+    type: "registry:ui",
+    title: "LumenUI Button",
+    dependencies: [
+      "@base-ui/react@1.9.0",
+      "class-variance-authority@0.7.1",
+      "cn@0.5.0",
+      "tw-animate-css@1.4.0",
+    ],
+    files: [
+      {
+        path: "components/ui/button.tsx",
+        type: "registry:ui",
+        target: "@ui/button.tsx",
+        content:
+          '"use client";\n\n' +
+          readFileSync(buttonSource, "utf8").replace('from "../themes"', 'from "@/lib/lumen"'),
+      },
+      {
+        path: "lib/lumen/index.ts",
+        type: "registry:lib",
+        target: "@lib/lumen/index.ts",
+        content: 'export * from "./materials/types";\nexport * from "./react";\n',
+      },
+      ...sharedFiles.map((path): RegistryFile => ({
+        path: `lib/lumen/${path}`,
+        type: "registry:lib",
+        target: `@lib/lumen/${path}`,
+        content:
+          (path.startsWith("react/") ? '"use client";\n\n' : "") +
+          readFileSync(new URL(path, themeRoot), "utf8"),
+      })),
+      {
+        path: "lib/lumen/theme.css",
+        type: "registry:lib",
+        target: "@lib/lumen/theme.css",
+        content:
+          '@import "tw-animate-css";\n\n' +
+          styles.map((path) => readFileSync(new URL(path, themeRoot), "utf8")).join("\n"),
+      },
+    ],
+    css: { '@import "@/lib/lumen/theme.css"': {} },
+  };
+}

@@ -2,7 +2,7 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "paths": {
-      "@lorelum/lum-ui/*": ["./src/*"],
+      "@lorelum/lumen-ui/*": ["./src/*"],
       "@/*": ["./src/*"]
     }
   },

@@ -4,17 +4,17 @@ import {
   appearanceReady,
   isAppearanceSettings,
   type AppearanceSettings,
-} from "@lorelum/theme";
+} from "@lorelum/lumen-ui-theme";
 
 export function useAppearance() {
   const embedded =
     window.parent !== window && new URLSearchParams(window.location.search).get("embed") === "1";
   const [settings, setSettings] = useState<AppearanceSettings>(() => ({
     ...defaultAppearance,
-    mode: localStorage.getItem("lum-ui.mode") === "dark" ? "dark" : "light",
+    mode: localStorage.getItem("lumen-ui.mode") === "dark" ? "dark" : "light",
   }));
   useEffect(() => {
-    if (!embedded) localStorage.setItem("lum-ui.mode", settings.mode);
+    if (!embedded) localStorage.setItem("lumen-ui.mode", settings.mode);
   }, [embedded, settings.mode]);
   useEffect(() => {
     if (!embedded) return;
@@ -28,7 +28,7 @@ export function useAppearance() {
         return;
       if (
         "type" in event.data &&
-        event.data.type === "lum-ui:appearance" &&
+        event.data.type === "lumen-ui:appearance" &&
         "settings" in event.data &&
         isAppearanceSettings(event.data.settings)
       )

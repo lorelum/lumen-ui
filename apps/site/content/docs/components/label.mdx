@@ -1,6 +1,7 @@
 ---
 title: Label 标签文字
-description: 用原生 label 连接控件与可见名称。
+description: 为表单控件提供名称，点击文字可聚焦关联控件。
+icon: Tag
 ---
 
 ## 预览
@@ -10,8 +11,8 @@ description: 用原生 label 连接控件与可见名称。
 ## 基本用法
 
 ```tsx
-import { Label } from "@lorelum/lum-ui/components/label";
-import { Input } from "@lorelum/lum-ui/components/input";
+import { Label } from "@lorelum/lumen-ui/components/label";
+import { Input } from "@lorelum/lumen-ui/components/input";
 
 <>
   <Label htmlFor="name">名称</Label>
@@ -28,3 +29,7 @@ Label 沿用原生 label 语义，点击可以聚焦对应控件。完整表单�
 ## 参数
 
 <PropsTable name="label" />
+
+## 材质
+
+<ComponentPreview name="label-materials" />

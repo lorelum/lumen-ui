@@ -5,8 +5,8 @@ import {
   FieldGroup,
   Field,
   FieldLabel,
-} from "@lorelum/lum-ui/components/field";
-import { Input } from "@lorelum/lum-ui/components/input";
+} from "@lorelum/lumen-ui/components/field";
+import { Input } from "@lorelum/lumen-ui/components/input";
 export default function FieldExample() {
   return (
     <FieldSet className="w-full max-w-sm">

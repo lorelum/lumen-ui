@@ -3,22 +3,31 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { fumadocsMdx } from "fumadocs-mdx/vite";
+import { wgslVitePlugin } from "@vgpu/wgsl/loader-vite";
+import { lumenRegistry } from "./registry/plugin";
+import { lumenMarkdown } from "./markdown/plugin";
 
 export default defineConfig({
   plugins: [
+    lumenRegistry(),
+    lumenMarkdown(),
     fumadocsMdx({ index: false, macro: { include: ["src/lib/source.ts"] } }),
     react(),
     tailwindcss(),
+    wgslVitePlugin({ minify: true }),
   ],
   resolve: {
     alias: {
-      "@lorelum/theme/styles.css": fileURLToPath(
+      "@lorelum/lumen-ui-theme/styles.css": fileURLToPath(
         new URL("../../packages/theme/src/theme.css", import.meta.url),
       ),
-      "@lorelum/theme": fileURLToPath(
+      "@lorelum/lumen-ui-theme/react": fileURLToPath(
+        new URL("../../packages/theme/src/react/index.ts", import.meta.url),
+      ),
+      "@lorelum/lumen-ui-theme": fileURLToPath(
         new URL("../../packages/theme/src/index.ts", import.meta.url),
       ),
-      "@lorelum/lum-ui": fileURLToPath(new URL("../../packages/ui/src", import.meta.url)),
+      "@lorelum/lumen-ui": fileURLToPath(new URL("../../packages/ui/src", import.meta.url)),
       "@": fileURLToPath(new URL("./src", import.meta.url)),
     },
   },

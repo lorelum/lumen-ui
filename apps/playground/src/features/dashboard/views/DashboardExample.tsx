@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Plus } from "lucide-react";
-import { Button } from "@lorelum/lum-ui/components/button";
+import { Button } from "@lorelum/lumen-ui/components/button";
 import type { DashboardModel } from "../view-models/use-dashboard";
 import { MetricCards } from "./overview/MetricCards";
 import { ActivityChart } from "./overview/ActivityChart";
@@ -26,11 +26,18 @@ export function DashboardExample({
     mainRef.current?.scrollTo({ top: 0 });
   }, [m.page]);
   return (
-    <main ref={mainRef} className="workspace-main" tabIndex={-1} id="workspace-main">
-      <div className="workspace-content">
-        <header className="page-heading">
+    <main
+      ref={mainRef}
+      className="min-h-0 flex-1 overflow-y-auto overscroll-y-contain [scrollbar-gutter:stable]"
+      tabIndex={-1}
+      id="workspace-main"
+    >
+      <div className="mx-auto flex w-full max-w-[1320px] flex-col gap-8 px-[44px] pt-[30px] pb-6 min-[1600px]:gap-9 min-[1600px]:pt-[44px] max-[1150px]:px-7 max-[900px]:pt-6 max-[600px]:gap-6 max-[600px]:px-5 max-[600px]:pt-6 max-[600px]:pb-4">
+        <header className="mb-1 flex items-center justify-between gap-6">
           <div>
-            <h1>{headings[m.page][0]}</h1>
+            <h1 className="text-[36px] leading-[1.3] font-normal tracking-[-0.045em] max-[600px]:text-[30px]">
+              {headings[m.page][0]}
+            </h1>
             <p className="mt-2 text-sm text-muted-foreground">{headings[m.page][1]}</p>
           </div>
           {m.page !== "members" && (
@@ -43,7 +50,7 @@ export function DashboardExample({
         {m.page === "overview" && (
           <>
             <MetricCards projects={m.projects} />
-            <div className="overview-grid">
+            <div className="grid grid-cols-[minmax(0,1.8fr)_minmax(280px,1fr)] gap-6 max-[1150px]:grid-cols-1">
               <ActivityChart range={m.range} onRangeChange={m.setRange} overlay={overlay} />
               <TaskList tasks={m.tasks} onToggle={m.toggleTask} />
             </div>
@@ -54,8 +61,8 @@ export function DashboardExample({
         ) : (
           <ProjectTable model={m} overlay={overlay} />
         )}
-        <footer className="page-footer">
-          Linen / Lum UI<span>本地演示 · 更改不会保存</span>
+        <footer className="flex justify-between gap-4 px-0 py-2 text-[11px] text-muted-foreground max-[600px]:flex-col max-[600px]:gap-[6px]">
+          Linen / LumenUI<span>本地演示 · 更改不会保存</span>
         </footer>
       </div>
       <ProjectDialog

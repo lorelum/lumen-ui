@@ -1,6 +1,7 @@
 ---
 title: Field 表单字段
-description: 统一标签、控件、说明、错误与字段分组。
+description: 组合表单标签、控件、说明和错误信息。
+icon: ListTodo
 ---
 
 ## 预览
@@ -10,8 +11,13 @@ description: 统一标签、控件、说明、错误与字段分组。
 ## 基本用法
 
 ```tsx
-import { FieldGroup, Field, FieldLabel, FieldDescription } from "@lorelum/lum-ui/components/field";
-import { Input } from "@lorelum/lum-ui/components/input";
+import {
+  FieldGroup,
+  Field,
+  FieldLabel,
+  FieldDescription,
+} from "@lorelum/lumen-ui/components/field";
+import { Input } from "@lorelum/lumen-ui/components/input";
 
 <FieldGroup>
   <Field>
@@ -31,3 +37,7 @@ FieldGroup 组织多个 Field，FieldSet 与 FieldLegend 组织一组相关选�
 ## 参数
 
 <PropsTable name="field" />
+
+## 材质
+
+<ComponentPreview name="field-materials" />

@@ -1,6 +1,6 @@
-# Lum UI
+# LumenUI
 
-基于 shadcn/ui 的 React 组件库。组件包为 `@lorelum/lum-ui`，主题源为 `@lorelum/theme`，`apps/playground` 用真实组件组成 Dashboard，`apps/site` 提供 Vite + Fumadocs 文档站与 iframe 演示。
+基于 shadcn/ui 的 React 组件库。组件包为 `@lorelum/lumen-ui`，主题源为 `@lorelum/lumen-ui-theme`，`apps/playground` 用真实组件组成 Dashboard，`apps/site` 提供 Vite + Fumadocs 文档站与 iframe 演示。
 
 ## 开发
 
@@ -22,7 +22,7 @@ bun run build
 bun run pack
 ```
 
-`pack` 只生成两个本地 tgz：`@lorelum/lum-ui` 和 `lum-ui`，来自同一源码。它不发布 npm，也不公开仓库。
+`pack` 只生成两个本地 tgz：`@lorelum/lumen-ui` 和 `lumen-ui`，来自同一源码。它不发布 npm，也不公开仓库。
 
 ## 目录与职责
 
@@ -60,9 +60,9 @@ scripts/                 # 复制主题产物、生成本地安装包
 | 表单和反馈 | Field、Label、Empty、Separator       | 标签、错误提示、空结果与分隔     |
 | 图表       | Chart                                | 图表配色、网格、提示与图例       |
 
-Linen（`linen`）是唯一预设，参考 Beside 首页的白色画布、墨色胶囊按钮与轻盈排版，结合 Lorelum 品牌绿，将分区调整为接近中性的灰绿底色。亮暗模式属于同一预设；暗色是配套设计。组件使用语义变量，不包含主题名分支。参考提炼与主题使用见 [主题说明](packages/theme/README.md)。
+Linen（`linen`）是唯一预设，以黑白和中性灰为底，使用蓝色强调主操作、选中和焦点，控件使用 Lumen 材质。亮暗模式属于同一预设；暗色是配套设计。组件使用语义变量，不包含主题名分支。参考提炼与主题使用见 [主题说明](packages/theme/README.md)。
 
-Dashboard 的统计使用一条灰绿面板，表格以行分隔，图表和待办分别使用边界卡片与柔和底色。示例字体使用自托管 Inter Variable，中文回退到系统字体；组件库不强制下载字体。
+Dashboard 的统计使用一条中性灰面板，表格以行分隔，图表和待办分别使用边界卡片与柔和底色。示例字体使用自托管 Inter Variable，中文回退到系统字体；组件库不强制下载字体。
 
 组件通过官方 `@shadcn` CLI 获取，采用 `base-nova` / Base UI。添加前在 `packages/ui` 运行 `info`、`docs` 和 `add --dry-run`，更新前查看 diff。CLI 指向的 `theme.css` 是导入入口，主题值按职责整理进 `foundation.css` 或具体预设。跨仓使用见 [组件使用说明](packages/ui/README.md)。
 

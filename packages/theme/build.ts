@@ -17,7 +17,11 @@ for (const match of source.matchAll(/@import "([^"]+)";/g)) {
 await mkdir(new URL("./dist/", import.meta.url), { recursive: true });
 await writeFile(new URL("./dist/theme.css", import.meta.url), css);
 const result = await Bun.build({
-  entrypoints: [new URL("./src/index.ts", import.meta.url).pathname],
+  entrypoints: [
+    new URL("./src/index.ts", import.meta.url).pathname,
+    new URL("./src/react.ts", import.meta.url).pathname,
+  ],
+  external: ["react", "react/jsx-runtime"],
   outdir: new URL("./dist/", import.meta.url).pathname,
   target: "browser",
   format: "esm",

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { appearanceReady } from "@lorelum/theme";
+import { appearanceReady } from "@lorelum/lumen-ui-theme";
 import { useAppearance } from "../appearance/appearance-context";
 export function ExampleFrame() {
   const frame = useRef<HTMLIFrameElement>(null);
@@ -7,7 +7,7 @@ export function ExampleFrame() {
   useEffect(() => {
     function send() {
       frame.current?.contentWindow?.postMessage(
-        { type: "lum-ui:appearance", settings },
+        { type: "lumen-ui:appearance", settings },
         location.origin,
       );
     }
@@ -29,7 +29,7 @@ export function ExampleFrame() {
   return (
     <iframe
       ref={frame}
-      className="example-frame"
+      className="block h-[720px] w-full border-0 bg-background max-[900px]:h-[640px]"
       title="Dashboard 实时示例"
       src="/examples/dashboard/?embed=1"
     />

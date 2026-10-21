@@ -1,5 +1,5 @@
 {
-  "name": "@lum-ui/site",
+  "name": "@lumen-ui/site",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,8 +9,8 @@
   },
   "dependencies": {
     "@fontsource-variable/inter": "5.3.0",
-    "@lorelum/lum-ui": "workspace:*",
-    "@lorelum/theme": "workspace:*",
+    "@lorelum/lumen-ui": "workspace:*",
+    "@lorelum/lumen-ui-theme": "workspace:*",
     "@tanstack/react-router": "1.170.45",
     "cn": "0.5.0",
     "fumadocs-core": "16.17.5",
@@ -20,14 +20,17 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "recharts": "3.8.0",
-    "shiki": "4.5.0"
+    "shiki": "4.5.0",
+    "vgpu": "0.6.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.3.3",
     "@types/mdx": "2.0.13",
+    "@vgpu/wgsl": "0.6.0",
     "@vitejs/plugin-react": "6.1.2",
     "fumadocs-mdx": "15.4.7",
     "tailwindcss": "4.3.3",
-    "vite": "8.3.4"
+    "vite": "8.3.4",
+    "yaml": "2.9.1"
   }
 }

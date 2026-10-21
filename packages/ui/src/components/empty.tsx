@@ -1,14 +1,26 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
+import { useMaterial, type MaterialInput } from "../themes";
 
-function Empty({ className, ...props }: React.ComponentProps<"div">) {
+function Empty({
+  className,
+  material,
+  style,
+  ...props
+}: React.ComponentProps<"div"> & {
+  material?: MaterialInput;
+}) {
+  const surface = useMaterial(material);
   return (
     <div
+      {...surface}
       data-slot="empty"
       className={cn(
+        surface.className,
         "flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-4 rounded-xl border-dashed p-6 text-center text-balance",
         className,
       )}
+      style={{ ...surface.style, ...style }}
       {...props}
     />
   );

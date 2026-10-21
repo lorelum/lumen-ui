@@ -1,7 +1,7 @@
-import { Separator } from "@lorelum/lum-ui/components/separator";
+import { Separator } from "@lorelum/lumen-ui/components/separator";
 import { CheckCheck } from "lucide-react";
 import { cn } from "cn";
-import { Checkbox } from "@lorelum/lum-ui/components/checkbox";
+import { Checkbox } from "@lorelum/lumen-ui/components/checkbox";
 import {
   Card,
   CardAction,
@@ -9,9 +9,9 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@lorelum/lum-ui/components/card";
-import { Badge } from "@lorelum/lum-ui/components/badge";
-import { Field, FieldLabel } from "@lorelum/lum-ui/components/field";
+} from "@lorelum/lumen-ui/components/card";
+import { Badge } from "@lorelum/lumen-ui/components/badge";
+import { Field, FieldLabel } from "@lorelum/lumen-ui/components/field";
 import type { Task } from "../../model/project";
 
 export function TaskList({ tasks, onToggle }: { tasks: Task[]; onToggle: (id: string) => void }) {

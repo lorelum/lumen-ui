@@ -5,11 +5,8 @@ export function DocumentationLayout() {
   return (
     <DocsLayout
       tree={source.pageTree}
-      nav={{ title: "Lum UI", url: "/" }}
-      links={[
-        { text: "示例", url: "/" },
-        { text: "组件", url: "/docs/components/button" },
-      ]}
+      nav={{ title: "LumenUI", url: "/" }}
+      links={[{ text: "示例", url: "/" }]}
       searchToggle={{ enabled: false }}
     >
       <Outlet />

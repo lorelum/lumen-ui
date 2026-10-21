@@ -5,10 +5,15 @@ import {
   CardHeader,
   CardTitle,
   CardDescription,
-} from "@lorelum/lum-ui/components/card";
-import { Input } from "@lorelum/lum-ui/components/input";
-import { Badge } from "@lorelum/lum-ui/components/badge";
-import { Empty, EmptyHeader, EmptyTitle, EmptyDescription } from "@lorelum/lum-ui/components/empty";
+} from "@lorelum/lumen-ui/components/card";
+import { Input } from "@lorelum/lumen-ui/components/input";
+import { Badge } from "@lorelum/lumen-ui/components/badge";
+import {
+  Empty,
+  EmptyHeader,
+  EmptyTitle,
+  EmptyDescription,
+} from "@lorelum/lumen-ui/components/empty";
 import { members } from "../../model/demo-data";
 import type { Project } from "../../model/project";
 import { MemberAvatar } from "../components/MemberAvatar";

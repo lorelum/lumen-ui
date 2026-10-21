@@ -7,8 +7,8 @@ import {
   EmptyTitle,
   EmptyDescription,
   EmptyContent,
-} from "@lorelum/lum-ui/components/empty";
-import { Button } from "@lorelum/lum-ui/components/button";
+} from "@lorelum/lumen-ui/components/empty";
+import { Button } from "@lorelum/lumen-ui/components/button";
 export default function EmptyExample() {
   const [created, setCreated] = useState(false);
   return (

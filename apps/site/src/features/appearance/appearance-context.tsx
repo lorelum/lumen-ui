@@ -1,6 +1,10 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { useTheme } from "fumadocs-ui/provider/base";
-import { defaultAppearance, isAppearanceSettings, type AppearanceSettings } from "@lorelum/theme";
+import {
+  defaultAppearance,
+  isAppearanceSettings,
+  type AppearanceSettings,
+} from "@lorelum/lumen-ui-theme";
 
 type SettingsUpdate = Partial<Omit<AppearanceSettings, "mode">> & { mode?: "light" | "dark" };
 interface AppearanceContextValue {
@@ -11,7 +15,7 @@ interface AppearanceContextValue {
 const AppearanceContext = createContext<AppearanceContextValue | null>(null);
 function readSettings() {
   try {
-    const saved: unknown = JSON.parse(localStorage.getItem("lum-ui.appearance") ?? "null");
+    const saved: unknown = JSON.parse(localStorage.getItem("lumen-ui.appearance") ?? "null");
     return isAppearanceSettings(saved) ? saved : defaultAppearance;
   } catch {
     return defaultAppearance;
@@ -29,7 +33,7 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
   };
   const mode = settings.mode;
   useEffect(() => {
-    localStorage.setItem("lum-ui.appearance", JSON.stringify({ ...preferences, mode }));
+    localStorage.setItem("lumen-ui.appearance", JSON.stringify({ ...preferences, mode }));
   }, [preferences, mode]);
   function update(value: SettingsUpdate) {
     if (value.mode) setTheme(value.mode);

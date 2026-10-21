@@ -13,7 +13,7 @@
   "iconLibrary": "lucide",
   "aliases": {
     "components": "@/components",
-    "ui": "@lorelum/lum-ui/components",
+    "ui": "@lorelum/lumen-ui/components",
     "lib": "@/lib",
     "hooks": "@/hooks",
     "utils": "cn"

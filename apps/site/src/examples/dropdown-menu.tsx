@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { MoreHorizontal } from "lucide-react";
-import { Button } from "@lorelum/lum-ui/components/button";
+import { Button } from "@lorelum/lumen-ui/components/button";
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -9,7 +9,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuItem,
   DropdownMenuSeparator,
-} from "@lorelum/lum-ui/components/dropdown-menu";
+} from "@lorelum/lumen-ui/components/dropdown-menu";
 export default function DropdownMenuExample({
   portalContainer,
 }: {
@@ -19,7 +19,7 @@ export default function DropdownMenuExample({
   return (
     <div className="flex items-center gap-4">
       <DropdownMenu>
-        <DropdownMenuTrigger render={<Button variant="outline" />}>
+        <DropdownMenuTrigger render={<Button variant="secondary" />}>
           <MoreHorizontal data-icon="inline-start" />
           项目操作
         </DropdownMenuTrigger>

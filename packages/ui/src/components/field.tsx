@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
+import { useMaterial, type MaterialInput } from "../themes";
 
 import { Label } from "./label";
 import { Separator } from "./separator";
@@ -68,15 +69,21 @@ const fieldVariants = cva("group/field flex w-full gap-2 data-[invalid=true]:tex
 
 function Field({
   className,
+  material,
+  style,
   orientation = "vertical",
   ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof fieldVariants>) {
+}: React.ComponentProps<"div"> &
+  VariantProps<typeof fieldVariants> & { material?: MaterialInput }) {
+  const surface = useMaterial(material);
   return (
     <div
+      {...surface}
       role="group"
       data-slot="field"
       data-orientation={orientation}
-      className={cn(fieldVariants({ orientation }), className)}
+      className={cn(surface.className, fieldVariants({ orientation }), className)}
+      style={{ ...surface.style, ...style }}
       {...props}
     />
   );

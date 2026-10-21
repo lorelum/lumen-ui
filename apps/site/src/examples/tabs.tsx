@@ -1,4 +1,4 @@
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@lorelum/lum-ui/components/tabs";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@lorelum/lumen-ui/components/tabs";
 export default function TabsExample() {
   return (
     <Tabs defaultValue="overview" className="w-full">

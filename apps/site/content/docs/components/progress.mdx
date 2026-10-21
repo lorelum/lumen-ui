@@ -1,6 +1,7 @@
 ---
 title: Progress 进度
-description: 显示可计算的完成比例，也支持不确定进度。
+description: 显示完成百分比或不确定进度。
+icon: LoaderCircle
 ---
 
 ## 预览
@@ -10,7 +11,7 @@ description: 显示可计算的完成比例，也支持不确定进度。
 ## 基本用法
 
 ```tsx
-import { Progress, ProgressLabel, ProgressValue } from "@lorelum/lum-ui/components/progress";
+import { Progress, ProgressLabel, ProgressValue } from "@lorelum/lumen-ui/components/progress";
 
 <Progress value={60}>
   <ProgressLabel>文档进展</ProgressLabel>
@@ -27,3 +28,7 @@ Progress 已自动组合 Track 与 Indicator，不要再添加第二条轨道。
 ## 参数
 
 <PropsTable name="progress" />
+
+## 材质
+
+<ComponentPreview name="progress-materials" />

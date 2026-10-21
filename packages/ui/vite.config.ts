@@ -10,11 +10,19 @@ const componentEntries = Object.fromEntries(
     .map((name) => [`components/${name.slice(0, -4)}`, `src/components/${name}`]),
 );
 export default defineConfig({
-  resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
+  resolve: {
+    alias: {
+      "@lorelum/lumen-ui-theme/react": fileURLToPath(
+        new URL("../theme/src/react/index.ts", import.meta.url),
+      ),
+      "@lorelum/lumen-ui-theme": fileURLToPath(new URL("../theme/src/index.ts", import.meta.url)),
+      "@": fileURLToPath(new URL("./src", import.meta.url)),
+    },
+  },
   build: {
     minify: false,
     lib: {
-      entry: { index: "src/index.ts", ...componentEntries },
+      entry: { index: "src/index.ts", themes: "src/themes.ts", ...componentEntries },
       formats: ["es"],
       fileName: (_format, entryName) => `${entryName}.js`,
     },

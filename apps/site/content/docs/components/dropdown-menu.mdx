@@ -1,6 +1,7 @@
 ---
 title: DropdownMenu 下拉菜单
-description: 收纳与当前对象相关的操作。
+description: 点击触发按钮后显示操作菜单。
+icon: List
 ---
 
 ## 预览
@@ -16,11 +17,11 @@ import {
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
-} from "@lorelum/lum-ui/components/dropdown-menu";
-import { Button } from "@lorelum/lum-ui/components/button";
+} from "@lorelum/lumen-ui/components/dropdown-menu";
+import { Button } from "@lorelum/lumen-ui/components/button";
 
 <DropdownMenu>
-  <DropdownMenuTrigger render={<Button variant="outline" />}>操作</DropdownMenuTrigger>
+  <DropdownMenuTrigger render={<Button variant="secondary" />}>操作</DropdownMenuTrigger>
   <DropdownMenuContent>
     <DropdownMenuGroup>
       <DropdownMenuItem onClick={onEdit}>编辑</DropdownMenuItem>
@@ -38,3 +39,7 @@ import { Button } from "@lorelum/lum-ui/components/button";
 ## 参数
 
 <PropsTable name="dropdown-menu" />
+
+## 材质
+
+<ComponentPreview name="dropdown-menu-materials" />

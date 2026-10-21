@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { cn } from "cn";
+import { useLumenTheme, useMaterial, type MaterialInput } from "../themes";
 
 import { Button } from "./button";
 import { XIcon } from "lucide-react";
@@ -13,8 +14,15 @@ function DialogTrigger({ ...props }: DialogPrimitive.Trigger.Props) {
   return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />;
 }
 
-function DialogPortal({ ...props }: DialogPrimitive.Portal.Props) {
-  return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />;
+function DialogPortal({ container, ...props }: DialogPrimitive.Portal.Props) {
+  const { portalContainer } = useLumenTheme();
+  return (
+    <DialogPrimitive.Portal
+      data-slot="dialog-portal"
+      container={container ?? portalContainer ?? undefined}
+      {...props}
+    />
+  );
 }
 
 function DialogClose({ ...props }: DialogPrimitive.Close.Props) {
@@ -36,30 +44,43 @@ function DialogOverlay({ className, ...props }: DialogPrimitive.Backdrop.Props) 
 
 function DialogContent({
   className,
+  material = "panel",
+  style,
   children,
   showCloseButton = true,
   portalContainer,
   ...props
 }: DialogPrimitive.Popup.Props & {
+  material?: MaterialInput;
   showCloseButton?: boolean;
   portalContainer?: DialogPrimitive.Portal.Props["container"];
 }) {
+  const surface = useMaterial(material);
+  const baseClassName =
+    "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-5 rounded-2xl p-7 text-sm duration-100 outline-none sm:max-w-md data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95";
+  const surfaceClassName: DialogPrimitive.Popup.Props["className"] =
+    typeof className === "function"
+      ? (state) => cn(surface.className, baseClassName, className(state))
+      : cn(surface.className, baseClassName, className);
+  const surfaceStyle: DialogPrimitive.Popup.Props["style"] =
+    typeof style === "function"
+      ? (state) => ({ ...surface.style, ...style(state) })
+      : { ...surface.style, ...style };
   return (
     <DialogPortal container={portalContainer}>
       <DialogOverlay />
       <DialogPrimitive.Popup
         data-slot="dialog-content"
-        className={cn(
-          "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-5 rounded-2xl bg-popover p-7 text-sm text-popover-foreground shadow-overlay ring-1 ring-border duration-100 outline-none sm:max-w-md data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
-          className,
-        )}
+        {...surface}
+        className={surfaceClassName}
+        style={surfaceStyle}
         {...props}
       >
         {children}
         {showCloseButton && (
           <DialogPrimitive.Close
             data-slot="dialog-close"
-            render={<Button variant="ghost" className="absolute top-2 right-2" size="icon-sm" />}
+            render={<Button variant="clear" className="absolute top-2 right-2" size="icon-sm" />}
           >
             <XIcon />
             <span className="sr-only">关闭</span>
@@ -95,7 +116,7 @@ function DialogFooter({
     >
       {children}
       {showCloseButton && (
-        <DialogPrimitive.Close render={<Button variant="outline" />}>关闭</DialogPrimitive.Close>
+        <DialogPrimitive.Close render={<Button variant="secondary" />}>关闭</DialogPrimitive.Close>
       )}
     </div>
   );

@@ -1,4 +1,4 @@
-import { Button } from "@lorelum/lum-ui/components/button";
+import { Button } from "@lorelum/lumen-ui/components/button";
 import {
   Dialog,
   DialogContent,
@@ -6,8 +6,8 @@ import {
   DialogTitle,
   DialogDescription,
   DialogFooter,
-} from "@lorelum/lum-ui/components/dialog";
-import { Progress } from "@lorelum/lum-ui/components/progress";
+} from "@lorelum/lumen-ui/components/dialog";
+import { Progress } from "@lorelum/lumen-ui/components/progress";
 import type { DashboardModel } from "../../view-models/use-dashboard";
 import { members } from "../../model/demo-data";
 import { projectProgress } from "../../model/project";
@@ -58,7 +58,7 @@ export function ProjectDetails({
             </dl>
             <Progress value={projectProgress(p)} aria-label="项目完成进度" />
             <DialogFooter>
-              <Button variant="outline" onClick={() => m.setDetailsId(null)}>
+              <Button variant="secondary" onClick={() => m.setDetailsId(null)}>
                 关闭
               </Button>
               <Button

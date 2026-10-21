@@ -5,8 +5,8 @@ import {
   CardDescription,
   CardContent,
   CardFooter,
-} from "@lorelum/lum-ui/components/card";
-import { Button } from "@lorelum/lum-ui/components/button";
+} from "@lorelum/lumen-ui/components/card";
+import { Button } from "@lorelum/lumen-ui/components/button";
 export default function CardExample() {
   return (
     <div className="grid w-full gap-4 sm:grid-cols-2">

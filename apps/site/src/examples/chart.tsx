@@ -4,7 +4,7 @@ import {
   ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
-} from "@lorelum/lum-ui/components/chart";
+} from "@lorelum/lumen-ui/components/chart";
 const data = [
   { day: "周一", tasks: 8 },
   { day: "周二", tasks: 12 },

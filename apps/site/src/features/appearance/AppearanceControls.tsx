@@ -1,6 +1,6 @@
 import { RotateCcw } from "lucide-react";
-import { colorSchemes, radiusOptions, themePresets } from "@lorelum/theme";
-import { Button } from "@lorelum/lum-ui/components/button";
+import { colorSchemes, radiusOptions, themePresets } from "@lorelum/lumen-ui-theme";
+import { Button } from "@lorelum/lumen-ui/components/button";
 import {
   Select,
   SelectTrigger,
@@ -8,16 +8,16 @@ import {
   SelectContent,
   SelectGroup,
   SelectItem,
-} from "@lorelum/lum-ui/components/select";
-import { FieldGroup, Field, FieldLabel } from "@lorelum/lum-ui/components/field";
+} from "@lorelum/lumen-ui/components/select";
+import { FieldGroup, Field, FieldLabel } from "@lorelum/lumen-ui/components/field";
 import { useAppearance } from "./appearance-context";
 import { usePreviewPortal, PreviewSurface } from "./PreviewSurface";
 function Controls() {
   const { settings, update, reset } = useAppearance();
   const portal = usePreviewPortal();
   return (
-    <div className="appearance-controls">
-      <FieldGroup className="appearance-fields">
+    <div className="flex w-full items-end justify-between gap-6 max-[600px]:flex-col max-[600px]:items-start max-[600px]:gap-4">
+      <FieldGroup className="grid w-full max-w-[760px] flex-1 grid-cols-[repeat(4,minmax(100px,1fr))] gap-5 max-[600px]:grid-cols-2 max-[600px]:gap-4">
         <Field>
           <FieldLabel>模式</FieldLabel>
           <Select
@@ -30,7 +30,7 @@ function Controls() {
               if (value === "light" || value === "dark") update({ mode: value });
             }}
           >
-            <SelectTrigger aria-label="预览模式">
+            <SelectTrigger className="w-full" aria-label="预览模式">
               <SelectValue />
             </SelectTrigger>
             <SelectContent portalContainer={portal} alignItemWithTrigger={false}>
@@ -47,7 +47,7 @@ function Controls() {
             items={themePresets.map((t) => ({ value: t.id, label: t.name }))}
             value={settings.preset}
           >
-            <SelectTrigger aria-label="主题预设">
+            <SelectTrigger className="w-full" aria-label="主题预设">
               <SelectValue />
             </SelectTrigger>
             <SelectContent portalContainer={portal} alignItemWithTrigger={false}>
@@ -67,7 +67,7 @@ function Controls() {
               if (c) update({ color: c.id });
             }}
           >
-            <SelectTrigger aria-label="颜色方案">
+            <SelectTrigger className="w-full" aria-label="颜色方案">
               <SelectValue />
             </SelectTrigger>
             <SelectContent portalContainer={portal} alignItemWithTrigger={false}>
@@ -95,7 +95,7 @@ function Controls() {
               if (r) update({ radius: r });
             }}
           >
-            <SelectTrigger aria-label="圆角大小">
+            <SelectTrigger className="w-full" aria-label="圆角大小">
               <SelectValue />
             </SelectTrigger>
             <SelectContent portalContainer={portal} alignItemWithTrigger={false}>
@@ -110,7 +110,7 @@ function Controls() {
           </Select>
         </Field>
       </FieldGroup>
-      <Button variant="ghost" size="sm" onClick={reset}>
+      <Button variant="clear" size="sm" onClick={reset}>
         <RotateCcw data-icon="inline-start" />
         重置外观
       </Button>
@@ -119,7 +119,7 @@ function Controls() {
 }
 export function AppearanceControls() {
   return (
-    <PreviewSurface className="controls-surface">
+    <PreviewSurface className="!min-h-0 !py-6">
       <Controls />
     </PreviewSurface>
   );

@@ -9,3 +9,6 @@ artifacts/
 !.env.example
 
 .source/
+
+# 随组件包生成的 shadcn registry
+packages/ui/registry/

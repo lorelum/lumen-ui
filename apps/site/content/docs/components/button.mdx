@@ -1,32 +1,59 @@
 ---
 title: Button 按钮
-description: 触发操作或导航，支持不同视觉层级、尺寸与原生按钮属性。
+description: 触发操作，支持多种样式、尺寸和状态。
+icon: MousePointer2
 ---
 
-## 预览
+## 安装
+
+<ComponentInstallation name="button" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+## 用法
+
+```tsx
+import { Button } from "@lorelum/lumen-ui";
+```
+
+<ComponentPreview name="button-basic" />
+
+通过 shadcn 安装时，从 `@/components/ui/button` 导入。
+
+## 示例
+
+### 样式
 
 <ComponentPreview name="button" />
 
-## 尺寸与图标
-
-文字按钮与图标按钮都提供标准尺寸，图标按钮用 aria-label 说明动作。
+### 尺寸
 
 <ComponentPreview name="button-sizes" />
 
-## 基本用法
+### 带图标
 
-```tsx
-import { Button } from "@lorelum/lum-ui/components/button";
+<ComponentPreview name="button-icons" />
 
-<Button onClick={onSave}>保存</Button>;
-```
+### 图标按钮
 
-## 组合与状态
+用 `aria-label` 说明按钮用途。
 
-优先使用 variant 表达操作层级。图标按钮必须有 aria-label；按钮内图标通过 data-icon 标识位置。链接导航使用 render 组合 a，不在组件中绑定业务 Router。
+<ComponentPreview name="button-icon-only" />
 
-基础控件沿用对应的原生 HTML 或 Base UI 属性。下面列出本库的主要参数及常用控制项，具体值受 TypeScript 类型检查。
+### 禁用
+
+<ComponentPreview name="button-disabled" />
+
+### 渲染为链接
+
+用 `render` 渲染为链接，并设置 `nativeButton={false}`。
+
+<ComponentPreview name="button-link" />
 
 ## 参数
 
 <PropsTable name="button" />
+
+## 材质
+
+<ComponentPreview name="button-materials" />

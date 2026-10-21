@@ -1,6 +1,6 @@
 import { Moon, Sun, RotateCcw, PanelLeftClose, PanelLeftOpen } from "lucide-react";
-import { Button } from "@lorelum/lum-ui/components/button";
-import { themePresets } from "@lorelum/theme";
+import { Button } from "@lorelum/lumen-ui/components/button";
+import { themePresets } from "@lorelum/lumen-ui-theme";
 
 interface Props {
   dark: boolean;
@@ -20,11 +20,11 @@ export function ExampleToolbar({
   onToggleSidebar,
 }: Props) {
   return (
-    <header className="example-toolbar">
-      <div className="example-identity">
+    <header className="flex h-[72px] shrink-0 items-center justify-between gap-4 px-8 py-4 max-[600px]:h-16 max-[600px]:px-5 max-[600px]:py-3">
+      <div className="flex items-center gap-[18px] max-[600px]:gap-3">
         <Button
-          className="sidebar-toggle"
-          variant="ghost"
+          className="max-[900px]:hidden"
+          variant="clear"
           size="icon-sm"
           onClick={onToggleSidebar}
           aria-label={sidebarCollapsed ? "展开侧边栏" : "收起侧边栏"}
@@ -33,13 +33,15 @@ export function ExampleToolbar({
         >
           {sidebarCollapsed ? <PanelLeftOpen /> : <PanelLeftClose />}
         </Button>
-        <span className="example-wordmark mobile-wordmark">Lum UI</span>
-        <span className="example-divider" aria-hidden="true" />
-        <span className="example-caption">{themePresets[0].name}</span>
+        <span className="hidden text-xl font-semibold tracking-[-0.055em] max-[900px]:inline">
+          LumenUI
+        </span>
+        <span className="h-4 w-px bg-border" aria-hidden="true" />
+        <span className="text-xs text-muted-foreground">{themePresets[0].name}</span>
       </div>
       <div className="flex items-center gap-2">
-        <span className="example-caption hidden sm:inline">Dashboard 示例</span>
-        <Button variant="ghost" size="sm" onClick={onReset}>
+        <span className="hidden text-xs text-muted-foreground sm:inline">Dashboard 示例</span>
+        <Button variant="clear" size="sm" onClick={onReset}>
           <RotateCcw data-icon="inline-start" />
           重置
         </Button>

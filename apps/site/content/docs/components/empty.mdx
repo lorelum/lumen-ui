@@ -1,6 +1,7 @@
 ---
 title: Empty 空状态
-description: 明确解释内容为空的原因，并提供下一步动作。
+description: 在没有数据时显示说明和操作按钮。
+icon: Inbox
 ---
 
 ## 预览
@@ -10,7 +11,12 @@ description: 明确解释内容为空的原因，并提供下一步动作。
 ## 基本用法
 
 ```tsx
-import { Empty, EmptyHeader, EmptyTitle, EmptyDescription } from "@lorelum/lum-ui/components/empty";
+import {
+  Empty,
+  EmptyHeader,
+  EmptyTitle,
+  EmptyDescription,
+} from "@lorelum/lumen-ui/components/empty";
 
 <Empty>
   <EmptyHeader>
@@ -29,3 +35,7 @@ import { Empty, EmptyHeader, EmptyTitle, EmptyDescription } from "@lorelum/lum-u
 ## 参数
 
 <PropsTable name="empty" />
+
+## 材质
+
+<ComponentPreview name="empty-materials" />

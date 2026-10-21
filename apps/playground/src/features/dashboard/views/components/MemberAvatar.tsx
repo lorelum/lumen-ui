@@ -1,4 +1,4 @@
-import { Avatar, AvatarFallback } from "@lorelum/lum-ui/components/avatar";
+import { Avatar, AvatarFallback } from "@lorelum/lumen-ui/components/avatar";
 import type { Member } from "../../model/project";
 
 export function MemberAvatar({

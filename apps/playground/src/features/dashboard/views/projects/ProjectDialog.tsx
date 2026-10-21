@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button } from "@lorelum/lum-ui/components/button";
+import { Button } from "@lorelum/lumen-ui/components/button";
 import {
   Dialog,
   DialogContent,
@@ -7,9 +7,9 @@ import {
   DialogTitle,
   DialogDescription,
   DialogFooter,
-} from "@lorelum/lum-ui/components/dialog";
-import { FieldGroup, Field, FieldLabel, FieldError } from "@lorelum/lum-ui/components/field";
-import { Input } from "@lorelum/lum-ui/components/input";
+} from "@lorelum/lumen-ui/components/dialog";
+import { FieldGroup, Field, FieldLabel, FieldError } from "@lorelum/lumen-ui/components/field";
+import { Input } from "@lorelum/lumen-ui/components/input";
 import {
   Select,
   SelectTrigger,
@@ -17,7 +17,7 @@ import {
   SelectContent,
   SelectGroup,
   SelectItem,
-} from "@lorelum/lum-ui/components/select";
+} from "@lorelum/lumen-ui/components/select";
 import { members } from "../../model/demo-data";
 import type { ProjectDraft } from "../../model/project";
 const owners = members.map((m) => ({ value: m.id, label: m.name }));
@@ -107,7 +107,7 @@ export function ProjectDialog({
             </Field>
           </FieldGroup>
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+            <Button type="button" variant="secondary" onClick={() => onOpenChange(false)}>
               取消
             </Button>
             <Button type="submit">创建项目</Button>

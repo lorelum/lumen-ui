@@ -1,77 +1,77 @@
-/* Linen：以黑白为底，灰绿分区和少量品牌绿建立层次。亮暗模式属于同一预设。 */
-.lorelum-ui:not([data-preset]),
-.lorelum-ui[data-preset="linen"] {
+/* Linen：以黑白为底，蓝色用于主操作与交互强调。亮暗模式属于同一预设。 */
+.lumen-ui:not([data-preset]),
+.lumen-ui[data-preset="linen"] {
   --radius: 1rem;
   --background: #ffffff;
-  --foreground: #1d231f;
+  --foreground: #1c1c1e;
   --card: #ffffff;
-  --card-foreground: #1d231f;
+  --card-foreground: #1c1c1e;
   --popover: #ffffff;
-  --popover-foreground: #1d231f;
-  --brand: #35b88f;
-  --brand-ink: #26745b;
-  --primary: #1d231f;
-  --primary-foreground: #f4f7f4;
-  --secondary: #f4f7f4;
-  --secondary-foreground: #535f57;
-  --muted: #f4f7f4;
-  --muted-foreground: #69766d;
-  --accent: #eaf2ec;
-  --accent-foreground: #2c674c;
-  --destructive: #a34c45;
-  --border: #e8eee9;
-  --input: #dfe7e1;
-  --ring: #2c8969;
+  --popover-foreground: #1c1c1e;
+  --brand: #007aff;
+  --brand-ink: #0062cc;
+  --primary: var(--brand);
+  --primary-foreground: #ffffff;
+  --secondary: #f5f5f7;
+  --secondary-foreground: #505058;
+  --muted: #f5f5f7;
+  --muted-foreground: #6e6e73;
+  --accent: #eaf3ff;
+  --accent-foreground: #0062cc;
+  --destructive: #ff3b30;
+  --border: #e5e5ea;
+  --input: #d8d8df;
+  --ring: #007aff;
   --success: #3f6d51;
   --success-subtle: #edf4ee;
   --warning: #8a6d40;
   --warning-subtle: #f5f0e6;
-  --chart-1: #498b71;
-  --chart-2: #cbd8ce;
+  --chart-1: #007aff;
+  --chart-2: #c7d8ef;
   --chart-3: #9e8bae;
-  --chart-4: #abc1b0;
-  --chart-5: #b9c6da;
+  --chart-4: #92baf0;
+  --chart-5: #bbc8de;
   --sidebar: #ffffff;
-  --sidebar-foreground: #69766d;
-  --panel-shadow: 0 1px 3px #1d231f03, 0 4px 16px #1d231f04;
-  --overlay-shadow: 0 0 0 1px #1d231f08, 0 8px 32px #1d231f0a, 0 24px 64px #1d231f06;
-  --control-shadow: 0 1px 2px #1d231f04;
+  --sidebar-foreground: #6e6e73;
+  --panel-shadow: 0 1px 3px #1c1c1e03, 0 4px 16px #1c1c1e04;
+  --overlay-shadow: 0 0 0 1px #1c1c1e08, 0 8px 32px #1c1c1e0a, 0 24px 64px #1c1c1e06;
+  --control-shadow: 0 1px 2px #1c1c1e04;
 }
 
 /* 暗色是此主题的配套设计，不是参考网站提供的配色。 */
-.lorelum-ui.dark:not([data-preset]),
-.lorelum-ui.dark[data-preset="linen"] {
+.lumen-ui.dark:not([data-preset]),
+.lumen-ui.dark[data-preset="linen"] {
   --background: #1c1c1c;
-  --foreground: #f2f3f2;
-  --card: #242524;
-  --card-foreground: #f2f3f2;
-  --popover: #2b2d2b;
-  --popover-foreground: #f2f3f2;
-  --brand: #35b88f;
-  --brand-ink: #8cd1b1;
-  --primary: #eff2ef;
-  --primary-foreground: #232623;
-  --secondary: #2d302d;
-  --secondary-foreground: #c0cdc3;
-  --muted: #272b28;
-  --muted-foreground: #a7afa9;
-  --accent: #2b3b31;
-  --accent-foreground: #b1d8bf;
-  --destructive: #e4a097;
-  --border: #343f37;
-  --input: #435247;
-  --ring: #69b594;
+  --foreground: #f5f5f7;
+  --card: #242426;
+  --card-foreground: #f5f5f7;
+  --popover: #2c2c2e;
+  --popover-foreground: #f5f5f7;
+  --brand: #0a84ff;
+  --brand-ink: #70b5ff;
+  --primary: #0a84ff;
+  --primary-foreground: #ffffff;
+  --secondary: #2c2c2e;
+  --secondary-foreground: #c7c7cc;
+  --muted: #272729;
+  --muted-foreground: #a1a1a8;
+  --accent: #172b43;
+  --accent-foreground: #9acbff;
+  --destructive: #ff453a;
+  --border: #38383c;
+  --input: #48484e;
+  --ring: #0a84ff;
   --success: #a1c5ad;
   --success-subtle: #2b3c30;
   --warning: #d2bb93;
   --warning-subtle: #363326;
-  --chart-1: #80b99d;
-  --chart-2: #55685b;
+  --chart-1: #0a84ff;
+  --chart-2: #465b78;
   --chart-3: #b8a6c4;
-  --chart-4: #abc1b0;
-  --chart-5: #b9c6da;
+  --chart-4: #92baf0;
+  --chart-5: #bbc8de;
   --sidebar: #1c1c1c;
-  --sidebar-foreground: #a7afa9;
+  --sidebar-foreground: #a1a1a8;
   --panel-shadow: none;
   --overlay-shadow: 0 8px 32px #00000026, 0 24px 64px #00000026;
   --control-shadow: none;

@@ -1,0 +1,90 @@
+---
+title: 主题使用与定制
+description: 接入主题、切换亮暗模式，并定制颜色、圆角等 token。
+icon: Palette
+---
+
+Linen 是 LumenUI 的具名主题预设。亮暗模式、颜色与圆角是它的外观配置；单个组件的玻璃表面参阅 [材质](/docs/theme/materials)。
+
+## 外观预览
+
+<AppearanceControls />
+
+下面介绍如何在自己的应用中接入和定制主题。预览控件只控制文档站效果，应用中的偏好保存由应用负责。
+
+## 加载样式
+
+应用从组件包加载主题 CSS：
+
+```css
+@import "tailwindcss";
+@import "@lorelum/lumen-ui/theme.css";
+```
+
+## 设置主题与模式
+
+在应用根节点设置一次 `LumenProvider`，所有子组件共享配置。只有需要局部覆盖主题时才嵌套新的 Provider：
+
+```tsx
+import { defineTheme, LumenProvider } from "@lorelum/lumen-ui/themes";
+
+const appTheme = defineTheme({
+  variables: {
+    default: { "--brand": "#007AFF" },
+  },
+});
+
+<LumenProvider mode="dark" theme={appTheme} className="min-h-screen">
+  <Application />
+</LumenProvider>;
+```
+
+`LumenProvider` 的 props 为可选的 `theme?: ThemeDefinition`、`mode?: "light" | "dark"` 及标准 `div` props。它创建 `.lumen-ui` 主题根和弹层容器。应用负责保存当前 `mode` 并传入 provider；provider 不读取或写入 `localStorage`。嵌套的 `LumenProvider` 继承外层主题和模式，也可以传入自己的 `theme` 或 `mode` 覆盖局部值。
+
+`defineTheme` 用于声明主题配置。`materials` 为具名材质提供基础值及亮暗模式覆盖；`variables` 可按模式设置 CSS 自定义属性。`useLumenTheme()` 返回最近 provider 的有效 `theme` 和 `mode`。应用可从 `@lorelum/lumen-ui/themes` 或 `@lorelum/lumen-ui` 包根导入这些 API。
+
+## 定制 token
+
+使用 `variables.default` 设置亮暗模式共用的 token，`variables.light` 和 `variables.dark` 只填写各自需要覆盖的值。同名变量以模式配置为准，未配置的变量继续使用 Linen 的默认值：
+
+```tsx
+const appTheme = defineTheme({
+  variables: {
+    default: {
+      "--brand": "#007AFF",
+      "--radius": "0.75rem",
+    },
+    light: {
+      "--background": "#ffffff",
+      "--foreground": "#1d231f",
+    },
+    dark: {
+      "--background": "#1c1c1c",
+      "--foreground": "#f2f3f2",
+    },
+  },
+});
+```
+
+嵌套 Provider 按 `default`、`light`、`dark` 分别继承并合并外层配置，再应用共用值和当前模式覆盖。直接传入 Provider 的 `style` 优先级最高。
+
+常用 token 按用途配置，颜色和对应的前景色一起调整：
+
+| token                                    | 用途                         |
+| ---------------------------------------- | ---------------------------- |
+| `--background` / `--foreground`          | 页面背景与正文               |
+| `--primary` / `--primary-foreground`     | 通用主色背景与文字           |
+| `--secondary` / `--secondary-foreground` | 次级操作背景与文字           |
+| `--card` / `--card-foreground`           | 卡片背景与文字               |
+| `--popover` / `--popover-foreground`     | 弹层背景与文字               |
+| `--muted` / `--muted-foreground`         | 弱化区域与辅助文字           |
+| `--accent` / `--accent-foreground`       | 强调或选中区域与文字         |
+| `--brand` / `--brand-ink`                | 品牌色与品牌文字色           |
+| `--border` / `--input` / `--ring`        | 分隔边缘、输入框边缘与焦点环 |
+| `--radius`                               | 基础圆角，组件圆角由此派生   |
+
+颜色变量可用于 Tailwind 的语义类，例如 `bg-background`、`text-foreground` 和 `bg-primary`。不要在各个页面分别覆盖组件样式；公共外观统一在主题中修改。
+
+## 弹层与局部主题
+
+`DialogContent`、`SelectContent` 和 `DropdownMenuContent` 默认使用最近的 `LumenProvider` 所创建的 portal 容器，因此弹层会继承对应的主题变量和模式。显式传入 `portalContainer` 时，以该参数为准。这些弹层组件不接受 `material` 属性。

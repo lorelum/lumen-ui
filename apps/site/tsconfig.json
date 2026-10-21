@@ -2,9 +2,11 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "paths": {
-      "@lorelum/lum-ui/*": ["../../packages/ui/src/*"],
-      "@lorelum/theme": ["../../packages/theme/src/index.ts"],
-      "@/*": ["./src/*"]
+      "@lorelum/lumen-ui/*": ["../../packages/ui/src/*"],
+      "@lorelum/lumen-ui-theme": ["../../packages/theme/src/index.ts"],
+      "@/*": ["./src/*"],
+      "@lorelum/lumen-ui-theme/react": ["../../packages/theme/src/react/index.ts"],
+      "@lorelum/lumen-ui": ["../../packages/ui/src/index.ts"]
     },
     "types": ["vite/client", "bun"]
   },

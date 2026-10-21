@@ -1,14 +1,22 @@
 import * as React from "react";
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import { cn } from "cn";
+import { useLumenTheme, useMaterial, type MaterialInput } from "../themes";
 import { ChevronRightIcon, CheckIcon } from "lucide-react";
 
 function DropdownMenu({ ...props }: MenuPrimitive.Root.Props) {
   return <MenuPrimitive.Root data-slot="dropdown-menu" {...props} />;
 }
 
-function DropdownMenuPortal({ ...props }: MenuPrimitive.Portal.Props) {
-  return <MenuPrimitive.Portal data-slot="dropdown-menu-portal" {...props} />;
+function DropdownMenuPortal({ container, ...props }: MenuPrimitive.Portal.Props) {
+  const { portalContainer } = useLumenTheme();
+  return (
+    <MenuPrimitive.Portal
+      data-slot="dropdown-menu-portal"
+      container={container ?? portalContainer ?? undefined}
+      {...props}
+    />
+  );
 }
 
 function DropdownMenuTrigger({ ...props }: MenuPrimitive.Trigger.Props) {
@@ -22,13 +30,27 @@ function DropdownMenuContent({
   sideOffset = 4,
   portalContainer,
   className,
+  material = "panel",
+  style,
   ...props
-}: MenuPrimitive.Popup.Props & { portalContainer?: MenuPrimitive.Portal.Props["container"] } & Pick<
-    MenuPrimitive.Positioner.Props,
-    "align" | "alignOffset" | "side" | "sideOffset"
-  >) {
+}: MenuPrimitive.Popup.Props & {
+  material?: MaterialInput;
+  portalContainer?: MenuPrimitive.Portal.Props["container"];
+} & Pick<MenuPrimitive.Positioner.Props, "align" | "alignOffset" | "side" | "sideOffset">) {
+  const theme = useLumenTheme();
+  const surface = useMaterial(material);
+  const baseClassName =
+    "z-50 max-h-(--available-height) w-(--anchor-width) min-w-32 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg p-1 duration-100 outline-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:overflow-hidden data-closed:fade-out-0 data-closed:zoom-out-95";
+  const surfaceClassName: MenuPrimitive.Popup.Props["className"] =
+    typeof className === "function"
+      ? (state) => cn(surface.className, baseClassName, className(state))
+      : cn(surface.className, baseClassName, className);
+  const surfaceStyle: MenuPrimitive.Popup.Props["style"] =
+    typeof style === "function"
+      ? (state) => ({ ...surface.style, ...style(state) })
+      : { ...surface.style, ...style };
   return (
-    <MenuPrimitive.Portal container={portalContainer}>
+    <MenuPrimitive.Portal container={portalContainer ?? theme.portalContainer ?? undefined}>
       <MenuPrimitive.Positioner
         className="isolate z-50 outline-none"
         align={align}
@@ -38,10 +60,9 @@ function DropdownMenuContent({
       >
         <MenuPrimitive.Popup
           data-slot="dropdown-menu-content"
-          className={cn(
-            "z-50 max-h-(--available-height) w-(--anchor-width) min-w-32 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-1 text-popover-foreground shadow-overlay ring-1 ring-border duration-100 outline-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:overflow-hidden data-closed:fade-out-0 data-closed:zoom-out-95",
-            className,
-          )}
+          {...surface}
+          className={surfaceClassName}
+          style={surfaceStyle}
           {...props}
         />
       </MenuPrimitive.Positioner>

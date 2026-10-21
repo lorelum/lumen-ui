@@ -1,0 +1,25 @@
+.codeViewport {
+  max-height: 144px;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, black 15%, transparent 95%);
+}
+
+.codeViewport[data-expanded] {
+  max-height: none;
+  mask-image: none;
+}
+
+.codeViewport :global(figure) {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.codeViewport :global(figure > [role="region"]) {
+  max-height: none;
+  padding-block: 20px 72px;
+}
+
+.codeViewport[data-expanded] :global(figure > [role="region"]) {
+  padding-bottom: 8px;
+}

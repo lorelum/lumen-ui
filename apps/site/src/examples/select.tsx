@@ -6,8 +6,8 @@ import {
   SelectContent,
   SelectGroup,
   SelectItem,
-} from "@lorelum/lum-ui/components/select";
-import { Field, FieldLabel, FieldDescription } from "@lorelum/lum-ui/components/field";
+} from "@lorelum/lumen-ui/components/select";
+import { Field, FieldLabel, FieldDescription } from "@lorelum/lumen-ui/components/field";
 const items = [
   { value: "active", label: "进行中" },
   { value: "review", label: "待评审" },

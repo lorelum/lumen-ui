@@ -1,0 +1,104 @@
+---
+title: 材质
+description: 使用预设、调整参数，为自己的组件添加玻璃表面。
+icon: Layers
+---
+
+## 使用材质
+
+`Button` 自带材质。需要替换时，传入 `material`：
+
+```tsx
+import { Button } from "@lorelum/lumen-ui";
+
+<Button material="clear">Clear</Button>;
+```
+
+`Card` 也支持 `material`。圆角、尺寸和布局由组件控制，材质只负责表面与文字颜色。
+
+| 预设       | 效果                         |
+| ---------- | ---------------------------- |
+| `clear`    | 高透明、低模糊的玻璃         |
+| `balanced` | 填充与模糊更明显的玻璃       |
+| `tinted`   | 不透明品牌蓝，白色文字       |
+| `danger`   | 不透明危险红，白色文字       |
+| `panel`    | 填充更厚、模糊更强的浮层表面 |
+| `smoked`   | 深色半透明表面，浅色文字     |
+
+## 调整参数
+
+传入对象，在预设基础上覆盖参数：
+
+```tsx
+<Button material={{ preset: "clear", blur: 6, highlight: 30 }}>Clear</Button>
+```
+
+| 参数           | 作用                           | 取值             |
+| -------------- | ------------------------------ | ---------------- |
+| `tint`         | 表面填充颜色                   | `#RRGGBB`        |
+| `transmission` | 透明程度，越高越透明           | 0–100            |
+| `blur`         | 背景模糊程度                   | px，非负数       |
+| `highlight`    | 边缘反光强度                   | 0–100            |
+| `edgeSoftness` | 边缘反光的柔化程度，越高越柔和 | px，非负数       |
+| `shadow`       | 外部阴影强度                   | 0–100            |
+| `foreground`   | 文字与图标颜色                 | CSS 颜色，可省略 |
+
+`blur` 模糊组件背后的内容，`edgeSoftness` 只柔化边缘反光。纯色背景上不容易看出背景模糊的差别。
+
+可以在 [材质调参页](/lumen) 调整参数、查看效果。
+
+## 统一修改预设
+
+通过 `defineTheme` 配置，再交给应用外层的 `LumenProvider`。不需要在每个组件外重复添加 Provider。
+
+```tsx
+import { defineTheme, LumenProvider } from "@lorelum/lumen-ui/themes";
+
+const theme = defineTheme({
+  materials: {
+    clear: {
+      blur: 4,
+      highlight: 30,
+      dark: { highlight: 24 },
+    },
+  },
+});
+
+export function App() {
+  return (
+    <LumenProvider theme={theme}>
+      <Application />
+    </LumenProvider>
+  );
+}
+```
+
+`light`、`dark` 之外的参数在两种模式下都生效，对应模式的配置再覆盖它们。组件的 `material` 对象覆盖值优先级最高。
+
+## 用在自己的组件上
+
+调用 `useMaterial`，把返回值展开到组件的 DOM 元素：
+
+```tsx
+import { cn } from "cn";
+import { useMaterial } from "@lorelum/lumen-ui/themes";
+
+export function Surface() {
+  const material = useMaterial("balanced");
+  return (
+    <section {...material} className={cn(material.className, "rounded-2xl p-6")}>
+      自定义组件
+    </section>
+  );
+}
+```
+
+返回值包含 `className`、`style` 和 `data-material`。有自己的 className 或 style 时，合并它们，保留材质的值。材质使用 `::before` 绘制高光，其他装饰放到内部元素。
+
+## 添加自己的预设
+
+用 `extends` 选择基础材质，再配置差异。TypeScript 项目通过 `MaterialRegistry` 声明名称，即可获得类型检查与补全。
+
+材质的亮暗模式继承外层 `LumenProvider`，不检测背景亮度。
+
+<ComponentPreview name="theme-materials" />

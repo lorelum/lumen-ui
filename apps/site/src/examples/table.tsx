@@ -7,8 +7,8 @@ import {
   TableRow,
   TableCell,
   TableFooter,
-} from "@lorelum/lum-ui/components/table";
-import { Badge } from "@lorelum/lum-ui/components/badge";
+} from "@lorelum/lumen-ui/components/table";
+import { Badge } from "@lorelum/lumen-ui/components/badge";
 export default function TableExample() {
   return (
     <Table>

@@ -1,4 +1,4 @@
-import { Badge } from "@lorelum/lum-ui/components/badge";
+import { Badge } from "@lorelum/lumen-ui/components/badge";
 import { statusLabels, type ProjectStatus } from "../../model/project";
 
 export function ProjectStatusBadge({ status }: { status: ProjectStatus }) {

@@ -1,4 +1,4 @@
-import { Badge } from "@lorelum/lum-ui/components/badge";
+import { Badge } from "@lorelum/lumen-ui/components/badge";
 export default function BadgeExample() {
   return (
     <div className="flex flex-wrap gap-3">

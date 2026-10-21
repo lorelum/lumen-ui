@@ -7,10 +7,17 @@ export interface PropDefinition {
 export const componentProps = {
   button: [
     {
+      name: "material",
+      type: "MaterialInput",
+      defaultValue: "按 variant 使用对应预设",
+      description:
+        "覆盖 variant 自带的材质。可传入预设名，或 { preset, ...参数 } 局部调整；不传时使用 variant 的默认材质。",
+    },
+    {
       name: "variant",
-      type: '"default" | "outline" | "secondary" | "ghost" | "destructive" | "link"',
-      defaultValue: '"default"',
-      description: "选择主要、次要、轻量或危险操作的视觉层级。",
+      type: '"primary" | "secondary" | "clear" | "danger"',
+      defaultValue: '"primary"',
+      description: "实色强调（primary、danger）、中性玻璃（secondary）或通透玻璃（clear）。",
     },
     {
       name: "size",
@@ -28,13 +35,13 @@ export const componentProps = {
       name: "render",
       type: "ReactElement | render function",
       defaultValue: "—",
-      description: "组合其他标签，例如链接；沿用 Base UI 的组合语义。",
+      description: "替换根元素，例如将按钮渲染为链接。",
     },
     {
       name: "nativeButton",
       type: "boolean",
       defaultValue: "true",
-      description: "render 为非 button 元素时按底层组件需要配置。",
+      description: "render 为链接等非 button 元素时设为 false。",
     },
     {
       name: "onClick",
@@ -44,6 +51,12 @@ export const componentProps = {
     },
   ],
   input: [
+    {
+      name: "material",
+      type: "MaterialInput",
+      defaultValue: '"balanced"',
+      description: "覆盖输入表面的材质预设或局部参数。",
+    },
     {
       name: "type",
       type: "React.HTMLInputTypeAttribute",
@@ -113,6 +126,18 @@ export const componentProps = {
       description: "控制触发器高度。",
     },
     {
+      name: "SelectTrigger.material",
+      type: "MaterialInput",
+      defaultValue: '"balanced"',
+      description: "设置选择器触发器的表面材质。",
+    },
+    {
+      name: "SelectContent.material",
+      type: "MaterialInput",
+      defaultValue: '"panel"',
+      description: "设置弹出选项面板的表面材质。",
+    },
+    {
       name: "SelectContent.alignItemWithTrigger",
       type: "boolean",
       defaultValue: "true",
@@ -121,8 +146,8 @@ export const componentProps = {
     {
       name: "SelectContent.portalContainer",
       type: "HTMLElement | RefObject | null",
-      defaultValue: "body",
-      description: "局部主题时传入同一主题根内的容器。",
+      defaultValue: "最近的主题容器；无 Provider 时为 body",
+      description: "自动继承最近的 LumenProvider；显式传入时覆盖挂载位置。",
     },
     {
       name: "SelectItem.value",
@@ -132,6 +157,12 @@ export const componentProps = {
     },
   ],
   checkbox: [
+    {
+      name: "material",
+      type: "MaterialInput",
+      defaultValue: '"clear"',
+      description: "覆盖复选框表面；未指定时选中状态保留强调色。",
+    },
     {
       name: "checked / defaultChecked",
       type: "boolean",
@@ -171,6 +202,13 @@ export const componentProps = {
   ],
   card: [
     {
+      name: "material",
+      type: "MaterialInput",
+      defaultValue: 'default: "panel"；soft: "balanced"；plain: 无材质',
+      description:
+        "覆盖 variant 的默认材质；也可传入 { preset, ...参数 } 局部调整。plain 默认不带材质。",
+    },
+    {
       name: "Card.variant",
       type: '"default" | "soft" | "plain"',
       defaultValue: '"default"',
@@ -203,6 +241,12 @@ export const componentProps = {
   ],
   badge: [
     {
+      name: "material",
+      type: "MaterialInput",
+      defaultValue: '"clear"',
+      description: "设置标签表面材质；默认保留 variant 对应的语义文字颜色。",
+    },
+    {
       name: "variant",
       type: '"default" | "secondary" | "success" | "warning" | "destructive" | "outline" | "ghost" | "link"',
       defaultValue: '"default"',
@@ -228,6 +272,12 @@ export const componentProps = {
     },
   ],
   avatar: [
+    {
+      name: "Avatar.material",
+      type: "MaterialInput",
+      defaultValue: "—",
+      description: "为头像圆形表面应用显式材质；图片会覆盖表面，回退内容可见材质效果。",
+    },
     {
       name: "Avatar.size",
       type: '"default" | "sm" | "lg"',
@@ -260,6 +310,12 @@ export const componentProps = {
     },
   ],
   progress: [
+    {
+      name: "Progress.material",
+      type: "MaterialInput",
+      defaultValue: "—",
+      description: "为进度轨道应用显式材质；不传时保留原有轨道外观。",
+    },
     {
       name: "value",
       type: "number | null",
@@ -313,8 +369,14 @@ export const componentProps = {
     {
       name: "DialogContent.portalContainer",
       type: "HTMLElement | RefObject | null",
-      defaultValue: "body",
-      description: "决定弹层挂载位置，局部主题需传同树容器。",
+      defaultValue: "最近的主题容器；无 Provider 时为 body",
+      description: "自动继承最近的 LumenProvider；显式传入时覆盖挂载位置。",
+    },
+    {
+      name: "DialogContent.material",
+      type: "MaterialInput",
+      defaultValue: '"panel"',
+      description: "设置对话框表面材质。",
     },
     {
       name: "DialogContent.showCloseButton",
@@ -357,8 +419,14 @@ export const componentProps = {
     {
       name: "DropdownMenuContent.portalContainer",
       type: "HTMLElement | RefObject | null",
-      defaultValue: "body",
-      description: "局部主题的弹层挂载容器。",
+      defaultValue: "最近的主题容器；无 Provider 时为 body",
+      description: "自动继承最近的 LumenProvider；显式传入时覆盖挂载位置。",
+    },
+    {
+      name: "DropdownMenuContent.material",
+      type: "MaterialInput",
+      defaultValue: '"panel"',
+      description: "设置下拉菜单表面材质；子菜单内容沿用该属性。",
     },
     {
       name: "DropdownMenuItem.variant",
@@ -380,6 +448,12 @@ export const componentProps = {
     },
   ],
   field: [
+    {
+      name: "Field.material",
+      type: "MaterialInput",
+      defaultValue: "—",
+      description: "为单个字段组合应用显式表面材质。",
+    },
     {
       name: "Field.orientation",
       type: '"vertical" | "horizontal" | "responsive"',
@@ -419,6 +493,12 @@ export const componentProps = {
   ],
   label: [
     {
+      name: "material",
+      type: "MaterialInput",
+      defaultValue: "—",
+      description: "为标签文字应用显式表面材质；默认保留纯文本样式。",
+    },
+    {
       name: "htmlFor",
       type: "string",
       defaultValue: "—",
@@ -439,6 +519,12 @@ export const componentProps = {
   ],
   separator: [
     {
+      name: "material",
+      type: "MaterialInput",
+      defaultValue: "—",
+      description: "为分隔线应用显式材质；不传时保持标准分隔线。",
+    },
+    {
       name: "orientation",
       type: '"horizontal" | "vertical"',
       defaultValue: '"horizontal"',
@@ -458,6 +544,12 @@ export const componentProps = {
     },
   ],
   empty: [
+    {
+      name: "Empty.material",
+      type: "MaterialInput",
+      defaultValue: "—",
+      description: "为完整空状态区域应用显式材质。",
+    },
     {
       name: "Empty.children",
       type: "ReactNode",
@@ -515,6 +607,12 @@ export const componentProps = {
       description: "分段胶囊或下划线样式。",
     },
     {
+      name: "TabsList.material",
+      type: "MaterialInput",
+      defaultValue: '"balanced"（variant="line" 时无材质）',
+      description: "设置标签列表表面材质。",
+    },
+    {
       name: "TabsTrigger.value",
       type: "TabValue",
       defaultValue: "必填",
@@ -534,6 +632,12 @@ export const componentProps = {
     },
   ],
   table: [
+    {
+      name: "Table.material",
+      type: "MaterialInput",
+      defaultValue: "—",
+      description: "为表格本身应用显式材质；不传时保留原有表格外观。",
+    },
     {
       name: "Table.children",
       type: "ReactNode",
@@ -566,6 +670,12 @@ export const componentProps = {
     },
   ],
   chart: [
+    {
+      name: "ChartContainer.material",
+      type: "MaterialInput",
+      defaultValue: "—",
+      description: "为图表区域应用显式材质；不传时保留透明背景。",
+    },
     {
       name: "ChartContainer.config",
       type: "ChartConfig",

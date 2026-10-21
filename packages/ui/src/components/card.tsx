@@ -1,6 +1,7 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
+import { useMaterial, type MaterialInput } from "../themes";
 
 const cardVariants = cva(
   "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-2xl py-(--card-spacing) text-sm text-card-foreground [--card-spacing:--spacing(6)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(4)] *:[img:first-child]:rounded-t-2xl *:[img:last-child]:rounded-b-2xl",
@@ -16,18 +17,40 @@ const cardVariants = cva(
   },
 );
 
+const cardMaterials = {
+  default: "panel",
+  soft: "balanced",
+  plain: undefined,
+} satisfies Record<
+  NonNullable<VariantProps<typeof cardVariants>["variant"]>,
+  MaterialInput | undefined
+>;
+
 function Card({
   className,
+  material,
+  style,
   size = "default",
   variant = "default",
   ...props
-}: React.ComponentProps<"div"> & { size?: "default" | "sm" } & VariantProps<typeof cardVariants>) {
+}: React.ComponentProps<"div"> & {
+  size?: "default" | "sm";
+  material?: MaterialInput;
+} & VariantProps<typeof cardVariants>) {
+  const effectiveMaterial = material ?? cardMaterials[variant ?? "default"];
+  const surface = useMaterial(effectiveMaterial);
   return (
     <div
+      {...surface}
       data-slot="card"
       data-size={size}
       data-variant={variant}
-      className={cn(cardVariants({ variant }), className)}
+      className={cn(
+        surface.className,
+        cardVariants({ variant: effectiveMaterial ? null : variant }),
+        className,
+      )}
+      style={{ ...surface.style, ...style }}
       {...props}
     />
   );

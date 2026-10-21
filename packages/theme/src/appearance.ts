@@ -1,7 +1,6 @@
 export const colorSchemes = [
-  { id: "jade", name: "品牌绿", color: "#35b88f" },
-  { id: "forest", name: "森林绿", color: "#5b8e6b" },
-  { id: "graphite", name: "中性灰", color: "#707b74" },
+  { id: "blue", name: "品牌蓝", color: "#007AFF" },
+  { id: "graphite", name: "中性灰", color: "#74747c" },
 ] as const;
 export const radiusOptions = [8, 16, 24] as const;
 export type ColorScheme = (typeof colorSchemes)[number]["id"];
@@ -15,7 +14,7 @@ export interface AppearanceSettings {
 export const defaultAppearance: AppearanceSettings = {
   preset: "linen",
   mode: "light",
-  color: "jade",
+  color: "blue",
   radius: 16,
 };
 export function isAppearanceSettings(value: unknown): value is AppearanceSettings {
@@ -39,41 +38,24 @@ interface ColorValues {
   surface: string;
 }
 const alternateColors: Record<
-  Exclude<ColorScheme, "jade">,
+  Exclude<ColorScheme, "blue">,
   { brand: string; light: ColorValues; dark: ColorValues }
 > = {
-  forest: {
-    brand: "#5b8e6b",
-    light: {
-      ink: "#41694d",
-      chart: "#5b8e6b",
-      accent: "#eaf0e9",
-      accentInk: "#41694d",
-      surface: "#f5f7f3",
-    },
-    dark: {
-      ink: "#accab0",
-      chart: "#99bc9a",
-      accent: "#313c2f",
-      accentInk: "#c2d7bc",
-      surface: "#292d26",
-    },
-  },
   graphite: {
-    brand: "#707b74",
+    brand: "#74747c",
     light: {
-      ink: "#505b54",
-      chart: "#707b74",
-      accent: "#ecefed",
-      accentInk: "#505b54",
-      surface: "#f5f6f5",
+      ink: "#505058",
+      chart: "#74747c",
+      accent: "#ededf0",
+      accentInk: "#505058",
+      surface: "#f5f5f7",
     },
     dark: {
-      ink: "#bac4bd",
-      chart: "#a0aaa3",
-      accent: "#343a36",
-      accentInk: "#c8d0ca",
-      surface: "#2a2d2a",
+      ink: "#c1c1c8",
+      chart: "#aaaab2",
+      accent: "#343438",
+      accentInk: "#cdcdd4",
+      surface: "#2c2c2e",
     },
   },
 };
@@ -82,8 +64,8 @@ export function appearanceStyle(settings: AppearanceSettings) {
     "--radius": `${settings.radius}px`,
     "--control-radius": settings.radius === 16 ? "999px" : `${settings.radius}px`,
   };
-  // 默认品牌绿直接继承 Linen CSS，避免在 JavaScript 中维护第二份默认色值。
-  if (settings.color === "jade") return geometry;
+  // 默认品牌蓝直接继承 Linen CSS，避免在 JavaScript 中维护第二份默认色值。
+  if (settings.color === "blue") return geometry;
   const color = alternateColors[settings.color];
   const values = color[settings.mode];
   return {
@@ -98,5 +80,5 @@ export function appearanceStyle(settings: AppearanceSettings) {
     "--ring": values.ink,
   };
 }
-export type AppearanceMessage = { type: "lum-ui:appearance"; settings: AppearanceSettings };
-export const appearanceReady = "lum-ui:appearance-ready";
+export type AppearanceMessage = { type: "lumen-ui:appearance"; settings: AppearanceSettings };
+export const appearanceReady = "lumen-ui:appearance-ready";

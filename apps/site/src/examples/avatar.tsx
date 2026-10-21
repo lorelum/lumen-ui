@@ -3,7 +3,7 @@ import {
   AvatarFallback,
   AvatarGroup,
   AvatarGroupCount,
-} from "@lorelum/lum-ui/components/avatar";
+} from "@lorelum/lumen-ui/components/avatar";
 export default function AvatarExample() {
   return (
     <div className="flex flex-wrap items-center gap-8">

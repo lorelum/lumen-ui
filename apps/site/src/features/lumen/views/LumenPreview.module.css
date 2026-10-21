@@ -1,0 +1,13 @@
+/* 三层背景分别绘制横线、竖线与底色渐变。 */
+.gridBackground {
+  background-color: #d8e0ec;
+  background-image:
+    linear-gradient(#52678033 1px, transparent 1px),
+    linear-gradient(90deg, #52678033 1px, transparent 1px),
+    linear-gradient(135deg, #eef3fa, #91accb);
+  background-size:
+    32px 32px,
+    32px 32px,
+    100% 100%;
+  background-position: center;
+}

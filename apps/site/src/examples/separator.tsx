@@ -1,4 +1,4 @@
-import { Separator } from "@lorelum/lum-ui/components/separator";
+import { Separator } from "@lorelum/lumen-ui/components/separator";
 export default function SeparatorExample() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-5">

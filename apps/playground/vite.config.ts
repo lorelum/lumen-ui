@@ -7,13 +7,16 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
-      "@lorelum/theme/styles.css": fileURLToPath(
+      "@lorelum/lumen-ui-theme/styles.css": fileURLToPath(
         new URL("../../packages/theme/src/theme.css", import.meta.url),
       ),
-      "@lorelum/theme": fileURLToPath(
+      "@lorelum/lumen-ui-theme/react": fileURLToPath(
+        new URL("../../packages/theme/src/react/index.ts", import.meta.url),
+      ),
+      "@lorelum/lumen-ui-theme": fileURLToPath(
         new URL("../../packages/theme/src/index.ts", import.meta.url),
       ),
-      "@lorelum/lum-ui": fileURLToPath(new URL("../../packages/ui/src", import.meta.url)),
+      "@lorelum/lumen-ui": fileURLToPath(new URL("../../packages/ui/src", import.meta.url)),
     },
   },
 });

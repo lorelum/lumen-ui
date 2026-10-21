@@ -7,10 +7,10 @@ import {
   DialogTitle,
   DialogDescription,
   DialogFooter,
-} from "@lorelum/lum-ui/components/dialog";
-import { Button } from "@lorelum/lum-ui/components/button";
-import { Input } from "@lorelum/lum-ui/components/input";
-import { FieldGroup, Field, FieldLabel } from "@lorelum/lum-ui/components/field";
+} from "@lorelum/lumen-ui/components/dialog";
+import { Button } from "@lorelum/lumen-ui/components/button";
+import { Input } from "@lorelum/lumen-ui/components/input";
+import { FieldGroup, Field, FieldLabel } from "@lorelum/lumen-ui/components/field";
 export default function DialogExample({
   portalContainer,
 }: {
@@ -46,7 +46,7 @@ export default function DialogExample({
               </Field>
             </FieldGroup>
             <DialogFooter>
-              <Button type="button" variant="outline" onClick={() => setOpen(false)}>
+              <Button type="button" variant="secondary" onClick={() => setOpen(false)}>
                 取消
               </Button>
               <Button type="submit">保存</Button>

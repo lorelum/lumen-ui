@@ -1,4 +1,4 @@
-# Lum UI
+# LumenUI
 
 基于 shadcn/ui、Base UI 与 Tailwind v4 的 React 组件库。提供操作、表单、表格、卡片、弹层与图表组件；组件不包含业务请求、路由和权限逻辑。
 
@@ -7,7 +7,7 @@
 下面以本地生成的非 scoped 包为例：
 
 ```sh
-bun add ./lum-ui-0.0.1-alpha.0.tgz react@19 react-dom@19
+bun add ./lumen-ui-0.0.1-alpha.0.tgz react@19 react-dom@19
 bun add -d tailwindcss@4 @tailwindcss/vite@4
 ```
 
@@ -15,16 +15,16 @@ bun add -d tailwindcss@4 @tailwindcss/vite@4
 
 ```css
 @import "tailwindcss";
-@import "lum-ui/theme.css";
-@source "../node_modules/lum-ui/dist";
+@import "lumen-ui/theme.css";
+@source "../node_modules/lumen-ui/dist";
 ```
 
 ```tsx
-import { Button } from "lum-ui/components/button";
-import { Card, CardHeader, CardTitle, CardContent } from "lum-ui/components/card";
-import { themePresets, type ThemePreset } from "lum-ui/themes";
+import { Button } from "lumen-ui/components/button";
+import { Card, CardHeader, CardTitle, CardContent } from "lumen-ui/components/card";
+import { themePresets, type ThemePreset } from "lumen-ui/themes";
 
-<section className="lorelum-ui bg-background text-foreground" data-preset="linen">
+<section className="lumen-ui bg-background text-foreground" data-preset="linen">
   <Card>
     <CardHeader>
       <CardTitle>项目</CardTitle>
@@ -36,27 +36,58 @@ import { themePresets, type ThemePreset } from "lum-ui/themes";
 </section>;
 ```
 
-组件可按路径导入，也可从包根导入。`themes` 提供预设元数据与默认值。`theme.css` 已包含 Linen 和动画规则，不需要安装 `@lorelum/theme`。
+组件可按路径导入，也可从包根导入。`themes` 提供预设元数据与默认值。`theme.css` 已包含 Linen 和动画规则，不需要安装 `@lorelum/lumen-ui-theme`。
 
-使用 scoped 包时，安装名、导入路径与 `@source` 路径统一换成 `@lorelum/lum-ui`。两个包从同一源码生成，React / React DOM 是外部 peer dependency。
+使用 scoped 包时，安装名、导入路径与 `@source` 路径统一换成 `@lorelum/lumen-ui`。两个包从同一源码生成，React / React DOM 是外部 peer dependency。
 
-## 预设与弹层
+## 主题、材质与弹层
 
-只提供 `Linen`（`linen`）一个预设；根元素增加 `dark` 类切换暗色。省略 `data-preset` 使用 Linen。外观偏好、跟随系统与持久化由应用管理。
+只提供 `Linen`（`linen`）一个设计预设；材质只定义表面的透光、雾化和层次，不会增加主题。应用 CSS 的 scoped 入口是 `@lorelum/lumen-ui/theme.css`，普通应用无需安装独立的 `@lorelum/lumen-ui-theme` 包。
 
-Dialog、Select 与 DropdownMenu 的内容默认 portal 到 body。如果主题根是页面内的局部元素，向内容组件传入该根内的容器，确保弹层继承同一预设与模式：
+`LumenProvider` 从 `@lorelum/lumen-ui/themes` 或包根导出。其可选的 `theme?: ThemeDefinition` 和 `mode?: "light" | "dark"` props 与标准 `div` props 兼容。Provider 创建 `.lumen-ui` 主题根和 portal 容器；嵌套 provider 继承外层主题与模式，也可局部覆盖。`useLumenTheme()` 返回最近 provider 的有效 `theme` 和 `mode`。模式状态和持久化由应用管理，provider 不读取 `localStorage`。
 
 ```tsx
-<SelectContent portalContainer={overlayContainer}>
-  <SelectGroup>
-    <SelectItem value="active">进行中</SelectItem>
-  </SelectGroup>
-</SelectContent>
+import { defineTheme, LumenProvider } from "@lorelum/lumen-ui/themes";
+
+const theme = defineTheme({
+  materials: {
+    player: { extends: "smoked", blur: 12, dark: { tint: "#141e19" } },
+  },
+  variables: {
+    light: { "--brand": "#007AFF" },
+    dark: { "--brand": "#007AFF" },
+  },
+});
+
+<LumenProvider mode="dark" theme={theme}>
+  <Application />
+</LumenProvider>;
 ```
 
-`overlayContainer` 应是主题根内已挂载的 DOM 元素。example 的根页面演示了容器的创建和传递方式。标准 Base UI 的 `render`、受控状态与原生语义继续可用，不额外引入业务包装。
+`defineTheme`、`LumenProvider`、`useLumenTheme` 与 `useMaterial` 可从 `@lorelum/lumen-ui/themes` 或 UI 包根导入。主题包自身也提供 `@lorelum/lumen-ui-theme/react`，但完整应用应统一使用 UI 包导出的 React 绑定，避免混用两套 React context。
 
-Card 提供 `default`（白色边界与轻阴影）、`soft`（浅灰绿底）、`plain`（无外框）三种呈现，用来表达内容层次。Button、Input、Select 与 Badge 使用胶囊形，Dialog 使用更宽松的间距与柔和阴影。优先使用这些 variant，不在消费页覆写组件外观。
+`Button` 默认使用 `primary` 染色玻璃，各个 variant 自带相应强度的材质。通过 `defineTheme({ materials: { tinted: { tint: "#007AFF" } } })` 定制主按钮材质。`Button` 与 `Card` 接受 `material`，可用预设名或带覆盖值的对象替换默认表面：
+
+```tsx
+<Button material="clear">轻量操作</Button>
+<Card material={{ preset: "panel", blur: 12 }}>浮层内容</Card>
+```
+
+自定义组件可调用 `useMaterial(input)`。它返回 `className`、`style` 和 `data-material`，直接展开到组件自己的 DOM，并与已有 `className`、`style` 合并；不需要额外的材质包装组件。材质参数包括十六进制 `tint`、0–100 的 `transmission`、`highlight`、`shadow`，px 单位的 `blur`、`edgeSoftness`，以及可选的任意 CSS 颜色 `foreground`。圆角由具体组件控制。
+
+自定义材质名通过模块扩展登记：
+
+```ts
+declare module "@lorelum/lumen-ui/themes" {
+  interface MaterialRegistry {
+    player: true;
+  }
+}
+```
+
+`DialogContent`、`SelectContent` 和 `DropdownMenuContent` 默认使用最近的 `LumenProvider` portal 容器；显式传入 `portalContainer` 时优先使用该值。它们继承同一主题变量与模式，但不接受 `material` 属性。标准 Base UI 的 `render`、受控状态与原生语义继续可用。
+
+Card 提供 `default`（白色边界与轻阴影）、`soft`（浅灰底）、`plain`（无外框）三种呈现，用来表达内容层次。Button、Input、Select 与 Badge 使用胶囊形，Dialog 使用更宽松的间距与柔和阴影。优先使用这些 variant，不在消费页覆写组件外观。
 
 主题字体栈优先 Inter Variable / Inter，中文使用系统字体。字体文件由消费应用选择提供；example 通过 `@fontsource-variable/inter/wght.css` 自托管。
 
@@ -64,4 +95,4 @@ Card 提供 `default`（白色边界与轻阴影）、`soft`（浅灰绿底）�
 
 公开源码按组件组织在 `src/components/`；theme 是颜色、圆角与阴影的唯一来源。新增组件通过官方 shadcn CLI，不另写重复基础控件。example 展示真实交互，但其中的演示数据与项目模型不属于组件 API。
 
-上游源码许可见 `THIRD_PARTY_NOTICES.md`。Lum UI 自有代码标记 UNLICENSED，公开使用许可另行确定。
+上游源码许可见 `THIRD_PARTY_NOTICES.md`。LumenUI 自有代码标记 UNLICENSED，公开使用许可另行确定。

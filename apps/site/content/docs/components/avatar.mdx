@@ -1,6 +1,7 @@
 ---
 title: Avatar 头像
-description: 使用图片、文字回退或头像组表达成员身份。
+description: 显示用户头像；图片加载失败时显示备用文字。
+icon: CircleUser
 ---
 
 ## 预览
@@ -10,7 +11,7 @@ description: 使用图片、文字回退或头像组表达成员身份。
 ## 基本用法
 
 ```tsx
-import { Avatar, AvatarFallback } from "@lorelum/lum-ui/components/avatar";
+import { Avatar, AvatarFallback } from "@lorelum/lumen-ui/components/avatar";
 
 <Avatar>
   <AvatarFallback>予</AvatarFallback>
@@ -26,3 +27,7 @@ import { Avatar, AvatarFallback } from "@lorelum/lum-ui/components/avatar";
 ## 参数
 
 <PropsTable name="avatar" />
+
+## 材质
+
+<ComponentPreview name="avatar-materials" />

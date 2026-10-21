@@ -2,13 +2,24 @@
 
 import * as React from "react";
 import { cn } from "cn";
+import { useMaterial, type MaterialInput } from "../themes";
 
-function Table({ className, ...props }: React.ComponentProps<"table">) {
+function Table({
+  className,
+  material,
+  style,
+  ...props
+}: React.ComponentProps<"table"> & {
+  material?: MaterialInput;
+}) {
+  const surface = useMaterial(material);
   return (
     <div data-slot="table-container" className="relative w-full overflow-x-auto">
       <table
+        {...surface}
         data-slot="table"
-        className={cn("w-full caption-bottom text-sm", className)}
+        className={cn(surface.className, "relative w-full caption-bottom text-sm", className)}
+        style={{ ...surface.style, ...style }}
         {...props}
       />
     </div>

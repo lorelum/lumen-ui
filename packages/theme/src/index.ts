@@ -1,5 +1,5 @@
 export const themePresets = [
-  { id: "linen", name: "Linen", description: "黑白画布、灰绿分区与克制的品牌绿强调" },
+  { id: "linen", name: "Linen", description: "黑白画布、中性玻璃与明亮蓝色强调" },
 ] as const;
 
 export type ThemePreset = (typeof themePresets)[number]["id"];
@@ -18,3 +18,18 @@ export type {
   ColorScheme,
   AppearanceMessage,
 } from "./appearance";
+
+export { defineTheme } from "./materials/types";
+export type {
+  MaterialParameters,
+  MaterialDefinition,
+  MaterialInput,
+  MaterialName,
+  MaterialRegistry,
+  BuiltinMaterialName,
+  ThemeDefinition,
+  ThemeVariables,
+} from "./materials/types";
+export { lumenPresets, getLumenPreset, defaultLumenPreset } from "./materials/presets";
+export type { LumenPresetId } from "./materials/presets";
+export { materialStyle, resolveMaterial } from "./materials/resolve";
