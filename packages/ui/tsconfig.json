@@ -3,7 +3,9 @@
   "compilerOptions": {
     "paths": {
       "@lorelum/lumen-ui/*": ["./src/*"],
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@lorelum/lumen-ui-theme": ["../theme/src/index.ts"],
+      "@lorelum/lumen-ui-theme/react": ["../theme/src/react/index.ts"]
     }
   },
   "include": ["src", "vite.config.ts"]
