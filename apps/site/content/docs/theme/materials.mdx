@@ -93,7 +93,27 @@ export function Surface() {
 }
 ```
 
-返回值包含 `className`、`style` 和 `data-material`。有自己的 className 或 style 时，合并它们，保留材质的值。材质使用 `::before` 绘制高光，其他装饰放到内部元素。
+返回值包含 `className`、`style` 和 `data-material`。有自己的 className 或 style 时，合并它们，保留材质的值。材质使用 `::before` 绘制边缘反光，鼠标光效直接绘制在背景层，不占用 `::after`。
+
+### 交互反馈
+
+所有使用材质的表面默认自带悬停柔光，自定义组件也不需要额外开启：
+
+```tsx
+import { cn } from "cn";
+import { useMaterial } from "@lorelum/lumen-ui/themes";
+
+export function Action() {
+  const surface = useMaterial("balanced");
+  return (
+    <button {...surface} className={cn(surface.className, "rounded-control px-5 py-3")}>
+      Action
+    </button>
+  );
+}
+```
+
+六个材质共用同一种宽范围柔光。嵌套时父子表面分别换算指针位置，移入按钮不会关闭父面板的光。传入 `interactive: false` 可以关闭，禁用控件不显示光效。返回值还包含指针和触摸事件，有自己的事件时需组合调用，不能直接覆盖。材质本身不增加点击高亮；Button 另外提供按住时的整面高亮，松开后恢复。触屏在手指接触和移动时显示同一柔光，松手后消退，不因滚动而主动关闭。系统开启减少动态效果时关闭指针跟随。光效不改变组件的点击行为或选中状态。
 
 ## 添加自己的预设
 

@@ -46,7 +46,7 @@ export default function DialogExample({
               </Field>
             </FieldGroup>
             <DialogFooter>
-              <Button type="button" variant="secondary" onClick={() => setOpen(false)}>
+              <Button type="button" variant="glass" color="default" onClick={() => setOpen(false)}>
                 取消
               </Button>
               <Button type="submit">保存</Button>

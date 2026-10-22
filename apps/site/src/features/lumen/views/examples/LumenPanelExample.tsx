@@ -43,7 +43,8 @@ export function LumenPanelExample({ parameters }: { parameters: LumenParameters 
           {published ? (
             <Button
               type="button"
-              variant="secondary"
+              variant="flat"
+              color="default"
               className="flex-1"
               onClick={() => setState("ready")}
             >
@@ -53,7 +54,8 @@ export function LumenPanelExample({ parameters }: { parameters: LumenParameters 
             <>
               <Button
                 type="button"
-                variant="secondary"
+                variant="flat"
+                color="default"
                 className="flex-1"
                 onClick={() => setState("draft")}
               >
@@ -61,7 +63,7 @@ export function LumenPanelExample({ parameters }: { parameters: LumenParameters 
               </Button>
               <Button
                 type="button"
-                material="tinted"
+                color="primary"
                 className="flex-1"
                 onClick={() => setState("published")}
               >

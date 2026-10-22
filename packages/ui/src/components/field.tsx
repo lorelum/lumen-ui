@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import { mergeProps } from "@base-ui/react/merge-props";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 import { useMaterial, type MaterialInput } from "../themes";
@@ -75,16 +76,19 @@ function Field({
   ...props
 }: React.ComponentProps<"div"> &
   VariantProps<typeof fieldVariants> & { material?: MaterialInput }) {
-  const surface = useMaterial(material);
+  const {
+    className: materialClassName,
+    style: materialStyle,
+    ...surfaceProps
+  } = useMaterial(material);
   return (
     <div
-      {...surface}
       role="group"
       data-slot="field"
       data-orientation={orientation}
-      className={cn(surface.className, fieldVariants({ orientation }), className)}
-      style={{ ...surface.style, ...style }}
-      {...props}
+      className={cn(materialClassName, fieldVariants({ orientation }), className)}
+      style={{ ...materialStyle, ...style }}
+      {...mergeProps<"div">(surfaceProps, props)}
     />
   );
 }

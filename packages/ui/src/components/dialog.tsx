@@ -1,5 +1,6 @@
 import * as React from "react";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
+import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
 import { useLumenTheme, useMaterial, type MaterialInput } from "../themes";
 
@@ -55,32 +56,42 @@ function DialogContent({
   showCloseButton?: boolean;
   portalContainer?: DialogPrimitive.Portal.Props["container"];
 }) {
-  const surface = useMaterial(material);
+  const {
+    className: materialClassName,
+    style: materialStyle,
+    ...surfaceProps
+  } = useMaterial(material);
   const baseClassName =
     "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-5 rounded-2xl p-7 text-sm duration-100 outline-none sm:max-w-md data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95";
   const surfaceClassName: DialogPrimitive.Popup.Props["className"] =
     typeof className === "function"
-      ? (state) => cn(surface.className, baseClassName, className(state))
-      : cn(surface.className, baseClassName, className);
+      ? (state) => cn(materialClassName, baseClassName, className(state))
+      : cn(materialClassName, baseClassName, className);
   const surfaceStyle: DialogPrimitive.Popup.Props["style"] =
     typeof style === "function"
-      ? (state) => ({ ...surface.style, ...style(state) })
-      : { ...surface.style, ...style };
+      ? (state) => ({ ...materialStyle, ...style(state) })
+      : { ...materialStyle, ...style };
   return (
     <DialogPortal container={portalContainer}>
       <DialogOverlay />
       <DialogPrimitive.Popup
         data-slot="dialog-content"
-        {...surface}
         className={surfaceClassName}
         style={surfaceStyle}
-        {...props}
+        {...mergeProps<"div">(surfaceProps, props)}
       >
         {children}
         {showCloseButton && (
           <DialogPrimitive.Close
             data-slot="dialog-close"
-            render={<Button variant="clear" className="absolute top-2 right-2" size="icon-sm" />}
+            render={
+              <Button
+                variant="clear"
+                color="default"
+                className="absolute top-2 right-2"
+                size="icon-sm"
+              />
+            }
           >
             <XIcon />
             <span className="sr-only">关闭</span>
@@ -116,7 +127,9 @@ function DialogFooter({
     >
       {children}
       {showCloseButton && (
-        <DialogPrimitive.Close render={<Button variant="secondary" />}>关闭</DialogPrimitive.Close>
+        <DialogPrimitive.Close render={<Button variant="glass" color="default" />}>
+          关闭
+        </DialogPrimitive.Close>
       )}
     </div>
   );

@@ -1,4 +1,5 @@
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";
+import { mergeProps } from "@base-ui/react/merge-props";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 import { useMaterial, type MaterialInput } from "../themes";
@@ -37,24 +38,27 @@ function TabsList({
   ...props
 }: TabsPrimitive.List.Props &
   VariantProps<typeof tabsListVariants> & { material?: MaterialInput }) {
-  const surface = useMaterial(material ?? (variant === "default" ? "balanced" : undefined));
-  const baseClassName = tabsListVariants({ variant: surface.className ? null : variant });
+  const {
+    className: materialClassName,
+    style: materialStyle,
+    ...surfaceProps
+  } = useMaterial(material ?? (variant === "default" ? "balanced" : undefined));
+  const baseClassName = tabsListVariants({ variant: materialClassName ? null : variant });
   const surfaceClassName: TabsPrimitive.List.Props["className"] =
     typeof className === "function"
-      ? (state) => cn(surface.className, baseClassName, className(state))
-      : cn(surface.className, baseClassName, className);
+      ? (state) => cn(materialClassName, baseClassName, className(state))
+      : cn(materialClassName, baseClassName, className);
   const surfaceStyle: TabsPrimitive.List.Props["style"] =
     typeof style === "function"
-      ? (state) => ({ ...surface.style, ...style(state) })
-      : { ...surface.style, ...style };
+      ? (state) => ({ ...materialStyle, ...style(state) })
+      : { ...materialStyle, ...style };
   return (
     <TabsPrimitive.List
       data-slot="tabs-list"
       data-variant={variant}
-      {...surface}
       className={surfaceClassName}
       style={surfaceStyle}
-      {...props}
+      {...mergeProps<"div">(surfaceProps, props)}
     />
   );
 }

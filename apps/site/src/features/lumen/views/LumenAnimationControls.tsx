@@ -12,7 +12,8 @@ export function LumenAnimationControls({ model }: { model: LumenModel }) {
         </h2>
         <Button
           size="sm"
-          variant="secondary"
+          variant="glass"
+          color="default"
           onClick={() => model.updateAnimation({ playing: !model.animation.playing })}
         >
           {model.animation.playing ? (

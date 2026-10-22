@@ -1,5 +1,6 @@
 import * as React from "react";
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
+import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
 import { useLumenTheme, useMaterial, type MaterialInput } from "../themes";
 import { ChevronRightIcon, CheckIcon } from "lucide-react";
@@ -38,17 +39,21 @@ function DropdownMenuContent({
   portalContainer?: MenuPrimitive.Portal.Props["container"];
 } & Pick<MenuPrimitive.Positioner.Props, "align" | "alignOffset" | "side" | "sideOffset">) {
   const theme = useLumenTheme();
-  const surface = useMaterial(material);
+  const {
+    className: materialClassName,
+    style: materialStyle,
+    ...surfaceProps
+  } = useMaterial(material);
   const baseClassName =
     "z-50 max-h-(--available-height) w-(--anchor-width) min-w-32 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg p-1 duration-100 outline-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:overflow-hidden data-closed:fade-out-0 data-closed:zoom-out-95";
   const surfaceClassName: MenuPrimitive.Popup.Props["className"] =
     typeof className === "function"
-      ? (state) => cn(surface.className, baseClassName, className(state))
-      : cn(surface.className, baseClassName, className);
+      ? (state) => cn(materialClassName, baseClassName, className(state))
+      : cn(materialClassName, baseClassName, className);
   const surfaceStyle: MenuPrimitive.Popup.Props["style"] =
     typeof style === "function"
-      ? (state) => ({ ...surface.style, ...style(state) })
-      : { ...surface.style, ...style };
+      ? (state) => ({ ...materialStyle, ...style(state) })
+      : { ...materialStyle, ...style };
   return (
     <MenuPrimitive.Portal container={portalContainer ?? theme.portalContainer ?? undefined}>
       <MenuPrimitive.Positioner
@@ -60,10 +65,9 @@ function DropdownMenuContent({
       >
         <MenuPrimitive.Popup
           data-slot="dropdown-menu-content"
-          {...surface}
           className={surfaceClassName}
           style={surfaceStyle}
-          {...props}
+          {...mergeProps<"div">(surfaceProps, props)}
         />
       </MenuPrimitive.Positioner>
     </MenuPrimitive.Portal>

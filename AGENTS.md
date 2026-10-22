@@ -13,8 +13,9 @@
 
 - 基于 shadcn 的 Base UI 路线，保留标准组合、交互和类型。按需通过官方 CLI 查 `info`、`docs`、`dry-run`；更新先看 diff，不批量安装、不覆盖已有定制。
 - 优先组合现有组件。外观通过语义变量、variant、material 表达，不在文档或 playground 用 className、选择器偷偷覆盖组件颜色、字体、圆角。
-- variant 按产品需要和材质层级设计，不照搬 shadcn 清单、不为数量添加变体。Button 保留 `primary`、`danger`、`secondary`、`clear`；不恢复 `ghost`、`outline`、`link`、`destructive` 等已移除的 Button variant。其他组件同名 variant 不受此限制。
-- Button 的默认映射为 `primary → tinted`、`danger → danger`、`secondary → balanced`、`clear → clear`。显式 material 覆盖默认映射，不再在 Button CSS 中复制预设参数。
+- Button 的外观与颜色分开：variant 为 `solid`、`glass`、`clear`、`flat`，color 支持 `default`、`primary`、`danger` 和任意 CSS 颜色（含 CSS 变量），默认 solid + primary。不保留旧的 primary、secondary、danger variant 兼容分支。其他组件的同名 variant 不受此限制；不照搬 shadcn 的变体清单、不为数量添加样式。
+- Button 的 solid 使用实色强调材质，glass 使用 balanced，clear 使用 clear；flat 使用语义色淡填充与同色文字，没有边缘反光与模糊，保留所有 Button 共用的轻阴影。color 同时作用于材质填充与文字，不能只改文字色；颜色从主题材质预设解析，不在页面复制蓝色、红色值。显式 material 完整覆盖 variant + color 的默认材质组合。
+- 同种非强调表面的语义色共用 OKLCH 明度与色度上限，参数由主题管理；不按颜色单独试透明度或给 Default 添加亮暗特判。文字色与表面色分别控制，不能直接用相同品牌原色叠在一起。
 - 有独立表面的控件自带合适的材质；结构、文字与内容部件不层层重复铺玻璃。材质作用于组件真实表面，不通过示例外包一个玻璃容器伪装支持。
 - 自定义 React 组件与库内组件使用同一个 `useMaterial`。合并材质返回的 className、style 和组件自己的值，支持原有 ref、事件、无障碍属性，不丢失 Base UI 状态与函数形式的 props。
 - Dialog、Select、DropdownMenu 默认使用最近 LumenProvider 的 portal 容器；显式 portalContainer 优先。弹层继承所在主题，不要求调用者为每个组件重复添加 Provider。
@@ -30,6 +31,7 @@
 - clear 是低填充、低模糊的通透玻璃，仍有轮廓与反光；balanced 有更明确的填充与雾面感。不能只靠模糊区分两者，纯色背景上也要能看出层级。
 - tinted 与 danger 共用不透明强调材质结构，只改变语义色。预设参数由 theme 统一管理，文档、组件和调参页不能各自维护一套默认值。
 - 边缘采用沿轮廓变化的渐变反光和向内消退的柔光，不做等宽纯色描边。上缘为主光，下缘更弱；默认高光克制，避免过亮光圈。edgeSoftness 调整反光柔化，blur 只控制背景模糊；检查缩放时的接缝与 1px 问题。
+- 材质共用 hover 光，不增加点击局部强化；Button 额外提供按住时的整面高亮，松开后恢复，不保持点击状态。触屏在接触、移动时显示同一柔光，手指移动时持续跟随，松手或实际触摸取消时清理；不在触摸触发的 pointercancel / pointerleave 中关光，不阻止页面滚动。所有材质共用宽范围、低峰值、没有明显亮核的圆形柔光；半径使用固定 px，不随组件宽高拉伸，中心对齐实际指针位置。所有有材质的表面默认开启，包括容器与原生输入控件；interactive: false 可显式关闭，禁用控件不响应。组件组合事件，保留原有行为；嵌套材质各自响应同一指针位置，移入子按钮时保留父面板光效，不能按最近材质排除父层。光效绘制在背景层，不依赖输入控件无法稳定显示的伪元素。指针位置用 ref 与 CSS 变量更新，不随 pointermove 触发 React 渲染；减少动态效果时关闭跟随与形变。
 - mode 是显式配置，不宣称支持背景像素采样或亮度感知。文档预览白底使用 light、黑底使用 dark、彩色背景跟随主题。
 - 复杂材质由 theme 的共享 CSS 实现，不能用低收益的参数、额外滤镜或重复阴影堆积效果。动态背景沿用 WebGPU 与静态 SVG 回退，保留暂停、速度、幅度控制和减少动态效果设置。
 

@@ -110,7 +110,7 @@ function Controls() {
           </Select>
         </Field>
       </FieldGroup>
-      <Button variant="clear" size="sm" onClick={reset}>
+      <Button variant="clear" color="default" size="sm" onClick={reset}>
         <RotateCcw data-icon="inline-start" />
         重置外观
       </Button>

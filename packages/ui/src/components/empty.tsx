@@ -1,4 +1,5 @@
 import { cva, type VariantProps } from "class-variance-authority";
+import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
 import { useMaterial, type MaterialInput } from "../themes";
 
@@ -10,18 +11,21 @@ function Empty({
 }: React.ComponentProps<"div"> & {
   material?: MaterialInput;
 }) {
-  const surface = useMaterial(material);
+  const {
+    className: materialClassName,
+    style: materialStyle,
+    ...surfaceProps
+  } = useMaterial(material);
   return (
     <div
-      {...surface}
       data-slot="empty"
       className={cn(
-        surface.className,
+        materialClassName,
         "flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-4 rounded-xl border-dashed p-6 text-center text-balance",
         className,
       )}
-      style={{ ...surface.style, ...style }}
-      {...props}
+      style={{ ...materialStyle, ...style }}
+      {...mergeProps<"div">(surfaceProps, props)}
     />
   );
 }

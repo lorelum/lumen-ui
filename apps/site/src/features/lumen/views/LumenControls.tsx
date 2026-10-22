@@ -120,7 +120,7 @@ export function LumenControls({ model }: { model: LumenModel }) {
           ))}
         </FieldGroup>
         <footer className="mt-[30px] grid grid-cols-2 gap-2 [@media(min-width:760px)_and_(max-height:850px)]:mt-6">
-          <Button variant="secondary" onClick={model.reset}>
+          <Button variant="glass" color="default" onClick={model.reset}>
             <RotateCcw data-icon="inline-start" />
             重置当前预设
           </Button>

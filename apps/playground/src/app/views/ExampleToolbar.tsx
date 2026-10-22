@@ -25,6 +25,7 @@ export function ExampleToolbar({
         <Button
           className="max-[900px]:hidden"
           variant="clear"
+          color="default"
           size="icon-sm"
           onClick={onToggleSidebar}
           aria-label={sidebarCollapsed ? "展开侧边栏" : "收起侧边栏"}
@@ -41,13 +42,14 @@ export function ExampleToolbar({
       </div>
       <div className="flex items-center gap-2">
         <span className="hidden text-xs text-muted-foreground sm:inline">Dashboard 示例</span>
-        <Button variant="clear" size="sm" onClick={onReset}>
+        <Button variant="clear" color="default" size="sm" onClick={onReset}>
           <RotateCcw data-icon="inline-start" />
           重置
         </Button>
         {!embedded && (
           <Button
-            variant="secondary"
+            variant="glass"
+            color="default"
             size="icon-sm"
             onClick={onToggleMode}
             aria-label={dark ? "切换亮色模式" : "切换暗色模式"}

@@ -28,6 +28,7 @@ const sharedFiles = [
   "react/LumenProvider.tsx",
   "react/theme-context.ts",
   "react/use-material.ts",
+  "react/use-material-interaction.ts",
 ];
 const styles = ["foundation.css", "presets/linen.css", "materials/lumen.css"];
 
@@ -61,7 +62,8 @@ export function createButtonRegistry(): RegistryItem {
         path: "lib/lumen/index.ts",
         type: "registry:lib",
         target: "@lib/lumen/index.ts",
-        content: 'export * from "./materials/types";\nexport * from "./react";\n',
+        content:
+          'export * from "./materials/types";\nexport { resolveMaterial } from "./materials/resolve";\nexport * from "./react";\n',
       },
       ...sharedFiles.map((path): RegistryFile => ({
         path: `lib/lumen/${path}`,

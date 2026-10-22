@@ -1,4 +1,5 @@
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress";
+import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
 import { useMaterial, type MaterialInput } from "../themes";
 
@@ -29,25 +30,28 @@ function ProgressTrack({
   style,
   ...props
 }: ProgressPrimitive.Track.Props & { material?: MaterialInput }) {
-  const surface = useMaterial(material);
+  const {
+    className: materialClassName,
+    style: materialStyle,
+    ...surfaceProps
+  } = useMaterial(material);
   const trackClasses =
     "relative flex h-1 w-full items-center overflow-x-hidden rounded-full bg-muted";
   const mergedClassName =
     typeof className === "function"
       ? (state: ProgressPrimitive.Track.State) =>
-          cn(surface.className, trackClasses, className(state))
-      : cn(surface.className, trackClasses, className);
+          cn(materialClassName, trackClasses, className(state))
+      : cn(materialClassName, trackClasses, className);
   const mergedStyle =
     typeof style === "function"
-      ? (state: ProgressPrimitive.Track.State) => ({ ...surface.style, ...style(state) })
-      : { ...surface.style, ...style };
+      ? (state: ProgressPrimitive.Track.State) => ({ ...materialStyle, ...style(state) })
+      : { ...materialStyle, ...style };
   return (
     <ProgressPrimitive.Track
-      {...surface}
       className={mergedClassName}
       style={mergedStyle}
       data-slot="progress-track"
-      {...props}
+      {...mergeProps<"div">(surfaceProps, props)}
     />
   );
 }

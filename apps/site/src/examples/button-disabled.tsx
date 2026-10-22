@@ -3,13 +3,13 @@ export default function Disabled() {
   return (
     <div className="flex flex-wrap gap-3">
       <Button disabled>Disabled</Button>
-      <Button disabled variant="secondary">
+      <Button disabled variant="glass" color="default">
         Disabled
       </Button>
-      <Button disabled variant="clear">
+      <Button disabled variant="clear" color="default">
         Disabled
       </Button>
-      <Button disabled variant="danger">
+      <Button disabled variant="solid" color="danger">
         Disabled
       </Button>
     </div>

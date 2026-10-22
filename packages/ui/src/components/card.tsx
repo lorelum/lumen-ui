@@ -1,4 +1,5 @@
 import * as React from "react";
+import { mergeProps } from "@base-ui/react/merge-props";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 import { useMaterial, type MaterialInput } from "../themes";
@@ -38,20 +39,23 @@ function Card({
   material?: MaterialInput;
 } & VariantProps<typeof cardVariants>) {
   const effectiveMaterial = material ?? cardMaterials[variant ?? "default"];
-  const surface = useMaterial(effectiveMaterial);
+  const {
+    className: materialClassName,
+    style: materialStyle,
+    ...surfaceProps
+  } = useMaterial(effectiveMaterial);
   return (
     <div
-      {...surface}
       data-slot="card"
       data-size={size}
       data-variant={variant}
       className={cn(
-        surface.className,
+        materialClassName,
         cardVariants({ variant: effectiveMaterial ? null : variant }),
         className,
       )}
-      style={{ ...surface.style, ...style }}
-      {...props}
+      style={{ ...materialStyle, ...style }}
+      {...mergeProps<"div">(surfaceProps, props)}
     />
   );
 }

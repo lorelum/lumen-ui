@@ -11,7 +11,8 @@ export default function ProgressExample() {
       </Progress>
       <div className="flex gap-2">
         <Button
-          variant="secondary"
+          variant="glass"
+          color="default"
           size="sm"
           onClick={() => setValue(Math.max(0, value - 10))}
           disabled={value === 0}

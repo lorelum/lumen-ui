@@ -107,7 +107,12 @@ export function ProjectDialog({
             </Field>
           </FieldGroup>
           <DialogFooter>
-            <Button type="button" variant="secondary" onClick={() => onOpenChange(false)}>
+            <Button
+              type="button"
+              variant="glass"
+              color="default"
+              onClick={() => onOpenChange(false)}
+            >
               取消
             </Button>
             <Button type="submit">创建项目</Button>

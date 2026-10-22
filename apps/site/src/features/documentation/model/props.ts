@@ -9,15 +9,23 @@ export const componentProps = {
     {
       name: "material",
       type: "MaterialInput",
-      defaultValue: "按 variant 使用对应预设",
+      defaultValue: "按 variant + color 使用对应预设",
       description:
-        "覆盖 variant 自带的材质。可传入预设名，或 { preset, ...参数 } 局部调整；不传时使用 variant 的默认材质。",
+        "覆盖 variant 与 color 组合对应的默认材质。可传入预设名，或 { preset, ...参数 } 局部调整；显式设置时完整覆盖默认材质。",
     },
     {
       name: "variant",
-      type: '"primary" | "secondary" | "clear" | "danger"',
+      type: '"solid" | "glass" | "clear" | "flat"',
+      defaultValue: '"solid"',
+      description:
+        "solid 使用实填充；glass/clear 保留玻璃透明度并按 color 染色；flat 使用淡填充，且无边缘反光和模糊，保留公共按钮阴影。",
+    },
+    {
+      name: "color",
+      type: '"default" | "primary" | "danger" | CSSProperties["color"]',
       defaultValue: '"primary"',
-      description: "实色强调（primary、danger）、中性玻璃（secondary）或通透玻璃（clear）。",
+      description:
+        "支持 default、primary、danger 语义色或任意 CSS 颜色，包括 hex、oklch()、var()。同时控制表面与文字染色；显式 material 优先。",
     },
     {
       name: "size",

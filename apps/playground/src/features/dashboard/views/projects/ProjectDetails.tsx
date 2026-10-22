@@ -58,7 +58,7 @@ export function ProjectDetails({
             </dl>
             <Progress value={projectProgress(p)} aria-label="项目完成进度" />
             <DialogFooter>
-              <Button variant="secondary" onClick={() => m.setDetailsId(null)}>
+              <Button variant="glass" color="default" onClick={() => m.setDetailsId(null)}>
                 关闭
               </Button>
               <Button

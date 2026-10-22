@@ -6,7 +6,7 @@ LumenUI 的主题源，提供语义变量、Tailwind v4 映射及唯一预设 **
 
 页面以黑白和中性灰为底。主色使用 `#007AFF`，暗色模式使用 `#0A84FF`；危险操作使用 `#FF3B30`，暗色模式使用 `#FF453A`。成功和警告使用各自的语义色。
 
-Button 保留三类材质：实色强调（`primary`、`danger`）、中性玻璃（`secondary`）、通透玻璃（`clear`）。组件展示文字与示例属性对应，英文首字母大写，例如样式用 Primary、尺寸用 Small、材质用 Clear。
+Button 的外观与颜色分开：`variant` 为 `solid`、`glass`、`clear`、`flat`，`color` 支持 `default`、`primary`、`danger` 和自定义 CSS 颜色。组件展示文字与示例属性对应，英文首字母大写，例如样式用 Solid、颜色用 Primary、尺寸用 Small、材质用 Clear。
 
 ## 使用
 

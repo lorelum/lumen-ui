@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
 import { useMaterial, type MaterialInput } from "../themes";
 
@@ -12,15 +13,18 @@ function Table({
 }: React.ComponentProps<"table"> & {
   material?: MaterialInput;
 }) {
-  const surface = useMaterial(material);
+  const {
+    className: materialClassName,
+    style: materialStyle,
+    ...surfaceProps
+  } = useMaterial(material);
   return (
     <div data-slot="table-container" className="relative w-full overflow-x-auto">
       <table
-        {...surface}
         data-slot="table"
-        className={cn(surface.className, "relative w-full caption-bottom text-sm", className)}
-        style={{ ...surface.style, ...style }}
-        {...props}
+        className={cn(materialClassName, "relative w-full caption-bottom text-sm", className)}
+        style={{ ...materialStyle, ...style }}
+        {...mergeProps<"table">(surfaceProps, props)}
       />
     </div>
   );

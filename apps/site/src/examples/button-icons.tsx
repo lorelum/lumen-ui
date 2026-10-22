@@ -7,11 +7,11 @@ export default function WithIcons() {
         <Plus data-icon="inline-start" />
         Add
       </Button>
-      <Button variant="secondary">
+      <Button variant="glass" color="default">
         Next
         <ChevronRight data-icon="inline-end" />
       </Button>
-      <Button variant="danger">
+      <Button variant="solid" color="danger">
         <Trash2 data-icon="inline-start" />
         Delete
       </Button>

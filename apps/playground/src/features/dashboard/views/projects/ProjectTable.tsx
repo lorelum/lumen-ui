@@ -117,7 +117,9 @@ export function ProjectTable({
             </Select>
             <DropdownMenu>
               <DropdownMenuTrigger
-                render={<Button variant="secondary" size="icon" aria-label="项目排序" />}
+                render={
+                  <Button variant="glass" color="default" size="icon" aria-label="项目排序" />
+                }
               >
                 <ArrowDownWideNarrow />
               </DropdownMenuTrigger>
@@ -146,7 +148,12 @@ export function ProjectTable({
             <Button size="sm" onClick={m.completeSelected}>
               标记完成
             </Button>
-            <Button size="sm" variant="clear" onClick={() => m.setSelected(new Set())}>
+            <Button
+              size="sm"
+              variant="clear"
+              color="default"
+              onClick={() => m.setSelected(new Set())}
+            >
               取消选择
             </Button>
           </div>
@@ -232,6 +239,7 @@ export function ProjectTable({
                       <div className="flex items-center gap-1">
                         <Button
                           variant="clear"
+                          color="default"
                           size="icon-sm"
                           aria-label={`${p.starred ? "取消收藏" : "收藏"}${p.name}`}
                           aria-pressed={p.starred}
@@ -244,6 +252,7 @@ export function ProjectTable({
                             render={
                               <Button
                                 variant="clear"
+                                color="default"
                                 size="icon-sm"
                                 aria-label={`${p.name}的操作`}
                               />
@@ -285,7 +294,7 @@ export function ProjectTable({
               <EmptyDescription>试试其他关键词，或清除筛选条件。</EmptyDescription>
             </EmptyHeader>
             <EmptyContent>
-              <Button variant="secondary" onClick={m.resetFilters}>
+              <Button variant="glass" color="default" onClick={m.resetFilters}>
                 清除筛选
               </Button>
             </EmptyContent>

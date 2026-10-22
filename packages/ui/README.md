@@ -66,7 +66,7 @@ const theme = defineTheme({
 
 `defineTheme`、`LumenProvider`、`useLumenTheme` 与 `useMaterial` 可从 `@lorelum/lumen-ui/themes` 或 UI 包根导入。主题包自身也提供 `@lorelum/lumen-ui-theme/react`，但完整应用应统一使用 UI 包导出的 React 绑定，避免混用两套 React context。
 
-`Button` 默认使用 `primary` 染色玻璃，各个 variant 自带相应强度的材质。通过 `defineTheme({ materials: { tinted: { tint: "#007AFF" } } })` 定制主按钮材质。`Button` 与 `Card` 接受 `material`，可用预设名或带覆盖值的对象替换默认表面：
+`Button` 的外观与颜色分别设置：`variant` 为 `solid`、`glass`、`clear`、`flat`，`color` 支持 `default`、`primary`、`danger` 以及自定义 CSS 颜色（如 `#8b5cf6`、`oklch(...)`、`var(--brand)`）。默认使用 `solid` + `primary`；`flat` 为淡色填充，没有边缘反光或背景模糊，保留所有 Button 共用的轻阴影。通过 `defineTheme({ materials: { tinted: { tint: "#007AFF" } } })` 定制主色材质。`Button` 与 `Card` 接受 `material`，显式设置后完整替换默认表面：
 
 ```tsx
 <Button material="clear">轻量操作</Button>
@@ -85,7 +85,7 @@ declare module "@lorelum/lumen-ui/themes" {
 }
 ```
 
-`DialogContent`、`SelectContent` 和 `DropdownMenuContent` 默认使用最近的 `LumenProvider` portal 容器；显式传入 `portalContainer` 时优先使用该值。它们继承同一主题变量与模式，但不接受 `material` 属性。标准 Base UI 的 `render`、受控状态与原生语义继续可用。
+`DialogContent`、`SelectContent` 和 `DropdownMenuContent` 默认使用最近的 `LumenProvider` portal 容器；显式传入 `portalContainer` 时优先使用该值。它们继承同一主题变量与模式，支持 `material` 替换表面。标准 Base UI 的 `render`、受控状态与原生语义继续可用。
 
 Card 提供 `default`（白色边界与轻阴影）、`soft`（浅灰底）、`plain`（无外框）三种呈现，用来表达内容层次。Button、Input、Select 与 Badge 使用胶囊形，Dialog 使用更宽松的间距与柔和阴影。优先使用这些 variant，不在消费页覆写组件外观。
 

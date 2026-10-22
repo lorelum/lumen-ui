@@ -19,7 +19,7 @@ export default function DropdownMenuExample({
   return (
     <div className="flex items-center gap-4">
       <DropdownMenu>
-        <DropdownMenuTrigger render={<Button variant="secondary" />}>
+        <DropdownMenuTrigger render={<Button variant="glass" color="default" />}>
           <MoreHorizontal data-icon="inline-start" />
           项目操作
         </DropdownMenuTrigger>

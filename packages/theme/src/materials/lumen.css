@@ -1,4 +1,17 @@
-/* 材质只负责表面。形状、排版与交互由组件拥有。 */
+/* 光层强度可插值，背景绘制同时适用于普通元素与原生输入控件。 */
+@property --lumen-hover-light {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --lumen-press-light {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+/* 材质负责表面与光效。形状、排版与操作行为由组件拥有。 */
 .lumen-material {
   --muted-foreground: color-mix(in srgb, var(--lumen-ink) 65%, transparent);
   color: var(--lumen-ink);
@@ -10,11 +23,23 @@
     var(--lumen-tint) calc(var(--lumen-fill) * 100%),
     transparent
   );
-  background-image: linear-gradient(
-    180deg,
-    rgb(0 0 0 / calc(var(--lumen-highlight) * 0.1)),
-    transparent 78%
-  );
+  background-image:
+    linear-gradient(
+      rgb(255 255 255 / var(--lumen-press-light)),
+      rgb(255 255 255 / var(--lumen-press-light))
+    ),
+    radial-gradient(
+      circle 360px at var(--lumen-light-x, 50%) var(--lumen-light-y, 50%),
+      rgb(255 255 255 / calc(var(--lumen-hover-light) * 0.18)) 0% 18%,
+      rgb(255 255 255 / calc(var(--lumen-hover-light) * 0.14)) 45%,
+      rgb(255 255 255 / calc(var(--lumen-hover-light) * 0.06)) 75%,
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgb(0 0 0 / var(--lumen-surface-shade, calc(var(--lumen-highlight) * 0.1))),
+      transparent 78%
+    );
   -webkit-backdrop-filter: blur(var(--lumen-blur)) saturate(1.08);
   backdrop-filter: blur(var(--lumen-blur)) saturate(1.08);
   /* 细外沿与横向偏移的轮廓在弧面交汇，避免用内暗边堆出厚重凸面。 */
@@ -24,7 +49,17 @@
       rgb(0 0 0 / calc(var(--lumen-highlight) * var(--lumen-edge-definition) * 0.33)),
     1.25px 0 calc(var(--lumen-edge-softness) * 0.08) -0.75px
       rgb(0 0 0 / calc(var(--lumen-highlight) * var(--lumen-edge-definition) * 0.33)),
-    0 8px 15px rgb(0 0 0 / calc(var(--lumen-shadow) * 0.08));
+    var(--lumen-drop-shadow, 0 8px 15px rgb(0 0 0 / calc(var(--lumen-shadow) * 0.08)));
+}
+
+/* 所有按钮共用接触阴影与柔和扩散阴影，不按样式或颜色拆分。 */
+[data-slot="button"].lumen-material {
+  --lumen-drop-shadow: var(--button-shadow);
+}
+
+/* 白色实心按钮保留边缘材质，不用暗渐变把白底压灰。 */
+[data-slot="button"][data-variant="solid"][data-color="default"].lumen-material {
+  --lumen-surface-shade: 0;
 }
 
 /* 偏移阴影控制光带向内消退，方向遮罩控制它沿轮廓的明暗变化。 */
@@ -49,6 +84,37 @@
     rgb(0 0 0 / 0.16)
   );
   opacity: min(1, calc(var(--lumen-highlight) * var(--lumen-edge-definition) * 1.8));
+}
+
+/* 所有材质共用背景光层，不占用 ::after，也不盖住文字与图标。 */
+.lumen-material[data-material-interactive] {
+  transition-property:
+    background-color, color, box-shadow, transform, scale, --lumen-hover-light, --lumen-press-light;
+  transition-duration: 200ms;
+  transition-timing-function: ease-out;
+}
+
+.lumen-material[data-material-interactive][data-material-hover] {
+  --lumen-hover-light: 1;
+  transition-duration: 140ms;
+}
+
+/* 按钮按住时整面提亮，松开后退回悬停状态；不影响父面板。 */
+[data-slot="button"].lumen-material[data-material-interactive]:is(:active, [data-pressed]) {
+  --lumen-press-light: var(--control-press-light);
+  transition-duration: 80ms;
+}
+
+.lumen-material:is(:disabled, [aria-disabled="true"], [data-disabled]) {
+  --lumen-hover-light: 0;
+  --lumen-press-light: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lumen-material[data-material-interactive],
+  .lumen-material[data-material-interactive]::before {
+    transition: none;
+  }
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
