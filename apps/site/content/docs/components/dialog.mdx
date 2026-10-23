@@ -31,12 +31,12 @@ import { Button } from "@lorelum/lumen-ui/components/button";
 
 每个 Dialog 必须有 DialogTitle；DialogDescription 用于补充流程说明。Trigger 可以 render 组合 Button。表单用受控 open，在保存成功后关闭；弹层自动继承最近的 LumenProvider，需要指定挂载位置时再传入 portalContainer。
 
-基础控件沿用对应的原生 HTML 或 Base UI 属性。下面列出本库的主要参数及常用控制项，具体值受 TypeScript 类型检查。
+### 对话框表面
+
+`material` 设置在 `DialogContent` 上；默认是 `panel`，下面改用 `smoked`。
+
+<ComponentPreview name="dialog-materials" />
 
 ## 参数
 
 <PropsTable name="dialog" />
-
-## 材质
-
-<ComponentPreview name="dialog-materials" />

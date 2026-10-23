@@ -452,7 +452,7 @@ export const componentProps = {
     {
       name: "DropdownMenuContent.sideOffset",
       type: "number",
-      defaultValue: "4",
+      defaultValue: "8",
       description: "菜单与触发器间距。",
     },
     {
@@ -465,13 +465,37 @@ export const componentProps = {
       name: "DropdownMenuContent.material",
       type: "MaterialInput",
       defaultValue: '"panel"',
-      description: "设置下拉菜单表面材质；子菜单内容沿用该属性。",
+      description: "设置主菜单面板材质；不会自动传给子菜单。",
+    },
+    {
+      name: "DropdownMenuSubContent.sideOffset",
+      type: "number",
+      defaultValue: "4",
+      description: "设置子菜单与触发项的水平间距。",
+    },
+    {
+      name: "DropdownMenuSubContent.alignOffset",
+      type: "number",
+      defaultValue: "-6",
+      description: "调整子菜单相对触发项的垂直对齐位置。",
+    },
+    {
+      name: "DropdownMenuSubContent.material",
+      type: "MaterialInput",
+      defaultValue: '"panel"',
+      description: "单独设置子菜单面板材质；不自动继承主菜单的显式材质。",
     },
     {
       name: "DropdownMenuItem.variant",
       type: '"default" | "destructive"',
       defaultValue: '"default"',
       description: "危险操作使用独立颜色与明确文案。",
+    },
+    {
+      name: "DropdownMenuItem.inset",
+      type: "boolean",
+      defaultValue: "false",
+      description: "增加左侧缩进，与带图标的菜单项对齐。",
     },
     {
       name: "DropdownMenuItem.disabled",
@@ -484,6 +508,36 @@ export const componentProps = {
       type: "MouseEventHandler",
       defaultValue: "—",
       description: "执行所选操作。",
+    },
+    {
+      name: "DropdownMenuCheckboxItem.checked / defaultChecked",
+      type: "boolean",
+      defaultValue: "false",
+      description: "分别设置受控勾选值或初始值。",
+    },
+    {
+      name: "DropdownMenuCheckboxItem.onCheckedChange",
+      type: "(checked: boolean, eventDetails) => void",
+      defaultValue: "—",
+      description: "勾选状态变化时调用。",
+    },
+    {
+      name: "DropdownMenuCheckboxItem.closeOnClick",
+      type: "boolean",
+      defaultValue: "false",
+      description: "是否在点击后关闭菜单；false 适合连续修改多个选项。",
+    },
+    {
+      name: "DropdownMenuRadioGroup.value / defaultValue",
+      type: "any",
+      defaultValue: "—",
+      description: "受控单选值或初始值，与对应 RadioItem 的 value 保持一致。",
+    },
+    {
+      name: "DropdownMenuRadioGroup.onValueChange",
+      type: "(value, eventDetails) => void",
+      defaultValue: "—",
+      description: "单选值变化时调用。",
     },
   ],
   field: [

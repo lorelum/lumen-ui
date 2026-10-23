@@ -18,7 +18,6 @@ export function PreviewSurface({
   background?: "white" | "black" | "color";
 }) {
   const { settings } = useAppearance();
-  const mode = background === "black" ? "dark" : background === "white" ? "light" : settings.mode;
   return (
     <LumenProvider
       className={cn(
@@ -26,10 +25,10 @@ export function PreviewSurface({
         "data-[background=white]:bg-white data-[background=black]:bg-black",
         className,
       )}
-      mode={mode}
+      mode={settings.mode}
       data-background={background}
       style={{
-        ...(appearanceStyle({ ...settings, mode }) as CSSProperties),
+        ...(appearanceStyle(settings) as CSSProperties),
         ...(background === "color" ? colorPreviewBackgroundStyle : {}),
       }}
     >

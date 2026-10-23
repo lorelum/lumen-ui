@@ -4,44 +4,38 @@ description: 点击触发按钮后显示操作菜单。
 icon: List
 ---
 
-## 预览
+## 安装
+
+<ComponentInstallation name="dropdown-menu" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+## 用法
+
+使用 `DropdownMenu`、`DropdownMenuTrigger` 和 `DropdownMenuContent` 组合菜单。Trigger 通过 `render` 组合库内 `Button`；菜单项按功能放入 `DropdownMenuGroup`。
 
 <ComponentPreview name="dropdown-menu" />
 
-## 基本用法
+## 菜单表面
 
-```tsx
-import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-} from "@lorelum/lumen-ui/components/dropdown-menu";
-import { Button } from "@lorelum/lumen-ui/components/button";
+`DropdownMenuContent` 的 `material` 设置菜单表面，默认是 `panel`。子菜单通过 `DropdownMenuSubContent` 单独配置材质。
 
-<DropdownMenu>
-  <DropdownMenuTrigger render={<Button variant="glass" color="default" />}>
-    操作
-  </DropdownMenuTrigger>
-  <DropdownMenuContent>
-    <DropdownMenuGroup>
-      <DropdownMenuItem onClick={onEdit}>编辑</DropdownMenuItem>
-    </DropdownMenuGroup>
-  </DropdownMenuContent>
-</DropdownMenu>;
-```
+<ComponentPreview name="dropdown-menu-materials" />
 
-## 组合与状态
+## 单选与复选
 
-菜单项必须放在 DropdownMenuGroup 内。使用 Trigger 的 render 组合 Button。复选与单选菜单分别使用 CheckboxItem 和 RadioGroup / RadioItem；菜单不替代长表单。
+`DropdownMenuRadioGroup` 和 `DropdownMenuRadioItem` 用于单选，`DropdownMenuCheckboxItem` 用于复选。两者的 `closeOnClick` 默认是 `false`，修改后菜单保持打开；设为 `true` 可在选择后关闭。
 
-基础控件沿用对应的原生 HTML 或 Base UI 属性。下面列出本库的主要参数及常用控制项，具体值受 TypeScript 类型检查。
+<ComponentPreview name="dropdown-menu-selection" />
+
+## 二级菜单
+
+使用 `DropdownMenuSub`、`DropdownMenuSubTrigger` 和 `DropdownMenuSubContent` 组成二级菜单。
+
+<ComponentPreview name="dropdown-menu-submenu" />
 
 ## 参数
 
+除下表外，各部件也接受对应的 Base UI 属性。
+
 <PropsTable name="dropdown-menu" />
-
-## 材质
-
-<ComponentPreview name="dropdown-menu-materials" />

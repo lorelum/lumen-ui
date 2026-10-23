@@ -11,7 +11,7 @@ import { materialTargets } from "../model/examples";
 export function LumenPreview({ model }: { model: LumenModel }) {
   return (
     <section
-      className="group/preview relative grid min-w-0 place-items-center overflow-hidden bg-[#bccdda] max-[759px]:h-[760px]"
+      className="relative grid min-w-0 place-items-center overflow-hidden bg-[#bccdda] max-[759px]:h-[760px]"
       data-background={model.background}
       aria-label="玻璃材质预览"
     >
@@ -38,10 +38,10 @@ export function LumenPreview({ model }: { model: LumenModel }) {
               onPointerDownCapture={() => model.selectTarget(target.id)}
               onFocusCapture={() => model.selectTarget(target.id)}
             >
-              <div className="flex items-center justify-center gap-[9px] text-[10px] tracking-[0.04em] text-white/75 text-shadow-[0_1px_8px_rgb(12_35_45_/_0.2)] group-data-[background=plain]/preview:text-[#46566c] group-data-[background=grid]/preview:text-[#46566c] group-data-[background=plain]/preview:text-shadow-none group-data-[background=grid]/preview:text-shadow-none">
+              <div className="flex items-center justify-center gap-[9px] rounded-full bg-background/85 px-2.5 py-1 text-[10px] tracking-[0.04em] text-muted-foreground">
                 <span>{target.name}</span>
                 {model.selectedTarget === target.id && (
-                  <span className="flex items-center gap-1.5 text-[9px] text-white before:size-[3px] before:rounded-full before:bg-current before:content-[''] group-data-[background=plain]/preview:text-[#244f80] group-data-[background=grid]/preview:text-[#244f80]">
+                  <span className="flex items-center gap-1.5 text-[9px] text-primary before:size-[3px] before:rounded-full before:bg-current before:content-['']">
                     调整中
                   </span>
                 )}

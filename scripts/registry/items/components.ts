@@ -22,6 +22,7 @@ const themeRoot = new URL("../../../packages/theme/src/", import.meta.url);
 export const registryComponents = {
   button: "LumenUI Button",
   input: "LumenUI Input",
+  "dropdown-menu": "LumenUI DropdownMenu",
 } as const;
 export type RegistryComponentName = keyof typeof registryComponents;
 const componentRoot = new URL("../../../packages/ui/src/components/", import.meta.url);
@@ -62,6 +63,7 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
       "class-variance-authority@0.7.1",
       "cn@0.5.0",
       "tw-animate-css@1.4.0",
+      ...(name === "dropdown-menu" ? ["lucide-react@1.59.0"] : []),
     ],
     files: [
       {
