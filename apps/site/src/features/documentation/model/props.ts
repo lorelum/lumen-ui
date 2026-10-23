@@ -18,7 +18,7 @@ export const componentProps = {
       type: '"solid" | "glass" | "clear" | "flat"',
       defaultValue: '"solid"',
       description:
-        "solid 使用实填充；glass/clear 保留玻璃透明度并按 color 染色；flat 使用淡填充，且无边缘反光和模糊，保留公共按钮阴影。",
+        "solid 使用实填充；glass/clear 保留玻璃透明度并按 color 染色；flat 使用淡填充，且无边缘反光和模糊，无外部阴影。",
     },
     {
       name: "color",
@@ -60,10 +60,35 @@ export const componentProps = {
   ],
   input: [
     {
+      name: "focusEffect",
+      type: "boolean",
+      defaultValue: "true",
+      description: "强调材质边缘并显示柔光，错误时跟随错误色；false 使用基础焦点轮廓。禁用时关闭。",
+    },
+    {
+      name: "variant",
+      type: '"glass" | "flat"',
+      defaultValue: '"glass"',
+      description:
+        "glass 与 Button 共用玻璃染色和边缘；flat 为淡填充，无边缘反光和模糊，无外部阴影。",
+    },
+    {
+      name: "size",
+      type: '"sm" | "default" | "lg"',
+      defaultValue: '"default"',
+      description: "控制输入框高度、内边距和文字尺寸。",
+    },
+    {
+      name: "htmlSize",
+      type: "number",
+      defaultValue: "—",
+      description: "传给原生 input 的 size；不改变组件视觉尺寸。",
+    },
+    {
       name: "material",
       type: "MaterialInput",
-      defaultValue: '"balanced"',
-      description: "覆盖输入表面的材质预设或局部参数。",
+      defaultValue: "按 variant 选择",
+      description: "完整覆盖 variant 默认材质；支持预设名或 { preset, ...参数 }。",
     },
     {
       name: "type",
@@ -94,6 +119,12 @@ export const componentProps = {
       type: 'boolean | "grammar" | "spelling"',
       defaultValue: "—",
       description: "表达验证错误，并显示错误边界。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string, eventDetails: Input.ChangeEventDetails) => void",
+      defaultValue: "—",
+      description: "Base UI 的值变化回调，直接接收输入字符串。",
     },
     {
       name: "onChange",

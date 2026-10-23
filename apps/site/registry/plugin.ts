@@ -1,6 +1,12 @@
 import type { Plugin } from "vite";
-import { createButtonRegistry, registrySources } from "../../../scripts/registry/items/button";
+import {
+  createComponentRegistry,
+  registryComponents,
+  registrySources,
+  type RegistryComponentName,
+} from "../../../scripts/registry/items/components";
 
+const names = Object.keys(registryComponents) as RegistryComponentName[];
 export function lumenRegistry(): Plugin {
   return {
     name: "lumen-registry",
@@ -8,17 +14,21 @@ export function lumenRegistry(): Plugin {
       for (const path of registrySources) this.addWatchFile(path);
     },
     configureServer(server) {
-      server.middlewares.use("/r/button.json", (_request, response) => {
-        response.setHeader("Content-Type", "application/json; charset=utf-8");
-        response.end(JSON.stringify(createButtonRegistry()));
-      });
+      for (const name of names) {
+        server.middlewares.use(`/r/${name}.json`, (_request, response) => {
+          response.setHeader("Content-Type", "application/json; charset=utf-8");
+          response.end(JSON.stringify(createComponentRegistry(name)));
+        });
+      }
     },
     generateBundle() {
-      this.emitFile({
-        type: "asset",
-        fileName: "r/button.json",
-        source: JSON.stringify(createButtonRegistry(), null, 2),
-      });
+      for (const name of names) {
+        this.emitFile({
+          type: "asset",
+          fileName: `r/${name}.json`,
+          source: JSON.stringify(createComponentRegistry(name), null, 2),
+        });
+      }
     },
   };
 }

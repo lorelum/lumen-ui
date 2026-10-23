@@ -20,7 +20,7 @@ const tabsListVariants = cva(
   {
     variants: {
       variant: {
-        default: "border border-border bg-card shadow-panel",
+        default: "border border-border bg-card shadow-md",
         line: "gap-1 bg-transparent",
       },
     },
@@ -42,7 +42,9 @@ function TabsList({
     className: materialClassName,
     style: materialStyle,
     ...surfaceProps
-  } = useMaterial(material ?? (variant === "default" ? "balanced" : undefined));
+  } = useMaterial(material ?? (variant === "default" ? "balanced" : undefined), {
+    shadow: "sm",
+  });
   const baseClassName = tabsListVariants({ variant: materialClassName ? null : variant });
   const surfaceClassName: TabsPrimitive.List.Props["className"] =
     typeof className === "function"

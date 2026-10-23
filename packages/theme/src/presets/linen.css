@@ -13,7 +13,8 @@
   --primary: var(--brand);
   --primary-foreground: var(--neutral-50);
   --material-clear-tint: var(--neutral-50);
-  --material-balanced-tint: var(--neutral-100);
+  --material-balanced-tint: var(--brand-100);
+  --material-input-tint: #ffffff;
   --material-panel-tint: var(--brand-50);
   --material-smoked-tint: var(--neutral-800);
   --material-smoked-foreground: var(--neutral-50);
@@ -39,6 +40,11 @@
   --border: var(--neutral-200);
   --input: var(--neutral-300);
   --ring: var(--primary);
+  --focus-color: var(--primary);
+  --focus-surface-light: 0.16;
+  --focus-duration: 180ms;
+  --focus-shadow:
+    0 0 6px 0 rgb(255 255 255 / 0.4), 0 0 10px 1px color-mix(in srgb, currentColor 18%, transparent);
   --success: #3f6d51;
   --success-subtle: #edf4ee;
   --warning: #8a6d40;
@@ -50,10 +56,9 @@
   --chart-5: var(--neutral-300);
   --sidebar: var(--neutral-50);
   --sidebar-foreground: var(--neutral-500);
-  --panel-shadow: 0 1px 3px #1c1c1e03, 0 4px 16px #1c1c1e04;
-  --overlay-shadow: 0 0 0 1px #1c1c1e08, 0 8px 32px #1c1c1e0a, 0 24px 64px #1c1c1e06;
-  --control-shadow: 0 1px 2px #1c1c1e04;
-  --button-shadow: 0 1px 6px #00000014, 0 4px 16px -2px #0000000f;
+  --shadow-md: 0 2px 12px #00000014, 0 8px 24px -4px #0000000f;
+  --shadow-lg: 0 4px 24px #00000014, 0 16px 48px -8px #0000000f;
+  --shadow-sm: 0 1px 4px #0000000a, 0 2px 8px -2px #00000008;
 }
 
 /* 暗色是此主题的配套设计，不是参考网站提供的配色。 */
@@ -70,7 +75,8 @@
   --primary: var(--brand);
   --primary-foreground: var(--neutral-50);
   --material-clear-tint: var(--neutral-800);
-  --material-balanced-tint: var(--neutral-500);
+  --material-balanced-tint: var(--brand-500);
+  --material-input-tint: oklch(var(--control-glass-lightness) 0 0);
   --material-panel-tint: var(--brand-900);
   --secondary: var(--neutral-800);
   --secondary-foreground: var(--neutral-200);
@@ -90,6 +96,7 @@
   --border: var(--neutral-700);
   --input: var(--neutral-600);
   --ring: var(--primary);
+  --focus-color: color-mix(in oklab, var(--primary) 80%, white);
   --success: #a1c5ad;
   --success-subtle: #2b3c30;
   --warning: #d2bb93;
@@ -101,8 +108,7 @@
   --chart-5: var(--neutral-500);
   --sidebar: var(--neutral-900);
   --sidebar-foreground: var(--neutral-400);
-  --panel-shadow: none;
-  --overlay-shadow: 0 8px 32px #00000026, 0 24px 64px #00000026;
-  --control-shadow: none;
-  --button-shadow: 0 1px 6px #ffffff14, 0 4px 16px -2px #ffffff0f;
+  --shadow-md: 0 2px 12px #ffffff14, 0 8px 24px -4px #ffffff0f;
+  --shadow-lg: 0 4px 24px #ffffff14, 0 16px 48px -8px #ffffff0f;
+  --shadow-sm: 0 1px 4px #ffffff0a, 0 2px 8px -2px #ffffff08;
 }

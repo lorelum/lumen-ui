@@ -19,13 +19,20 @@ export interface RegistryItem {
 }
 
 const themeRoot = new URL("../../../packages/theme/src/", import.meta.url);
-const buttonSource = new URL("../../../packages/ui/src/components/button.tsx", import.meta.url);
+export const registryComponents = {
+  button: "LumenUI Button",
+  input: "LumenUI Input",
+} as const;
+export type RegistryComponentName = keyof typeof registryComponents;
+const componentRoot = new URL("../../../packages/ui/src/components/", import.meta.url);
 const sharedFiles = [
   "materials/types.ts",
   "materials/presets.ts",
   "materials/resolve.ts",
+  "materials/control.ts",
   "react/index.ts",
   "react/LumenProvider.tsx",
+  "react/MaterialFocus.tsx",
   "react/theme-context.ts",
   "react/use-material.ts",
   "react/use-material-interaction.ts",
@@ -35,19 +42,21 @@ const styles = [
   "presets/palette.css",
   "presets/linen.css",
   "materials/lumen.css",
+  "materials/focus.css",
 ];
 
 export const registrySources = [
-  buttonSource,
+  ...Object.keys(registryComponents).map((name) => new URL(`${name}.tsx`, componentRoot)),
   ...[...sharedFiles, ...styles].map((path) => new URL(path, themeRoot)),
 ].map((url) => fileURLToPath(url));
 
-export function createButtonRegistry(): RegistryItem {
+export function createComponentRegistry(name: RegistryComponentName): RegistryItem {
+  const componentSource = new URL(`${name}.tsx`, componentRoot);
   return {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
-    name: "button",
+    name,
     type: "registry:ui",
-    title: "LumenUI Button",
+    title: registryComponents[name],
     dependencies: [
       "@base-ui/react@1.9.0",
       "class-variance-authority@0.7.1",
@@ -56,19 +65,19 @@ export function createButtonRegistry(): RegistryItem {
     ],
     files: [
       {
-        path: "components/ui/button.tsx",
+        path: `components/ui/${name}.tsx`,
         type: "registry:ui",
-        target: "@ui/button.tsx",
+        target: `@ui/${name}.tsx`,
         content:
           '"use client";\n\n' +
-          readFileSync(buttonSource, "utf8").replace('from "../themes"', 'from "@/lib/lumen"'),
+          readFileSync(componentSource, "utf8").replace('from "../themes"', 'from "@/lib/lumen"'),
       },
       {
         path: "lib/lumen/index.ts",
         type: "registry:lib",
         target: "@lib/lumen/index.ts",
         content:
-          'export * from "./materials/types";\nexport { resolveMaterial } from "./materials/resolve";\nexport * from "./react";\n',
+          'export * from "./materials/types";\nexport { resolveMaterial } from "./materials/resolve";\nexport { controlMaterial } from "./materials/control";\nexport * from "./react";\n',
       },
       ...sharedFiles.map((path): RegistryFile => ({
         path: `lib/lumen/${path}`,

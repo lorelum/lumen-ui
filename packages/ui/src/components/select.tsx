@@ -44,7 +44,7 @@ function SelectTrigger({
     className: surfaceBaseClassName,
     style: surfaceBaseStyle,
     ...surfaceProps
-  } = useMaterial(material, { interactive: !props.disabled });
+  } = useMaterial(material, { interactive: !props.disabled, shadow: "sm" });
   const baseClassName =
     "flex w-fit items-center justify-between gap-2 rounded-control border border-input py-2 pr-3 pl-3.5 text-sm whitespace-nowrap transition-[border-color,box-shadow] outline-none select-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-placeholder:text-muted-foreground data-[size=default]:h-10 data-[size=sm]:h-8 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
   const surfaceClassName: SelectPrimitive.Trigger.Props["className"] =
@@ -95,7 +95,7 @@ function SelectContent({
     className: surfaceBaseClassName,
     style: surfaceBaseStyle,
     ...surfaceProps
-  } = useMaterial(material);
+  } = useMaterial(material, { shadow: "lg" });
   const baseClassName =
     "relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg duration-100 data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95";
   const surfaceClassName: SelectPrimitive.Popup.Props["className"] =

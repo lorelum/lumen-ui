@@ -1,9 +1,15 @@
 import { mkdir, writeFile } from "node:fs/promises";
-import { createButtonRegistry } from "./items/button";
+import {
+  createComponentRegistry,
+  registryComponents,
+  type RegistryComponentName,
+} from "./items/components";
 
 const destination = new URL("../../packages/ui/registry/", import.meta.url);
 await mkdir(destination, { recursive: true });
-await writeFile(
-  new URL("button.json", destination),
-  JSON.stringify(createButtonRegistry(), null, 2) + "\n",
-);
+for (const name of Object.keys(registryComponents) as RegistryComponentName[]) {
+  await writeFile(
+    new URL(`${name}.json`, destination),
+    JSON.stringify(createComponentRegistry(name), null, 2) + "\n",
+  );
+}

@@ -33,3 +33,6 @@ export type {
 export { lumenPresets, getLumenPreset, defaultLumenPreset } from "./materials/presets";
 export type { LumenPresetId } from "./materials/presets";
 export { materialStyle, resolveMaterial } from "./materials/resolve";
+
+export { controlMaterial } from "./materials/control";
+export type { ControlSurface } from "./materials/control";

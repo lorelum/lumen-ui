@@ -9,7 +9,7 @@ const cardVariants = cva(
   {
     variants: {
       variant: {
-        default: "border border-border bg-card shadow-panel",
+        default: "border border-border bg-card shadow-md",
         soft: "border border-transparent bg-muted",
         plain: "rounded-none border-0 bg-transparent shadow-none",
       },
@@ -43,7 +43,7 @@ function Card({
     className: materialClassName,
     style: materialStyle,
     ...surfaceProps
-  } = useMaterial(effectiveMaterial);
+  } = useMaterial(effectiveMaterial, { shadow: "md" });
   return (
     <div
       data-slot="card"

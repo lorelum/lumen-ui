@@ -1,0 +1,89 @@
+/* 聚焦反馈只过渡显隐，编辑期间保持静止。 */
+.lumen-material-focus {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  color: var(--focus-color);
+  opacity: 0;
+  transition: opacity var(--focus-duration) ease-out;
+}
+
+.lumen-material-focus[data-active] {
+  opacity: 1;
+}
+
+/* 错误状态由材质边缘呈现；真实聚焦时使用更强的同一焦点色。 */
+.lumen-material:has(> .lumen-material-focus)[data-invalid] {
+  --lumen-edge-contour-color: color-mix(in srgb, var(--focus-color) 55%, transparent);
+  --lumen-edge-side-color: color-mix(in srgb, var(--focus-color) 55%, transparent);
+  --lumen-edge-reflection-color: color-mix(in oklab, var(--focus-color) 45%, white);
+  --lumen-edge-emphasis: 1.5;
+}
+
+.lumen-material:has(> .lumen-material-focus[data-active]) {
+  --lumen-edge-contour-color: var(--focus-color);
+  --lumen-edge-side-color: color-mix(in srgb, var(--focus-color) 80%, transparent);
+  --lumen-edge-reflection-color: color-mix(in oklab, var(--focus-color) 45%, white);
+  --lumen-edge-emphasis: 2;
+}
+
+.lumen-material:has(> .lumen-material-focus)::before {
+  transition:
+    box-shadow var(--focus-duration) ease-out,
+    opacity var(--focus-duration) ease-out;
+}
+
+/* 表面淡色向下减弱，保留材质自身的边缘绘制。 */
+.lumen-material-focus::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, currentColor 8%, transparent),
+      color-mix(in srgb, currentColor 3%, transparent)
+    ),
+    linear-gradient(
+      180deg,
+      rgb(255 255 255 / var(--focus-surface-light)),
+      rgb(255 255 255 / calc(var(--focus-surface-light) * 0.5))
+    );
+}
+
+.lumen-material-focus::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--focus-shadow);
+}
+
+.lumen-material-focus[data-glow="false"]::after {
+  display: none;
+}
+
+/* 底色不随焦点开关，避免先闪白再出现折光。 */
+.lumen-material:has(> .lumen-material-focus) {
+  --lumen-edge-width: 1px;
+  --lumen-surface-shade: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lumen-material-focus,
+  .lumen-material:has(> .lumen-material-focus)::before {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .lumen-material-focus {
+    display: none;
+  }
+  .lumen-material:has(> .lumen-material-focus[data-active]) {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}

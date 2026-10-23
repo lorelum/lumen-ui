@@ -1,26 +1,56 @@
 ---
 title: Input 输入框
-description: 输入文本，支持原生 input 属性。
+description: 文本输入，支持玻璃与淡填充外观、尺寸及原生表单属性。
 icon: TextCursorInput
 ---
 
-## 预览
+## 安装
+
+<ComponentInstallation name="input" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+## 用法
+
+```tsx
+import { Input } from "@lorelum/lumen-ui";
+```
+
+<ComponentPreview name="input-basic" />
+
+通过 shadcn 安装时，从 `@/components/ui/input` 导入。
+
+材质由外层表面承载，`className` 和 `style` 控制外观与布局；`ref`、`render`、事件及表单属性仍作用于内层原生输入。
+
+## 示例
+
+### 样式
+
+<ComponentPreview name="input-variants" />
+
+### 聚焦
+
+<ComponentPreview name="input-focus" />
+
+聚焦时强调材质边缘并显示柔光，错误时使用红色；编辑期间保持静止。Flat 仅显示细轮廓与表面反馈。设为 `focusEffect={false}` 使用基础焦点轮廓。
+
+### 尺寸
+
+<ComponentPreview name="input-sizes" />
+
+`size` 控制组件尺寸。原生 input 的数字 `size` 改由 `htmlSize` 传入；宽度通常用布局 className 控制。
+
+### 受控输入
+
+<ComponentPreview name="input-controlled" />
+
+也可以使用原生 `onChange`，通过 `event.target.value` 读取内容。非受控输入传 `defaultValue`。
+
+### 错误、只读与禁用
 
 <ComponentPreview name="input" />
 
-## 基本用法
-
-```tsx
-import { Input } from "@lorelum/lumen-ui/components/input";
-
-<Input aria-label="项目名称" placeholder="输入项目名称" />;
-```
-
-## 组合与状态
-
-表单中组合 Field、FieldLabel 和 FieldDescription。错误时在 Field 上设置 data-invalid，在输入上设置 aria-invalid，使用 FieldError 显示错误原因。
-
-基础控件沿用对应的原生 HTML 或 Base UI 属性。下面列出本库的主要参数及常用控制项，具体值受 TypeScript 类型检查。
+错误状态组合 `Field` 的 `data-invalid`、Input 的 `aria-invalid` 与 `FieldError`；用 `aria-describedby` 关联错误说明。`readOnly` 允许聚焦、选择和复制；`disabled` 禁止交互，也不会随原生表单提交。
 
 ## 参数
 

@@ -85,3 +85,9 @@ UI 组件通过 `material` 使用同一组预设。组合型组件将材质传�
 ## 边缘反光
 
 外沿使用细轮廓与左右偏移的反射，表面采用上灰下亮的轻渐变。`::before` 绘制内侧白色反光，`edgeSoftness` 控制其柔化，`highlight` 控制反射强度，`shadow` 控制轻投影。材质使用 `border: 0`，自定义组件应保留 `::before`，文字与图标不参与边缘效果。
+
+Button 与 Input 的 Glass、Flat 共用 `controlMaterial(surface, tint, foreground?)` 配方。它只生成材质参数；Input 通过外层表面显示共享边缘，内层保留原生输入与表单行为。Button 与 Input 的 Flat 不显示外部阴影，其他表面的控件阴影由 `--shadow-sm` 配置，亮暗参数一致，仅颜色不同。
+
+## 公共聚焦反馈
+
+`MaterialFocus` 从 React 入口导出，放入有定位和圆角的真实材质表面，用 `active` 控制。聚焦时直接增强材质已有的轮廓与反光，并显示淡色表面与柔光；`glow={false}` 仅关闭外侧柔光。主题使用 `--focus-color`、`--focus-surface-light`、`--focus-shadow`、`--focus-duration` 统一控制颜色、表面提亮、外侧柔光及显隐过渡，阴影中的 `currentColor` 跟随控件的反馈颜色。编辑期间保持静止。

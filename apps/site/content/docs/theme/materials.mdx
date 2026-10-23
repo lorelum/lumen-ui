@@ -128,3 +128,66 @@ export function Action() {
 材质的亮暗模式继承外层 `LumenProvider`，不检测背景亮度。
 
 <ComponentPreview name="theme-materials" />
+
+## 表面阴影
+
+阴影按 `sm`、`md`、`lg` 从小到大分级，不绑定组件类型。通过 `useMaterial` 的 `shadow` 选项选择大小：
+
+```tsx
+const surface = useMaterial("balanced", { shadow: "sm" });
+```
+
+| shadow | 用途                                             | 主题变量      |
+| ------ | ------------------------------------------------ | ------------- |
+| `sm`   | Button、Input、Select 触发器、Checkbox、TabsList | `--shadow-sm` |
+| `md`   | Card                                             | `--shadow-md` |
+| `lg`   | Dialog、Select 弹层、DropdownMenu 及子菜单       | `--shadow-lg` |
+| `none` | 关闭外部阴影                                     | 无            |
+
+省略 `shadow` 时，由材质自身的 `shadow` 强度控制。指定大小后，外部阴影由对应主题变量控制；边缘反光仍由材质参数控制。
+
+普通 Tailwind 元素使用 `shadow-sm`、`shadow-md`、`shadow-lg`，与材质读取同名变量。材质表面通过 `shadow` 选项选择，不额外叠加阴影工具类，以免覆盖边缘反光。
+
+在主题中统一调整，无需分别修改组件：
+
+```tsx
+const theme = defineTheme({
+  variables: {
+    default: {
+      "--shadow-sm": "0 2px 12px rgb(0 0 0 / 0.08)",
+    },
+    dark: {
+      "--shadow-sm": "0 2px 12px rgb(255 255 255 / 0.08)",
+    },
+  },
+});
+```
+
+`default` 同时作用于亮暗模式，`dark` 仅覆盖暗色。将变量设为 `0 0 transparent` 可以统一关闭该类表面的外部阴影，保留材质边缘。
+
+## 聚焦反馈
+
+`MaterialFocus` 是公共的聚焦显示层。放在有定位和圆角的真实表面内，通过 `active` 控制：
+
+```tsx
+import { MaterialFocus, useMaterial } from "@lorelum/lumen-ui/themes";
+
+export function FocusedSurface({ focused }: { focused: boolean }) {
+  const surface = useMaterial("panel", { shadow: "md" });
+  return (
+    <div {...surface} className={`${surface.className} rounded-2xl p-6`}>
+      <MaterialFocus active={focused} />
+      <span className="relative">内容</span>
+    </div>
+  );
+}
+```
+
+调用者提供真实焦点状态。聚焦时，材质已有的轮廓与内侧反光一起变色、增强，不另加一圈描边。显示层不占布局、不接收指针，内容位于它上方；外侧柔光需要表面允许溢出。Input 自带此效果，普通用法不需要手动添加。
+
+| 属性     | 类型      | 默认   | 行为                                   |
+| -------- | --------- | ------ | -------------------------------------- |
+| `active` | `boolean` | 必填   | 聚焦时显示，失焦时淡出                 |
+| `glow`   | `boolean` | `true` | 外侧柔光；false 保留材质边缘与表面反馈 |
+
+`--focus-color` 控制反馈颜色，默认跟随主题色；`--focus-surface-light` 控制表面提亮强度；`--focus-shadow` 控制外侧柔光，其中彩色部分使用 `currentColor` 跟随所在控件；`--focus-duration` 控制进入与退出时长。表面提亮帮助区分深色和彩色背景上的焦点，显示层不另画描边。编辑期间保持静止，减少动态效果时直接切换状态。

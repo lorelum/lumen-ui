@@ -3,7 +3,13 @@ import { mergeProps } from "@base-ui/react/merge-props";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 import type { CSSProperties } from "react";
-import { resolveMaterial, useLumenTheme, useMaterial, type MaterialInput } from "../themes";
+import {
+  controlMaterial,
+  resolveMaterial,
+  useLumenTheme,
+  useMaterial,
+  type MaterialInput,
+} from "../themes";
 
 const buttonVariants = cva(
   "group/button inline-flex shrink-0 cursor-pointer items-center justify-center rounded-control text-sm font-medium tracking-[-0.025em] whitespace-nowrap transition-[background-color,color,box-shadow,transform,scale,translate] duration-200 ease-out outline-none select-none [-webkit-tap-highlight-color:transparent] motion-safe:active:enabled:scale-[0.98] motion-reduce:transition-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
@@ -57,34 +63,13 @@ type ButtonProps = Omit<ButtonPrimitive.Props, "color"> &
   };
 
 function buttonMaterial(variant: ButtonVariant, color: ButtonColor, tint: string): MaterialInput {
-  const foreground = `oklch(from ${tint} var(--control-ink-lightness) min(c, var(--control-ink-chroma)) h)`;
-  const surfaceTint = (surface: "glass" | "clear" | "flat") =>
-    `oklch(from ${tint} var(--control-${surface}-lightness) min(c, var(--control-${surface}-chroma)) h)`;
-  switch (variant) {
-    case "solid":
-      return {
-        preset: color === "danger" ? "danger" : "tinted",
-        tint: color === "default" ? "var(--control-solid-default)" : tint,
-        foreground:
-          color === "default"
-            ? "var(--control-solid-default-foreground)"
-            : "var(--primary-foreground)",
-      };
-    case "glass":
-      return { preset: "balanced", tint: surfaceTint("glass"), foreground };
-    case "clear":
-      return { preset: "clear", tint: surfaceTint("clear"), foreground };
-    case "flat":
-      return {
-        preset: "balanced",
-        tint: surfaceTint("flat"),
-        transmission: 0,
-        blur: 0,
-        highlight: 0,
-        shadow: 0,
-        foreground,
-      };
-  }
+  if (variant !== "solid") return controlMaterial(variant, tint);
+  return {
+    preset: color === "danger" ? "danger" : "tinted",
+    tint: color === "default" ? "var(--control-solid-default)" : tint,
+    foreground:
+      color === "default" ? "var(--control-solid-default-foreground)" : "var(--primary-foreground)",
+  };
 }
 
 function Button({
@@ -113,6 +98,7 @@ function Button({
     ...surface
   } = useMaterial(material ?? buttonMaterial(selectedVariant, selectedColor, tint), {
     interactive: !disabled,
+    shadow: selectedVariant === "flat" ? "none" : "sm",
   });
   return (
     <ButtonPrimitive

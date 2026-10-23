@@ -61,7 +61,7 @@ export function HomePage() {
               <ArrowUpRight size={14} />
             </a>
           </div>
-          <div className="overflow-hidden rounded-[20px] border border-border shadow-panel">
+          <div className="overflow-hidden rounded-[20px] border border-border shadow-md">
             <ExampleFrame />
           </div>
           <AppearanceControls />
