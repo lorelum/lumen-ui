@@ -30,7 +30,12 @@ const sharedFiles = [
   "react/use-material.ts",
   "react/use-material-interaction.ts",
 ];
-const styles = ["foundation.css", "presets/linen.css", "materials/lumen.css"];
+const styles = [
+  "foundation.css",
+  "presets/palette.css",
+  "presets/linen.css",
+  "materials/lumen.css",
+];
 
 export const registrySources = [
   buttonSource,

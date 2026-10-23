@@ -4,7 +4,7 @@ LumenUI 的主题源，提供语义变量、Tailwind v4 映射及唯一预设 **
 
 ## 色彩与组件
 
-页面以黑白和中性灰为底。主色使用 `#007AFF`，暗色模式使用 `#0A84FF`；危险操作使用 `#FF3B30`，暗色模式使用 `#FF453A`。成功和警告使用各自的语义色。
+默认品牌色为 `#007AFF`。设置 `--brand` 即可派生品牌色阶、低饱和中性色阶、亮暗语义颜色与默认材质染色。Panel 跟随品牌色，危险、成功和警告保持独立语义色。
 
 Button 的外观与颜色分开：`variant` 为 `solid`、`glass`、`clear`、`flat`，`color` 支持 `default`、`primary`、`danger` 和自定义 CSS 颜色。组件展示文字与示例属性对应，英文首字母大写，例如样式用 Solid、颜色用 Primary、尺寸用 Small、材质用 Clear。
 
@@ -68,7 +68,7 @@ const theme = defineTheme({
 });
 ```
 
-`MaterialParameters` 包含十六进制 `tint`、0–100 范围的 `transmission`、`highlight` 与 `shadow`，以及以 px 为单位的 `blur` 和 `edgeSoftness`；可选的 `foreground` 接受任意 CSS 颜色。圆角由具体组件控制。
+`MaterialParameters` 包含接受任意 CSS 颜色（含变量）的 `tint`、0–100 范围的 `transmission`、`highlight` 与 `shadow`，以及以 px 为单位的 `blur` 和 `edgeSoftness`；可选的 `foreground` 接受任意 CSS 颜色。圆角由具体组件控制。
 
 在自定义组件中，`useMaterial(input)` 返回 `className`、`style` 与 `data-material`，应展开到该组件自己的 DOM 元素，并将返回的 class 与 style 和组件已有值合并。自定义名称可用模块扩展登记：
 

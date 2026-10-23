@@ -65,7 +65,10 @@ function buttonMaterial(variant: ButtonVariant, color: ButtonColor, tint: string
       return {
         preset: color === "danger" ? "danger" : "tinted",
         tint: color === "default" ? "var(--control-solid-default)" : tint,
-        foreground: color === "default" ? "var(--control-solid-default-foreground)" : "#ffffff",
+        foreground:
+          color === "default"
+            ? "var(--control-solid-default-foreground)"
+            : "var(--primary-foreground)",
       };
     case "glass":
       return { preset: "balanced", tint: surfaceTint("glass"), foreground };

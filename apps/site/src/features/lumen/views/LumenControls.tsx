@@ -1,3 +1,4 @@
+import { CssColorInput } from "../../appearance/CssColorInput";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, Check, Copy, RotateCcw } from "lucide-react";
 import { Button } from "@lorelum/lumen-ui/components/button";
@@ -79,15 +80,14 @@ export function LumenControls({ model }: { model: LumenModel }) {
                 className="font-mono text-[11px] text-muted-foreground tabular-nums"
                 htmlFor="lumen-tint"
               >
-                {model.parameters.tint.toUpperCase()}
+                {model.parameters.tint}
               </output>
             </div>
-            <input
+            <CssColorInput
               id="lumen-tint"
               className="h-[30px] w-full cursor-pointer rounded-[7px] border border-input bg-card p-[3px] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring [&::-webkit-color-swatch-wrapper]:p-0 [&::-webkit-color-swatch]:rounded-[3px] [&::-webkit-color-swatch]:border-0 [&::-moz-color-swatch]:rounded-[3px] [&::-moz-color-swatch]:border-0"
-              type="color"
               value={model.parameters.tint}
-              onChange={(event) => model.update("tint", event.target.value)}
+              onValueChange={(value) => model.update("tint", value)}
             />
           </Field>
           {parameterControls.map((control) => (

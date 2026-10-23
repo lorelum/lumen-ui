@@ -24,7 +24,7 @@
 ## 主题与材质
 
 - 只维护一个具名主题 Linen（`linen`），支持亮暗模式。预设、颜色方案、圆角是不同配置，组件不判断主题名。
-- 主题值维护在 `packages/theme/src/presets/linen.css`，语义映射在 `foundation.css`，主题登记在 `index.ts`。以黑白和中性灰为底，品牌蓝为 `#007AFF`，暗色品牌蓝为 `#0A84FF`；danger 使用实色红，成功与警告保留语义色。
+- 品牌来源为 `--brand`，默认 `#007AFF`；`presets/palette.css` 派生品牌色阶与低色度中性色阶，`presets/linen.css` 统一映射亮暗语义色及材质染色，`foundation.css` 映射 Tailwind。只改品牌色即可联动背景、文字、边框、主操作与 Panel；danger、成功、警告保留独立语义色。不要另写 JS 配色表或在材质预设中复制 hex。Solid Default 保留白底深色文字，按钮阴影亮黑暗白且几何参数一致。
 - 主题以 `.lumen-ui` 为作用域，dark 类控制暗色。React 原生接入使用 `LumenProvider`、`defineTheme` 和 `useMaterial`；应用外层配置一次，普通组件用法不重复包 Provider。
 - 主题变量的 `default` 同时作用于亮暗模式，`light`、`dark` 仅覆盖对应模式。材质定义中两种模式共用的字段直接写在定义上，再由 light / dark 覆盖；组件显式传入的参数最后覆盖。
 - 六个内置材质为 `clear`、`balanced`、`tinted`、`danger`、`panel`、`smoked`，以共享预设列表为准。具名自定义材质通过 extends 和 MaterialRegistry 扩展，不复制渲染实现。

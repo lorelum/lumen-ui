@@ -73,7 +73,7 @@ const theme = defineTheme({
 <Card material={{ preset: "panel", blur: 12 }}>浮层内容</Card>
 ```
 
-自定义组件可调用 `useMaterial(input)`。它返回 `className`、`style` 和 `data-material`，直接展开到组件自己的 DOM，并与已有 `className`、`style` 合并；不需要额外的材质包装组件。材质参数包括十六进制 `tint`、0–100 的 `transmission`、`highlight`、`shadow`，px 单位的 `blur`、`edgeSoftness`，以及可选的任意 CSS 颜色 `foreground`。圆角由具体组件控制。
+自定义组件可调用 `useMaterial(input)`。它返回 `className`、`style` 和 `data-material`，直接展开到组件自己的 DOM，并与已有 `className`、`style` 合并；不需要额外的材质包装组件。材质参数包括接受任意 CSS 颜色（含变量）的 `tint`、0–100 的 `transmission`、`highlight`、`shadow`，px 单位的 `blur`、`edgeSoftness`，以及可选的任意 CSS 颜色 `foreground`。圆角由具体组件控制。
 
 自定义材质名通过模块扩展登记：
 

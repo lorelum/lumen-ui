@@ -43,9 +43,27 @@ const appTheme = defineTheme({
 
 `defineTheme` 用于声明主题配置。`materials` 为具名材质提供基础值及亮暗模式覆盖；`variables` 可按模式设置 CSS 自定义属性。`useLumenTheme()` 返回最近 provider 的有效 `theme` 和 `mode`。应用可从 `@lorelum/lumen-ui/themes` 或 `@lorelum/lumen-ui` 包根导入这些 API。
 
+## 设置品牌色
+
+只配置 `--brand`，背景、文字、边框、主色操作和默认材质就会共用派生配色：
+
+```tsx
+const appTheme = defineTheme({
+  variables: { default: { "--brand": "#8b5cf6" } },
+});
+```
+
+`--brand-50` 到 `--brand-950` 是品牌色阶；`--neutral-50` 到 `--neutral-950` 是带轻微品牌色相的低饱和色阶。数字越大，明度越低。每一级明度固定，色相来自品牌色；浅色和深色端限制色度，避免变成大面积高饱和色。亮暗模式从同一组色阶选择不同层级，不需要准备两套品牌色。
+
+下面可以更换品牌色，同时查看色阶与亮暗两种模式。Danger 等语义色独立保留，Solid Default 仍为白底。
+
+<ComponentPreview name="theme-colors" />
+
+`--brand` 支持有效的 CSS 颜色，包括 hex、rgb()、oklch() 或其他变量。不要让它引用自身派生的 `--primary`、`--brand-*` 或 `--neutral-*`，否则会形成循环。仅设置 `--primary` 只覆盖主操作色，不会更改整套派生配色。
+
 ## 定制 token
 
-使用 `variables.default` 设置亮暗模式共用的 token，`variables.light` 和 `variables.dark` 只填写各自需要覆盖的值。同名变量以模式配置为准，未配置的变量继续使用 Linen 的默认值：
+使用 `variables.default` 设置亮暗模式共用的 token，`variables.light` 和 `variables.dark` 只填写各自需要覆盖的值。同名变量以模式配置为准，未配置的变量继续使用 Linen 基于品牌色派生的值：
 
 ```tsx
 const appTheme = defineTheme({
@@ -87,4 +105,4 @@ const appTheme = defineTheme({
 
 ## 弹层与局部主题
 
-`DialogContent`、`SelectContent` 和 `DropdownMenuContent` 默认使用最近的 `LumenProvider` 所创建的 portal 容器，因此弹层会继承对应的主题变量和模式。显式传入 `portalContainer` 时，以该参数为准。这些弹层组件不接受 `material` 属性。
+`DialogContent`、`SelectContent` 和 `DropdownMenuContent` 默认使用最近的 `LumenProvider` 所创建的 portal 容器，因此弹层会继承对应的主题变量和模式。显式传入 `portalContainer` 时，以该参数为准。这些弹层组件可通过 `material` 显式覆盖默认材质。

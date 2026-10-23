@@ -1,4 +1,5 @@
 @import "tw-animate-css";
 @import "./foundation.css";
+@import "./presets/palette.css";
 @import "./presets/linen.css";
 @import "./materials/lumen.css";

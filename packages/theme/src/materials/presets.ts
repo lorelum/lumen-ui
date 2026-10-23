@@ -6,18 +6,19 @@ const opaqueControl = {
   highlight: 34,
   edgeSoftness: 0.75,
   shadow: 20,
-  foreground: "#ffffff",
+  foreground: "var(--primary-foreground)",
 } satisfies Omit<MaterialParameters, "tint">;
 
 // 场景材质共享同一个主题；圆角由具体组件控制。
 export const lumenPresets = [
   {
     id: "clear",
-    dark: { tint: "#262626", foreground: "#f5f5f5" },
+    dark: {},
     name: "通透控件",
     description: "悬浮工具与轻量操作。更多透出背景，保留清楚的迎光边缘。",
     parameters: {
-      tint: "#f8f8f8",
+      tint: "var(--material-clear-tint)",
+      foreground: "var(--foreground)",
       transmission: 92,
       blur: 3,
       highlight: 40,
@@ -27,11 +28,12 @@ export const lumenPresets = [
   },
   {
     id: "balanced",
-    dark: { tint: "#737373", foreground: "#f5f5f5" },
+    dark: {},
     name: "标准控件",
     description: "日常按钮与切换控件。平衡背景透出、雾化和表面高光。",
     parameters: {
-      tint: "#f2f2f2",
+      tint: "var(--material-balanced-tint)",
+      foreground: "var(--foreground)",
       transmission: 48,
       blur: 14,
       highlight: 42,
@@ -41,25 +43,26 @@ export const lumenPresets = [
   },
   {
     id: "tinted",
-    dark: { tint: "#0A84FF" },
+    dark: {},
     name: "强调按钮",
     description: "主要操作。饱和蓝色的不透明填充，保留清晰的边缘反光。",
-    parameters: { ...opaqueControl, tint: "#007AFF" },
+    parameters: { ...opaqueControl, tint: "var(--primary)" },
   },
   {
     id: "danger",
-    dark: { tint: "#FF453A" },
+    dark: {},
     name: "危险操作",
     description: "危险操作。饱和红色的不透明填充，与强调按钮使用同一材质结构。",
-    parameters: { ...opaqueControl, tint: "#FF3B30" },
+    parameters: { ...opaqueControl, tint: "var(--destructive)" },
   },
   {
     id: "panel",
-    dark: { tint: "#252d29", foreground: "#f4f7f5" },
+    dark: {},
     name: "浮层面板",
     description: "弹窗与信息浮层。更厚的浅色填充，减少背景干扰并加深浮起阴影。",
     parameters: {
-      tint: "#f5f6f3",
+      tint: "var(--material-panel-tint)",
+      foreground: "var(--foreground)",
       transmission: 22,
       blur: 22,
       highlight: 44,
@@ -73,7 +76,8 @@ export const lumenPresets = [
     name: "烟色通知",
     description: "紧凑通知与语音条。以较深的中性底承接背景，保留浅色文字，边缘柔光向内缓慢过渡。",
     parameters: {
-      tint: "#292e2b",
+      tint: "var(--material-smoked-tint)",
+      foreground: "var(--material-smoked-foreground)",
       transmission: 42,
       blur: 18,
       highlight: 36,

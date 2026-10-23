@@ -1,5 +1,5 @@
 export const themePresets = [
-  { id: "linen", name: "Linen", description: "黑白画布、中性玻璃与明亮蓝色强调" },
+  { id: "linen", name: "Linen", description: "低饱和品牌画布、玻璃材质与明亮强调色" },
 ] as const;
 
 export type ThemePreset = (typeof themePresets)[number]["id"];

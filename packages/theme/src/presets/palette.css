@@ -1,0 +1,25 @@
+/* 同一品牌来源派生强调色阶与低色度中性色阶；每级明度独立于来源色。 */
+.lumen-ui {
+  --brand-50: oklch(from var(--brand) 0.97 min(c, 0.014) h);
+  --brand-100: oklch(from var(--brand) 0.94 min(c, 0.028) h);
+  --brand-200: oklch(from var(--brand) 0.88 min(c, 0.06) h);
+  --brand-300: oklch(from var(--brand) 0.79 min(c, 0.11) h);
+  --brand-400: oklch(from var(--brand) 0.7 min(c, 0.16) h);
+  --brand-500: oklch(from var(--brand) 0.62 min(c, 0.2) h);
+  --brand-600: oklch(from var(--brand) 0.55 min(c, 0.18) h);
+  --brand-700: oklch(from var(--brand) 0.47 min(c, 0.15) h);
+  --brand-800: oklch(from var(--brand) 0.38 min(c, 0.12) h);
+  --brand-900: oklch(from var(--brand) 0.29 min(c, 0.08) h);
+  --brand-950: oklch(from var(--brand) 0.2 min(c, 0.04) h);
+  --neutral-50: oklch(from var(--brand) 0.985 min(c, 0.003) h);
+  --neutral-100: oklch(from var(--brand) 0.965 min(c, 0.006) h);
+  --neutral-200: oklch(from var(--brand) 0.925 min(c, 0.01) h);
+  --neutral-300: oklch(from var(--brand) 0.86 min(c, 0.012) h);
+  --neutral-400: oklch(from var(--brand) 0.7 min(c, 0.014) h);
+  --neutral-500: oklch(from var(--brand) 0.56 min(c, 0.014) h);
+  --neutral-600: oklch(from var(--brand) 0.45 min(c, 0.014) h);
+  --neutral-700: oklch(from var(--brand) 0.36 min(c, 0.014) h);
+  --neutral-800: oklch(from var(--brand) 0.28 min(c, 0.012) h);
+  --neutral-900: oklch(from var(--brand) 0.22 min(c, 0.01) h);
+  --neutral-950: oklch(from var(--brand) 0.16 min(c, 0.006) h);
+}
