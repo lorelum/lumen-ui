@@ -19,21 +19,8 @@ import {
   TableCell,
 } from "@lorelum/lumen-ui/components/table";
 import { Tabs, TabsList, TabsTrigger } from "@lorelum/lumen-ui/components/tabs";
-import {
-  Select,
-  SelectTrigger,
-  SelectValue,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-} from "@lorelum/lumen-ui/components/select";
-import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-} from "@lorelum/lumen-ui/components/dropdown-menu";
+import { Select } from "@lorelum/lumen-ui/components/select";
+import { Dropdown } from "@lorelum/lumen-ui/components/dropdown";
 import {
   Empty,
   EmptyHeader,
@@ -102,29 +89,29 @@ export function ProjectTable({
                   m.setStatus(v);
               }}
             >
-              <SelectTrigger aria-label="项目状态" className="w-32">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent portalContainer={overlay} alignItemWithTrigger={false}>
-                <SelectGroup>
+              <Select.Trigger aria-label="项目状态" className="w-32">
+                <Select.Value />
+              </Select.Trigger>
+              <Select.Content portalContainer={overlay} alignItemWithTrigger={false}>
+                <Select.Group>
                   {statuses.map((s) => (
-                    <SelectItem key={s.value} value={s.value}>
+                    <Select.Item key={s.value} value={s.value}>
                       {s.label}
-                    </SelectItem>
+                    </Select.Item>
                   ))}
-                </SelectGroup>
-              </SelectContent>
+                </Select.Group>
+              </Select.Content>
             </Select>
-            <DropdownMenu>
-              <DropdownMenuTrigger
+            <Dropdown>
+              <Dropdown.Trigger
                 render={
                   <Button variant="glass" color="default" size="icon" aria-label="项目排序" />
                 }
               >
                 <ArrowDownWideNarrow />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent portalContainer={overlay} align="end">
-                <DropdownMenuGroup>
+              </Dropdown.Trigger>
+              <Dropdown.Content portalContainer={overlay} align="end">
+                <Dropdown.Group>
                   {(
                     [
                       { id: "updated", label: "默认顺序" },
@@ -132,14 +119,14 @@ export function ProjectTable({
                       { id: "progress", label: "按完成进度排序" },
                     ] as const
                   ).map((s) => (
-                    <DropdownMenuItem key={s.id} onClick={() => m.setSort(s.id)}>
+                    <Dropdown.Item key={s.id} onClick={() => m.setSort(s.id)}>
                       {s.label}
                       {m.sort === s.id && " ✓"}
-                    </DropdownMenuItem>
+                    </Dropdown.Item>
                   ))}
-                </DropdownMenuGroup>
-              </DropdownMenuContent>
-            </DropdownMenu>
+                </Dropdown.Group>
+              </Dropdown.Content>
+            </Dropdown>
           </div>
         </div>
         {m.selected.size > 0 && (
@@ -247,8 +234,8 @@ export function ProjectTable({
                         >
                           <Star fill={p.starred ? "currentColor" : "none"} />
                         </Button>
-                        <DropdownMenu>
-                          <DropdownMenuTrigger
+                        <Dropdown>
+                          <Dropdown.Trigger
                             render={
                               <Button
                                 variant="clear"
@@ -259,13 +246,13 @@ export function ProjectTable({
                             }
                           >
                             <MoreHorizontal />
-                          </DropdownMenuTrigger>
-                          <DropdownMenuContent portalContainer={overlay} align="end">
-                            <DropdownMenuGroup>
-                              <DropdownMenuItem onClick={() => m.setDetailsId(p.id)}>
+                          </Dropdown.Trigger>
+                          <Dropdown.Content portalContainer={overlay} align="end">
+                            <Dropdown.Group>
+                              <Dropdown.Item onClick={() => m.setDetailsId(p.id)}>
                                 查看详情
-                              </DropdownMenuItem>
-                              <DropdownMenuItem
+                              </Dropdown.Item>
+                              <Dropdown.Item
                                 disabled={p.status === "completed"}
                                 onClick={() =>
                                   m.updateProject(p.id, {
@@ -275,10 +262,10 @@ export function ProjectTable({
                                 }
                               >
                                 标记完成
-                              </DropdownMenuItem>
-                            </DropdownMenuGroup>
-                          </DropdownMenuContent>
-                        </DropdownMenu>
+                              </Dropdown.Item>
+                            </Dropdown.Group>
+                          </Dropdown.Content>
+                        </Dropdown>
                       </div>
                     </TableCell>
                   </TableRow>

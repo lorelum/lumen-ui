@@ -19,7 +19,7 @@ const theme = defineTheme({
 });
 
 function Surface() {
-  const material = useMaterial("frosted");
+  const material = useMaterial("frosted", { interactive: false });
   return (
     <section {...material} className={cn(material.className, "rounded-2xl px-10 py-6")}>
       自定义材质

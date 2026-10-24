@@ -6,7 +6,7 @@ import { useMaterial } from "@lorelum/lumen-ui/themes";
 import { Button } from "@lorelum/lumen-ui/components/button";
 
 export function LumenPanelExample({ parameters }: { parameters: LumenParameters }) {
-  const surface = useMaterial({ preset: "panel", ...parameters });
+  const surface = useMaterial({ preset: "panel", ...parameters }, { interactive: false });
   const [state, setState] = useState<"ready" | "draft" | "published">("ready");
   const published = state === "published";
   return (

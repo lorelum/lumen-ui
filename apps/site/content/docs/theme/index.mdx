@@ -45,7 +45,7 @@ const appTheme = defineTheme({
 
 ## 设置品牌色
 
-只配置 `--brand`，背景、文字、边框、主色操作和默认材质就会共用派生配色：
+配置 `--brand` 可同时改变 Primary、链接和焦点提示。普通背景、正文、边框与玻璃表面保持中性：
 
 ```tsx
 const appTheme = defineTheme({
@@ -53,17 +53,17 @@ const appTheme = defineTheme({
 });
 ```
 
-`--brand-50` 到 `--brand-950` 是品牌色阶；`--neutral-50` 到 `--neutral-950` 是带轻微品牌色相的低饱和色阶。数字越大，明度越低。每一级明度固定，色相来自品牌色；浅色和深色端限制色度，避免变成大面积高饱和色。亮暗模式从同一组色阶选择不同层级，不需要准备两套品牌色。
+`--brand-50` 到 `--brand-950` 从品牌色派生；`--neutral-50` 到 `--neutral-950` 是独立的灰阶。数字越大，明度越低。品牌色阶保留色相并限制色度，中性色阶的色度为零。亮暗模式选用不同层级，更换品牌色不会给普通表面染色。
 
 下面可以更换品牌色，同时查看色阶与亮暗两种模式。Danger 等语义色独立保留，Solid Default 仍为白底。
 
 <ComponentPreview name="theme-colors" />
 
-`--brand` 支持有效的 CSS 颜色，包括 hex、rgb()、oklch() 或其他变量。不要让它引用自身派生的 `--primary`、`--brand-*` 或 `--neutral-*`，否则会形成循环。仅设置 `--primary` 只覆盖主操作色，不会更改整套派生配色。
+`--brand` 支持有效的 CSS 颜色，包括 hex、rgb()、oklch() 或其他变量。不要让它引用自身派生的 `--primary` 或 `--brand-*`，否则会形成循环。仅设置 `--primary` 会改变主操作色及引用它的材质、焦点，不会重算品牌色阶。
 
 ## 定制 token
 
-使用 `variables.default` 设置亮暗模式共用的 token，`variables.light` 和 `variables.dark` 只填写各自需要覆盖的值。同名变量以模式配置为准，未配置的变量继续使用 Linen 基于品牌色派生的值：
+使用 `variables.default` 设置亮暗模式共用的 token，`variables.light` 和 `variables.dark` 只填写各自需要覆盖的值。同名变量以模式配置为准，未配置的变量继续使用 Linen 的默认值：
 
 ```tsx
 const appTheme = defineTheme({
@@ -96,13 +96,44 @@ const appTheme = defineTheme({
 | `--card` / `--card-foreground`           | 卡片背景与文字               |
 | `--popover` / `--popover-foreground`     | 弹层背景与文字               |
 | `--muted` / `--muted-foreground`         | 弱化区域与辅助文字           |
-| `--accent` / `--accent-foreground`       | 强调或选中区域与文字         |
+| `--accent` / `--accent-foreground`       | 悬停、高亮叠加色与文字       |
 | `--brand` / `--brand-ink`                | 品牌色与品牌文字色           |
 | `--border` / `--input` / `--ring`        | 分隔边缘、输入框边缘与焦点环 |
+| `--surface-control`                      | 普通玻璃控件的默认填充色     |
 | `--radius`                               | 基础圆角，组件圆角由此派生   |
 
 颜色变量可用于 Tailwind 的语义类，例如 `bg-background`、`text-foreground` 和 `bg-primary`。不要在各个页面分别覆盖组件样式；公共外观统一在主题中修改。
 
+## 默认表面颜色
+
+普通表面的颜色统一从 `--surface` 和 `--surface-foreground` 读取。默认亮色是白色，暗色是深灰；品牌色仍由 `--brand` 单独控制。
+
+```tsx
+const theme = defineTheme({
+  variables: {
+    light: {
+      "--surface": "#ffffff",
+      "--surface-foreground": "#1c1c1e",
+    },
+    dark: {
+      "--surface": "#262626",
+      "--surface-foreground": "#f5f5f5",
+    },
+  },
+});
+```
+
+在应用根部把 `theme` 传给 `LumenProvider`，默认控件、卡片与弹层会一起使用这组颜色。它们共用颜色来源，但保留各自材质的透明度与模糊程度。
+
+| token                                            | 用途                                                                                             |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `--surface-control`                              | Input、Select 触发器、TabsList 与 Default Glass Button。亮色继承基础色，暗色按玻璃控件明度派生。 |
+| `--surface-solid` / `--surface-solid-foreground` | Default Solid Button，默认亮暗均为白底深色文字。                                                 |
+| `--card` / `--card-foreground`                   | 卡片，默认继承基础表面色与文字色。                                                               |
+| `--popover` / `--popover-foreground`             | Dialog、Dropdown 和 Select 弹层，默认继承基础表面色与文字色。                                    |
+
+需要单独调整某一类表面时覆盖对应 token。Flat、Clear 继续用共享配方控制明度；Primary、Danger 和自定义颜色使用指定染色。显式传入 `material` 会完整替换组件默认材质，不再叠加默认表面色。
+
 ## 弹层与局部主题
 
-`DialogContent`、`SelectContent` 和 `DropdownMenuContent` 默认使用最近的 `LumenProvider` 所创建的 portal 容器，因此弹层会继承对应的主题变量和模式。显式传入 `portalContainer` 时，以该参数为准。这些弹层组件可通过 `material` 显式覆盖默认材质。
+`DialogContent`、`Select.Content` 和 `Dropdown.Content` 默认使用最近的 `LumenProvider` 所创建的 portal 容器，因此弹层会继承对应的主题变量和模式。显式传入 `portalContainer` 时，以该参数为准。这些弹层组件可通过 `material` 显式覆盖默认材质。

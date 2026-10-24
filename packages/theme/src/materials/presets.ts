@@ -45,7 +45,7 @@ export const lumenPresets = [
     id: "tinted",
     dark: {},
     name: "强调按钮",
-    description: "主要操作。饱和蓝色的不透明填充，保留清晰的边缘反光。",
+    description: "主要操作。品牌色的不透明填充，保留清晰的边缘反光。",
     parameters: { ...opaqueControl, tint: "var(--primary)" },
   },
   {

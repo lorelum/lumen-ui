@@ -56,7 +56,7 @@ scripts/                 # 复制主题产物、生成本地安装包
 | ---------- | ------------------------------------ | -------------------------------- |
 | 操作和输入 | Button、Input、Select、Checkbox      | 高度、圆角、焦点、禁用与选择状态 |
 | 内容和数据 | Card、Table、Badge、Avatar、Progress | 阅读层次、密度、边界和状态表达   |
-| 导航和弹层 | Tabs、DropdownMenu、Dialog           | 选中状态、层级、间距与键盘操作   |
+| 导航和弹层 | Tabs、Dropdown、Dialog               | 选中状态、层级、间距与键盘操作   |
 | 表单和反馈 | Field、Label、Empty、Separator       | 标签、错误提示、空结果与分隔     |
 | 图表       | Chart                                | 图表配色、网格、提示与图例       |
 

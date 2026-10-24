@@ -1,14 +1,7 @@
 import { RotateCcw } from "lucide-react";
 import { colorSchemes, radiusOptions, themePresets } from "@lorelum/lumen-ui-theme";
 import { Button } from "@lorelum/lumen-ui/components/button";
-import {
-  Select,
-  SelectTrigger,
-  SelectValue,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-} from "@lorelum/lumen-ui/components/select";
+import { Select } from "@lorelum/lumen-ui/components/select";
 import { FieldGroup, Field, FieldLabel } from "@lorelum/lumen-ui/components/field";
 import { useAppearance } from "./appearance-context";
 import { usePreviewPortal, PreviewSurface } from "./PreviewSurface";
@@ -30,15 +23,15 @@ function Controls() {
               if (value === "light" || value === "dark") update({ mode: value });
             }}
           >
-            <SelectTrigger className="w-full" aria-label="预览模式">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent portalContainer={portal} alignItemWithTrigger={false}>
-              <SelectGroup>
-                <SelectItem value="light">亮色</SelectItem>
-                <SelectItem value="dark">暗色</SelectItem>
-              </SelectGroup>
-            </SelectContent>
+            <Select.Trigger className="w-full" aria-label="预览模式">
+              <Select.Value />
+            </Select.Trigger>
+            <Select.Content portalContainer={portal} alignItemWithTrigger={false}>
+              <Select.Group>
+                <Select.Item value="light">亮色</Select.Item>
+                <Select.Item value="dark">暗色</Select.Item>
+              </Select.Group>
+            </Select.Content>
           </Select>
         </Field>
         <Field>
@@ -47,14 +40,14 @@ function Controls() {
             items={themePresets.map((t) => ({ value: t.id, label: t.name }))}
             value={settings.preset}
           >
-            <SelectTrigger className="w-full" aria-label="主题预设">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent portalContainer={portal} alignItemWithTrigger={false}>
-              <SelectGroup>
-                <SelectItem value="linen">Linen</SelectItem>
-              </SelectGroup>
-            </SelectContent>
+            <Select.Trigger className="w-full" aria-label="主题预设">
+              <Select.Value />
+            </Select.Trigger>
+            <Select.Content portalContainer={portal} alignItemWithTrigger={false}>
+              <Select.Group>
+                <Select.Item value="linen">Linen</Select.Item>
+              </Select.Group>
+            </Select.Content>
           </Select>
         </Field>
         <Field>
@@ -67,19 +60,19 @@ function Controls() {
               if (c) update({ color: c.id });
             }}
           >
-            <SelectTrigger className="w-full" aria-label="颜色方案">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent portalContainer={portal} alignItemWithTrigger={false}>
-              <SelectGroup>
+            <Select.Trigger className="w-full" aria-label="颜色方案">
+              <Select.Value />
+            </Select.Trigger>
+            <Select.Content portalContainer={portal} alignItemWithTrigger={false}>
+              <Select.Group>
                 {colorSchemes.map((c) => (
-                  <SelectItem key={c.id} value={c.id}>
+                  <Select.Item key={c.id} value={c.id}>
                     <span className="size-2 rounded-full" style={{ backgroundColor: c.color }} />
                     {c.name}
-                  </SelectItem>
+                  </Select.Item>
                 ))}
-              </SelectGroup>
-            </SelectContent>
+              </Select.Group>
+            </Select.Content>
           </Select>
         </Field>
         <Field>
@@ -95,18 +88,18 @@ function Controls() {
               if (r) update({ radius: r });
             }}
           >
-            <SelectTrigger className="w-full" aria-label="圆角大小">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent portalContainer={portal} alignItemWithTrigger={false}>
-              <SelectGroup>
+            <Select.Trigger className="w-full" aria-label="圆角大小">
+              <Select.Value />
+            </Select.Trigger>
+            <Select.Content portalContainer={portal} alignItemWithTrigger={false}>
+              <Select.Group>
                 {radiusOptions.map((r) => (
-                  <SelectItem key={r} value={String(r)}>
+                  <Select.Item key={r} value={String(r)}>
                     {r}px{r === 16 ? " · 默认" : ""}
-                  </SelectItem>
+                  </Select.Item>
                 ))}
-              </SelectGroup>
-            </SelectContent>
+              </Select.Group>
+            </Select.Content>
           </Select>
         </Field>
       </FieldGroup>

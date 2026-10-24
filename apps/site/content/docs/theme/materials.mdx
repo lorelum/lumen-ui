@@ -20,7 +20,7 @@ import { Button } from "@lorelum/lumen-ui";
 | ---------- | ---------------------------- |
 | `clear`    | 高透明、低模糊的玻璃         |
 | `balanced` | 填充与模糊更明显的玻璃       |
-| `tinted`   | 不透明品牌蓝，白色文字       |
+| `tinted`   | 不透明品牌色，白色文字       |
 | `danger`   | 不透明危险红，白色文字       |
 | `panel`    | 填充更厚、模糊更强的浮层表面 |
 | `smoked`   | 深色半透明表面，浅色文字     |
@@ -35,7 +35,7 @@ import { Button } from "@lorelum/lumen-ui";
 
 | 参数           | 作用                           | 取值             |
 | -------------- | ------------------------------ | ---------------- |
-| `tint`         | 表面填充颜色                   | `#RRGGBB`        |
+| `tint`         | 表面填充颜色                   | CSS 颜色         |
 | `transmission` | 透明程度，越高越透明           | 0–100            |
 | `blur`         | 背景模糊程度                   | px，非负数       |
 | `highlight`    | 边缘反光强度                   | 0–100            |
@@ -84,7 +84,7 @@ import { cn } from "cn";
 import { useMaterial } from "@lorelum/lumen-ui/themes";
 
 export function Surface() {
-  const material = useMaterial("balanced");
+  const material = useMaterial("balanced", { interactive: false });
   return (
     <section {...material} className={cn(material.className, "rounded-2xl p-6")}>
       自定义组件
@@ -97,7 +97,9 @@ export function Surface() {
 
 ### 交互反馈
 
-所有使用材质的表面默认自带悬停柔光，自定义组件也不需要额外开启：
+Button、Input 和 Select 触发器保留跟随光。Dropdown 使用 Button 触发时沿用相同反馈；两者的弹出面板都关闭跟随光。Card、Dialog、TabsList 容器也不跟随鼠标发光，内部控件和菜单项保留各自的交互反馈。
+
+自定义操作控件可以直接使用 `useMaterial` 的跟随光：
 
 ```tsx
 import { cn } from "cn";
@@ -113,13 +115,15 @@ export function Action() {
 }
 ```
 
-六个材质共用同一种宽范围柔光。嵌套时父子表面分别换算指针位置，移入按钮不会关闭父面板的光。传入 `interactive: false` 可以关闭，禁用控件不显示光效。返回值还包含指针和触摸事件，有自己的事件时需组合调用，不能直接覆盖。材质本身不增加点击高亮；Button 另外提供按住时的整面高亮，松开后恢复。触屏在手指接触和移动时显示同一柔光，松手后消退，不因滚动而主动关闭。系统开启减少动态效果时关闭指针跟随。光效不改变组件的点击行为或选中状态。
+展示型容器使用 `useMaterial(material, { interactive: false })` 关闭跟随光，静态边缘反光、阴影和焦点效果不受影响。六个材质共享同一种柔光，是否开启由组件用途决定。两个都开启光效的嵌套表面各自响应指针。禁用控件不显示光效；有自己的指针或触摸事件时需组合调用，不能直接覆盖。材质本身不增加点击高亮；Button 另外提供按住时的整面高亮，松开后恢复。触屏在手指接触和移动时显示同一柔光，松手后消退，不因滚动而主动关闭。系统开启减少动态效果时关闭指针跟随。光效不改变组件的点击行为或选中状态。
 
-### 跟随品牌色
+### 材质与颜色
 
-内置材质使用主题颜色变量。Panel 亮色取浅品牌色，暗色取深品牌色；只改 `--brand` 就会一起更新，不需要另配 Panel。Clear 和 Balanced 使用低饱和的中性色阶，Tinted 使用主操作色，Danger 保留危险色。
+组件默认填充与预设颜色分开：Input Glass、Select.Trigger、TabsList 使用 `--surface-control`，Card 使用 `--card`，Dialog、Dropdown、Select 弹层使用 `--popover`。亮色以白色为基础，暗色控件使用较浅灰、面板和弹层使用深灰。Button Default 和 Input Flat 保留各自配方的明度。
 
-需要单独调整 Panel 染色时，覆盖 `--material-panel-tint`，或在 `defineTheme({ materials: { panel: { tint: "..." } } })` 中显式配置。显式材质参数优先于默认配色。
+显式传入 `material` 后，使用所选材质的完整配色。Clear、Balanced、Panel、Smoked 使用各自的中性色，Tinted 使用品牌色，Danger 使用危险色。更换颜色不改变透射、模糊与边缘反光。
+
+调整组件默认填充，覆盖对应的控件、卡片或弹层颜色变量；调整 Panel 预设自身的颜色，覆盖 `--material-panel-tint` 或 `materials.panel.tint`。单个组件也可以传入 `material={{ preset: "panel", tint: "..." }}`。
 
 ## 添加自己的预设
 
@@ -141,7 +145,7 @@ const surface = useMaterial("balanced", { shadow: "sm" });
 | ------ | ------------------------------------------------ | ------------- |
 | `sm`   | Button、Input、Select 触发器、Checkbox、TabsList | `--shadow-sm` |
 | `md`   | Card                                             | `--shadow-md` |
-| `lg`   | Dialog、Select 弹层、DropdownMenu 及子菜单       | `--shadow-lg` |
+| `lg`   | Dialog、Select 弹层、Dropdown 及子菜单           | `--shadow-lg` |
 | `none` | 关闭外部阴影                                     | 无            |
 
 省略 `shadow` 时，由材质自身的 `shadow` 强度控制。指定大小后，外部阴影由对应主题变量控制；边缘反光仍由材质参数控制。
@@ -173,7 +177,7 @@ const theme = defineTheme({
 import { MaterialFocus, useMaterial } from "@lorelum/lumen-ui/themes";
 
 export function FocusedSurface({ focused }: { focused: boolean }) {
-  const surface = useMaterial("panel", { shadow: "md" });
+  const surface = useMaterial("panel", { shadow: "md", interactive: false });
   return (
     <div {...surface} className={`${surface.className} rounded-2xl p-6`}>
       <MaterialFocus active={focused} />

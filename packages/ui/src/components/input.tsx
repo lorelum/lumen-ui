@@ -103,11 +103,6 @@ function Input({
   ...props
 }: InputProps) {
   const selectedVariant = variant ?? "glass";
-  // Glass 使用主题的玻璃染色，Flat 保留共享配方的亮暗明度。
-  const defaultMaterial = {
-    ...controlMaterial(selectedVariant, "var(--material-input-tint)", "var(--foreground)"),
-    ...(selectedVariant === "glass" ? { tint: "var(--material-input-tint)" } : {}),
-  };
   return (
     <InputPrimitive
       {...props}
@@ -127,7 +122,7 @@ function Input({
         <InputSurface
           nativeProps={nativeProps}
           state={state}
-          material={material ?? defaultMaterial}
+          material={material ?? controlMaterial(selectedVariant)}
           shadow={selectedVariant === "flat" ? "none" : "sm"}
           focusEffect={focusEffect}
           render={render}

@@ -8,8 +8,10 @@ import {
 } from "../../appearance/PreviewSurface";
 import styles from "./ComponentPreview.module.css";
 type ExampleProps = { portalContainer?: HTMLElement | null };
-const demos = import.meta.glob<{ default: ComponentType<ExampleProps> }>("../../../examples/*.tsx");
-const sources = import.meta.glob<string>("../../../examples/*.tsx", {
+const demos = import.meta.glob<{ default: ComponentType<ExampleProps> }>(
+  "../../../examples/**/*.tsx",
+);
+const sources = import.meta.glob<string>("../../../examples/**/*.tsx", {
   query: "?raw",
   import: "default",
 });
@@ -55,7 +57,7 @@ export function ComponentPreview({ name }: { name: string }) {
   const backgroundId = useId();
   if (!Demo) throw new Error(`示例不存在：${name}`);
   return (
-    <div className="not-prose my-6 overflow-hidden rounded-2xl border border-border">
+    <div className="not-prose my-6 rounded-2xl border border-border">
       <div className="relative">
         <div
           className="absolute top-3 right-3 z-10 flex gap-1 rounded-full border border-[var(--color-fd-border)] bg-[var(--color-fd-background)] p-1"
@@ -89,7 +91,7 @@ export function ComponentPreview({ name }: { name: string }) {
             </label>
           ))}
         </div>
-        <PreviewSurface className="min-h-[300px] py-12" background={background}>
+        <PreviewSurface className="min-h-[300px] rounded-t-2xl py-12" background={background}>
           <Suspense
             fallback={<p className="m-0 p-7 text-[13px] text-muted-foreground">正在载入示例…</p>}
           >
@@ -99,7 +101,7 @@ export function ComponentPreview({ name }: { name: string }) {
       </div>
       <div
         className={cn(
-          "relative border-t border-border bg-[var(--color-fd-card)]",
+          "relative overflow-hidden rounded-b-2xl border-t border-border bg-[var(--color-fd-card)]",
           expanded && "pb-4",
         )}
       >

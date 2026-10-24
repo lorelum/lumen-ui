@@ -2,7 +2,7 @@ import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
-import { useMaterial, type MaterialInput } from "../themes";
+import { controlMaterial, useMaterial, type MaterialInput } from "../themes";
 
 function Tabs({ className, orientation = "horizontal", ...props }: TabsPrimitive.Root.Props) {
   return (
@@ -42,8 +42,9 @@ function TabsList({
     className: materialClassName,
     style: materialStyle,
     ...surfaceProps
-  } = useMaterial(material ?? (variant === "default" ? "balanced" : undefined), {
+  } = useMaterial(material ?? (variant === "default" ? controlMaterial("glass") : undefined), {
     shadow: "sm",
+    interactive: false,
   });
   const baseClassName = tabsListVariants({ variant: materialClassName ? null : variant });
   const surfaceClassName: TabsPrimitive.List.Props["className"] =

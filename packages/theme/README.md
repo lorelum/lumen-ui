@@ -4,7 +4,7 @@ LumenUI 的主题源，提供语义变量、Tailwind v4 映射及唯一预设 **
 
 ## 色彩与组件
 
-默认品牌色为 `#007AFF`。设置 `--brand` 即可派生品牌色阶、低饱和中性色阶、亮暗语义颜色与默认材质染色。Panel 跟随品牌色，危险、成功和警告保持独立语义色。
+默认品牌色为 `#007AFF`。设置 `--brand` 可改变品牌色阶、Primary 和焦点提示。背景、正文、边框使用独立中性灰阶。普通组件共用 `--surface` / `--surface-foreground`，默认填充按用途读取 `--surface-control`、`--card`、`--popover`：亮色以白色为基础，暗色控件使用较浅灰、面板和弹层使用深灰。显式传入 `material` 时采用该材质的完整配色。危险、成功和警告保持独立语义色。
 
 Button 的外观与颜色分开：`variant` 为 `solid`、`glass`、`clear`、`flat`，`color` 支持 `default`、`primary`、`danger` 和自定义 CSS 颜色。组件展示文字与示例属性对应，英文首字母大写，例如样式用 Solid、颜色用 Primary、尺寸用 Small、材质用 Clear。
 
@@ -80,13 +80,15 @@ declare module "@lorelum/lumen-ui/themes" {
 }
 ```
 
-UI 组件通过 `material` 使用同一组预设。组合型组件将材质传给实际表面：`DialogContent`、`DropdownMenuContent`、`SelectTrigger` / `SelectContent`、`TabsList`、`ChartContainer`；`Progress` 的 material 作用于内部轨道。Label、Field、Separator、Table 等结构或内容组件仅在显式传入时应用材质，避免层层重复铺玻璃。弹层继续通过最近 Provider 的容器继承主题。
+UI 组件通过 `material` 使用同一组预设。组合型组件将材质传给实际表面：`DialogContent`、`Dropdown.Content`、`Select.Trigger` / `Select.Content`、`TabsList`、`ChartContainer`；`Progress` 的 material 作用于内部轨道。Label、Field、Separator、Table 等结构或内容组件仅在显式传入时应用材质，避免层层重复铺玻璃。弹层继续通过最近 Provider 的容器继承主题。
+
+跟随光按组件用途选择：Button、Input、Select 触发器保留，Dropdown 的 Button 触发器沿用相同反馈；Card、Dialog、Dropdown 与 Select 弹层、TabsList 容器关闭跟随光。自定义展示容器使用 `useMaterial(material, { interactive: false })`；它不关闭静态边缘、阴影或内部控件的交互。
 
 ## 边缘反光
 
 外沿使用细轮廓与左右偏移的反射，表面采用上灰下亮的轻渐变。`::before` 绘制内侧白色反光，`edgeSoftness` 控制其柔化，`highlight` 控制反射强度，`shadow` 控制轻投影。材质使用 `border: 0`，自定义组件应保留 `::before`，文字与图标不参与边缘效果。
 
-Button 与 Input 的 Glass、Flat 共用 `controlMaterial(surface, tint, foreground?)` 配方。它只生成材质参数；Input 通过外层表面显示共享边缘，内层保留原生输入与表单行为。Button 与 Input 的 Flat 不显示外部阴影，其他表面的控件阴影由 `--shadow-sm` 配置，亮暗参数一致，仅颜色不同。
+Button 与 Input 的 Glass、Flat 共用 `controlMaterial(surface, color?, theme?, mode?)` 配方。省略 color 时使用 default 公共表面色；指定 primary、danger 时传入所在 Provider 的 theme 和 mode，以读取主题材质扩展。它只生成材质参数；Input 通过外层表面显示共享边缘，内层保留原生输入与表单行为。Button 与 Input 的 Flat 不显示外部阴影，其他表面的控件阴影由 `--shadow-sm` 配置，亮暗参数一致，仅颜色不同。
 
 ## 公共聚焦反馈
 

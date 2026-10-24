@@ -14,14 +14,7 @@ import {
   ChartTooltipContent,
   type ChartConfig,
 } from "@lorelum/lumen-ui/components/chart";
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@lorelum/lumen-ui/components/select";
+import { Select } from "@lorelum/lumen-ui/components/select";
 import { activity } from "../../model/demo-data";
 import type { DateRange } from "../../model/project";
 
@@ -58,18 +51,18 @@ export function ActivityChart({
               if (value === "month" || value === "week") onRangeChange(value);
             }}
           >
-            <SelectTrigger size="sm" aria-label="图表时间范围">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent portalContainer={overlay} alignItemWithTrigger={false}>
-              <SelectGroup>
+            <Select.Trigger size="sm" aria-label="图表时间范围">
+              <Select.Value />
+            </Select.Trigger>
+            <Select.Content portalContainer={overlay} alignItemWithTrigger={false}>
+              <Select.Group>
                 {ranges.map((item) => (
-                  <SelectItem key={item.value} value={item.value}>
+                  <Select.Item key={item.value} value={item.value}>
                     {item.label}
-                  </SelectItem>
+                  </Select.Item>
                 ))}
-              </SelectGroup>
-            </SelectContent>
+              </Select.Group>
+            </Select.Content>
           </Select>
         </CardAction>
       </CardHeader>

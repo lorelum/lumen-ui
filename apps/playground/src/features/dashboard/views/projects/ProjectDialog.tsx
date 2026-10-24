@@ -10,14 +10,7 @@ import {
 } from "@lorelum/lumen-ui/components/dialog";
 import { FieldGroup, Field, FieldLabel, FieldError } from "@lorelum/lumen-ui/components/field";
 import { Input } from "@lorelum/lumen-ui/components/input";
-import {
-  Select,
-  SelectTrigger,
-  SelectValue,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-} from "@lorelum/lumen-ui/components/select";
+import { Select } from "@lorelum/lumen-ui/components/select";
 import { members } from "../../model/demo-data";
 import type { ProjectDraft } from "../../model/project";
 const owners = members.map((m) => ({ value: m.id, label: m.name }));
@@ -81,18 +74,18 @@ export function ProjectDialog({
                   if (value) setOwnerId(value);
                 }}
               >
-                <SelectTrigger aria-label="项目负责人" className="w-full">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent portalContainer={overlay} alignItemWithTrigger={false}>
-                  <SelectGroup>
+                <Select.Trigger aria-label="项目负责人" className="w-full">
+                  <Select.Value />
+                </Select.Trigger>
+                <Select.Content portalContainer={overlay} alignItemWithTrigger={false}>
+                  <Select.Group>
                     {owners.map((o) => (
-                      <SelectItem key={o.value} value={o.value}>
+                      <Select.Item key={o.value} value={o.value}>
                         {o.label}
-                      </SelectItem>
+                      </Select.Item>
                     ))}
-                  </SelectGroup>
-                </SelectContent>
+                  </Select.Group>
+                </Select.Content>
               </Select>
             </Field>
             <Field>

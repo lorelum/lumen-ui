@@ -1,21 +1,25 @@
-/* Linen：由品牌色派生低饱和画布与强调色，亮暗模式共享同一来源。 */
+/* Linen：中性画布与玻璃表面，品牌色用于强调操作。 */
 .lumen-ui:not([data-preset]),
 .lumen-ui[data-preset="linen"] {
   --radius: 1rem;
   --background: var(--neutral-50);
   --foreground: var(--neutral-950);
-  --card: var(--neutral-50);
-  --card-foreground: var(--neutral-950);
-  --popover: var(--neutral-50);
-  --popover-foreground: var(--neutral-950);
+  --surface: #ffffff;
+  --surface-foreground: var(--foreground);
+  --surface-control: var(--surface);
+  --surface-solid: var(--surface);
+  --surface-solid-foreground: #1c1c1e;
+  --card: var(--surface);
+  --card-foreground: var(--surface-foreground);
+  --popover: var(--surface);
+  --popover-foreground: var(--surface-foreground);
   --brand: #007aff;
   --brand-ink: var(--brand-700);
   --primary: var(--brand);
   --primary-foreground: var(--neutral-50);
   --material-clear-tint: var(--neutral-50);
-  --material-balanced-tint: var(--brand-100);
-  --material-input-tint: #ffffff;
-  --material-panel-tint: var(--brand-50);
+  --material-balanced-tint: var(--neutral-100);
+  --material-panel-tint: var(--neutral-50);
   --material-smoked-tint: var(--neutral-800);
   --material-smoked-foreground: var(--neutral-50);
   --secondary: var(--neutral-100);
@@ -30,12 +34,10 @@
   --control-ink-lightness: 0.45;
   --control-ink-chroma: 0.14;
   --control-press-light: 0.12;
-  --control-solid-default: #ffffff;
-  --control-solid-default-foreground: #1c1c1e;
   --muted: var(--neutral-100);
   --muted-foreground: var(--neutral-500);
-  --accent: var(--brand-50);
-  --accent-foreground: var(--brand-700);
+  --accent: color-mix(in srgb, currentColor 6%, transparent);
+  --accent-foreground: var(--neutral-950);
   --destructive: #ff3b30;
   --border: var(--neutral-200);
   --input: var(--neutral-300);
@@ -66,18 +68,18 @@
 .lumen-ui.dark[data-preset="linen"] {
   --background: var(--neutral-900);
   --foreground: var(--neutral-50);
-  --card: var(--neutral-800);
-  --card-foreground: var(--neutral-50);
-  --popover: var(--neutral-800);
-  --popover-foreground: var(--neutral-50);
+  --surface: var(--neutral-800);
+  --surface-control: oklch(
+    from var(--surface) var(--control-glass-lightness) min(c, var(--control-glass-chroma)) h
+  );
+  --surface-solid: oklch(from var(--surface) 1 c h);
   --brand: #0a84ff;
   --brand-ink: var(--brand-300);
   --primary: var(--brand);
   --primary-foreground: var(--neutral-50);
   --material-clear-tint: var(--neutral-800);
-  --material-balanced-tint: var(--brand-500);
-  --material-input-tint: oklch(var(--control-glass-lightness) 0 0);
-  --material-panel-tint: var(--brand-900);
+  --material-balanced-tint: var(--neutral-500);
+  --material-panel-tint: var(--neutral-800);
   --secondary: var(--neutral-800);
   --secondary-foreground: var(--neutral-200);
   --control-flat-lightness: 0.35;
@@ -90,8 +92,7 @@
   --control-ink-chroma: 0.08;
   --muted: var(--neutral-800);
   --muted-foreground: var(--neutral-400);
-  --accent: var(--brand-900);
-  --accent-foreground: var(--brand-200);
+  --accent-foreground: var(--neutral-50);
   --destructive: #ff453a;
   --border: var(--neutral-700);
   --input: var(--neutral-600);

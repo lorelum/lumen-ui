@@ -26,7 +26,7 @@ function expandComponents(text: string) {
       if (component === "AppearanceControls") {
         return "在网页中可切换亮暗模式、颜色和圆角。配置方式见下方主题用法。";
       }
-      const name = /\bname="([\w-]+)"/.exec(attributes)?.[1];
+      const name = /\bname="([\w-]+(?:\/[\w-]+)*)"/.exec(attributes)?.[1];
       if (!name) throw new Error(`${component} 缺少有效的 name`);
       if (component === "ComponentPreview") {
         return codeBlock("tsx", readFileSync(`${exampleRoot}${name}.tsx`, "utf8"));

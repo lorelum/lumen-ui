@@ -57,18 +57,18 @@ export default function ThemeColors() {
             <span className="text-xs text-muted-foreground">
               {mode === "light" ? "亮色" : "暗色"}
             </span>
-            <Card material="panel">
+            <Card>
               <CardHeader>
-                <CardTitle>Panel</CardTitle>
+                <CardTitle>Default</CardTitle>
               </CardHeader>
               <CardContent>
-                <span className="text-sm text-muted-foreground">表面、文字与边缘跟随品牌色。</span>
+                <span className="text-sm text-muted-foreground">表面、文字与边缘保持中性。</span>
               </CardContent>
             </Card>
             <div className="flex flex-wrap gap-3">
               <Button size="sm">Primary</Button>
-              <Button size="sm" variant="glass">
-                Glass
+              <Button size="sm" variant="glass" color="default">
+                Default
               </Button>
               <Button size="sm" color="danger">
                 Danger

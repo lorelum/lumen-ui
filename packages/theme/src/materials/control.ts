@@ -1,18 +1,43 @@
-import type { MaterialInput } from "./types";
+import { resolveMaterial } from "./resolve";
+import type { MaterialInput, ThemeDefinition } from "./types";
 
-export type ControlSurface = "glass" | "clear" | "flat";
+export type ControlSurface = "solid" | "glass" | "clear" | "flat";
 
-/** 控件共享表面配方；组件可独立选择语义染色与文字颜色。 */
+/** 默认表面统一读取主题；语义色与自定义颜色使用同一套染色配方。 */
 export function controlMaterial(
   surface: ControlSurface,
-  tint: string,
-  foreground = `oklch(from ${tint} var(--control-ink-lightness) min(c, var(--control-ink-chroma)) h)`,
+  color = "default",
+  theme: ThemeDefinition = {},
+  mode: "light" | "dark" = "light",
 ): Exclude<MaterialInput, string> {
-  const color = `oklch(from ${tint} var(--control-${surface}-lightness) min(c, var(--control-${surface}-chroma)) h)`;
+  const isDefault = color === "default";
+  const preset = color === "danger" ? "danger" : "tinted";
+  const emphasis =
+    color === "primary" || color === "danger" ? resolveMaterial(preset, theme, mode) : undefined;
+  const tint = isDefault ? "var(--surface)" : (emphasis?.tint ?? color);
+
+  if (surface === "solid") {
+    return {
+      preset,
+      tint: isDefault ? "var(--surface-solid)" : tint,
+      foreground: isDefault
+        ? "var(--surface-solid-foreground)"
+        : (emphasis?.foreground ?? "var(--primary-foreground)"),
+    };
+  }
+
+  const fill =
+    isDefault && surface === "glass"
+      ? "var(--surface-control)"
+      : `oklch(from ${tint} var(--control-${surface}-lightness) min(c, var(--control-${surface}-chroma)) h)`;
+  const foreground = isDefault
+    ? "var(--surface-foreground)"
+    : `oklch(from ${tint} var(--control-ink-lightness) min(c, var(--control-ink-chroma)) h)`;
+
   if (surface === "flat") {
     return {
       preset: "balanced",
-      tint: color,
+      tint: fill,
       foreground,
       transmission: 0,
       blur: 0,
@@ -20,5 +45,5 @@ export function controlMaterial(
       shadow: 0,
     };
   }
-  return { preset: surface === "clear" ? "clear" : "balanced", tint: color, foreground };
+  return { preset: surface === "clear" ? "clear" : "balanced", tint: fill, foreground };
 }

@@ -85,7 +85,7 @@ declare module "@lorelum/lumen-ui/themes" {
 }
 ```
 
-`DialogContent`、`SelectContent` 和 `DropdownMenuContent` 默认使用最近的 `LumenProvider` portal 容器；显式传入 `portalContainer` 时优先使用该值。它们继承同一主题变量与模式，支持 `material` 替换表面。标准 Base UI 的 `render`、受控状态与原生语义继续可用。
+`DialogContent`、`Select.Content` 和 `Dropdown.Content` 默认使用最近的 `LumenProvider` portal 容器；显式传入 `portalContainer` 时优先使用该值。它们继承同一主题变量与模式，支持 `material` 替换表面。标准 Base UI 的 `render`、受控状态与原生语义继续可用。
 
 Card 提供 `default`（白色边界与轻阴影）、`soft`（浅灰底）、`plain`（无外框）三种呈现，用来表达内容层次。Button、Input、Select 与 Badge 使用胶囊形，Dialog 使用更宽松的间距与柔和阴影。优先使用这些 variant，不在消费页覆写组件外观。
 

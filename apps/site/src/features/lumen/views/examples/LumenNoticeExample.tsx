@@ -5,7 +5,7 @@ import type { LumenParameters } from "../../model/parameters";
 import { useMaterial } from "@lorelum/lumen-ui/themes";
 
 export function LumenNoticeExample({ parameters }: { parameters: LumenParameters }) {
-  const surface = useMaterial({ preset: "smoked", ...parameters });
+  const surface = useMaterial({ preset: "smoked", ...parameters }, { interactive: false });
   const [listening, setListening] = useState(true);
   return (
     <div

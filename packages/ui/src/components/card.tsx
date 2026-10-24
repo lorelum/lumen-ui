@@ -19,8 +19,8 @@ const cardVariants = cva(
 );
 
 const cardMaterials = {
-  default: "panel",
-  soft: "balanced",
+  default: { preset: "panel", tint: "var(--card)", foreground: "var(--card-foreground)" },
+  soft: { preset: "balanced", tint: "var(--card)", foreground: "var(--card-foreground)" },
   plain: undefined,
 } satisfies Record<
   NonNullable<VariantProps<typeof cardVariants>["variant"]>,
@@ -43,7 +43,7 @@ function Card({
     className: materialClassName,
     style: materialStyle,
     ...surfaceProps
-  } = useMaterial(effectiveMaterial, { shadow: "md" });
+  } = useMaterial(effectiveMaterial, { shadow: "md", interactive: false });
   return (
     <div
       data-slot="card"

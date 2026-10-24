@@ -1,0 +1,123 @@
+---
+title: Dropdown 下拉菜单
+description: 显示操作与菜单内的选择设置。
+icon: List
+---
+
+## 安装
+
+<ComponentInstallation name="dropdown" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+## 基本用法
+
+`Dropdown` 管理菜单状态，`Dropdown.Trigger` 可以通过 `render` 组合 Button。`Dropdown.Content` 会处理弹层定位与 portal；普通用法不需要额外添加 `Dropdown.Portal`。
+
+选择菜单项后，菜单下方会显示当前选项；示例不执行页面导航。
+
+<ComponentPreview name="dropdown/basic" />
+
+## 图标、快捷键与自定义触发器
+
+在菜单项中放图标，使用 `data-icon="inline-start"` 对齐位置。`Dropdown.Shortcut` 只显示快捷键提示，不注册或执行热键。触发器可通过 `render` 使用 Button 或其他支持的元素。
+
+<ComponentPreview name="dropdown/shortcuts" />
+
+## 分组与复杂内容
+
+使用 `Dropdown.Group` 和 `Dropdown.Label` 关联一组菜单项，使用 `Dropdown.Separator` 分隔不同区域。菜单项可以包含标题和说明；当图标或说明改变了可见文本时，可用 `label` 指定键盘文本匹配使用的字符串。
+
+<ComponentPreview name="dropdown/descriptions" />
+
+## 受控展开、禁用项与危险操作
+
+传入 `open` 和 `onOpenChange` 后，由应用状态控制菜单展开。`disabled` 禁止单项交互；`color="danger"` 标记危险操作。下面的例子可删除并恢复文档，状态会随操作改变。
+
+<ComponentPreview name="dropdown/disabled-danger" />
+
+## 单选、复选与关闭行为
+
+`Dropdown.RadioGroup` 管理一组互斥值，`Dropdown.CheckboxItem` 管理各自的勾选状态。普通 `Dropdown.Item` 的 `closeOnClick` 默认是 `true`；复选项与单选项默认为 `false`，适合连续调整设置。需要在设置后关闭时，可显式设为 `true`。
+
+<ComponentPreview name="dropdown/selection" />
+
+本例把值保存在菜单外，关闭后重新打开仍保留选择。`Compact Mode` 设置了 `closeOnClick`，勾选后立即关闭菜单。
+
+## 子菜单
+
+用 `Dropdown.Sub`、`Dropdown.SubTrigger` 和 `Dropdown.SubContent` 组合二级菜单。子菜单弹层可以单独设置定位与材质。
+
+<ComponentPreview name="dropdown/submenu" />
+
+## 弹层位置
+
+`side` 指定 `top`、`bottom`、`left` 或 `right`。下面分别展示四个方向；选中新的方向后菜单关闭，再次打开会采用该方向。`sideOffset` 控制与触发器的距离，空间不足时自动避让。
+
+<ComponentPreview name="dropdown/positioning" />
+
+`align` 控制同一方向上的 `start`、`center`、`end` 对齐。下面都向下展开，选中后再次打开会切换对齐方式；`alignOffset` 用于调整偏移。
+
+<ComponentPreview name="dropdown/alignment" />
+
+弹层默认随内容展开；可用空间不足时，定位器会限制弹层宽度。
+
+## 弹层材质
+
+`Dropdown.Content` 默认使用 Panel 表面与弹层默认填充。传入 `material` 会替换完整默认表面；子菜单使用 `Dropdown.SubContent` 时也可单独设置。
+
+<ComponentPreview name="dropdown/materials" />
+
+## 参数
+
+下表列出各部件最常用的属性。部件继续接受对应 Base UI 的其他属性，以及适用的原生、无障碍、`className`、`style` 和 `render` 属性。
+
+### Dropdown
+
+<PropsTable name="dropdown" />
+
+### Dropdown.Trigger
+
+<PropsTable name="dropdown-trigger" />
+
+### Dropdown.Content
+
+<PropsTable name="dropdown-content" />
+
+### Dropdown.Item
+
+<PropsTable name="dropdown-item" />
+
+### Dropdown.CheckboxItem
+
+<PropsTable name="dropdown-checkbox-item" />
+
+### Dropdown.RadioGroup
+
+<PropsTable name="dropdown-radio-group" />
+
+### Dropdown.RadioItem
+
+<PropsTable name="dropdown-radio-item" />
+
+### Dropdown.Sub 与 Dropdown.SubTrigger
+
+<PropsTable name="dropdown-sub" />
+
+<PropsTable name="dropdown-sub-trigger" />
+
+### Dropdown.SubContent
+
+<PropsTable name="dropdown-sub-content" />
+
+### Dropdown.Group、Dropdown.Portal、Dropdown.Label、Dropdown.Shortcut 与 Dropdown.Separator
+
+<PropsTable name="dropdown-portal" />
+
+<PropsTable name="dropdown-group" />
+
+<PropsTable name="dropdown-label" />
+
+<PropsTable name="dropdown-shortcut" />
+
+<PropsTable name="dropdown-separator" />

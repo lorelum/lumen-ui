@@ -5,7 +5,7 @@ export * from "./components/card";
 export * from "./components/chart";
 export * from "./components/checkbox";
 export * from "./components/dialog";
-export * from "./components/dropdown-menu";
+export * from "./components/dropdown";
 export * from "./components/empty";
 export * from "./components/field";
 export * from "./components/input";

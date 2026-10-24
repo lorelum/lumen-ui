@@ -4,44 +4,120 @@ description: 从选项列表中选择值，支持单选和多选。
 icon: ListFilter
 ---
 
-## 预览
+## 安装
 
-<ComponentPreview name="select" />
+<ComponentInstallation name="select" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
 
 ## 基本用法
 
-```tsx
-import {
-  Select,
-  SelectTrigger,
-  SelectValue,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-} from "@lorelum/lumen-ui/components/select";
+从 `@lorelum/lumen-ui/components/select` 导入 `Select`，再使用 `Select.Trigger`、`Select.Value`、`Select.Content`、`Select.Group` 和 `Select.Item` 组合选择器。`items` 建立值到显示标签的映射，不会自动生成选项；列表仍由 `Select.Item` 显式组成。示例省略 `defaultValue` 并用 `placeholder` 提示选择；需要初始选择时传入 `defaultValue`。
 
-<Select items={[{ value: "active", label: "进行中" }]} defaultValue="active">
-  <SelectTrigger>
-    <SelectValue />
-  </SelectTrigger>
-  <SelectContent>
-    <SelectGroup>
-      <SelectItem value="active">进行中</SelectItem>
-    </SelectGroup>
-  </SelectContent>
-</Select>;
-```
+<ComponentPreview name="select/basic" />
 
-## 组合与状态
+## 触发器样式与尺寸
 
-按 Select、SelectTrigger、SelectValue、SelectContent、SelectGroup、SelectItem 组合。选项必须位于 SelectGroup 内。受控组件在 onValueChange 更新应用状态；弹层自动继承最近的 LumenProvider，需要指定挂载位置时再传入 portalContainer。
+`Select.Trigger` 的 `variant` 控制表面样式，支持 `glass` 和 `flat`，默认是 `glass`。`size` 支持 `sm`、`default` 和 `lg`。弹层材质由 `Select.Content` 单独控制。
 
-### 触发器与弹层的材质
+<ComponentPreview name="select/variants" />
 
-`SelectTrigger` 和 `SelectContent` 分别配置材质。此例使用 Clear 触发器与 Panel 弹层。
+<ComponentPreview name="select/sizes" />
 
-<ComponentPreview name="select-materials" />
+## 禁用、只读与禁用选项
+
+根组件的 `disabled` 禁止整个选择器交互，`readOnly` 保留当前值但不能更改；单个 `Select.Item` 也可以设为 `disabled`。
+
+<ComponentPreview name="select/disabled-readonly" />
+
+## 多选与自定义显示
+
+设置 `multiple` 后，`value`、`defaultValue` 和 `onValueChange` 使用数组。`Select.Value` 可以通过函数格式化所选值；此例显示选中数量。
+
+<ComponentPreview name="select/multiple" />
+
+## 分组
+
+用 `Select.Group` 和 `Select.Label` 为选项分组，可用 `Select.Separator` 区分不同组。`Select.Content` 已包含滚动指示部件，选项过长时可以滚动。
+
+<ComponentPreview name="select/groups" />
+
+## 受控值
+
+传入 `value` 和 `onValueChange` 后，由应用更新选择状态。下面的例子用外部 Reset 按钮恢复初始语言；单选的回调值可能为 `null`，多选回调返回所选值数组。
+
+<ComponentPreview name="select/controlled" />
+
+## 图标与复杂选项
+
+选项可包含图标、标题和说明。`Select.Item` 的 `label` 用于键盘文本导航匹配；省略时使用选项文本。
+
+<ComponentPreview name="select/complex-options" />
+
+## 表单字段
+
+根组件的 `name`、`required`、`form` 等属性继续交给 Base UI。下面使用现有 `Field`、`FieldLabel`、`FieldDescription` 和 `FieldError` 展示标签、必填与错误状态。对象值通过 `itemToStringLabel` 显示语言名称，通过 `itemToStringValue` 将 English、Chinese、Japanese 分别提交为 `en`、`zh`、`ja`。
+
+<ComponentPreview name="select/form" />
+
+对象值若会在渲染间重新创建，可用 `isItemEqualToValue` 按稳定字段比较；示例中的语言项通过 `code` 比较。
+
+## 弹层位置
+
+`side` 指定弹出方向：`top`、`bottom`、`left`、`right`。下面四个选择器分别从对应方向展开；选择其他方向后，再次打开会使用新方向。
+
+`sideOffset` 设置弹层与触发器的距离。空间不足时，组件会自动避让。
+
+<ComponentPreview name="select/positioning" />
+
+`align` 控制同一方向上的对齐方式：`start`、`center`、`end`。下面都向下展开，弹层比触发器更宽，方便比较；选择后再次打开会使用新的对齐方式。`alignOffset` 可调整对齐偏移。
+
+<ComponentPreview name="select/alignment" />
+
+默认 `alignItemWithTrigger={false}`，弹层按方向与对齐参数定位，并带有进入和退出动画。设为 `true` 时，改为让选中项覆盖触发器，此时不按通常的 `side`、`align` 定位。
+
+弹层默认至少与触发器等宽；定位尺寸受可用空间限制。
+
+## 触发器与弹层材质
+
+`Select.Trigger` 的 `material` 覆盖当前 `variant` 的默认材质；`Select.Content` 的 `material` 单独覆盖弹层表面。两处材质互不传递。Content 默认使用 Panel 表面与弹层默认填充。
+
+<ComponentPreview name="select/materials" />
 
 ## 参数
 
+下表列出各部件最常用的属性。部件继续接受对应 Base UI 的其他属性，以及适用的原生、无障碍、`className`、`style` 和 `render` 属性。
+
+### Select
+
 <PropsTable name="select" />
+
+### Select.Trigger
+
+<PropsTable name="select-trigger" />
+
+### Select.Value
+
+<PropsTable name="select-value" />
+
+### Select.Content
+
+<PropsTable name="select-content" />
+
+### Select.Group 与 Select.Label
+
+<PropsTable name="select-group" />
+
+<PropsTable name="select-label" />
+
+### Select.Item
+
+<PropsTable name="select-item" />
+
+### Select.Separator 与滚动指示部件
+
+<PropsTable name="select-separator" />
+
+<PropsTable name="select-scroll-up-button" />
+
+<PropsTable name="select-scroll-down-button" />
