@@ -14,7 +14,11 @@ export function controlMaterial(
   const preset = color === "danger" ? "danger" : "tinted";
   const emphasis =
     color === "primary" || color === "danger" ? resolveMaterial(preset, theme, mode) : undefined;
-  const tint = isDefault ? "var(--surface)" : (emphasis?.tint ?? color);
+  const tint = isDefault
+    ? "var(--surface)"
+    : color === "success" || color === "warning"
+      ? `var(--${color})`
+      : (emphasis?.tint ?? color);
 
   if (surface === "solid") {
     return {
@@ -22,7 +26,9 @@ export function controlMaterial(
       tint: isDefault ? "var(--surface-solid)" : tint,
       foreground: isDefault
         ? "var(--surface-solid-foreground)"
-        : (emphasis?.foreground ?? "var(--primary-foreground)"),
+        : color === "success" || color === "warning"
+          ? `var(--${color}-foreground)`
+          : (emphasis?.foreground ?? "var(--primary-foreground)"),
     };
   }
 

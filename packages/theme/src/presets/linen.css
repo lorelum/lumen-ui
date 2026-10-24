@@ -48,8 +48,10 @@
   --focus-shadow:
     0 0 6px 0 rgb(255 255 255 / 0.4), 0 0 10px 1px color-mix(in srgb, currentColor 18%, transparent);
   --success: #3f6d51;
+  --success-foreground: var(--neutral-50);
   --success-subtle: #edf4ee;
   --warning: #8a6d40;
+  --warning-foreground: var(--neutral-50);
   --warning-subtle: #f5f0e6;
   --chart-1: var(--primary);
   --chart-2: var(--brand-200);
@@ -99,8 +101,10 @@
   --ring: var(--primary);
   --focus-color: color-mix(in oklab, var(--primary) 80%, white);
   --success: #a1c5ad;
+  --success-foreground: var(--neutral-950);
   --success-subtle: #2b3c30;
   --warning: #d2bb93;
+  --warning-foreground: var(--neutral-950);
   --warning-subtle: #363326;
   --chart-1: var(--primary);
   --chart-2: var(--brand-800);

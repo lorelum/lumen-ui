@@ -41,7 +41,7 @@ export function MembersView({ projects }: { projects: Project[] }) {
               <span className="text-sm text-muted-foreground">
                 负责 {projects.filter((p) => p.ownerId === m.id).length} 个项目
               </span>
-              <Badge variant={m.online ? "success" : "secondary"}>
+              <Badge color={m.online ? "success" : "default"} dot>
                 {m.online ? "在线" : "离线"}
               </Badge>
             </CardContent>

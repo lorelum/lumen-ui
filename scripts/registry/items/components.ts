@@ -25,6 +25,8 @@ export const registryComponents = {
   dropdown: "LumenUI Dropdown",
   select: "LumenUI Select",
   card: "LumenUI Card",
+  badge: "LumenUI Badge",
+  avatar: "LumenUI Avatar",
 } as const;
 export type RegistryComponentName = keyof typeof registryComponents;
 const componentRoot = new URL("../../../packages/ui/src/components/", import.meta.url);
@@ -46,10 +48,12 @@ const styles = [
   "presets/linen.css",
   "materials/lumen.css",
   "materials/focus.css",
+  "materials/avatar-artwork.css",
 ];
 
 export const registrySources = [
   ...Object.keys(registryComponents).map((name) => new URL(`${name}.tsx`, componentRoot)),
+  new URL("avatar/artwork.tsx", componentRoot),
   ...[...sharedFiles, ...styles].map((path) => new URL(path, themeRoot)),
 ].map((url) => fileURLToPath(url));
 
@@ -65,7 +69,9 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
       "class-variance-authority@0.7.1",
       "cn@0.5.0",
       "tw-animate-css@1.4.0",
-      ...(name === "dropdown" || name === "select" ? ["lucide-react@1.59.0"] : []),
+      ...(name === "dropdown" || name === "select" || name === "badge"
+        ? ["lucide-react@1.59.0"]
+        : []),
     ],
     files: [
       {
@@ -76,6 +82,18 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
           '"use client";\n\n' +
           readFileSync(componentSource, "utf8").replace('from "../themes"', 'from "@/lib/lumen"'),
       },
+      ...(name === "avatar"
+        ? [
+            {
+              path: "components/ui/avatar/artwork.tsx",
+              type: "registry:ui" as const,
+              target: "@ui/avatar/artwork.tsx",
+              content:
+                '"use client";\n\n' +
+                readFileSync(new URL("avatar/artwork.tsx", componentRoot), "utf8"),
+            },
+          ]
+        : []),
       {
         path: "lib/lumen/index.ts",
         type: "registry:lib",

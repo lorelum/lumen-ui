@@ -31,7 +31,7 @@ export default function TableExample() {
         <TableRow>
           <TableCell>基础样式</TableCell>
           <TableCell>
-            <Badge variant="success">已完成</Badge>
+            <Badge color="success">已完成</Badge>
           </TableCell>
           <TableCell>陈序</TableCell>
         </TableRow>

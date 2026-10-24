@@ -24,7 +24,7 @@ export function TaskList({ tasks, onToggle }: { tasks: Task[]; onToggle: (id: st
           {tasks.length} 项待办，{done} 项已完成
         </CardDescription>
         <CardAction>
-          <Badge variant="secondary">
+          <Badge>
             {done}/{tasks.length}
           </Badge>
         </CardAction>

@@ -4,27 +4,63 @@ description: 显示简短的状态或分类文字。
 icon: Badge
 ---
 
-## 预览
+## 安装
 
-<ComponentPreview name="badge" />
+<ComponentInstallation name="badge" />
 
-## 基本用法
+首次使用请先完成 [安装配置](/docs/installation)。
+
+## 用法
 
 ```tsx
 import { Badge } from "@lorelum/lumen-ui/components/badge";
-
-<Badge variant="success">已完成</Badge>;
 ```
 
-## 组合与状态
+<ComponentPreview name="badge/basic" />
 
-成功、警告、错误使用独立语义，不把品牌蓝当作所有状态的颜色。Badge 默认是展示元素；需要交互时选择适当标签并补齐对应语义。
+## 示例
+
+### 样式
+
+`variant` 支持 `solid`、`glass`、`flat` 和 `clear`。示例使用相同颜色，便于比较表面样式。
+
+<ComponentPreview name="badge/variants" />
+
+### 颜色
+
+`color` 支持 `default`、`primary`、`success`、`warning`、`danger`，也接受 CSS 颜色。
+
+<ComponentPreview name="badge/colors" />
+
+### 尺寸
+
+`size` 支持 `sm`、`default` 和 `lg`。
+
+<ComponentPreview name="badge/sizes" />
+
+### 图标与计数
+
+图标可与文字组合；计数直接作为 `children`，通知图标与 Badge 通过普通布局组合。
+
+<ComponentPreview name="badge/icons" />
+
+### 状态圆点
+
+`dot` 在文字前显示状态圆点，不会隐藏 Badge 的文字内容。
+
+<ComponentPreview name="badge/status" />
+
+### 可移除标签
+
+`Badge.Remove` 是 Badge 内部的移除按钮。为它设置描述具体操作的 `aria-label`，并在 `onClick` 中更新父级状态。Badge 根元素默认为 `span`；不要把它与 `render` 组合为按钮或链接。
+
+<ComponentPreview name="badge/removable" />
 
 ### 表面材质
 
-`material` 决定表面与文字颜色；表达业务状态时优先使用 `variant`。
+传入 `material` 会完整覆盖 `variant` 的默认表面；显式材质的颜色也会替换 `color`。
 
-<ComponentPreview name="badge-materials" />
+<ComponentPreview name="badge/materials" />
 
 ## 参数
 

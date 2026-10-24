@@ -134,6 +134,8 @@ const theme = defineTheme({
 
 需要单独调整某一类表面时覆盖对应 token。Flat、Clear 继续用共享配方控制明度；Primary、Danger 和自定义颜色使用指定染色。显式传入 `material` 会完整替换组件默认材质，不再叠加默认表面色。
 
+成功与警告的实色表面分别使用 `--success` / `--success-foreground`、`--warning` / `--warning-foreground`。调整背景色时同时设置文字色；默认暗色主题使用深色文字配浅色状态底色。
+
 ## 弹层与局部主题
 
 `DialogContent`、`Select.Content` 和 `Dropdown.Content` 默认使用最近的 `LumenProvider` 所创建的 portal 容器，因此弹层会继承对应的主题变量和模式。显式传入 `portalContainer` 时，以该参数为准。这些弹层组件可通过 `material` 显式覆盖默认材质。

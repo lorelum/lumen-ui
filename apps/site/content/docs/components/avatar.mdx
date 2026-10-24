@@ -4,25 +4,61 @@ description: 显示用户头像；图片加载失败时显示备用文字。
 icon: CircleUser
 ---
 
-## 预览
+## 安装
 
-<ComponentPreview name="avatar" />
+<ComponentInstallation name="avatar" />
 
-## 基本用法
+首次使用请先完成 [安装配置](/docs/installation)。
 
-```tsx
-import { Avatar, AvatarFallback } from "@lorelum/lumen-ui/components/avatar";
+## 用法
 
-<Avatar>
-  <AvatarFallback>予</AvatarFallback>
-</Avatar>;
-```
+<ComponentPreview name="avatar/basic" />
 
-## 组合与状态
+`AvatarArtwork` 显示动态玻璃头像，默认继承 `Avatar` 的颜色；`color="default"` 时使用主题主色。显示用户上传的图片时使用 `AvatarImage`，并通过 `AvatarFallback` 提供回退内容。
 
-每个 Avatar 都应有 AvatarFallback；有真实照片时再添加 AvatarImage。AvatarGroup 组合多人头像，AvatarGroupCount 展示额外成员数量。
+## 示例
 
-基础控件沿用对应的原生 HTML 或 Base UI 属性。下面列出本库的主要参数及常用控制项，具体值受 TypeScript 类型检查。
+### 动态玻璃头像
+
+`AvatarArtwork` 由多层磨砂曲面组成。通过 `Avatar.color` 或它自身的 `color` 染色，`paused` 暂停动画；系统开启减少动态效果时自动静止。下面默认跟随主题主色，可自选颜色；点击 Theme 恢复主题染色，Pause / Play 控制动画。
+
+<ComponentPreview name="avatar/artwork" />
+
+### 尺寸
+
+`size` 支持 `sm`、`default`、`lg`、`xl`，对应 24px、32px、40px、56px。
+
+<ComponentPreview name="avatar/sizes" />
+
+### 形状与颜色
+
+`shape` 支持 `circle` 和 `rounded`。`color` 支持 `default`、`primary`、`success`、`warning`、`danger` 和任意 CSS 颜色。
+
+<ComponentPreview name="avatar/shapes-colors" />
+
+### 图片加载与回退
+
+按钮在本地切换有效图片、无效图片和无图片状态，展示 Base UI 的加载与 fallback 行为。
+
+<ComponentPreview name="avatar/fallback" />
+
+### 状态
+
+`AvatarBadge` 支持 `online`、`offline`、`busy`、`away`。`label` 设置可访问名称，图标可继续作为 children 提供。
+
+<ComponentPreview name="avatar/status" />
+
+### 分组
+
+头像组不会额外添加分隔边框。`AvatarGroup` 的 `size` 和 `shape` 会被组内头像继承，单个头像可覆盖。`AvatarGroupCount` 的内容由调用方提供，不自动计算隐藏数量；本例通过按钮展开和收起额外成员。
+
+<ComponentPreview name="avatar/group" />
+
+### 表面材质
+
+显式传入 `material` 会完整覆盖默认的玻璃材质。示例手选 `clear`、`balanced`、`smoked` 和 `tinted`。
+
+<ComponentPreview name="avatar/materials" />
 
 ## 参数
 

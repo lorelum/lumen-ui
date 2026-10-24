@@ -1,0 +1,44 @@
+/* 曲面分别运动，外壳固定；不逐帧计算路径、噪声或模糊半径。 */
+.lumen-avatar-artwork-rear,
+.lumen-avatar-artwork-core,
+.lumen-avatar-artwork-front {
+  transform-box: view-box;
+  transform-origin: 120px 120px;
+  animation: lumen-avatar-flow 18s ease-in-out infinite alternate;
+}
+
+.lumen-avatar-artwork-rear {
+  animation-duration: 23s;
+  animation-delay: -7s;
+}
+
+.lumen-avatar-artwork-core {
+  animation-delay: -5s;
+}
+
+.lumen-avatar-artwork-front {
+  animation-duration: 21s;
+  animation-delay: -12s;
+  animation-direction: alternate-reverse;
+}
+
+.lumen-avatar-artwork[data-paused] > g > g {
+  animation-play-state: paused;
+}
+
+@keyframes lumen-avatar-flow {
+  from {
+    transform: translate(-5px, -8px) rotate(-13deg) scale(1.04);
+  }
+  to {
+    transform: translate(6px, 6px) rotate(16deg) scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lumen-avatar-artwork-rear,
+  .lumen-avatar-artwork-core,
+  .lumen-avatar-artwork-front {
+    animation: none;
+  }
+}
