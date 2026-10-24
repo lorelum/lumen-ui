@@ -20,6 +20,7 @@
 - 同种非强调表面的语义色共用 OKLCH 明度与色度上限，参数由主题管理；不按颜色单独试透明度或给 Default 添加亮暗特判。文字色与表面色分别控制，不能直接用相同品牌原色叠在一起。
 - Input 使用 `glass`（默认）与 `flat` 两种表面，尺寸为 `sm`、`default`、`lg`；原生数字 size 用 `htmlSize`。保留 Base UI 的 onValueChange、render、函数形式 className/style 和原生表单属性。禁用、只读、错误使用标准属性，不另造状态 API。Input 用真实外层承载共享材质与边缘，内层透明原生输入覆盖整个表面；ref、render、事件和表单属性留在原生输入，className/style 维持外层几何与输入内边距。Button 与 Input 的 Glass/Flat 共用 controlMaterial 配方，不在各组件另调染色或复制材质参数。
 - Dropdown 与 Select 使用组合 API，如 `Dropdown.Item`、`Select.Trigger`；不保留 DropdownMenu 或 Select 平铺部件的旧导出。根组件继续沿用 Base UI 的受控与非受控行为，Select 保留泛型与单选、多选值类型。Dropdown.Item 用 `color="default" | "danger"` 表达语义色。Select.Trigger 的 `glass | flat` 与 `sm | default | lg` 对齐 Input，复用 controlMaterial 和 MaterialFocus；Flat 不加外部阴影，弹层材质独立。Select.Content 默认 alignItemWithTrigger=false，按 side / align 定位并保留开关动画；覆盖触发器模式由调用者显式开启，不能因为该模式而全局禁用弹层动画。Select 弹层使用 fixed 定位，保持局部主题 portal 下的视口坐标稳定；回归必须在长页中部与下部检查打开、选择、关闭不带动页面滚动，不能只测顶部示例。材质交互读取 Primitive 的实际禁用状态，包含根组件传下来的禁用。
+- Card 只在根容器绘制材质，default 为 Panel、soft 为 Balanced，分别使用 md、sm 公共阴影；plain 无材质无阴影。Footer 默认不铺第二层底色或边框，Description 继承材质文字色并降低不透明度；根容器不统一裁剪内部控件的焦点或弹层。Card 是内容容器，不把整张卡片自动变成按钮，操作由内部真实控件承担。
 - 有独立表面的控件自带合适的材质；结构、文字与内容部件不层层重复铺玻璃。材质作用于组件真实表面，不通过示例外包一个玻璃容器伪装支持。
 - 材质外部阴影通过 `useMaterial(material, { shadow })` 选择大小：sm、md、lg 分别读取 `--shadow-sm`、`--shadow-md`、`--shadow-lg`，none 关闭外部阴影；省略时使用材质自身 shadow 参数。组件按所需层级选择默认大小，不按组件 data-slot 在主题里维护名单，不用 shadow-lg 等独立阴影覆盖材质。边缘反光与外部阴影分开，嵌套材质不得继承父层的阴影大小。
 - 自定义 React 组件与库内组件使用同一个 `useMaterial`。合并材质返回的 className、style 和组件自己的值，支持原有 ref、事件、无障碍属性，不丢失 Base UI 状态与函数形式的 props。

@@ -5,13 +5,13 @@ import { cn } from "cn";
 import { useMaterial, type MaterialInput } from "../themes";
 
 const cardVariants = cva(
-  "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-2xl py-(--card-spacing) text-sm text-card-foreground [--card-spacing:--spacing(6)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(4)] *:[img:first-child]:rounded-t-2xl *:[img:last-child]:rounded-b-2xl",
+  "group/card flex flex-col gap-(--card-spacing) rounded-2xl py-(--card-spacing) text-sm [--card-spacing:--spacing(6)] has-[>img:first-child]:pt-0 has-[>img:last-child]:pb-0 data-[size=sm]:[--card-spacing:--spacing(4)] [&>img:first-child]:rounded-t-[inherit] [&>img:last-child]:rounded-b-[inherit]",
   {
     variants: {
       variant: {
-        default: "border border-border bg-card shadow-md",
-        soft: "border border-transparent bg-muted",
-        plain: "rounded-none border-0 bg-transparent shadow-none",
+        default: "",
+        soft: "",
+        plain: "rounded-none text-card-foreground",
       },
     },
     defaultVariants: { variant: "default" },
@@ -43,7 +43,10 @@ function Card({
     className: materialClassName,
     style: materialStyle,
     ...surfaceProps
-  } = useMaterial(effectiveMaterial, { shadow: "md", interactive: false });
+  } = useMaterial(effectiveMaterial, {
+    shadow: effectiveMaterial ? (variant === "soft" ? "sm" : "md") : "none",
+    interactive: false,
+  });
   return (
     <div
       data-slot="card"
@@ -84,7 +87,7 @@ function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-description"
-      className={cn("text-[13px] leading-relaxed text-muted-foreground", className)}
+      className={cn("text-[13px] leading-relaxed opacity-65", className)}
       {...props}
     />
   );
@@ -108,7 +111,7 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-footer"
       className={cn(
-        "flex items-center rounded-b-2xl border-t bg-muted/50 p-(--card-spacing)",
+        "flex items-center gap-3 px-(--card-spacing) [.border-t]:pt-(--card-spacing)",
         className,
       )}
       {...props}

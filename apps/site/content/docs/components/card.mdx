@@ -4,32 +4,45 @@ description: 包含标题、正文和操作区的内容容器。
 icon: PanelTop
 ---
 
-## 预览
+## 安装
 
-<ComponentPreview name="card" />
+<ComponentInstallation name="card" />
 
-## 基本用法
+首次使用请先完成 [安装配置](/docs/installation)。
+
+## 用法
 
 ```tsx
 import { Card, CardHeader, CardTitle, CardContent } from "@lorelum/lumen-ui/components/card";
-
-<Card variant="soft">
-  <CardHeader>
-    <CardTitle>项目进展</CardTitle>
-  </CardHeader>
-  <CardContent>团队正在推进的工作。</CardContent>
-</Card>;
 ```
 
-## 表面材质
+<ComponentPreview name="card/basic" />
 
-Card 默认使用 Panel 的参数和主题默认填充。传入 `material` 可替换完整表面，例如 `smoked`。
+## 示例
 
-<ComponentPreview name="card-materials" />
+### 外观
 
-## 组合与状态
+`variant` 提供 `default`、`soft` 和 `plain` 三种表面。显式传入 `material` 会完整覆盖对应变体的默认材质。
 
-使用 CardHeader 放标题和说明、CardContent 放主体、CardFooter 放收尾操作。CardAction 放在 Header 内。页面背景、数据和业务行为由使用方负责。
+<ComponentPreview name="card/variants" />
+
+### 尺寸
+
+`size` 支持 `default` 和 `sm`，用于调整卡片内部间距。
+
+<ComponentPreview name="card/sizes" />
+
+### 操作
+
+`CardAction` 放在 `CardHeader` 中显示右侧操作。示例包含本地收藏开关，以及可撤销的归档操作。
+
+<ComponentPreview name="card/actions" />
+
+### 表面材质
+
+`material` 可选择 `panel`、`balanced`、`smoked` 或 `clear` 等材质，替换变体默认表面。
+
+<ComponentPreview name="card/materials" />
 
 ## 参数
 

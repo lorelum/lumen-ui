@@ -24,6 +24,7 @@ export const registryComponents = {
   input: "LumenUI Input",
   dropdown: "LumenUI Dropdown",
   select: "LumenUI Select",
+  card: "LumenUI Card",
 } as const;
 export type RegistryComponentName = keyof typeof registryComponents;
 const componentRoot = new URL("../../../packages/ui/src/components/", import.meta.url);

@@ -412,21 +412,21 @@ export const componentProps = {
     {
       name: "material",
       type: "MaterialInput",
-      defaultValue: "default: Panel；soft: Balanced；均使用默认填充。plain: 无材质",
-      description:
-        "覆盖 variant 的默认材质；也可传入 { preset, ...参数 } 局部调整。plain 默认不带材质。",
+      defaultValue: "跟随 variant",
+      description: "完整覆盖 variant 的默认材质；可传入预设名或 { preset, ...参数 } 局部调整。",
     },
     {
       name: "Card.variant",
       type: '"default" | "soft" | "plain"',
       defaultValue: '"default"',
-      description: "边界与轻阴影、柔和底色或无外框。",
+      description:
+        "default 使用 Panel 与中等阴影；soft 使用 Balanced 与小阴影；plain 无材质和阴影。",
     },
     {
       name: "Card.size",
       type: '"default" | "sm"',
       defaultValue: '"default"',
-      description: "控制内部统一间距。",
+      description: "default 与 sm 分别使用标准和紧凑的内部间距。",
     },
     {
       name: "children",
