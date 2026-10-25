@@ -27,6 +27,7 @@ export const registryComponents = {
   card: "LumenUI Card",
   badge: "LumenUI Badge",
   avatar: "LumenUI Avatar",
+  tabs: "LumenUI Tabs",
 } as const;
 export type RegistryComponentName = keyof typeof registryComponents;
 const componentRoot = new URL("../../../packages/ui/src/components/", import.meta.url);
@@ -49,11 +50,19 @@ const styles = [
   "materials/lumen.css",
   "materials/focus.css",
   "materials/avatar-artwork.css",
+  "materials/tabs.css",
 ];
 
 export const registrySources = [
   ...Object.keys(registryComponents).map((name) => new URL(`${name}.tsx`, componentRoot)),
   new URL("avatar/artwork.tsx", componentRoot),
+  new URL("tabs/use-tabs-drag.ts", componentRoot),
+  new URL("tabs/use-tabs-scroll.ts", componentRoot),
+  new URL("tabs/scroll-controls.tsx", componentRoot),
+  new URL("tabs/presets.ts", componentRoot),
+  new URL("tabs/context.ts", componentRoot),
+  new URL("tabs/indicator.tsx", componentRoot),
+  new URL("tabs/motion.ts", componentRoot),
   ...[...sharedFiles, ...styles].map((path) => new URL(path, themeRoot)),
 ].map((url) => fileURLToPath(url));
 
@@ -94,12 +103,33 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
             },
           ]
         : []),
+      ...(name === "tabs"
+        ? [
+            "tabs/motion.ts",
+            "tabs/use-tabs-drag.ts",
+            "tabs/use-tabs-scroll.ts",
+            "tabs/scroll-controls.tsx",
+            "tabs/presets.ts",
+            "tabs/context.ts",
+            "tabs/indicator.tsx",
+          ].map((path): RegistryFile => ({
+            path: `components/ui/${path}`,
+            type: "registry:ui",
+            target: `@ui/${path}`,
+            content:
+              '"use client";\n\n' +
+              readFileSync(new URL(path, componentRoot), "utf8").replace(
+                'from "../../themes"',
+                'from "@/lib/lumen"',
+              ),
+          }))
+        : []),
       {
         path: "lib/lumen/index.ts",
         type: "registry:lib",
         target: "@lib/lumen/index.ts",
         content:
-          'export * from "./materials/types";\nexport { resolveMaterial } from "./materials/resolve";\nexport { controlMaterial } from "./materials/control";\nexport * from "./react";\n',
+          'export * from "./materials/types";\nexport { resolveMaterial, resolveMaterialColor } from "./materials/resolve";\nexport { controlMaterial } from "./materials/control";\nexport type { ControlSurface } from "./materials/control";\nexport * from "./react";\n',
       },
       ...sharedFiles.map((path): RegistryFile => ({
         path: `lib/lumen/${path}`,

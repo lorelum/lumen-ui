@@ -33,15 +33,17 @@ import { Button } from "@lorelum/lumen-ui";
 <Button material={{ preset: "clear", blur: 6, highlight: 30 }}>Clear</Button>
 ```
 
-| 参数           | 作用                           | 取值             |
-| -------------- | ------------------------------ | ---------------- |
-| `tint`         | 表面填充颜色                   | CSS 颜色         |
-| `transmission` | 透明程度，越高越透明           | 0–100            |
-| `blur`         | 背景模糊程度                   | px，非负数       |
-| `highlight`    | 边缘反光强度                   | 0–100            |
-| `edgeSoftness` | 边缘反光的柔化程度，越高越柔和 | px，非负数       |
-| `shadow`       | 外部阴影强度                   | 0–100            |
-| `foreground`   | 文字与图标颜色                 | CSS 颜色，可省略 |
+| 参数               | 作用                                      | 取值             |
+| ------------------ | ----------------------------------------- | ---------------- |
+| `tint`             | 表面与边缘的染色来源                      | CSS 颜色         |
+| `edgeTint`         | 单独指定边缘颜色，省略时跟随 tint         | CSS 颜色         |
+| `edgeTintStrength` | 边缘染色比例；染色时默认 24，0 为中性反光 | 0–100            |
+| `transmission`     | 透明程度，越高越透明                      | 0–100            |
+| `blur`             | 背景模糊程度                              | px，非负数       |
+| `highlight`        | 边缘反光强度                              | 0–100            |
+| `edgeSoftness`     | 边缘反光的柔化程度，越高越柔和            | px，非负数       |
+| `shadow`           | 外部阴影强度                              | 0–100            |
+| `foreground`       | 文字与图标颜色                            | CSS 颜色，可省略 |
 
 `blur` 模糊组件背后的内容，`edgeSoftness` 只柔化边缘反光。纯色背景上不容易看出背景模糊的差别。
 
@@ -84,7 +86,7 @@ import { cn } from "cn";
 import { useMaterial } from "@lorelum/lumen-ui/themes";
 
 export function Surface() {
-  const material = useMaterial("balanced", { interactive: false });
+  const material = useMaterial("balanced", { color: "primary", interactive: false });
   return (
     <section {...material} className={cn(material.className, "rounded-2xl p-6")}>
       自定义组件
@@ -119,9 +121,30 @@ export function Action() {
 
 ### 材质与颜色
 
-组件默认填充与预设颜色分开：Input Glass、Select.Trigger、TabsList 使用 `--surface-control`，Card 使用 `--card`，Dialog、Dropdown、Select 弹层使用 `--popover`。亮色以白色为基础，暗色控件使用较浅灰、面板和弹层使用深灰。Button Default 和 Input Flat 保留各自配方的明度。
+组件默认填充与预设颜色分开：Input Glass、Select.Trigger、Tabs 的默认选中块使用 `--surface-control`，Card 使用 `--card`，Dialog、Dropdown、Select 弹层使用 `--popover`。亮色以白色为基础，暗色控件使用较浅灰、面板和弹层使用深灰。Button Default 和 Input Flat 保留各自配方的明度。
 
-显式传入 `material` 后，使用所选材质的完整配色。Clear、Balanced、Panel、Smoked 使用各自的中性色，Tinted 使用品牌色，Danger 使用危险色。更换颜色不改变透射、模糊与边缘反光。
+材质与颜色可以组合：`color` 选择语义色或任意 CSS 颜色，`material` 选择材质。支持颜色属性的组件和自定义组件共用相同的解析入口：
+
+```tsx
+<Button material="clear" color="primary">
+  Primary
+</Button>
+```
+
+```tsx
+const surface = useMaterial("clear", { color: "primary" });
+```
+
+颜色优先级为：实例 `material.tint` → 非 default 的 `color` → 材质预设及主题配置。`color="default"` 保留所选材质的配色。显式材质的文字色保持独立，通过 `foreground` 设置，不跟随表面透明度变化。
+
+表面染色受 `transmission` 控制；边缘染色通过 `edgeTintStrength` 独立控制，保留中性高光。`transmission: 100` 时表面完全透明，边缘仍可带色，不会为显色增加填充或模糊。设置 `edgeTintStrength: 0` 可关闭边缘染色。
+
+```tsx
+const surface = useMaterial(
+  { preset: "clear", transmission: 100, blur: 0, edgeTintStrength: 30 },
+  { color: "primary" },
+);
+```
 
 调整组件默认填充，覆盖对应的控件、卡片或弹层颜色变量；调整 Panel 预设自身的颜色，覆盖 `--material-panel-tint` 或 `materials.panel.tint`。单个组件也可以传入 `material={{ preset: "panel", tint: "..." }}`。
 
@@ -147,6 +170,8 @@ const surface = useMaterial("balanced", { shadow: "sm" });
 | `md`   | Card                                             | `--shadow-md` |
 | `lg`   | Dialog、Select 弹层、Dropdown 及子菜单           | `--shadow-lg` |
 | `none` | 关闭外部阴影                                     | 无            |
+
+`useMaterial` 的 `surface: "control"` 使用清晰的控件轮廓，并关闭让白色发灰的暗色渐变。Input、Select 和 Tabs 的静止选中块共用此设置；它不改变材质的填充、模糊，也不代表焦点状态。
 
 省略 `shadow` 时，由材质自身的 `shadow` 强度控制。指定大小后，外部阴影由对应主题变量控制；边缘反光仍由材质参数控制。
 

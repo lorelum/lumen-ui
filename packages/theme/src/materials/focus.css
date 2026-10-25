@@ -65,12 +65,6 @@
   display: none;
 }
 
-/* 底色不随焦点开关，避免先闪白再出现折光。 */
-.lumen-material:has(> .lumen-material-focus) {
-  --lumen-edge-width: 1px;
-  --lumen-surface-shade: 0;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .lumen-material-focus,
   .lumen-material:has(> .lumen-material-focus)::before {

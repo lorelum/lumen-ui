@@ -71,6 +71,7 @@ function Button({
     style: surfaceStyle,
     ...surface
   } = useMaterial(material ?? controlMaterial(selectedVariant, selectedColor, theme, mode), {
+    color: material ? selectedColor : undefined,
     interactive: !disabled,
     shadow: selectedVariant === "flat" ? "none" : "sm",
   });

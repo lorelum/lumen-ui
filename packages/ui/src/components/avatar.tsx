@@ -55,6 +55,7 @@ function Avatar({
     ...surfaceProps
   } = useMaterial(material ?? controlMaterial("glass", color, theme, mode), {
     shadow: "sm",
+    color: material ? color : undefined,
     interactive: false,
   });
   const rootClasses = cn(

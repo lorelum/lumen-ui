@@ -52,6 +52,7 @@ function BadgeRoot({
   const { theme, mode } = useLumenTheme();
   const surface = useMaterial(material ?? controlMaterial(variant ?? "glass", color, theme, mode), {
     shadow: "none",
+    color: material ? color : undefined,
     interactive: false,
   });
 

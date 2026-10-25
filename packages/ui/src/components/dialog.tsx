@@ -45,7 +45,12 @@ function DialogOverlay({ className, ...props }: DialogPrimitive.Backdrop.Props) 
 
 function DialogContent({
   className,
-  material = { preset: "panel", tint: "var(--popover)", foreground: "var(--popover-foreground)" },
+  material = {
+    preset: "panel",
+    tint: "var(--popover)",
+    edgeTintStrength: 0,
+    foreground: "var(--popover-foreground)",
+  },
   style,
   children,
   showCloseButton = true,

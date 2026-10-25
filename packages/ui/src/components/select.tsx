@@ -69,6 +69,7 @@ function SelectTriggerSurface({
     style: materialStyle,
     ...surfaceProps
   } = useMaterial(material, {
+    surface: "control",
     interactive: !state.disabled,
     shadow: variant === "flat" ? "none" : "sm",
   });
@@ -170,7 +171,12 @@ function SelectTrigger({
 
 function SelectContent({
   className,
-  material = { preset: "panel", tint: "var(--popover)", foreground: "var(--popover-foreground)" },
+  material = {
+    preset: "panel",
+    tint: "var(--popover)",
+    edgeTintStrength: 0,
+    foreground: "var(--popover-foreground)",
+  },
   style,
   children,
   side = "bottom",

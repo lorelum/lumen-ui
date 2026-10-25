@@ -10,8 +10,7 @@ export const componentProps = {
       name: "material",
       type: "MaterialInput",
       defaultValue: "按 variant + color 使用对应预设",
-      description:
-        "覆盖 variant 与 color 组合对应的默认材质。可传入预设名，或 { preset, ...参数 } 局部调整；显式设置时完整覆盖默认材质。",
+      description: "替换默认材质，可与 color 组合；对象中的 tint、foreground 等显式参数优先。",
     },
     {
       name: "variant",
@@ -25,7 +24,7 @@ export const componentProps = {
       type: '"default" | "primary" | "danger" | CSSProperties["color"]',
       defaultValue: '"primary"',
       description:
-        "支持 default、primary、danger 语义色或任意 CSS 颜色，包括 hex、oklch()、var()。同时控制表面与文字染色；显式 material 优先。",
+        "支持 default、primary、danger 语义色或任意 CSS 颜色，包括 hex、oklch()、var()。默认控件配方同时处理表面与文字；显式 material 保留自身文字色，tint 优先于 color。",
     },
     {
       name: "size",
@@ -1181,33 +1180,118 @@ export const componentProps = {
     },
     {
       name: "TabsList.variant",
-      type: '"default" | "line"',
+      type: '"default" | "flat" | "line"',
       defaultValue: '"default"',
-      description: "分段胶囊或下划线样式。",
+      description: "整套样式预设，包含轨道、指示器形态、静止与交互表面。",
+    },
+    {
+      name: "TabsList.overflow",
+      type: '"scroll" | "visible"',
+      defaultValue: '"scroll"',
+      description: "内容溢出时滚动并显示方向按钮；visible 关闭滚动与裁切。",
+    },
+    {
+      name: "TabsList.sizing",
+      type: '"content" | "equal"',
+      defaultValue: '"content"',
+      description: "按内容排列，或让横向标签等宽；纵向保持正常行高。",
+    },
+    {
+      name: "TabsList.radius / TabsIndicator.radius",
+      type: '"none" | "sm" | "md" | "lg" | "full"',
+      defaultValue: "full；Indicator 跟随 List",
+      description:
+        "选中块默认胶囊圆角，纵向轨道圆角不超过单行高度的一半加内边距；sm/md/lg 跟随主题。",
+    },
+    {
+      name: "TabsList.trackVariant",
+      type: '"solid" | "glass" | "flat" | "clear" | "none"',
+      defaultValue: "继承 variant",
+      description: "只替换轨道表面，none 关闭轨道；显式 material 优先。",
+    },
+    {
+      name: "TabsList.trackColor",
+      type: "TabsColor",
+      defaultValue: "跟随 color",
+      description: "只覆盖轨道颜色。",
+    },
+    {
+      name: "TabsList.color",
+      type: '"default" | "primary" | "success" | "warning" | "danger" | CSS 颜色',
+      defaultValue: '"default"',
+      description: "轨道、选中块与按压态的共同染色；对应材质的显式 tint 优先。",
     },
     {
       name: "TabsList.material",
       type: "MaterialInput",
-      defaultValue: "Balanced + 默认填充；line 无材质",
+      defaultValue: "Clear 玻璃",
       description: "设置标签列表表面材质。",
+    },
+    {
+      name: "TabsList.activateOnFocus",
+      type: "boolean",
+      defaultValue: "false",
+      description: "方向键移动焦点时立即切换；关闭时用 Enter / Space 确认。",
+    },
+    {
+      name: "TabsList.loopFocus",
+      type: "boolean",
+      defaultValue: "true",
+      description: "方向键到达首尾后循环移动焦点。",
+    },
+    {
+      name: "TabsIndicator.variant / motionVariant",
+      type: '"solid" | "glass" | "flat" | "clear"',
+      defaultValue: "继承整套预设",
+      description: "分别调整静止与交互表面；对应显式材质优先。",
+    },
+    {
+      name: "TabsIndicator.material / motionMaterial",
+      type: "MaterialInput",
+      defaultValue: "继承整套预设",
+      description: "分别设置静止、按住与拖动时的材质。",
+    },
+    {
+      name: "TabsIndicator.color / motionColor",
+      type: "TabsColor",
+      defaultValue: "color 跟随 List；motionColor 跟随自身 color",
+      description: "选中块与交互态颜色；材质显式 tint 优先。",
+    },
+    {
+      name: "TabsIndicator.shape",
+      type: '"pill" | "line"',
+      defaultValue: "继承整套预设",
+      description: "只覆盖指示器形态，不影响轨道。",
+    },
+    {
+      name: "TabsIndicator.allowOverflow",
+      type: "boolean",
+      defaultValue: "false",
+      description: "胶囊按住时每侧扩展 6px；Line 只沿排列方向扩展，保持线宽。",
+    },
+    {
+      name: "TabsIndicator.render",
+      type: "ReactElement | ((props, state) => ReactElement)",
+      defaultValue: "span",
+      description: "替换根元素，保留传入的 props、ref 和 children。",
+    },
+    {
+      name: "TabsIndicator.children",
+      type: "ReactNode",
+      defaultValue: "静止与交互材质层",
+      description: "替换内部视觉，仍保留外层定位、尺寸与拖动形变。",
     },
     {
       name: "TabsTrigger.value",
       type: "TabValue",
       defaultValue: "必填",
-      description: "与对应 Content 的 value 相同。",
+      description: "标签的唯一值，用于选择与 onValueChange。",
     },
     {
       name: "TabsTrigger.disabled",
       type: "boolean",
       defaultValue: "false",
       description: "不可用的标签。",
-    },
-    {
-      name: "TabsContent.value",
-      type: "TabValue",
-      defaultValue: "必填",
-      description: "指定面板与标签的对应关系。",
     },
   ],
   table: [

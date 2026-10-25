@@ -39,7 +39,11 @@ function InputSurface({
 }) {
   const { className, style, ref, ...props } = nativeProps;
   const [focused, setFocused] = useState(false);
-  const surface = useMaterial(material, { interactive: !state.disabled, shadow });
+  const surface = useMaterial(material, {
+    interactive: !state.disabled,
+    shadow,
+    surface: "control",
+  });
   const invalid =
     state.valid === false ||
     (props["aria-invalid"] !== undefined &&

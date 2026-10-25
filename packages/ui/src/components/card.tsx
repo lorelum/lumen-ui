@@ -19,8 +19,18 @@ const cardVariants = cva(
 );
 
 const cardMaterials = {
-  default: { preset: "panel", tint: "var(--card)", foreground: "var(--card-foreground)" },
-  soft: { preset: "balanced", tint: "var(--card)", foreground: "var(--card-foreground)" },
+  default: {
+    preset: "panel",
+    tint: "var(--card)",
+    edgeTintStrength: 0,
+    foreground: "var(--card-foreground)",
+  },
+  soft: {
+    preset: "balanced",
+    tint: "var(--card)",
+    edgeTintStrength: 0,
+    foreground: "var(--card-foreground)",
+  },
   plain: undefined,
 } satisfies Record<
   NonNullable<VariantProps<typeof cardVariants>["variant"]>,

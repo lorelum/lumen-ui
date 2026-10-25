@@ -45,7 +45,12 @@ function DropdownContent({
   sideOffset = 8,
   portalContainer,
   className,
-  material = { preset: "panel", tint: "var(--popover)", foreground: "var(--popover-foreground)" },
+  material = {
+    preset: "panel",
+    tint: "var(--popover)",
+    edgeTintStrength: 0,
+    foreground: "var(--popover-foreground)",
+  },
   style,
   ...props
 }: MenuPrimitive.Popup.Props & {

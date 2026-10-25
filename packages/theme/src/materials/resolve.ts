@@ -1,11 +1,25 @@
 import type { CSSProperties } from "react";
 import { lumenPresets } from "./presets";
-import type { MaterialInput, MaterialParameters, ThemeDefinition } from "./types";
+import type { MaterialColor, MaterialInput, MaterialParameters, ThemeDefinition } from "./types";
+
+/** 语义色与 CSS 颜色共用入口；品牌与危险色尊重主题材质覆盖。 */
+export function resolveMaterialColor(
+  color: MaterialColor,
+  theme: ThemeDefinition = {},
+  mode: "light" | "dark" = "light",
+): string {
+  if (color === "default") return "var(--surface)";
+  if (color === "primary" || color === "danger")
+    return resolveMaterial(color === "primary" ? "tinted" : "danger", theme, mode).tint;
+  if (color === "success" || color === "warning") return `var(--${color})`;
+  return color;
+}
 
 export function resolveMaterial(
   input: MaterialInput,
   theme: ThemeDefinition = {},
   mode: "light" | "dark" = "light",
+  color?: MaterialColor,
 ): MaterialParameters {
   const name = typeof input === "string" ? input : input.preset;
   const definition = theme.materials?.[name];
@@ -13,12 +27,29 @@ export function resolveMaterial(
   if (!base) throw new Error(`未定义材质「${name}」，请通过 defineTheme 配置。`);
   const { extends: _base, light, dark, ...shared } = definition ?? {};
   const { preset: _preset, ...overrides } = typeof input === "string" ? { preset: input } : input;
-  return {
+  const parameters = {
     ...base.parameters,
     ...(mode === "dark" ? base.dark : {}),
     ...shared,
     ...(mode === "dark" ? dark : light),
     ...overrides,
+  };
+  const colored = color !== undefined && color !== "default";
+  const tint =
+    overrides.tint ?? (colored ? resolveMaterialColor(color, theme, mode) : parameters.tint);
+  return {
+    ...parameters,
+    tint,
+    edgeTint: parameters.edgeTint ?? tint,
+    edgeTintStrength:
+      parameters.edgeTintStrength ??
+      (colored ||
+      overrides.tint !== undefined ||
+      shared.tint !== undefined ||
+      (mode === "dark" ? dark : light)?.tint !== undefined ||
+      parameters.edgeTint !== undefined
+        ? 24
+        : 0),
   };
 }
 
@@ -34,8 +65,13 @@ export function materialStyle(parameters: MaterialParameters): CSSProperties {
       parameters.foreground ??
       (parameters.transmission < 80 && brightness < 155 ? "#ffffff" : "#192c37"),
     "--lumen-tint": parameters.tint,
+    "--lumen-edge-tint": parameters.edgeTint ?? parameters.tint,
+    "--lumen-edge-tint-strength": `${parameters.edgeTintStrength ?? 0}%`,
     "--lumen-fill": (100 - parameters.transmission) / 100,
     "--lumen-blur": `${parameters.blur}px`,
+    "--lumen-backdrop-filter":
+      parameters.blur > 0 ? "blur(var(--lumen-blur)) saturate(1.08)" : "none",
+    "--lumen-surface-shade": parameters.transmission === 100 ? 0 : undefined,
     "--lumen-highlight": parameters.highlight / 100,
     "--lumen-edge-softness": `${parameters.edgeSoftness}px`,
     "--lumen-edge-definition": 1 / (1 + parameters.edgeSoftness * 0.16),

@@ -1,4 +1,4 @@
-import { resolveMaterial } from "./resolve";
+import { resolveMaterial, resolveMaterialColor } from "./resolve";
 import type { MaterialInput, ThemeDefinition } from "./types";
 
 export type ControlSurface = "solid" | "glass" | "clear" | "flat";
@@ -14,15 +14,13 @@ export function controlMaterial(
   const preset = color === "danger" ? "danger" : "tinted";
   const emphasis =
     color === "primary" || color === "danger" ? resolveMaterial(preset, theme, mode) : undefined;
-  const tint = isDefault
-    ? "var(--surface)"
-    : color === "success" || color === "warning"
-      ? `var(--${color})`
-      : (emphasis?.tint ?? color);
+  const tint = resolveMaterialColor(color, theme, mode);
+  const edge = { edgeTint: tint, ...(isDefault ? { edgeTintStrength: 0 } : {}) };
 
   if (surface === "solid") {
     return {
       preset,
+      ...edge,
       tint: isDefault ? "var(--surface-solid)" : tint,
       foreground: isDefault
         ? "var(--surface-solid-foreground)"
@@ -43,6 +41,7 @@ export function controlMaterial(
   if (surface === "flat") {
     return {
       preset: "balanced",
+      ...edge,
       tint: fill,
       foreground,
       transmission: 0,
@@ -51,5 +50,5 @@ export function controlMaterial(
       shadow: 0,
     };
   }
-  return { preset: surface === "clear" ? "clear" : "balanced", tint: fill, foreground };
+  return { preset: surface === "clear" ? "clear" : "balanced", ...edge, tint: fill, foreground };
 }

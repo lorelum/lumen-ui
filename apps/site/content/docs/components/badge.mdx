@@ -58,7 +58,7 @@ import { Badge } from "@lorelum/lumen-ui/components/badge";
 
 ### 表面材质
 
-传入 `material` 会完整覆盖 `variant` 的默认表面；显式材质的颜色也会替换 `color`。
+传入 `material` 替换 `variant` 的默认表面，并与 `color` 组合。材质对象中的显式 `tint` 优先于 `color`。
 
 <ComponentPreview name="badge/materials" />
 

@@ -22,6 +22,7 @@ export type {
 export { defineTheme } from "./materials/types";
 export type {
   MaterialParameters,
+  MaterialColor,
   MaterialDefinition,
   MaterialInput,
   MaterialName,
@@ -32,7 +33,7 @@ export type {
 } from "./materials/types";
 export { lumenPresets, getLumenPreset, defaultLumenPreset } from "./materials/presets";
 export type { LumenPresetId } from "./materials/presets";
-export { materialStyle, resolveMaterial } from "./materials/resolve";
+export { materialStyle, resolveMaterial, resolveMaterialColor } from "./materials/resolve";
 
 export { controlMaterial } from "./materials/control";
 export type { ControlSurface } from "./materials/control";

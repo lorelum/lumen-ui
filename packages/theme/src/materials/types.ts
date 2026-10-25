@@ -1,5 +1,9 @@
 export interface MaterialParameters {
   tint: string;
+  /** 边缘染色来源；省略时跟随 tint。 */
+  edgeTint?: string;
+  /** 边缘染色比例，0–100；保留其余中性反光。 */
+  edgeTintStrength?: number;
   transmission: number;
   blur: number;
   highlight: number;
@@ -7,6 +11,14 @@ export interface MaterialParameters {
   shadow: number;
   foreground?: string;
 }
+
+export type MaterialColor =
+  | "default"
+  | "primary"
+  | "success"
+  | "warning"
+  | "danger"
+  | (string & {});
 
 export type BuiltinMaterialName = "clear" | "balanced" | "tinted" | "danger" | "panel" | "smoked";
 

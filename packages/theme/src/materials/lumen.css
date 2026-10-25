@@ -15,10 +15,17 @@
 .lumen-material {
   --lumen-edge-width: 0.5px;
   --lumen-edge-contour-color: rgb(0 0 0 / calc(var(--lumen-highlight) * 0.17));
-  --lumen-edge-side-color: rgb(
-    0 0 0 / calc(var(--lumen-highlight) * var(--lumen-edge-definition) * 0.33)
+  --lumen-edge-side-color: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--lumen-edge-tint) var(--lumen-edge-tint-strength), black)
+      calc(var(--lumen-highlight) * var(--lumen-edge-definition) * 33%),
+    transparent
   );
-  --lumen-edge-reflection-color: white;
+  --lumen-edge-reflection-color: color-mix(
+    in srgb,
+    var(--lumen-edge-tint) var(--lumen-edge-tint-strength),
+    white
+  );
   --lumen-edge-emphasis: 1;
   --lumen-drop-shadow: 0 8px 15px rgb(0 0 0 / calc(var(--lumen-shadow) * 0.08));
   --muted-foreground: color-mix(in srgb, var(--lumen-ink) 65%, transparent);
@@ -48,14 +55,21 @@
       rgb(0 0 0 / var(--lumen-surface-shade, calc(var(--lumen-highlight) * 0.1))),
       transparent 78%
     );
-  -webkit-backdrop-filter: blur(var(--lumen-blur)) saturate(1.08);
-  backdrop-filter: blur(var(--lumen-blur)) saturate(1.08);
+  -webkit-backdrop-filter: var(--lumen-backdrop-filter, blur(var(--lumen-blur)) saturate(1.08));
+  backdrop-filter: var(--lumen-backdrop-filter, blur(var(--lumen-blur)) saturate(1.08));
   /* 细外沿与横向偏移的轮廓在弧面交汇，避免用内暗边堆出厚重凸面。 */
   box-shadow:
     0 0 0 var(--lumen-edge-width) var(--lumen-edge-contour-color),
     -1.25px 0 calc(var(--lumen-edge-softness) * 0.08) -0.75px var(--lumen-edge-side-color),
     1.25px 0 calc(var(--lumen-edge-softness) * 0.08) -0.75px var(--lumen-edge-side-color),
     var(--lumen-drop-shadow);
+}
+
+/* 控件表面独立于焦点状态；输入、选择与静止选中块共用。 */
+.lumen-material[data-material-surface="control"],
+.lumen-material:has(> .lumen-material-focus) {
+  --lumen-edge-width: 1px;
+  --lumen-surface-shade: 0;
 }
 
 /* 控件共用接触阴影与柔和扩散阴影，不按样式或颜色拆分。 */

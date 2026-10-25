@@ -91,7 +91,10 @@ export function ComponentPreview({ name }: { name: string }) {
             </label>
           ))}
         </div>
-        <PreviewSurface className="min-h-[300px] rounded-t-2xl py-12" background={background}>
+        <PreviewSurface
+          className="min-h-[300px] flex-col gap-6 rounded-t-2xl py-12"
+          background={background}
+        >
           <Suspense
             fallback={<p className="m-0 p-7 text-[13px] text-muted-foreground">正在载入示例…</p>}
           >

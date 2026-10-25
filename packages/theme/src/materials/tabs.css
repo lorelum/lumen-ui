@@ -1,0 +1,111 @@
+[data-slot="tabs-list"] {
+  --tabs-motion-duration: 260ms;
+  --tabs-overflow-offset: 6px;
+  --tabs-line-size: 4px;
+  --tabs-motion-easing: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+[data-slot="tabs-list"][data-orientation="horizontal"] {
+  touch-action: pan-y;
+}
+
+[data-slot="tabs-list"][data-orientation="vertical"] {
+  touch-action: pan-x;
+}
+
+/* 溢出时触摸交给原生滚动，与同层的方向限制一起处理。 */
+[data-slot="tabs-list"][data-overflowing="true"] {
+  touch-action: auto;
+}
+
+[data-slot="tabs-indicator"] {
+  translate: var(--tabs-motion-left, var(--active-tab-left))
+    var(--tabs-motion-top, var(--active-tab-top));
+  width: var(--tabs-motion-width, var(--active-tab-width));
+  height: var(--tabs-motion-height, var(--active-tab-height));
+  transition:
+    translate var(--tabs-motion-duration) var(--tabs-motion-easing),
+    width var(--tabs-motion-duration) var(--tabs-motion-easing),
+    height var(--tabs-motion-duration) var(--tabs-motion-easing);
+}
+
+[data-slot="tabs-highlight"] {
+  scale: 1;
+  transition: scale var(--tabs-motion-duration) var(--tabs-motion-easing);
+}
+
+[data-tabs-indicator-layer] {
+  transition: opacity var(--tabs-motion-duration) var(--tabs-motion-easing);
+}
+
+[data-tabs-indicator-layer="rest"] {
+  opacity: 1;
+}
+[data-tabs-indicator-layer="active"] {
+  opacity: 0;
+}
+
+[data-slot="tabs-indicator"][data-tabs-motion-phase] > [data-slot="tabs-highlight"] {
+  scale: var(--tabs-expand-x, 1) var(--tabs-expand-y, 1);
+}
+
+[data-slot="tabs-indicator"][data-tabs-motion-phase] [data-tabs-indicator-layer="rest"] {
+  opacity: 0;
+}
+[data-slot="tabs-indicator"][data-tabs-motion-phase] [data-tabs-indicator-layer="active"] {
+  opacity: 1;
+}
+
+/* 拖动位置直接跟手；松手时位置、尺寸和材质立刻一起恢复。 */
+[data-slot="tabs-indicator"][data-tabs-motion-phase="dragging"] {
+  transition: none;
+}
+
+/* 线形指示器与胶囊共用同一个几何容器、材质和交互。 */
+[data-slot="tabs-indicator"][data-indicator-shape="line"][data-orientation="horizontal"]
+  > [data-slot="tabs-highlight"] {
+  top: auto;
+  bottom: 0;
+  height: var(--tabs-line-size);
+}
+
+[data-slot="tabs-indicator"][data-indicator-shape="line"][data-orientation="vertical"]
+  > [data-slot="tabs-highlight"] {
+  right: auto;
+  left: 0;
+  width: var(--tabs-line-size);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="tabs-indicator"],
+  [data-slot="tabs-highlight"],
+  [data-tabs-indicator-layer] {
+    transition: none;
+  }
+  [data-slot="tabs-indicator"][data-tabs-motion-phase] > [data-slot="tabs-highlight"] {
+    scale: 1;
+  }
+}
+
+/* 蒙版只消隐内容层；轨道和方向按钮是其外部兄弟，不参与滚动或消隐。 */
+[data-slot="tabs-list"][data-overflowing="true"] > [data-slot="tabs-viewport"] {
+  --tabs-fade-start: 0px;
+  --tabs-fade-end: 0px;
+  --tabs-fade-direction: 90deg;
+  mask-image: linear-gradient(
+    var(--tabs-fade-direction),
+    transparent,
+    black var(--tabs-fade-start),
+    black calc(100% - var(--tabs-fade-end)),
+    transparent
+  );
+}
+[data-slot="tabs-list"][data-scroll-previous="true"] > [data-slot="tabs-viewport"] {
+  --tabs-fade-start: 32px;
+}
+[data-slot="tabs-list"][data-scroll-next="true"] > [data-slot="tabs-viewport"] {
+  --tabs-fade-end: 32px;
+}
+[data-slot="tabs-list"][data-orientation="vertical"] > [data-slot="tabs-viewport"] {
+  --tabs-fade-direction: 180deg;
+}

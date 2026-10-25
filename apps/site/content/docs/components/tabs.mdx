@@ -1,35 +1,150 @@
 ---
 title: Tabs 标签页
-description: 通过标签切换显示的内容面板。
+description: 支持点击、拖动和键盘操作的标签切换。
 icon: PanelsTopLeft
 ---
 
-## 预览
+## 安装
 
-<ComponentPreview name="tabs" />
+<ComponentInstallation name="tabs" />
 
-## 基本用法
+## 用法
 
-```tsx
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@lorelum/lumen-ui/components/tabs";
+<ComponentPreview name="tabs/basic" />
 
-<Tabs defaultValue="overview">
-  <TabsList>
-    <TabsTrigger value="overview">概览</TabsTrigger>
-  </TabsList>
-  <TabsContent value="overview">项目进展</TabsContent>
-</Tabs>;
-```
+每个 `TabsTrigger` 设置唯一的 `value`，通过 `defaultValue` 指定初始选中项。需要切换页面内容时，用 `onValueChange` 接收选择结果。
 
-## 组合与状态
+## 内容组合
 
-Trigger 必须位于 TabsList，Content 放在 Tabs 内且 value 成对。优先用受控值驱动需要联动的页面状态；不要把 Tab 伪装成没有关联面板的普通按钮。
+内容与样式预设独立，下面的组合都可以使用任意 `variant`。
 
-### 标签栏表面
+### 纯图标
 
-`material` 配置在 `TabsList` 上，此例使用 `clear`；内容面板由 `TabsContent` 提供。
+为只有图标的标签设置 `aria-label`。
 
-<ComponentPreview name="tabs-materials" />
+<ComponentPreview name="tabs/icons" />
+
+### 图标与文字
+
+<ComponentPreview name="tabs/icons-labels" />
+
+### 图标在上、文字在下
+
+用布局类调整内容排列，不需要更换样式预设。
+
+<ComponentPreview name="tabs/stacked" />
+
+## 样式预设
+
+`variant` 选择一套完整外观，包括轨道、选中块、指示器形态和交互材质。
+
+| variant   | 轨道           | 静止选中效果                    | 按住与拖动 |
+| --------- | -------------- | ------------------------------- | ---------- |
+| `default` | Clear 玻璃     | Glass 选中块，轻阴影            | 透明玻璃   |
+| `flat`    | Clear 玻璃     | Flat 选中底色，无独立高光和阴影 | 透明玻璃   |
+| `line`    | Clear 线形轨道 | Glass 选中线                    | 透明玻璃   |
+
+Line 的轨道与选中条都是细线：横向位于标签下方，纵向位于标签左侧。选中条沿轨道移动，长度跟随标签尺寸变化。
+
+<ComponentPreview name="tabs/variants" />
+
+### 颜色
+
+`color` 提供整组的颜色，支持语义色和 CSS 颜色。默认保留中性配色。
+
+<ComponentPreview name="tabs/colors" />
+
+## 交互与布局
+
+点击切换，按住后可以拖动选中块。松手时位置、尺寸和材质同时开始恢复。未溢出时鼠标与触摸都可拖动选中块；溢出列表中的触摸手势用于滚动标签。
+
+### 滚动标签
+
+标签超过容器时自动滚动，箭头固定在两端；有箭头的一侧，标签与选中效果逐渐透明，轨道保持完整。可以使用触摸或触控板滚动，键盘焦点和选中项会自动进入可见区域，不带动页面滚动。横向设置容器宽度，纵向设置列表高度。
+
+<ComponentPreview name="tabs/scroll" />
+
+`overflow="visible"` 关闭滚动和箭头。滚动视口会裁切边界外的内容；未溢出时保持可见，不影响 Indicator 的展开效果。
+
+### 等宽
+
+默认 `sizing="content"` 按内容确定尺寸。`sizing="equal"` 让横向标签等宽，均分列表可用宽度。纵向保持正常行高，不拉伸各项。
+
+<ComponentPreview name="tabs/sizing" />
+
+### 圆角
+
+`radius` 默认 `full`，选中块使用胶囊圆角。纵向轨道的圆角按单行高度限制，避免整列变成椭圆。`sm`、`md`、`lg` 是跟随主题的小、中、大圆角，`none` 为直角。轨道与选中块统一调整，也可以在 `TabsIndicator` 上单独设置 `radius`。
+
+<ComponentPreview name="tabs/radius" />
+
+### 不同宽度与禁用
+
+标签按内容决定宽度，选中块跟随宽度变化。`disabled` 标签不可选中。
+
+<ComponentPreview name="tabs/widths-disabled" />
+
+### 受控值
+
+通过 `value` 和 `onValueChange` 控制选择。
+
+<ComponentPreview name="tabs/controlled" />
+
+### 纵向排列
+
+`orientation="vertical"` 同时改变排列、拖动与键盘方向，适用于全部预设。
+
+<ComponentPreview name="tabs/vertical" />
+
+### 允许超出
+
+默认按住时在轨道内部展开。`TabsIndicator allowOverflow` 让胶囊指示器的宽高分别在贴合尺寸上每侧扩展 6px，不等比缩放；Line 始终保持细线厚度，只沿标签排列方向伸展。
+
+<ComponentPreview name="tabs/overflow" />
+
+## Indicator slot
+
+不写 `TabsIndicator` 时，自动使用整套预设的选中效果。需要定制时，将一个 `TabsIndicator` 放在 `TabsList` 的直接子级，替换默认项；未指定的配置仍继承 `variant` 预设。
+
+### 表面样式
+
+`TabsList` 管理轨道，`TabsIndicator` 管理选中块。两者分别设置自己的表面、材质和颜色。
+
+下面保留 Default 预设，轨道改为 Flat，选中块改为默认配色的 Solid，交互表面改为 Clear。
+
+<ComponentPreview name="tabs/customize" />
+
+`TabsList trackVariant` 支持 `solid`、`glass`、`flat`、`clear`、`none`。`TabsIndicator variant` 和 `motionVariant` 共用前四种配方。`TabsIndicator shape` 单独选择 `pill` 或 `line`，不改变轨道。
+
+### 材质与颜色
+
+`TabsList material` 只设置轨道，`TabsIndicator material` 只设置静止选中块。**显式材质优先于该部件的表面样式，表面样式优先于整套预设。**
+
+List 的 `color` 提供共同颜色，`trackColor` 只覆盖轨道；Indicator 的 `color` 只覆盖选中块。材质中的显式 `tint` 优先于颜色属性，`foreground` 独立设置文字色。
+
+<ComponentPreview name="tabs/materials" />
+
+### 交互材质与颜色
+
+在 `TabsIndicator` 上设置 `motionMaterial`、`motionColor`，控制按住和拖动时的外观。交互颜色省略时跟随 Indicator 的颜色。
+
+按住下面的标签：第一组只将透明边缘变绿，第二组切换为绿色 Balanced 材质。松手立即开始恢复静止状态。
+
+<ComponentPreview name="tabs/motion" />
+
+### 自定义渲染
+
+`render` 沿用 Base UI 的方式替换 Indicator 根元素，自定义组件需要把收到的 props、ref 和 children 传给真实 DOM。通过 `children` 可以替换内部的材质层；位置、尺寸和拖动形变仍由 Tabs 负责，内部视觉由自定义内容负责。
+
+下面用自己的组件绘制表面，保留公共材质与滑动行为。
+
+<ComponentPreview name="tabs/indicator-slot" />
+
+一个 List 使用一个 Indicator。可以用 Fragment 分组，但不要把 Indicator 放进额外的 DOM 容器；封装自定义根组件请使用 `render`。材质完整参数见 [材质](/docs/theme/materials)。
+
+## 键盘
+
+Tab 聚焦标签栏，方向键移动焦点，Enter / Space 确认选择，Home / End 移到首尾。`activateOnFocus` 开启后，移动焦点即切换选中项。系统开启减少动态效果时关闭形变与滑动动画。
 
 ## 参数
 
