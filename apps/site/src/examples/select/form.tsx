@@ -6,6 +6,7 @@ import {
   FieldError,
   FieldLabel,
 } from "@lorelum/lumen-ui/components/field";
+import { Form } from "@lorelum/lumen-ui/components/form";
 import { Select } from "@lorelum/lumen-ui/components/select";
 
 type Language = {
@@ -25,38 +26,27 @@ const languageItems = languages.map((language) => ({
 
 export default function SelectForm() {
   const [submission, setSubmission] = useState<string | null>(null);
-  const invalid = submission === "";
 
   return (
-    <form
+    <Form
       className="flex w-full max-w-sm flex-col items-start gap-3"
-      noValidate
       onSubmit={(event) => {
         event.preventDefault();
         const value = new FormData(event.currentTarget).get("language");
         setSubmission(typeof value === "string" ? value : "");
       }}
     >
-      <Field data-invalid={invalid}>
+      <Field name="language">
         <FieldLabel htmlFor="select-language">Language</FieldLabel>
         <Select<Language>
           items={languageItems}
-          name="language"
           required
           itemToStringLabel={(language) => language.name}
           itemToStringValue={(language) => language.code}
           isItemEqualToValue={(itemValue, value) => itemValue.code === value.code}
           onValueChange={() => setSubmission(null)}
         >
-          <Select.Trigger
-            id="select-language"
-            aria-invalid={invalid}
-            aria-describedby={
-              invalid
-                ? "select-language-description select-language-error"
-                : "select-language-description"
-            }
-          >
+          <Select.Trigger id="select-language">
             <Select.Value placeholder="Select a Language" />
           </Select.Trigger>
           <Select.Content>
@@ -70,8 +60,8 @@ export default function SelectForm() {
           </Select.Content>
         </Select>
         <FieldDescription id="select-language-description">请选择一种语言。</FieldDescription>
-        <FieldError id="select-language-error">
-          {invalid ? "请选择语言后再提交。" : undefined}
+        <FieldError id="select-language-error" match="valueMissing">
+          请选择语言后再提交。
         </FieldError>
       </Field>
       <Button type="submit" variant="glass" color="default">
@@ -82,6 +72,6 @@ export default function SelectForm() {
           提交值：{submission}
         </p>
       )}
-    </form>
+    </Form>
   );
 }

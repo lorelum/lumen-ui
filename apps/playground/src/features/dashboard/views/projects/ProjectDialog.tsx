@@ -50,7 +50,7 @@ export function ProjectDialog({
           }}
         >
           <FieldGroup>
-            <Field data-invalid={!!error}>
+            <Field invalid={!!error}>
               <FieldLabel htmlFor="project-name">项目名称</FieldLabel>
               <Input
                 id="project-name"
@@ -63,7 +63,7 @@ export function ProjectDialog({
                 placeholder="例如：新产品体验优化"
                 aria-invalid={!!error}
               />
-              {error && <FieldError>{error}</FieldError>}
+              {error && <FieldError match>{error}</FieldError>}
             </Field>
             <Field>
               <FieldLabel>负责人</FieldLabel>

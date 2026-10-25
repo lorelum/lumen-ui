@@ -40,7 +40,7 @@ icon: SquareCheck
 
 ## 表单
 
-`name` 和 `value` 沿用原生复选框提交规则；未选中时可用 `uncheckedValue` 提交自定义值。`required` 要求勾选后才能提交。示例使用 `noValidate` 关闭浏览器提示气泡，通过 `checkValidity()` 检查必填项，并在字段下显示 `FieldError`。
+`name` 和 `value` 沿用原生复选框提交规则；未选中时可用 `uncheckedValue` 提交自定义值。`required` 要求勾选后才能提交。配合 `Form` 和 `Field` 自动校验，`FieldError` 在字段下方显示错误，不弹浏览器提示气泡。
 
 <ComponentPreview name="checkbox/form" />
 

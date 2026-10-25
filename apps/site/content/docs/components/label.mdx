@@ -1,30 +1,28 @@
 ---
 title: Label 标签文字
-description: 为表单控件提供名称，点击文字可聚焦关联控件。
+description: 为独立控件提供可点击的标签。
 icon: Tag
 ---
 
-## 预览
+## 安装
 
-<ComponentPreview name="label" />
+<ComponentInstallation name="label" />
 
 ## 基本用法
 
-```tsx
-import { Label } from "@lorelum/lumen-ui/components/label";
-import { Input } from "@lorelum/lumen-ui/components/input";
+将 `htmlFor` 设置为控件的 `id`，点击标签即可聚焦控件。Label 保留原生 `<label>` 的属性和行为。
 
-<>
-  <Label htmlFor="name">名称</Label>
-  <Input id="name" />
-</>;
-```
+<ComponentPreview name="label/basic" />
 
-## 组合与状态
+## 复选框
 
-Label 沿用原生 label 语义，点击可以聚焦对应控件。完整表单优先用 FieldLabel，因为它同时适配 Field 的状态和布局。
+点击标签可以切换关联的 Checkbox。
 
-基础控件沿用对应的原生 HTML 或 Base UI 属性。下面列出本库的主要参数及常用控制项，具体值受 TypeScript 类型检查。
+<ComponentPreview name="label/checkbox" />
+
+## 与 FieldLabel 的区别
+
+Label 用于独立控件，需要显式关联 `htmlFor`。在 Field 内使用 FieldLabel，可自动关联控件，并跟随字段的禁用和错误状态。
 
 ## 参数
 
