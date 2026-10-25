@@ -365,10 +365,28 @@ export const componentProps = {
   ],
   checkbox: [
     {
-      name: "material",
+      name: "Checkbox.variant",
+      type: '"solid" | "glass" | "flat"',
+      defaultValue: '"solid"',
+      description: "选择选中与未选中状态的表面预设。",
+    },
+    {
+      name: "Checkbox.color",
+      type: "MaterialColor（语义色或 CSS 颜色）",
+      defaultValue: '"primary"',
+      description: "只染色选中或部分选中状态。",
+    },
+    {
+      name: "Checkbox.material",
       type: "MaterialInput",
-      defaultValue: '"clear"',
-      description: "覆盖复选框表面；未指定时选中状态保留强调色。",
+      defaultValue: "按 variant 使用对应表面",
+      description: "显式材质覆盖选中和未选中状态的默认表面。",
+    },
+    {
+      name: "Checkbox.children",
+      type: "ReactNode",
+      defaultValue: "默认勾选图标",
+      description: "替换勾选图标；标签文字通过 FieldLabel 提供。",
     },
     {
       name: "checked / defaultChecked",
@@ -386,7 +404,13 @@ export const componentProps = {
       name: "indeterminate",
       type: "boolean",
       defaultValue: "false",
-      description: "显示部分选中状态，适合多选父项。",
+      description: "显示部分选中状态；CheckboxGroup 的 parent 项由组状态自动管理。",
+    },
+    {
+      name: "parent",
+      type: "boolean",
+      defaultValue: "false",
+      description: "将 Checkbox 标记为 CheckboxGroup 的全选父项；Base UI 管理全选与部分选中。",
     },
     {
       name: "disabled / readOnly",
@@ -395,16 +419,59 @@ export const componentProps = {
       description: "禁用操作或禁止修改。",
     },
     {
-      name: "name / value",
+      name: "name / value / uncheckedValue / form",
       type: "string",
       defaultValue: "—",
-      description: "参与原生表单提交。",
+      description:
+        "设置表单字段名、选中值、未选中值和所属表单；省略 uncheckedValue 时未选中不提交。",
     },
     {
       name: "required",
       type: "boolean",
       defaultValue: "false",
       description: "使用原生表单必填规则。",
+    },
+    {
+      name: "aria-invalid",
+      type: 'boolean | "grammar" | "spelling"',
+      defaultValue: "—",
+      description: "标记无效状态，使用淡红染色与错误边缘，未选中时也生效。",
+    },
+    {
+      name: "render",
+      type: "ReactElement | render function",
+      defaultValue: "—",
+      description: "沿用 Base UI 方式替换根元素。",
+    },
+    {
+      name: "ref",
+      type: "React.Ref<HTMLElement>",
+      defaultValue: "—",
+      description: "引用复选框根元素。",
+    },
+    {
+      name: "CheckboxGroup.value / defaultValue",
+      type: "string[]",
+      defaultValue: "[]",
+      description: "分别受控或初始化组内选中项。",
+    },
+    {
+      name: "CheckboxGroup.onValueChange",
+      type: "(value: string[], eventDetails) => void",
+      defaultValue: "—",
+      description: "组内选中值变化时调用。",
+    },
+    {
+      name: "CheckboxGroup.allValues",
+      type: "string[]",
+      defaultValue: "—",
+      description: "列出组内所有子项的值，用于 parent Checkbox 的全选和部分选中状态。",
+    },
+    {
+      name: "CheckboxGroup.disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用组内交互。",
     },
   ],
   card: [

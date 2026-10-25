@@ -1,50 +1,58 @@
-"use client";
-
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox";
-import { mergeProps } from "@base-ui/react/merge-props";
+import { CheckboxGroup as CheckboxGroupPrimitive } from "@base-ui/react/checkbox-group";
 import { cn } from "cn";
-import { CheckIcon } from "lucide-react";
-import { useMaterial, type MaterialInput } from "../themes";
+import type { MaterialColor, MaterialInput } from "../themes";
+import type { CheckboxVariant } from "./checkbox/appearance";
+import { CheckboxSurface } from "./checkbox/surface";
+
+export type CheckboxProps = Omit<CheckboxPrimitive.Root.Props, "color"> & {
+  variant?: CheckboxVariant;
+  color?: MaterialColor;
+  material?: MaterialInput;
+};
+export type CheckboxGroupProps = CheckboxGroupPrimitive.Props;
 
 function Checkbox({
-  className,
+  variant = "solid",
+  color = "primary",
   material,
-  style,
+  render,
   ...props
-}: CheckboxPrimitive.Root.Props & { material?: MaterialInput }) {
-  const {
-    className: surfaceBaseClassName,
-    style: surfaceBaseStyle,
-    ...surfaceProps
-  } = useMaterial(material ?? "clear", { interactive: !props.disabled, shadow: "sm" });
-  const baseClassName =
-    "peer relative flex size-4 shrink-0 items-center justify-center rounded-[4px] border border-input transition-colors outline-none group-has-disabled/field:opacity-50 group-has-[:focus-visible]/field-label:ring-0 group-has-[:focus-visible]/field-label:not-data-checked:border-input after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:aria-checked:border-primary dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40";
-  const checkedStateClassName = material
-    ? ""
-    : "data-checked:!border-primary data-checked:!bg-primary data-checked:!text-primary-foreground group-has-[:focus-visible]/field-label:data-checked:!border-primary dark:data-checked:!bg-primary";
-  const rootClassName: CheckboxPrimitive.Root.Props["className"] =
-    typeof className === "function"
-      ? (state) => cn(surfaceBaseClassName, baseClassName, checkedStateClassName, className(state))
-      : cn(surfaceBaseClassName, baseClassName, checkedStateClassName, className);
-  const rootStyle: CheckboxPrimitive.Root.Props["style"] =
-    typeof style === "function"
-      ? (state) => ({ ...surfaceBaseStyle, ...style(state) })
-      : { ...surfaceBaseStyle, ...style };
+}: CheckboxProps) {
   return (
     <CheckboxPrimitive.Root
+      {...props}
       data-slot="checkbox"
-      className={rootClassName}
-      style={rootStyle}
-      {...mergeProps<"span">(surfaceProps, props)}
-    >
-      <CheckboxPrimitive.Indicator
-        data-slot="checkbox-indicator"
-        className="grid place-content-center text-current transition-none [&>svg]:size-3.5"
-      >
-        <CheckIcon />
-      </CheckboxPrimitive.Indicator>
-    </CheckboxPrimitive.Root>
+      data-variant={variant}
+      data-color={color}
+      render={(nativeProps, state) => (
+        <CheckboxSurface
+          nativeProps={nativeProps}
+          state={state}
+          render={render}
+          variant={variant}
+          color={color}
+          material={material}
+        />
+      )}
+    />
   );
 }
 
-export { Checkbox };
+function CheckboxGroup({ className, ...props }: CheckboxGroupProps) {
+  const baseClassName = "flex min-w-0 flex-col gap-3";
+  return (
+    <CheckboxGroupPrimitive
+      data-slot="checkbox-group"
+      className={
+        typeof className === "function"
+          ? (state) => cn(baseClassName, className(state))
+          : cn(baseClassName, className)
+      }
+      {...props}
+    />
+  );
+}
+
+export { Checkbox, CheckboxGroup };
+export type { CheckboxVariant } from "./checkbox/appearance";

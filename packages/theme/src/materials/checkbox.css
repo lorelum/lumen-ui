@@ -1,0 +1,15 @@
+/* 同一路径双向过渡；快速切换时从当前绘制进度接续。 */
+[data-slot="checkbox-mark"] path {
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 200ms linear;
+}
+
+[data-slot="checkbox-indicator"][data-selected] [data-slot="checkbox-mark"] path {
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="checkbox-mark"] path {
+    transition: none;
+  }
+}

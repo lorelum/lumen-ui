@@ -30,6 +30,7 @@ export const registryComponents = {
   tabs: "LumenUI Tabs",
   dialog: "LumenUI Dialog",
   progress: "LumenUI Progress",
+  checkbox: "LumenUI Checkbox",
 } as const;
 export type RegistryComponentName = keyof typeof registryComponents;
 const componentRoot = new URL("../../../packages/ui/src/components/", import.meta.url);
@@ -54,6 +55,7 @@ const styles = [
   "materials/avatar-artwork.css",
   "materials/tabs.css",
   "materials/progress.css",
+  "materials/checkbox.css",
 ];
 
 export const registrySources = [
@@ -63,6 +65,9 @@ export const registrySources = [
   new URL("progress/appearance.ts", componentRoot),
   new URL("progress/context.ts", componentRoot),
   new URL("circular-progress.tsx", componentRoot),
+  new URL("checkbox/appearance.ts", componentRoot),
+  new URL("checkbox/surface.tsx", componentRoot),
+  new URL("checkbox/mark.tsx", componentRoot),
   new URL("tabs/use-tabs-drag.ts", componentRoot),
   new URL("tabs/use-tabs-scroll.ts", componentRoot),
   new URL("tabs/scroll-controls.tsx", componentRoot),
@@ -98,6 +103,21 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
           '"use client";\n\n' +
           readFileSync(componentSource, "utf8").replace('from "../themes"', 'from "@/lib/lumen"'),
       },
+      ...(name === "checkbox"
+        ? ["checkbox/appearance.ts", "checkbox/surface.tsx", "checkbox/mark.tsx"].map(
+            (path): RegistryFile => ({
+              path: `components/ui/${path}`,
+              type: "registry:ui",
+              target: `@ui/${path}`,
+              content:
+                '"use client";\n\n' +
+                readFileSync(new URL(path, componentRoot), "utf8").replace(
+                  'from "../../themes"',
+                  'from "@/lib/lumen"',
+                ),
+            }),
+          )
+        : []),
       ...(name === "progress"
         ? ["progress/appearance.ts", "progress/context.ts", "circular-progress.tsx"].map(
             (path): RegistryFile => ({
