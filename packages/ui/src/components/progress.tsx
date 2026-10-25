@@ -1,89 +1,203 @@
+import * as React from "react";
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
-import { useMaterial, type MaterialInput } from "../themes";
+import {
+  controlMaterial,
+  useLumenTheme,
+  useMaterial,
+  type MaterialColor,
+  type MaterialInput,
+} from "../themes";
+import { ProgressAppearanceContext } from "./progress/context";
+import {
+  progressSizes,
+  progressSurfaceOptions,
+  progressMotionStyle,
+  type ProgressSize,
+} from "./progress/appearance";
+
+export type ProgressProps = Omit<ProgressPrimitive.Root.Props, "color"> & {
+  size?: ProgressSize;
+  color?: MaterialColor;
+  speed?: number;
+};
+export type ProgressTrackProps = Omit<ProgressPrimitive.Track.Props, "color"> & {
+  material?: MaterialInput;
+  color?: MaterialColor;
+};
+export type ProgressIndicatorProps = Omit<ProgressPrimitive.Indicator.Props, "color"> & {
+  material?: MaterialInput;
+  color?: MaterialColor;
+};
 
 function Progress({
   className,
   children,
-  value,
-  material,
+  size = "default",
+  color = "primary",
+  speed = 1,
+  style,
   ...props
-}: ProgressPrimitive.Root.Props & { material?: MaterialInput }) {
-  const rootClassName =
-    typeof className === "function"
-      ? (state: ProgressPrimitive.Root.State) => cn("flex flex-wrap gap-3", className(state))
-      : cn("flex flex-wrap gap-3", className);
+}: ProgressProps) {
+  const motionStyle = progressMotionStyle(speed);
+  const appearance = React.useMemo(() => ({ size, color }), [size, color]);
+  const baseClassName =
+    "grid w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2";
   return (
-    <ProgressPrimitive.Root value={value} data-slot="progress" className={rootClassName} {...props}>
-      {children}
-      <ProgressTrack material={material}>
-        <ProgressIndicator />
-      </ProgressTrack>
-    </ProgressPrimitive.Root>
+    <ProgressAppearanceContext value={appearance}>
+      <ProgressPrimitive.Root
+        data-slot="progress"
+        data-size={size}
+        data-color={color}
+        className={
+          typeof className === "function"
+            ? (state) => cn(baseClassName, className(state))
+            : cn(baseClassName, className)
+        }
+        style={
+          typeof style === "function"
+            ? (state) => ({ ...motionStyle, ...style(state) })
+            : { ...motionStyle, ...style }
+        }
+        {...props}
+      >
+        {children === undefined ? <ProgressTrack /> : children}
+      </ProgressPrimitive.Root>
+    </ProgressAppearanceContext>
   );
 }
 
 function ProgressTrack({
   className,
-  material,
+  children,
+  material = "clear",
+  color = "default",
   style,
   ...props
-}: ProgressPrimitive.Track.Props & { material?: MaterialInput }) {
+}: ProgressTrackProps) {
+  const { size } = React.useContext(ProgressAppearanceContext);
   const {
     className: materialClassName,
     style: materialStyle,
     ...surfaceProps
-  } = useMaterial(material);
-  const trackClasses =
-    "relative flex h-1 w-full items-center overflow-x-hidden rounded-full bg-muted";
-  const mergedClassName =
-    typeof className === "function"
-      ? (state: ProgressPrimitive.Track.State) =>
-          cn(materialClassName, trackClasses, className(state))
-      : cn(materialClassName, trackClasses, className);
-  const mergedStyle =
-    typeof style === "function"
-      ? (state: ProgressPrimitive.Track.State) => ({ ...materialStyle, ...style(state) })
-      : { ...materialStyle, ...style };
+  } = useMaterial(material, {
+    ...progressSurfaceOptions,
+    color,
+  });
+  const baseClassName = cn(
+    materialClassName,
+    "relative col-span-full w-full min-w-0 rounded-full",
+    progressSizes[size],
+  );
   return (
     <ProgressPrimitive.Track
-      className={mergedClassName}
-      style={mergedStyle}
       data-slot="progress-track"
+      className={
+        typeof className === "function"
+          ? (state) => cn(baseClassName, className(state))
+          : cn(baseClassName, className)
+      }
+      style={
+        typeof style === "function"
+          ? (state) => ({ ...materialStyle, ...style(state) })
+          : { ...materialStyle, ...style }
+      }
       {...mergeProps<"div">(surfaceProps, props)}
-    />
+    >
+      <div data-slot="progress-clip" className="h-full overflow-hidden rounded-[inherit]">
+        {children === undefined ? <ProgressIndicator /> : children}
+      </div>
+    </ProgressPrimitive.Track>
   );
 }
 
-function ProgressIndicator({ className, ...props }: ProgressPrimitive.Indicator.Props) {
+function ProgressIndicator({
+  className,
+  material,
+  color,
+  style,
+  children,
+  ...props
+}: ProgressIndicatorProps) {
+  const appearance = React.useContext(ProgressAppearanceContext);
+  const { theme, mode } = useLumenTheme();
+  const resolvedColor = color ?? appearance.color;
+  const {
+    className: materialClassName,
+    style: materialStyle,
+    ...surfaceProps
+  } = useMaterial(material ?? controlMaterial("solid", resolvedColor, theme, mode), {
+    ...progressSurfaceOptions,
+    color: resolvedColor,
+  });
+  const baseClassName =
+    "relative h-full overflow-hidden rounded-[inherit] transition-[width] duration-200 ease-out motion-reduce:transition-none";
   return (
     <ProgressPrimitive.Indicator
       data-slot="progress-indicator"
-      className={cn("h-full bg-brand transition-all", className)}
+      data-color={resolvedColor}
+      className={
+        typeof className === "function"
+          ? (state) => cn(baseClassName, className(state))
+          : cn(baseClassName, className)
+      }
+      style={
+        typeof style === "function"
+          ? (state) => ({ ...materialStyle, ...style(state) })
+          : { ...materialStyle, ...style }
+      }
       {...props}
-    />
+    >
+      <span
+        {...surfaceProps}
+        data-slot="progress-surface"
+        className={cn(materialClassName, "pointer-events-none absolute inset-0 rounded-[inherit]")}
+      >
+        {children}
+      </span>
+      <span
+        {...surfaceProps}
+        aria-hidden="true"
+        data-slot="progress-surface-secondary"
+        className={cn(materialClassName, "pointer-events-none absolute inset-0 rounded-[inherit]")}
+      />
+    </ProgressPrimitive.Indicator>
   );
 }
 
 function ProgressLabel({ className, ...props }: ProgressPrimitive.Label.Props) {
+  const baseClassName = "col-start-1 min-w-0 text-sm leading-5 font-medium";
   return (
     <ProgressPrimitive.Label
-      className={cn("text-sm font-medium", className)}
       data-slot="progress-label"
+      className={
+        typeof className === "function"
+          ? (state) => cn(baseClassName, className(state))
+          : cn(baseClassName, className)
+      }
       {...props}
     />
   );
 }
 
 function ProgressValue({ className, ...props }: ProgressPrimitive.Value.Props) {
+  const baseClassName =
+    "col-start-2 justify-self-end text-sm leading-5 text-muted-foreground tabular-nums";
   return (
     <ProgressPrimitive.Value
-      className={cn("ml-auto text-sm text-muted-foreground tabular-nums", className)}
       data-slot="progress-value"
+      className={
+        typeof className === "function"
+          ? (state) => cn(baseClassName, className(state))
+          : cn(baseClassName, className)
+      }
       {...props}
     />
   );
 }
 
 export { Progress, ProgressTrack, ProgressIndicator, ProgressLabel, ProgressValue };
+export type { ProgressSize } from "./progress/appearance";
+
+export { CircularProgress, type CircularProgressProps } from "./circular-progress";

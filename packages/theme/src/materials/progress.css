@@ -1,0 +1,117 @@
+[data-slot="progress"],
+[data-slot="circular-progress"] {
+  --lumen-progress-duration: calc(3s / var(--lumen-progress-speed, 1));
+}
+
+/* WinUI 的双段错时运动：加减速留在轨道外，可见区域持续穿行。 */
+[data-slot="progress-surface-secondary"] {
+  display: none;
+}
+
+[data-slot="progress-indicator"][data-indeterminate] {
+  width: 100%;
+  transition: none;
+}
+
+[data-slot="progress-indicator"][data-indeterminate] > [data-slot="progress-surface"],
+[data-slot="progress-indicator"][data-indeterminate] > [data-slot="progress-surface-secondary"] {
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+}
+
+[data-slot="progress-indicator"][data-indeterminate] > [data-slot="progress-surface"] {
+  --lumen-progress-start: -100%;
+  --lumen-progress-end: 300%;
+  width: 40%;
+  animation: lumen-progress-first var(--lumen-progress-duration) infinite;
+}
+
+[data-slot="progress-indicator"][data-indeterminate] > [data-slot="progress-surface-secondary"] {
+  --lumen-progress-start: -150%;
+  --lumen-progress-end: 166.666667%;
+  display: block;
+  width: 60%;
+  animation: lumen-progress-second var(--lumen-progress-duration) infinite;
+}
+
+[data-slot="progress-indicator"][data-indeterminate]:dir(rtl) > [data-slot="progress-surface"] {
+  --lumen-progress-start: 100%;
+  --lumen-progress-end: -300%;
+}
+
+[data-slot="progress-indicator"][data-indeterminate]:dir(rtl)
+  > [data-slot="progress-surface-secondary"] {
+  --lumen-progress-start: 150%;
+  --lumen-progress-end: -166.666667%;
+}
+
+@keyframes lumen-progress-first {
+  0% {
+    transform: translateX(var(--lumen-progress-start));
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  75%,
+  100% {
+    transform: translateX(var(--lumen-progress-end));
+  }
+}
+
+@keyframes lumen-progress-second {
+  0%,
+  37.5% {
+    transform: translateX(var(--lumen-progress-start));
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  100% {
+    transform: translateX(var(--lumen-progress-end));
+  }
+}
+
+/* 保留 WinUI 的相对时序与 900° 旋转，统一按 speed 调整周期。 */
+[data-slot="circular-progress-fill"][data-indeterminate] {
+  animation: lumen-progress-rotate var(--lumen-progress-duration) linear infinite;
+}
+
+[data-slot="circular-progress-fill"][data-indeterminate] [data-slot="circular-progress-arc"] {
+  animation: lumen-progress-sweep var(--lumen-progress-duration) linear infinite;
+  transition: none;
+}
+
+@keyframes lumen-progress-rotate {
+  to {
+    transform: rotate(900deg);
+  }
+}
+
+@keyframes lumen-progress-sweep {
+  0% {
+    stroke-dasharray: 0.01 99.99;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 50 50;
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dasharray: 0.01 99.99;
+    stroke-dashoffset: -50;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="progress-indicator"][data-indeterminate] > [data-slot="progress-surface"] {
+    animation: none;
+    inset-inline-start: 30%;
+    transform: none;
+  }
+
+  [data-slot="progress-indicator"][data-indeterminate] > [data-slot="progress-surface-secondary"] {
+    display: none;
+    animation: none;
+  }
+
+  [data-slot="circular-progress-fill"][data-indeterminate],
+  [data-slot="circular-progress-fill"][data-indeterminate] [data-slot="circular-progress-arc"] {
+    animation: none;
+  }
+}

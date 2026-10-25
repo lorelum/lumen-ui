@@ -27,6 +27,7 @@
 - 有独立表面的控件自带合适的材质；结构、文字与内容部件不层层重复铺玻璃。材质作用于组件真实表面，不通过示例外包一个玻璃容器伪装支持。
 - 材质外部阴影通过 `useMaterial(material, { shadow })` 选择大小：sm、md、lg 分别读取 `--shadow-sm`、`--shadow-md`、`--shadow-lg`，none 关闭外部阴影；省略时使用材质自身 shadow 参数。组件按所需层级选择默认大小，不按组件 data-slot 在主题里维护名单，不用 shadow-lg 等独立阴影覆盖材质。边缘反光与外部阴影分开，嵌套材质不得继承父层的阴影大小。
 - 自定义 React 组件与库内组件使用同一个 `useMaterial`。合并材质返回的 className、style 和组件自己的值，支持原有 ref、事件、无障碍属性，不丢失 Base UI 状态与函数形式的 props。
+- Progress 的数值、范围、百分比与完成状态沿用 Base UI；外观 Context 只传 size/color。Root 无 children 时补 Track，Track 无 children 时补 Indicator，显式 children（含 null）不追加默认内容；不保留 Root.material，材质由 Track/Indicator 各自拥有。轨道默认中性 Clear，进度段默认品牌色实色强调材质；均关闭跟随光和外部阴影。0% 不画假进度，未知值用 null 与 CSS 短段动画，不用计时器模拟进度；减少动态效果时静止显示。普通布局用 Tailwind，未知动效进入共享主题和 registry。CircularProgress 复用 Base UI Indicator 的公开 render 百分比，SVG mask 定义圆弧轮廓、共享 useMaterial 绘制表面，不另建配色或进度状态；中心内容可替换或使用 Value 回调，trackColor 独立染色轨道，不确定值不显示假百分比。横向与圆形的公共能力在同一个示例中配对展示并共用状态，不按形状重复章节；仅圆环粗细和中心内容等专属能力单列。
 - Dialog 默认使用中性 Panel、公共 lg 阴影且关闭跟随光；Header、Body、Footer 不重复绘制表面，Footer 默认无底色和分割线。Content 的 size 控制最大宽度，scrollBehavior 区分正文内部滚动与整窗外部滚动；Body 是可选的滚动布局部件。Dialog Portal 使用 contents，不作为主题宿主的 flex/grid 布局项；嵌套模态层通过 Base UI Backdrop.forceRender 各自绘制遮罩。Viewport 与焦点管理、关闭事件、嵌套状态沿用 Base UI，保留 render、ref 和函数 className/style，不自建弹窗状态机。表单示例区分草稿与保存值，取消不能保存修改。
 - Dialog、Select、Dropdown 默认使用最近 LumenProvider 的 portal 容器；显式 portalContainer 优先。弹层继承所在主题，不要求调用者为每个组件重复添加 Provider。
 - 图标通过 `data-icon` 表达位置，尺寸由组件控制。图标按钮有 aria-label，Dialog 有标题，输入有标签。演示操作必须实际改变状态，不添加无效按钮或假分页。组件示例不得导航离开预览或跳到页内其他位置；使用可操作、可观察的本地状态展示行为。

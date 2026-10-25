@@ -621,22 +621,91 @@ export const componentProps = {
   ],
   progress: [
     {
-      name: "Progress.material",
-      type: "MaterialInput",
-      defaultValue: "—",
-      description: "为进度轨道应用显式材质；不传时保留原有轨道外观。",
-    },
-    {
       name: "value",
       type: "number | null",
       defaultValue: "必填",
-      description: "当前值；null 表示不确定进度。",
+      description:
+        "Progress 与 CircularProgress 的当前值；null 表示不确定进度，范围由 min / max 定义。",
+    },
+    {
+      name: "speed",
+      type: "number",
+      defaultValue: "1",
+      description:
+        "不确定进度的播放倍率，两种形状共用；默认周期 3 秒。须大于 0，无效值回退为 1；减少动态效果时不播放。",
+    },
+    {
+      name: "size",
+      type: '"sm" | "default" | "lg"',
+      defaultValue: '"default"',
+      description:
+        "Progress 的轨道高度为 4、6、10px；CircularProgress 的直径为 40、64、96px，默认线宽为 4、5、7px。",
+    },
+    {
+      name: "color",
+      type: "MaterialColor（语义色或 CSS 颜色）",
+      defaultValue: '"primary"',
+      description: "设置横向 Indicator 或圆形进度弧的颜色；轨道颜色可单独设置。",
+    },
+    {
+      name: "CircularProgress.thickness",
+      type: "number",
+      defaultValue: "随 size 为 4 / 5 / 7px",
+      description: "单独设置圆弧和轨道的线宽。",
+    },
+    {
+      name: "CircularProgress.showValue",
+      type: "boolean",
+      defaultValue: "false",
+      description: "在圆心显示格式化数值；children 存在时由 children 替代。",
+    },
+    {
+      name: "CircularProgress.children",
+      type: "ReactNode | ((formattedValue: string | null, value: number | null) => ReactNode)",
+      defaultValue: "—",
+      description: "替换圆心数值；回调签名与 ProgressValue.children 相同。",
+    },
+    {
+      name: "CircularProgress.material / trackMaterial / trackColor",
+      type: "MaterialInput / MaterialInput / MaterialColor",
+      defaultValue: '按 color 使用实色材质 / "clear" / "default"',
+      description: "分别设置进度弧材质、轨道材质和轨道颜色。",
+    },
+    {
+      name: "ProgressTrack.material / color",
+      type: "MaterialInput / MaterialColor",
+      defaultValue: '"clear" / "default"',
+      description: "分别设置轨道材质和颜色。",
+    },
+    {
+      name: "ProgressIndicator.material / color",
+      type: "MaterialInput / MaterialColor",
+      defaultValue: "按 Progress.color 使用实色材质",
+      description: "分别设置进度段材质和颜色；color 未设置时继承 Progress.color。",
     },
     {
       name: "min / max",
       type: "number",
       defaultValue: "0 / 100",
-      description: "值的有效范围。",
+      description: "定义 value 的范围；Indicator 使用 Base UI 归一化后的比例。",
+    },
+    {
+      name: "format / locale",
+      type: "Intl.NumberFormatOptions / Intl.LocalesArgument",
+      defaultValue: "Base UI 默认格式 / 运行环境 locale",
+      description: "设置 ProgressValue 和 CircularProgress 内置数值的格式与地区。",
+    },
+    {
+      name: "getAriaValueText",
+      type: "(formattedValue: string, value: number | null) => string",
+      defaultValue: "—",
+      description: "返回与当前数值含义一致的可访问文本。",
+    },
+    {
+      name: "aria-label",
+      type: "string",
+      defaultValue: "没有可见 ProgressLabel 时提供",
+      description: "为没有可见标签的进度提供可访问名称。",
     },
     {
       name: "ProgressLabel.children",
@@ -646,15 +715,22 @@ export const componentProps = {
     },
     {
       name: "ProgressValue.children",
-      type: "ReactNode | (formattedValue, value) => ReactNode",
+      type: "null | (formattedValue: string | null, value: number | null) => ReactNode",
       defaultValue: "格式化百分比",
-      description: "自定义数值显示。",
+      description: "自定义显示文字；回调接收格式化文字和原始值，null 时默认不显示数值。",
     },
     {
       name: "className",
-      type: "string",
+      type: 'string | ((state: { status: "indeterminate" | "progressing" | "complete" }) => string | undefined)',
       defaultValue: "—",
-      description: "设置宽度或外部布局。",
+      description:
+        "支持基于 Base UI state 的函数形式，用于布局；外观通过 size、color 和 material 设置。",
+    },
+    {
+      name: "style",
+      type: 'CSSProperties | ((state: { status: "indeterminate" | "progressing" | "complete" }) => CSSProperties | undefined)',
+      defaultValue: "—",
+      description: "支持基于 Base UI state 的函数形式。",
     },
   ],
   dialog: [

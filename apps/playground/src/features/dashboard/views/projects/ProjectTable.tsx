@@ -210,6 +210,7 @@ export function ProjectTable({
                     <TableCell>
                       <div className="flex items-center gap-3">
                         <Progress
+                          size="sm"
                           value={projectProgress(p)}
                           aria-label={`${p.name}完成进度`}
                           className="w-20"

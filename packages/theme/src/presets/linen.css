@@ -47,9 +47,9 @@
   --focus-duration: 180ms;
   --focus-shadow:
     0 0 6px 0 rgb(255 255 255 / 0.4), 0 0 10px 1px color-mix(in srgb, currentColor 18%, transparent);
-  --success: #3f6d51;
-  --success-foreground: var(--neutral-50);
-  --success-subtle: #edf4ee;
+  --success: #34c759;
+  --success-foreground: var(--neutral-950);
+  --success-subtle: color-mix(in oklab, var(--success) 12%, var(--background));
   --warning: #8a6d40;
   --warning-foreground: var(--neutral-50);
   --warning-subtle: #f5f0e6;
@@ -100,9 +100,9 @@
   --input: var(--neutral-600);
   --ring: var(--primary);
   --focus-color: color-mix(in oklab, var(--primary) 80%, white);
-  --success: #a1c5ad;
+  --success: #30d158;
   --success-foreground: var(--neutral-950);
-  --success-subtle: #2b3c30;
+  --success-subtle: color-mix(in oklab, var(--success) 12%, var(--background));
   --warning: #d2bb93;
   --warning-foreground: var(--neutral-950);
   --warning-subtle: #363326;

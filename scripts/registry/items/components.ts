@@ -29,6 +29,7 @@ export const registryComponents = {
   avatar: "LumenUI Avatar",
   tabs: "LumenUI Tabs",
   dialog: "LumenUI Dialog",
+  progress: "LumenUI Progress",
 } as const;
 export type RegistryComponentName = keyof typeof registryComponents;
 const componentRoot = new URL("../../../packages/ui/src/components/", import.meta.url);
@@ -52,12 +53,16 @@ const styles = [
   "materials/focus.css",
   "materials/avatar-artwork.css",
   "materials/tabs.css",
+  "materials/progress.css",
 ];
 
 export const registrySources = [
   ...Object.keys(registryComponents).map((name) => new URL(`${name}.tsx`, componentRoot)),
   new URL("avatar/artwork.tsx", componentRoot),
   new URL("dialog/appearance.ts", componentRoot),
+  new URL("progress/appearance.ts", componentRoot),
+  new URL("progress/context.ts", componentRoot),
+  new URL("circular-progress.tsx", componentRoot),
   new URL("tabs/use-tabs-drag.ts", componentRoot),
   new URL("tabs/use-tabs-scroll.ts", componentRoot),
   new URL("tabs/scroll-controls.tsx", componentRoot),
@@ -93,6 +98,20 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
           '"use client";\n\n' +
           readFileSync(componentSource, "utf8").replace('from "../themes"', 'from "@/lib/lumen"'),
       },
+      ...(name === "progress"
+        ? ["progress/appearance.ts", "progress/context.ts", "circular-progress.tsx"].map(
+            (path): RegistryFile => ({
+              path: `components/ui/${path}`,
+              type: "registry:ui",
+              target: `@ui/${path}`,
+              content:
+                '"use client";\n\n' +
+                readFileSync(new URL(path, componentRoot), "utf8")
+                  .replace('from "../../themes"', 'from "@/lib/lumen"')
+                  .replace('from "../themes"', 'from "@/lib/lumen"'),
+            }),
+          )
+        : []),
       ...(name === "dialog"
         ? ["button.tsx", "dialog/appearance.ts"].map((path): RegistryFile => ({
             path: `components/ui/${path}`,
@@ -132,10 +151,9 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
             target: `@ui/${path}`,
             content:
               '"use client";\n\n' +
-              readFileSync(new URL(path, componentRoot), "utf8").replace(
-                'from "../../themes"',
-                'from "@/lib/lumen"',
-              ),
+              readFileSync(new URL(path, componentRoot), "utf8")
+                .replace('from "../../themes"', 'from "@/lib/lumen"')
+                .replace('from "../themes"', 'from "@/lib/lumen"'),
           }))
         : []),
       {
