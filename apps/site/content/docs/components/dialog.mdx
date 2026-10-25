@@ -4,39 +4,79 @@ description: 显示模态对话框，支持标题、说明和操作按钮。
 icon: AppWindow
 ---
 
-## 预览
+## 安装
 
-<ComponentPreview name="dialog" />
+<ComponentInstallation name="dialog" />
 
-## 基本用法
+首次使用请先完成 [安装配置](/docs/installation)。
 
-```tsx
-import {
-  Dialog,
-  DialogTrigger,
-  DialogContent,
-  DialogTitle,
-} from "@lorelum/lumen-ui/components/dialog";
-import { Button } from "@lorelum/lumen-ui/components/button";
+## 用法
 
-<Dialog>
-  <DialogTrigger render={<Button />}>打开</DialogTrigger>
-  <DialogContent>
-    <DialogTitle>项目详情</DialogTitle>
-  </DialogContent>
-</Dialog>;
-```
+`Dialog` 管理打开状态，`DialogTrigger` 通过 `render` 与 Button 等触发器组合。`DialogContent` 会自动组合 Portal 和遮罩；常规用法不需要单独添加 `DialogPortal` 或 `DialogOverlay`。对话框应包含 `DialogTitle`；`DialogDescription` 用于补充说明。
 
-## 组合与状态
+`DialogHeader` 放标题和说明，`DialogBody` 放主要内容，`DialogFooter` 放操作按钮；这些布局部件不会额外绘制表面。右上关闭按钮默认由 `DialogContent` 提供。
 
-每个 Dialog 必须有 DialogTitle；DialogDescription 用于补充流程说明。Trigger 可以 render 组合 Button。表单用受控 open，在保存成功后关闭；弹层自动继承最近的 LumenProvider，需要指定挂载位置时再传入 portalContainer。
+<ComponentPreview name="dialog/basic" />
 
-### 对话框表面
+## 示例
 
-`material` 设置在 `DialogContent` 上，完整替换默认表面。下面改用 `smoked`。
+### 尺寸
 
-<ComponentPreview name="dialog-materials" />
+`DialogContent.size` 支持 `sm`、`default` 和 `lg`，分别设置最大宽度，并为视口边缘保留空间。
+
+<ComponentPreview name="dialog/sizes" />
+
+### 长内容滚动
+
+`scrollBehavior="inside"`（默认）限制弹窗高度，让 `DialogBody` 滚动，标题和底部操作保持可见。`outside` 让整个弹窗随弹层视口滚动；默认 `modal={true}` 时，两种模式都不会滚动背景页面。
+
+<ComponentPreview name="dialog/scroll" />
+
+### 受控表单
+
+`Dialog` 的受控状态用于协调保存、取消和关闭行为。将 `DialogContent` 的 `render` 设为 `<form>`，即可使用原生提交；取消和关闭只丢弃草稿，提交后才更新外部值。
+
+<ComponentPreview name="dialog/form" />
+
+### 关闭按钮
+
+`DialogContent showCloseButton={false}` 隐藏右上关闭按钮，仅控制按钮显示，不会禁用 Escape 或点击遮罩关闭。
+
+`DialogFooter showCloseButton` 添加底部关闭按钮。需要自定义文案和外观时，用 `DialogClose render={<Button />}>完成</DialogClose>` 组合自己的按钮。
+
+<ComponentPreview name="dialog/close-button" />
+
+### 关闭规则
+
+默认可通过 Escape、点击遮罩或关闭按钮关闭。
+
+- `disablePointerDismissal` 阻止点击外部关闭，Escape 和关闭按钮仍然有效。
+- 在 `onOpenChange` 中根据 `details.reason` 调用 `details.cancel()`，可以拦截指定关闭动作。下面的第二个示例阻止遮罩和 Escape 关闭，并保留明确的完成按钮。
+
+<ComponentPreview name="dialog/dismissal" />
+
+### 初始焦点
+
+`initialFocus` 接受元素 ref，可将打开后的焦点移到合适的字段；未指定时由 Base UI 管理焦点。
+
+<ComponentPreview name="dialog/focus" />
+
+### 嵌套
+
+每个模态 Dialog 都有自己的遮罩。打开子对话框时，父对话框位于子层遮罩下；点击遮罩或按 Escape 只关闭最上层，随后回到父对话框。
+
+<ComponentPreview name="dialog/nested" />
+
+### 表面与颜色
+
+`material` 可将默认 Panel 表面替换为 Balanced 或 Smoked；`color="primary"` 使用共享材质颜色规则染色。它们不改变对话框的布局和交互。
+
+<ComponentPreview name="dialog/materials" />
+
+普通用法会将弹层挂载到最近的 `LumenProvider` 容器；显式传入 `portalContainer` 可覆盖该位置。
 
 ## 参数
+
+根组件和各部件继续接受对应 Base UI 属性，以及适用的 `ref`、`className`、`style`、`render` 和无障碍属性。
 
 <PropsTable name="dialog" />

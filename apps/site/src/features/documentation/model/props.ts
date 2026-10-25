@@ -662,19 +662,45 @@ export const componentProps = {
       name: "Dialog.open / defaultOpen",
       type: "boolean",
       defaultValue: "false",
-      description: "受控或初始打开状态。",
+      description: "分别控制当前打开状态或设置初始打开状态。",
     },
     {
       name: "Dialog.onOpenChange",
       type: "(open: boolean, eventDetails) => void",
       defaultValue: "—",
-      description: "打开、关闭或取消动作时的状态回调。",
+      description: "状态变化时调用；eventDetails 提供触发原因与取消本次变化的入口。",
     },
     {
       name: "Dialog.modal",
-      type: "boolean",
+      type: 'boolean | "trap-focus"',
       defaultValue: "true",
-      description: "控制模态行为及背景交互。",
+      description:
+        'true 为模态弹窗；false 为无遮罩的非模态弹层，允许与页面交互；"trap-focus" 也不显示遮罩，允许外部指针交互，但会限制焦点在弹层内。',
+    },
+    {
+      name: "Dialog.disablePointerDismissal",
+      type: "boolean",
+      defaultValue: "false",
+      description: "阻止外部点击关闭；非模态时也阻止焦点移出关闭。Escape 和关闭按钮仍可关闭。",
+    },
+    {
+      name: "DialogContent.size",
+      type: '"sm" | "default" | "lg"',
+      defaultValue: '"default"',
+      description: "设置弹窗最大宽度，并为视口边缘保留空间。",
+    },
+    {
+      name: "DialogContent.scrollBehavior",
+      type: '"inside" | "outside"',
+      defaultValue: '"inside"',
+      description:
+        "inside 让 DialogBody 滚动并保持 Header、Footer 可见；outside 让整个弹窗随弹层视口滚动。",
+    },
+    {
+      name: "DialogContent.color",
+      type: "MaterialColor",
+      defaultValue: '"default"',
+      description: "按共享材质规则染色；未传 material 时，color 为 default 使用中性 Panel 表面。",
     },
     {
       name: "DialogContent.portalContainer",
@@ -686,13 +712,26 @@ export const componentProps = {
       name: "DialogContent.material",
       type: "MaterialInput",
       defaultValue: "Panel + 默认填充",
-      description: "设置对话框表面材质。",
+      description: "替换默认 Panel 表面；可以传材质名称或包含局部参数的对象。",
     },
     {
       name: "DialogContent.showCloseButton",
       type: "boolean",
       defaultValue: "true",
-      description: "显示右上角关闭按钮。",
+      description: "是否显示右上角关闭按钮；不影响 Escape 或点击遮罩的关闭行为。",
+    },
+    {
+      name: "DialogContent.initialFocus / finalFocus",
+      type: "boolean | RefObject<HTMLElement | null> | callback",
+      defaultValue: "Base UI 自动选择",
+      description:
+        "分别指定打开后的初始焦点和关闭后的返回焦点；回调接收交互类型，可返回目标元素。传入 Popup ref 可让长内容从标题开始显示。",
+    },
+    {
+      name: "DialogContent.render",
+      type: "ReactElement | render function",
+      defaultValue: "div",
+      description: "替换 Popup 根元素；例如将内容渲染为 form 并处理原生提交。",
     },
     {
       name: "DialogFooter.showCloseButton",

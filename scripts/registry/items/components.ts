@@ -28,6 +28,7 @@ export const registryComponents = {
   badge: "LumenUI Badge",
   avatar: "LumenUI Avatar",
   tabs: "LumenUI Tabs",
+  dialog: "LumenUI Dialog",
 } as const;
 export type RegistryComponentName = keyof typeof registryComponents;
 const componentRoot = new URL("../../../packages/ui/src/components/", import.meta.url);
@@ -56,6 +57,7 @@ const styles = [
 export const registrySources = [
   ...Object.keys(registryComponents).map((name) => new URL(`${name}.tsx`, componentRoot)),
   new URL("avatar/artwork.tsx", componentRoot),
+  new URL("dialog/appearance.ts", componentRoot),
   new URL("tabs/use-tabs-drag.ts", componentRoot),
   new URL("tabs/use-tabs-scroll.ts", componentRoot),
   new URL("tabs/scroll-controls.tsx", componentRoot),
@@ -78,7 +80,7 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
       "class-variance-authority@0.7.1",
       "cn@0.5.0",
       "tw-animate-css@1.4.0",
-      ...(name === "dropdown" || name === "select" || name === "badge"
+      ...(name === "dropdown" || name === "select" || name === "badge" || name === "dialog"
         ? ["lucide-react@1.59.0"]
         : []),
     ],
@@ -91,6 +93,18 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
           '"use client";\n\n' +
           readFileSync(componentSource, "utf8").replace('from "../themes"', 'from "@/lib/lumen"'),
       },
+      ...(name === "dialog"
+        ? ["button.tsx", "dialog/appearance.ts"].map((path): RegistryFile => ({
+            path: `components/ui/${path}`,
+            type: "registry:ui",
+            target: `@ui/${path}`,
+            content:
+              '"use client";\n\n' +
+              readFileSync(new URL(path, componentRoot), "utf8")
+                .replace('from "../themes"', 'from "@/lib/lumen"')
+                .replaceAll('from "../../themes"', 'from "@/lib/lumen"'),
+          }))
+        : []),
       ...(name === "avatar"
         ? [
             {
