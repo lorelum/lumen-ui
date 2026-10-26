@@ -2102,16 +2102,23 @@ export const componentProps = {
   ],
   chart: [
     {
+      name: "variant",
+      type: '"default" | "plain"',
+      defaultValue: '"default"',
+      description: "default 使用中性 Panel 表面与 sm 阴影；plain 不添加表面，适合嵌入已有容器。",
+    },
+    {
       name: "material",
       type: "MaterialInput",
-      defaultValue: "—",
-      description: "为图表区域应用显式材质；不传时保留透明背景。",
+      defaultValue: "按 variant 选择",
+      description: "显式替换 variant 对应的材质。",
     },
     {
       name: "config",
       type: "ChartConfig",
       defaultValue: "必填",
-      description: "按数据 key 定义 label、icon，以及 color 或亮暗 theme。",
+      description:
+        "按数据系列 key 配置可选 label、icon，以及 color 或 theme。未指定 color/theme 时按配置顺序分配 --chart-1 至 --chart-5。",
     },
     {
       name: "children",
@@ -2120,13 +2127,51 @@ export const componentProps = {
       description: "放入 Recharts 的图表根组件。",
     },
     {
+      name: "id",
+      type: "string",
+      defaultValue: "自动生成",
+      description: "为图表容器设置稳定标识；不传时使用唯一 id。",
+    },
+    {
       name: "initialDimension",
       type: "{ width: number; height: number }",
       defaultValue: "{ width: 320, height: 200 }",
       description: "图表测量前的初始尺寸。",
     },
+    {
+      name: "className / style / ref",
+      type: 'ComponentProps<"div">',
+      defaultValue: "—",
+      description: "设置图表容器的尺寸与原生 div 属性。",
+    },
+  ],
+  "chart-tooltip": [
+    {
+      name: "content",
+      type: 'Recharts TooltipProps["content"]',
+      defaultValue: "<Chart.TooltipContent />",
+      description: "替换默认提示内容；可以传入 Chart.TooltipContent 或自定义内容。",
+    },
+    {
+      name: "animationDuration",
+      type: "number",
+      defaultValue: "160",
+      description: "提示位置过渡的时长，单位为毫秒。",
+    },
+    {
+      name: "其余属性",
+      type: "Recharts TooltipProps",
+      defaultValue: "按 Recharts 默认值",
+      description: "沿用 Recharts Tooltip 的位置、触发和光标等设置。",
+    },
   ],
   "chart-tooltip-content": [
+    {
+      name: "active / payload / label",
+      type: "ChartTooltipContentProps",
+      defaultValue: "由 Chart.Tooltip 注入",
+      description: "当前提示状态、数据项与轴标签，通常不需要手动设置。",
+    },
     {
       name: "indicator",
       type: '"dot" | "line" | "dashed"',
@@ -2139,13 +2184,101 @@ export const componentProps = {
       defaultValue: "false",
       description: "隐藏提示标签或标记。",
     },
+    {
+      name: "nameKey / labelKey",
+      type: "string",
+      defaultValue: "按 Recharts payload 推断",
+      description: "指定用于查找系列配置或提示标题的 payload 字段。",
+    },
+    {
+      name: "material",
+      type: "MaterialInput",
+      defaultValue: "Panel（md 阴影）",
+      description: "设置提示内容的材质，默认使用中性 Panel。",
+    },
+    {
+      name: "formatter",
+      type: 'ChartTooltipContentProps["formatter"]',
+      defaultValue: "—",
+      description:
+        "按 Recharts 约定格式化每行，可返回 ReactNode 或 [ReactNode, string | number]；二元组分别表示格式化后的值与系列名称，不替换整行结构。",
+    },
+    {
+      name: "color",
+      type: "string",
+      defaultValue: "当前数据系列颜色",
+      description: "统一覆盖提示中的系列标记色。",
+    },
+    {
+      name: "labelFormatter",
+      type: "(label, payload) => ReactNode",
+      defaultValue: "使用 config.label 或 Recharts label",
+      description: "格式化提示标题。",
+    },
+    {
+      name: "className / style / ref / id / aria-label",
+      type: "ChartTooltipContentProps",
+      defaultValue: "—",
+      description: "设置提示容器的样式、引用与标识。",
+    },
+  ],
+  "chart-legend": [
+    {
+      name: "content",
+      type: 'Recharts LegendProps["content"]',
+      defaultValue: "<Chart.LegendContent />",
+      description: "替换默认图例内容；可以传入 Chart.LegendContent 或自定义内容。",
+    },
+    {
+      name: "其余属性",
+      type: "Recharts LegendProps",
+      defaultValue: "按 Recharts 默认值",
+      description: "沿用 Recharts Legend 的布局与对齐设置。",
+    },
   ],
   "chart-legend-content": [
+    {
+      name: "layout / align / verticalAlign",
+      type: "ChartLegendContentProps",
+      defaultValue: '"horizontal" / "center" / "bottom"',
+      description: "控制图例的排列与对齐；放在 Chart.Legend 上时会自动传入。",
+    },
+    {
+      name: "formatter",
+      type: 'ChartLegendContentProps["formatter"]',
+      defaultValue: "—",
+      description: "格式化图例名称，数据项自身的 formatter 优先。",
+    },
     {
       name: "hideIcon",
       type: "boolean",
       defaultValue: "false",
-      description: "隐藏图例图标。",
+      description: "隐藏 config 中的自定义图标，改用系列颜色点。",
+    },
+    {
+      name: "nameKey",
+      type: "string",
+      defaultValue: "按 dataKey 或数据项名称匹配 config",
+      description: "指定用于读取系列名称的 payload 字段。",
+    },
+    {
+      name: "onItemClick",
+      type: "(dataKey: string) => void",
+      defaultValue: "—",
+      description:
+        "提供后，图例项渲染为可键盘操作的按钮，并回调对应系列 key；隐藏系列由调用方处理。",
+    },
+    {
+      name: "hiddenKeys",
+      type: "readonly string[]",
+      defaultValue: "[]",
+      description: "标记当前隐藏的数据系列，并更新图例项状态。",
+    },
+    {
+      name: "className / style / ref / id / aria-label",
+      type: "ChartLegendContentProps",
+      defaultValue: "—",
+      description: "设置图例容器的样式、引用与标识。",
     },
   ],
   "card-header": [
@@ -2484,36 +2617,6 @@ export const componentProps = {
       type: "ReactElement | render function",
       defaultValue: "p",
       description: "替换说明元素。",
-    },
-  ],
-  "chart-tooltip": [
-    {
-      name: "content",
-      type: 'Recharts TooltipProps["content"]',
-      defaultValue: "—",
-      description: "传入 Chart.TooltipContent 或自定义提示内容。",
-    },
-  ],
-  "chart-legend": [
-    {
-      name: "content",
-      type: 'Recharts LegendProps["content"]',
-      defaultValue: "—",
-      description: "传入 Chart.LegendContent 或自定义图例内容。",
-    },
-  ],
-  "chart-style": [
-    {
-      name: "id",
-      type: "string",
-      defaultValue: "必填",
-      description: "对应 Chart 容器的 data-chart 标识。",
-    },
-    {
-      name: "config",
-      type: "ChartConfig",
-      defaultValue: "必填",
-      description: "生成系列颜色变量；通常由 Chart 自动提供。",
     },
   ],
   "table-sort-button": [

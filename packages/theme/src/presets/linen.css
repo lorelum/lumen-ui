@@ -61,10 +61,20 @@
   --warning-foreground: var(--neutral-50);
   --warning-subtle: #f5f0e6;
   --chart-1: var(--primary);
-  --chart-2: var(--brand-200);
-  --chart-3: var(--brand-600);
-  --chart-4: var(--brand-300);
-  --chart-5: var(--neutral-300);
+  --chart-lightness: 0.64;
+  --chart-chroma: 0.14;
+  --chart-2: oklch(
+    from var(--primary) var(--chart-lightness) min(c, var(--chart-chroma)) calc(h - 70)
+  );
+  --chart-3: oklch(
+    from var(--primary) var(--chart-lightness) min(c, var(--chart-chroma)) calc(h + 45)
+  );
+  --chart-4: oklch(
+    from var(--primary) var(--chart-lightness) min(c, var(--chart-chroma)) calc(h + 150)
+  );
+  --chart-5: oklch(
+    from var(--primary) var(--chart-lightness) min(c, var(--chart-chroma)) calc(h - 140)
+  );
   --sidebar: var(--neutral-50);
   --sidebar-foreground: var(--neutral-500);
   --shadow-md: 0 2px 12px #00000014, 0 8px 24px -4px #0000000f;
@@ -116,10 +126,8 @@
   --warning-foreground: var(--neutral-950);
   --warning-subtle: #363326;
   --chart-1: var(--primary);
-  --chart-2: var(--brand-800);
-  --chart-3: var(--brand-300);
-  --chart-4: var(--brand-400);
-  --chart-5: var(--neutral-500);
+  --chart-lightness: 0.76;
+  --chart-chroma: 0.13;
   --sidebar: var(--neutral-900);
   --sidebar-foreground: var(--neutral-400);
   --shadow-md: 0 2px 12px #ffffff14, 0 8px 24px -4px #ffffff0f;

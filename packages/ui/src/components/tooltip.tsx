@@ -5,6 +5,7 @@ import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip";
 import { useDirection } from "@base-ui/react/direction-provider";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
+import { floatingMaterial, floatingSurfaceOptions } from "./shared/floating-material";
 import { PopupSurface, popupArrowClassName } from "./shared/popup-surface";
 import { useLumenTheme, useMaterial, type MaterialInput } from "../themes";
 
@@ -55,12 +56,7 @@ function TooltipContent({
   collisionBoundary,
   collisionPadding = 8,
   portalContainer,
-  material = {
-    preset: "panel",
-    tint: "var(--popover)",
-    foreground: "var(--popover-foreground)",
-    edgeTintStrength: 0,
-  },
+  material = floatingMaterial,
   className,
   style,
   ...props
@@ -82,7 +78,7 @@ function TooltipContent({
     className: materialClass,
     style: materialStyle,
     ...surface
-  } = useMaterial(material, { interactive: false, surface: "control", shadow: "md" });
+  } = useMaterial(material, floatingSurfaceOptions);
   const classes = cn(
     materialClass,
     "w-max max-w-[min(18rem,var(--available-width))] origin-(--transform-origin) rounded-lg px-3 py-2 text-xs leading-relaxed text-pretty break-words outline-none transition-[opacity,scale] duration-150 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0 data-instant:transition-none motion-reduce:transition-none",

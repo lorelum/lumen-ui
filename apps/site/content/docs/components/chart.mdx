@@ -1,6 +1,6 @@
 ---
 title: Chart 图表
-description: 基于 Recharts，提供配色、提示和图例组件。
+description: 基于 Recharts 绘制图表，并提供统一的配色、提示、图例与材质。
 icon: ChartNoAxesCombined
 ---
 
@@ -18,23 +18,51 @@ icon: ChartNoAxesCombined
 
 ## 示例
 
+### 折线图
+
+<ComponentPreview name="chart/line" />
+
+### 堆叠面积图
+
+`stackId` 相同的数据系列会堆叠显示。
+
+<ComponentPreview name="chart/area-stacked" />
+
+### 环形图
+
+使用 `nameKey` 将每个扇区映射到 `config` 中对应的数据系列。
+
+<ComponentPreview name="chart/donut" />
+
+### 交互图例
+
+传入 `onItemClick` 后，图例项会变为可用键盘操作的按钮；图例只通知数据系列切换，隐藏状态由调用方绑定到对应的 Recharts 系列。
+
+<ComponentPreview name="chart/legend" />
+
+### 格式化提示
+
+`formatter` 按 Recharts 约定格式化每行的值，可返回格式化后的 `ReactNode`，或返回 `[格式化值, 系列名称]`；`labelFormatter` 用于格式化提示标题。
+
+<ComponentPreview name="chart/tooltip-format" />
+
 ### 配色
 
-`config` 定义数据系列的名称和颜色，图形通过 `--color-系列名` 读取配置。
+`config` 的键对应 Recharts 数据系列的 `dataKey`。每项可配置 `label` 和 `icon`，并可用 `color` 或亮暗主题映射 `theme` 指定颜色；省略 `color` 和 `theme` 时，图表按配置顺序从 `--chart-1` 至 `--chart-5` 分配颜色。图形通过 `var(--color-系列名)` 读取对应颜色。
 
 <ComponentPreview name="chart/colors" />
 
-### 提示
+### 嵌入 Card
 
-将 `Chart.TooltipContent` 作为 `Chart.Tooltip` 的内容，悬停图形时显示对应数据。
+`variant="plain"` 让图表沿用外层 Card 的表面。
 
-<ComponentPreview name="chart" />
+<ComponentPreview name="chart/card-plain" />
 
-### 图例
+### 指定材质
 
-将 `Chart.LegendContent` 作为 `Chart.Legend` 的内容，显示系列名称和颜色。
+显式设置 `material` 会替换图表默认的 Panel 表面。下面对比 Panel、Balanced 与 Smoked。
 
-<ComponentPreview name="chart/legend" />
+<ComponentPreview name="chart/materials" />
 
 ## 参数
 
@@ -57,7 +85,3 @@ icon: ChartNoAxesCombined
 ### Chart.LegendContent
 
 <PropsTable name="chart-legend-content" />
-
-### Chart.Style
-
-<PropsTable name="chart-style" />

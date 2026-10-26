@@ -4,6 +4,7 @@ import { Popover as PopupPrimitive } from "@base-ui/react/popover";
 import { useDirection } from "@base-ui/react/direction-provider";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
+import { floatingMaterial, floatingSurfaceOptions } from "./shared/floating-material";
 import { useLumenTheme, useMaterial, type MaterialInput } from "../themes";
 import { PopupSurface, popupArrowClassName } from "./shared/popup-surface";
 
@@ -39,12 +40,7 @@ function PopupContent({
   collisionBoundary,
   collisionPadding = 8,
   portalContainer,
-  material = {
-    preset: "panel",
-    tint: "var(--popover)",
-    foreground: "var(--popover-foreground)",
-    edgeTintStrength: 0,
-  },
+  material = floatingMaterial,
   className,
   style,
   ...props
@@ -65,7 +61,7 @@ function PopupContent({
     className: materialClass,
     style: materialStyle,
     ...surface
-  } = useMaterial(material, { interactive: false, surface: "control", shadow: "md" });
+  } = useMaterial(material, floatingSurfaceOptions);
   const classes = cn(
     materialClass,
     "flex w-72 max-w-(--available-width) origin-(--transform-origin) flex-col gap-3 rounded-xl p-4 text-sm outline-none transition-[opacity,scale] duration-150 ease-out data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0 data-instant:transition-none motion-reduce:transition-none",

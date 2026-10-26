@@ -55,7 +55,7 @@ export function ActivityChart({
         </Card.Action>
       </Card.Header>
       <Card.Content>
-        <Chart config={config} className="h-[200px] w-full">
+        <Chart variant="plain" config={config} className="h-[200px] w-full">
           <AreaChart data={data} margin={{ left: 4, right: 4, top: 12, bottom: 0 }}>
             <defs>
               <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
@@ -72,7 +72,7 @@ export function ActivityChart({
               tickMargin={12}
               tickFormatter={(value: string) => `${value.slice(3)}日`}
             />
-            <Chart.Tooltip content={<Chart.TooltipContent />} cursor={false} />
+            <Chart.Tooltip cursor={false} />
             <Area
               dataKey="created"
               type="monotone"

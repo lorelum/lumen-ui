@@ -87,6 +87,12 @@ export const registrySources = [
     "feedback.tsx",
   ].map((path) => new URL(`table/${path}`, componentRoot)),
   new URL("shared/popup-surface.tsx", componentRoot),
+  ...[
+    "chart/context.tsx",
+    "chart/tooltip.tsx",
+    "chart/legend.tsx",
+    "shared/floating-material.ts",
+  ].map((path) => new URL(path, componentRoot)),
   new URL("pagination/page-button.tsx", componentRoot),
   new URL("pagination/range.ts", componentRoot),
   new URL("pagination/use-indicator.ts", componentRoot),
@@ -136,6 +142,25 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
           '"use client";\n\n' +
           readFileSync(componentSource, "utf8").replace('from "../themes"', 'from "@/lib/lumen"'),
       },
+      ...(name === "chart"
+        ? [
+            "chart/context.tsx",
+            "chart/tooltip.tsx",
+            "chart/legend.tsx",
+            "shared/floating-material.ts",
+          ]
+        : name === "tooltip" || name === "popup"
+          ? ["shared/floating-material.ts"]
+          : []
+      ).map((path): RegistryFile => ({
+        path: `components/ui/${path}`,
+        type: "registry:ui",
+        target: `@ui/${path}`,
+        content: readFileSync(new URL(path, componentRoot), "utf8").replace(
+          'from "../../themes"',
+          'from "@/lib/lumen"',
+        ),
+      })),
       ...(name === "tooltip" || name === "popup"
         ? [
             {
