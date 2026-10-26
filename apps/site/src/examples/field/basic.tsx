@@ -1,28 +1,21 @@
-import {
-  Field,
-  FieldDescription,
-  FieldGroup,
-  FieldLabel,
-  FieldLegend,
-  FieldSet,
-} from "@lorelum/lumen-ui/components/field";
+import { Field } from "@lorelum/lumen-ui/components/field";
 import { Input } from "@lorelum/lumen-ui/components/input";
 
 export default function FieldBasic() {
   return (
-    <FieldSet className="w-full max-w-sm">
-      <FieldLegend>个人资料</FieldLegend>
-      <FieldGroup>
+    <Field.Set className="w-full max-w-sm">
+      <Field.Legend>个人资料</Field.Legend>
+      <Field.Group>
         <Field name="displayName">
-          <FieldLabel>显示名称</FieldLabel>
+          <Field.Label>显示名称</Field.Label>
           <Input placeholder="你的名字" />
-          <FieldDescription>显示在评论和团队成员列表中。</FieldDescription>
+          <Field.Description>显示在评论和团队成员列表中。</Field.Description>
         </Field>
         <Field name="email">
-          <FieldLabel>联系邮箱</FieldLabel>
+          <Field.Label>联系邮箱</Field.Label>
           <Input type="email" placeholder="name@example.com" />
         </Field>
-      </FieldGroup>
-    </FieldSet>
+      </Field.Group>
+    </Field.Set>
   );
 }

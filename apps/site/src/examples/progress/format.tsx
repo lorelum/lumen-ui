@@ -1,10 +1,4 @@
-import {
-  CircularProgress,
-  Progress,
-  ProgressLabel,
-  ProgressTrack,
-  ProgressValue,
-} from "@lorelum/lumen-ui/components/progress";
+import { Progress } from "@lorelum/lumen-ui/components/progress";
 
 const format = { style: "unit", unit: "megabyte", unitDisplay: "narrow" } as const;
 function formatCount(value: number | null) {
@@ -16,11 +10,11 @@ export default function ProgressFormat() {
     <div className="flex w-md max-w-full flex-col gap-8">
       <div className="flex items-center gap-6">
         <Progress value={250} max={500} getAriaValueText={(_, value) => formatCount(value)}>
-          <ProgressLabel>导入记录</ProgressLabel>
-          <ProgressValue>{(_, value) => formatCount(value)}</ProgressValue>
-          <ProgressTrack />
+          <Progress.Label>导入记录</Progress.Label>
+          <Progress.Value>{(_, value) => formatCount(value)}</Progress.Value>
+          <Progress.Track />
         </Progress>
-        <CircularProgress
+        <Progress.Circular
           value={250}
           max={500}
           size="lg"
@@ -33,15 +27,15 @@ export default function ProgressFormat() {
               <span className="text-xs">/ 500 条</span>
             </span>
           )}
-        </CircularProgress>
+        </Progress.Circular>
       </div>
       <div className="flex items-center gap-6">
         <Progress value={128} max={256} format={format} locale="en-US">
-          <ProgressLabel>文件下载</ProgressLabel>
-          <ProgressValue />
-          <ProgressTrack />
+          <Progress.Label>文件下载</Progress.Label>
+          <Progress.Value />
+          <Progress.Track />
         </Progress>
-        <CircularProgress
+        <Progress.Circular
           value={128}
           max={256}
           format={format}

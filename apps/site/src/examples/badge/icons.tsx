@@ -1,4 +1,4 @@
-import { Bell, CircleCheck } from "lucide-react";
+import { CircleCheck } from "lucide-react";
 import { Badge } from "@lorelum/lumen-ui/components/badge";
 
 export default function BadgeIcons() {
@@ -8,13 +8,6 @@ export default function BadgeIcons() {
         <CircleCheck data-icon="inline-start" aria-hidden="true" />
         Ready
       </Badge>
-      <div className="flex items-center gap-2">
-        <Bell aria-hidden="true" />
-        <span>Notifications</span>
-        <Badge variant="solid" color="danger">
-          3
-        </Badge>
-      </div>
     </div>
   );
 }

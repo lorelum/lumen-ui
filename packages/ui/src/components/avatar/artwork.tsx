@@ -8,13 +8,7 @@ export interface AvatarArtworkProps extends Omit<ComponentProps<"svg">, "color" 
 }
 
 /** 多层磨砂曲面；渐变与模糊保持静态，只移动内部曲面。 */
-export function AvatarArtwork({
-  color,
-  paused = false,
-  className,
-  style,
-  ...props
-}: AvatarArtworkProps) {
+function AvatarArtwork({ color, paused = false, className, style, ...props }: AvatarArtworkProps) {
   const id = useId().replace(/:/g, "");
   const url = (name: string) => `url(#${id}-${name})`;
   return (
@@ -170,3 +164,5 @@ export function AvatarArtwork({
     </svg>
   );
 }
+
+export default AvatarArtwork;

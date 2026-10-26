@@ -10,6 +10,7 @@ import {
   type MaterialInput,
 } from "../themes";
 import { ProgressAppearanceContext } from "./progress/context";
+import { CircularProgress } from "./progress/circular";
 import {
   progressSizes,
   progressSurfaceOptions,
@@ -31,7 +32,7 @@ export type ProgressIndicatorProps = Omit<ProgressPrimitive.Indicator.Props, "co
   color?: MaterialColor;
 };
 
-function Progress({
+function ProgressRoot({
   className,
   children,
   size = "default",
@@ -197,7 +198,13 @@ function ProgressValue({ className, ...props }: ProgressPrimitive.Value.Props) {
   );
 }
 
-export { Progress, ProgressTrack, ProgressIndicator, ProgressLabel, ProgressValue };
-export type { ProgressSize } from "./progress/appearance";
+export const Progress = /* @__PURE__ */ Object.assign(ProgressRoot, {
+  Track: ProgressTrack,
+  Indicator: ProgressIndicator,
+  Label: ProgressLabel,
+  Value: ProgressValue,
+  Circular: CircularProgress,
+});
 
-export { CircularProgress, type CircularProgressProps } from "./circular-progress";
+export type { ProgressSize } from "./progress/appearance";
+export type { CircularProgressProps } from "./progress/circular";

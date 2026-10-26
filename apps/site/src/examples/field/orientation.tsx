@@ -1,32 +1,26 @@
-import {
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldGroup,
-  FieldLabel,
-} from "@lorelum/lumen-ui/components/field";
+import { Field } from "@lorelum/lumen-ui/components/field";
 import { Input } from "@lorelum/lumen-ui/components/input";
 
 export default function FieldOrientation() {
   return (
-    <FieldGroup className="max-w-lg">
+    <Field.Group className="max-w-lg">
       <Field orientation="vertical">
-        <FieldLabel>Vertical</FieldLabel>
+        <Field.Label>Vertical</Field.Label>
         <Input placeholder="项目名称" />
       </Field>
       <Field orientation="horizontal">
-        <FieldLabel>Horizontal</FieldLabel>
-        <FieldContent>
+        <Field.Label>Horizontal</Field.Label>
+        <Field.Content>
           <Input placeholder="项目名称" />
-        </FieldContent>
+        </Field.Content>
       </Field>
       <Field orientation="responsive">
-        <FieldLabel>Responsive</FieldLabel>
-        <FieldContent>
+        <Field.Label>Responsive</Field.Label>
+        <Field.Content>
           <Input placeholder="项目名称" />
-          <FieldDescription>根据 FieldGroup 的可用宽度排列。</FieldDescription>
-        </FieldContent>
+          <Field.Description>根据 FieldGroup 的可用宽度排列。</Field.Description>
+        </Field.Content>
       </Field>
-    </FieldGroup>
+    </Field.Group>
   );
 }

@@ -1,14 +1,6 @@
 import { useState } from "react";
 import { Button } from "@lorelum/lumen-ui/components/button";
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@lorelum/lumen-ui/components/card";
+import { Card } from "@lorelum/lumen-ui/components/card";
 
 export default function CardActions() {
   const [favorite, setFavorite] = useState(false);
@@ -16,10 +8,10 @@ export default function CardActions() {
 
   return (
     <Card className="w-full max-w-md">
-      <CardHeader>
-        <CardTitle>{archived ? "Archived Release Notes" : "Release Notes"}</CardTitle>
-        <CardDescription>Highlights from the latest release.</CardDescription>
-        <CardAction>
+      <Card.Header>
+        <Card.Title>{archived ? "Archived Release Notes" : "Release Notes"}</Card.Title>
+        <Card.Description>Highlights from the latest release.</Card.Description>
+        <Card.Action>
           <Button
             variant="clear"
             size="sm"
@@ -28,14 +20,14 @@ export default function CardActions() {
           >
             {favorite ? "Favorited" : "Favorite"}
           </Button>
-        </CardAction>
-      </CardHeader>
-      <CardContent>Improved keyboard navigation and updated component styles.</CardContent>
-      <CardFooter>
+        </Card.Action>
+      </Card.Header>
+      <Card.Content>Improved keyboard navigation and updated component styles.</Card.Content>
+      <Card.Footer>
         <Button size="sm" onClick={() => setArchived((current) => !current)}>
           {archived ? "Restore" : "Archive"}
         </Button>
-      </CardFooter>
+      </Card.Footer>
     </Card>
   );
 }

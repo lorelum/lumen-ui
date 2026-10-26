@@ -1,5 +1,5 @@
 import { Clock3, Minus, X, Check } from "lucide-react";
-import { Avatar, AvatarBadge, AvatarFallback } from "@lorelum/lumen-ui/components/avatar";
+import { Avatar } from "@lorelum/lumen-ui/components/avatar";
 
 const statuses = [
   { status: "online", label: "Online", icon: Check },
@@ -14,10 +14,10 @@ export default function AvatarStatus() {
       {statuses.map(({ status, label, icon: Icon }) => (
         <div key={status} className="flex flex-col items-center gap-2">
           <Avatar size="lg">
-            <AvatarFallback>MC</AvatarFallback>
-            <AvatarBadge status={status} label={`${label} status`}>
+            <Avatar.Fallback>MC</Avatar.Fallback>
+            <Avatar.Badge status={status} label={`${label} status`}>
               <Icon aria-hidden="true" />
-            </AvatarBadge>
+            </Avatar.Badge>
           </Avatar>
           <span className="text-xs text-muted-foreground">{label}</span>
         </div>

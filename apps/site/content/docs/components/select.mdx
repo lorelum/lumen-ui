@@ -18,21 +18,25 @@ icon: ListFilter
 
 ## 示例
 
-### 触发器样式与尺寸
+### 触发器样式
 
-`Select.Trigger` 的 `variant` 控制表面样式，支持 `glass` 和 `flat`，默认是 `glass`。`size` 支持 `sm`、`default` 和 `lg`。弹层材质由 `Select.Content` 单独控制。
+`Select.Trigger.variant` 支持 `glass` 和 `flat`。
 
 <ComponentPreview name="select/variants" />
 
+### 尺寸
+
+`Select.Trigger.size` 支持 `sm`、`default` 和 `lg`。
+
 <ComponentPreview name="select/sizes" />
 
-### 禁用、只读与禁用选项
+### 状态
 
 根组件的 `disabled` 禁止整个选择器交互，`readOnly` 保留当前值但不能更改；单个 `Select.Item` 也可以设为 `disabled`。
 
 <ComponentPreview name="select/disabled-readonly" />
 
-### 多选与自定义显示
+### 多选
 
 设置 `multiple` 后，`value`、`defaultValue` 和 `onValueChange` 使用数组。`Select.Value` 可以通过函数格式化所选值；此例显示选中数量。
 
@@ -50,7 +54,7 @@ icon: ListFilter
 
 <ComponentPreview name="select/controlled" />
 
-### 图标与复杂选项
+### 自定义选项
 
 选项可包含图标、标题和说明。`Select.Item` 的 `label` 用于键盘文本导航匹配；省略时使用选项文本。
 
@@ -58,7 +62,7 @@ icon: ListFilter
 
 ### 表单字段
 
-根组件的 `name`、`required`、`form` 等属性继续交给 Base UI。下面使用现有 `Field`、`FieldLabel`、`FieldDescription` 和 `FieldError` 展示标签、必填与错误状态。对象值通过 `itemToStringLabel` 显示语言名称，通过 `itemToStringValue` 将 English、Chinese、Japanese 分别提交为 `en`、`zh`、`ja`。
+根组件的 `name`、`required`、`form` 等属性继续交给 Base UI。下面使用现有 `Field`、`Field.Label`、`Field.Description` 和 `Field.Error` 展示标签、必填与错误状态。对象值通过 `itemToStringLabel` 显示语言名称，通过 `itemToStringValue` 将 English、Chinese、Japanese 分别提交为 `en`、`zh`、`ja`。
 
 <ComponentPreview name="select/form" />
 
@@ -80,7 +84,7 @@ icon: ListFilter
 
 弹层默认至少与触发器等宽；定位尺寸受可用空间限制。
 
-### 触发器与弹层材质
+### 材质
 
 `Select.Trigger` 的 `material` 覆盖当前 `variant` 的默认材质；`Select.Content` 的 `material` 单独覆盖弹层表面。两处材质互不传递。Content 默认使用 Panel 表面与弹层默认填充。
 
@@ -108,9 +112,11 @@ icon: ListFilter
 
 <PropsTable name="select-content" />
 
-### Select.Group 与 Select.Label
+### Select.Group
 
 <PropsTable name="select-group" />
+
+### Select.Label
 
 <PropsTable name="select-label" />
 
@@ -118,10 +124,14 @@ icon: ListFilter
 
 <PropsTable name="select-item" />
 
-### Select.Separator 与滚动指示部件
+### Select.Separator
 
 <PropsTable name="select-separator" />
 
+### Select.ScrollUpButton
+
 <PropsTable name="select-scroll-up-button" />
+
+### Select.ScrollDownButton
 
 <PropsTable name="select-scroll-down-button" />

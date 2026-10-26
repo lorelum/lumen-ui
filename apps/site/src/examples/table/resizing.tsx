@@ -1,13 +1,5 @@
 import { useState } from "react";
-import {
-  Table,
-  TableHeader,
-  TableHead,
-  TableBody,
-  TableRow,
-  TableCell,
-  type TableColumn,
-} from "@lorelum/lumen-ui/components/table";
+import { Table, type TableColumn } from "@lorelum/lumen-ui/components/table";
 
 const columns = [
   { id: "number", width: 96, minWidth: 80, maxWidth: 160, sticky: "start", resizable: true },
@@ -44,34 +36,34 @@ export default function TableResizing() {
         "aria-label": "可滚动并可调整列宽的项目表",
       }}
     >
-      <TableHeader>
-        <TableRow>
-          <TableHead column="number">编号</TableHead>
-          <TableHead column="project">项目</TableHead>
-          <TableHead column="owner">负责人</TableHead>
-          <TableHead column="team">团队</TableHead>
-          <TableHead column="status">状态</TableHead>
-          <TableHead column="updated">更新时间</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
+      <Table.Header>
+        <Table.Row>
+          <Table.Head column="number">编号</Table.Head>
+          <Table.Head column="project">项目</Table.Head>
+          <Table.Head column="owner">负责人</Table.Head>
+          <Table.Head column="team">团队</Table.Head>
+          <Table.Head column="status">状态</Table.Head>
+          <Table.Head column="updated">更新时间</Table.Head>
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
         {projects.map((project) => (
-          <TableRow key={project.number}>
-            <TableCell column="number" className="tabular-nums">
+          <Table.Row key={project.number}>
+            <Table.Cell column="number" className="tabular-nums">
               {project.number}
-            </TableCell>
-            <TableCell column="project" className="font-medium">
+            </Table.Cell>
+            <Table.Cell column="project" className="font-medium">
               {project.project}
-            </TableCell>
-            <TableCell column="owner">{project.owner}</TableCell>
-            <TableCell column="team">{project.team}</TableCell>
-            <TableCell column="status">{project.status}</TableCell>
-            <TableCell column="updated" className="tabular-nums">
+            </Table.Cell>
+            <Table.Cell column="owner">{project.owner}</Table.Cell>
+            <Table.Cell column="team">{project.team}</Table.Cell>
+            <Table.Cell column="status">{project.status}</Table.Cell>
+            <Table.Cell column="updated" className="tabular-nums">
               {project.updated}
-            </TableCell>
-          </TableRow>
+            </Table.Cell>
+          </Table.Row>
         ))}
-      </TableBody>
+      </Table.Body>
     </Table>
   );
 }

@@ -1,14 +1,7 @@
 import { useState } from "react";
 import { Button } from "@lorelum/lumen-ui/components/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  DialogFooter,
-} from "@lorelum/lumen-ui/components/dialog";
-import { FieldGroup, Field, FieldLabel, FieldError } from "@lorelum/lumen-ui/components/field";
+import { Dialog } from "@lorelum/lumen-ui/components/dialog";
+import { Field } from "@lorelum/lumen-ui/components/field";
 import { Input } from "@lorelum/lumen-ui/components/input";
 import { Select } from "@lorelum/lumen-ui/components/select";
 import { members } from "../../model/demo-data";
@@ -31,11 +24,11 @@ export function ProjectDialog({
   const [error, setError] = useState("");
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent portalContainer={overlay}>
-        <DialogHeader>
-          <DialogTitle>新建项目</DialogTitle>
-          <DialogDescription>先确定名称和负责人，开始推进下一件事。</DialogDescription>
-        </DialogHeader>
+      <Dialog.Content portalContainer={overlay}>
+        <Dialog.Header>
+          <Dialog.Title>新建项目</Dialog.Title>
+          <Dialog.Description>先确定名称和负责人，开始推进下一件事。</Dialog.Description>
+        </Dialog.Header>
         <form
           className="flex flex-col gap-6"
           onSubmit={(event) => {
@@ -49,9 +42,9 @@ export function ProjectDialog({
             setError("");
           }}
         >
-          <FieldGroup>
+          <Field.Group>
             <Field invalid={!!error}>
-              <FieldLabel htmlFor="project-name">项目名称</FieldLabel>
+              <Field.Label htmlFor="project-name">项目名称</Field.Label>
               <Input
                 id="project-name"
                 autoFocus
@@ -63,10 +56,10 @@ export function ProjectDialog({
                 placeholder="例如：新产品体验优化"
                 aria-invalid={!!error}
               />
-              {error && <FieldError match>{error}</FieldError>}
+              {error && <Field.Error match>{error}</Field.Error>}
             </Field>
             <Field>
-              <FieldLabel>负责人</FieldLabel>
+              <Field.Label>负责人</Field.Label>
               <Select
                 items={owners}
                 value={ownerId}
@@ -89,7 +82,7 @@ export function ProjectDialog({
               </Select>
             </Field>
             <Field>
-              <FieldLabel htmlFor="project-date">截止日期</FieldLabel>
+              <Field.Label htmlFor="project-date">截止日期</Field.Label>
               <Input
                 id="project-date"
                 type="date"
@@ -98,8 +91,8 @@ export function ProjectDialog({
                 onChange={(e) => setDueDate(e.target.value)}
               />
             </Field>
-          </FieldGroup>
-          <DialogFooter>
+          </Field.Group>
+          <Dialog.Footer>
             <Button
               type="button"
               variant="glass"
@@ -109,9 +102,9 @@ export function ProjectDialog({
               取消
             </Button>
             <Button type="submit">创建项目</Button>
-          </DialogFooter>
+          </Dialog.Footer>
         </form>
-      </DialogContent>
+      </Dialog.Content>
     </Dialog>
   );
 }

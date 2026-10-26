@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button } from "@lorelum/lumen-ui/components/button";
 import { Checkbox } from "@lorelum/lumen-ui/components/checkbox";
 import { Form } from "@lorelum/lumen-ui/components/form";
-import { Field, FieldContent, FieldError, FieldLabel } from "@lorelum/lumen-ui/components/field";
+import { Field } from "@lorelum/lumen-ui/components/field";
 
 export default function CheckboxForm() {
   const [submitted, setSubmitted] = useState(false);
@@ -14,10 +14,10 @@ export default function CheckboxForm() {
     >
       <Field name="updates" orientation="horizontal">
         <Checkbox id="checkbox-form-updates" required />
-        <FieldContent>
-          <FieldLabel>接收项目更新（必选）</FieldLabel>
-          <FieldError match="valueMissing">请勾选接收项目更新。</FieldError>
-        </FieldContent>
+        <Field.Content>
+          <Field.Label>接收项目更新（必选）</Field.Label>
+          <Field.Error match="valueMissing">请勾选接收项目更新。</Field.Error>
+        </Field.Content>
       </Field>
       <Button type="submit" size="sm" className="self-start">
         提交

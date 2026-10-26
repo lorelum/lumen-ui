@@ -1,5 +1,5 @@
 import { Checkbox } from "@lorelum/lumen-ui/components/checkbox";
-import { Field, FieldLabel } from "@lorelum/lumen-ui/components/field";
+import { Field } from "@lorelum/lumen-ui/components/field";
 
 const colors = [
   { value: "primary", label: "Primary" },
@@ -18,9 +18,9 @@ export default function CheckboxColors() {
             color={value}
             defaultChecked
           />
-          <FieldLabel htmlFor={`checkbox-color-${label.toLowerCase().replaceAll(" ", "-")}`}>
+          <Field.Label htmlFor={`checkbox-color-${label.toLowerCase().replaceAll(" ", "-")}`}>
             {label}
-          </FieldLabel>
+          </Field.Label>
         </Field>
       ))}
     </div>

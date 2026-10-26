@@ -2,12 +2,7 @@ import { CssColorInput } from "../../appearance/CssColorInput";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, Check, Copy, RotateCcw } from "lucide-react";
 import { Button } from "@lorelum/lumen-ui/components/button";
-import {
-  Field,
-  FieldGroup,
-  FieldLabel,
-  FieldDescription,
-} from "@lorelum/lumen-ui/components/field";
+import { Field } from "@lorelum/lumen-ui/components/field";
 import { backgrounds, parameterControls, type LumenBackground } from "../model/parameters";
 import { materialTargets } from "../model/examples";
 import { LumenPresetControl } from "./LumenPresetControl";
@@ -37,9 +32,9 @@ export function LumenControls({ model }: { model: LumenModel }) {
             调整材质参数，预览组件效果。
           </p>
         </header>
-        <FieldGroup className="mt-8 gap-[25px] [@media(min-width:760px)_and_(max-height:850px)]:mt-6 [@media(min-width:760px)_and_(max-height:850px)]:gap-[18px]">
+        <Field.Group className="mt-8 gap-[25px] [@media(min-width:760px)_and_(max-height:850px)]:mt-6 [@media(min-width:760px)_and_(max-height:850px)]:gap-[18px]">
           <Field>
-            <FieldLabel htmlFor="lumen-target">调整对象</FieldLabel>
+            <Field.Label htmlFor="lumen-target">调整对象</Field.Label>
             <select
               id="lumen-target"
               className="h-[34px] w-full rounded-lg border border-input bg-card px-2.5 text-xs text-foreground focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring"
@@ -58,7 +53,7 @@ export function LumenControls({ model }: { model: LumenModel }) {
           </Field>
           <LumenPresetControl model={model} />
           <Field>
-            <FieldLabel htmlFor="lumen-background">预览背景</FieldLabel>
+            <Field.Label htmlFor="lumen-background">预览背景</Field.Label>
             <select
               id="lumen-background"
               className="h-[34px] w-full rounded-lg border border-input bg-card px-2.5 text-xs text-foreground focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring"
@@ -75,7 +70,7 @@ export function LumenControls({ model }: { model: LumenModel }) {
           {model.background === "spectrum" && <LumenAnimationControls model={model} />}
           <Field>
             <div className="flex items-center justify-between gap-4">
-              <FieldLabel htmlFor="lumen-tint">玻璃染色</FieldLabel>
+              <Field.Label htmlFor="lumen-tint">玻璃染色</Field.Label>
               <output
                 className="font-mono text-[11px] text-muted-foreground tabular-nums"
                 htmlFor="lumen-tint"
@@ -93,7 +88,7 @@ export function LumenControls({ model }: { model: LumenModel }) {
           {parameterControls.map((control) => (
             <Field key={control.key}>
               <div className="flex items-center justify-between gap-4">
-                <FieldLabel htmlFor={`lumen-${control.key}`}>{control.label}</FieldLabel>
+                <Field.Label htmlFor={`lumen-${control.key}`}>{control.label}</Field.Label>
                 <output
                   className="font-mono text-[11px] text-muted-foreground tabular-nums"
                   htmlFor={`lumen-${control.key}`}
@@ -113,12 +108,12 @@ export function LumenControls({ model }: { model: LumenModel }) {
                 aria-describedby={`lumen-${control.key}-description`}
                 onChange={(event) => model.update(control.key, event.target.valueAsNumber)}
               />
-              <FieldDescription id={`lumen-${control.key}-description`}>
+              <Field.Description id={`lumen-${control.key}-description`}>
                 {control.description}
-              </FieldDescription>
+              </Field.Description>
             </Field>
           ))}
-        </FieldGroup>
+        </Field.Group>
         <footer className="mt-[30px] grid grid-cols-2 gap-2 [@media(min-width:760px)_and_(max-height:850px)]:mt-6">
           <Button variant="glass" color="default" onClick={model.reset}>
             <RotateCcw data-icon="inline-start" />

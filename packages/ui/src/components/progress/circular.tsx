@@ -7,12 +7,8 @@ import {
   useMaterial,
   type MaterialColor,
   type MaterialInput,
-} from "../themes";
-import {
-  progressSurfaceOptions,
-  progressMotionStyle,
-  type ProgressSize,
-} from "./progress/appearance";
+} from "../../themes";
+import { progressSurfaceOptions, progressMotionStyle, type ProgressSize } from "./appearance";
 
 const sizes = {
   sm: { diameter: 40, thickness: 4 },

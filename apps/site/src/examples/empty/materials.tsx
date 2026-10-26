@@ -1,30 +1,20 @@
 import { Search } from "lucide-react";
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@lorelum/lumen-ui";
+import { Empty } from "@lorelum/lumen-ui/components/empty";
 
-type MediaOption = {
-  label: string;
-  material: "balanced" | "clear" | "smoked";
-  color?: "primary";
-};
-
-const mediaOptions: MediaOption[] = [
-  { label: "Primary · Balanced", material: "balanced", color: "primary" },
-  { label: "Clear", material: "clear" },
-  { label: "Smoked", material: "smoked" },
-] as const;
+const materials = ["balanced", "clear", "smoked"] as const;
 
 export default function EmptyMaterials() {
   return (
     <div className="grid w-full max-w-2xl gap-2 sm:grid-cols-3">
-      {mediaOptions.map(({ label, material, color }) => (
-        <Empty key={label} size="sm">
-          <EmptyHeader>
-            <EmptyMedia variant="icon" material={material} color={color}>
+      {materials.map((material) => (
+        <Empty key={material} size="sm">
+          <Empty.Header>
+            <Empty.Media variant="icon" material={material}>
               <Search />
-            </EmptyMedia>
-            <EmptyTitle>{label}</EmptyTitle>
-            <EmptyDescription>仅媒体表面使用材质</EmptyDescription>
-          </EmptyHeader>
+            </Empty.Media>
+            <Empty.Title>{material[0].toUpperCase() + material.slice(1)}</Empty.Title>
+            <Empty.Description>仅媒体表面使用材质</Empty.Description>
+          </Empty.Header>
         </Empty>
       ))}
     </div>

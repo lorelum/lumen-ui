@@ -1,14 +1,5 @@
 import { Badge } from "@lorelum/lumen-ui/components/badge";
-import {
-  Table,
-  TableHeader,
-  TableHead,
-  TableBody,
-  TableRow,
-  TableCell,
-  TableCaption,
-  TableFooter,
-} from "@lorelum/lumen-ui/components/table";
+import { Table } from "@lorelum/lumen-ui/components/table";
 
 const projects = [
   { name: "组件库", owner: "林予", tasks: 24, status: "进行中" },
@@ -19,37 +10,37 @@ const projects = [
 export default function TableBasic() {
   return (
     <Table>
-      <TableCaption>团队项目，共 {projects.length} 项。</TableCaption>
-      <TableHeader>
-        <TableRow>
-          <TableHead>项目</TableHead>
-          <TableHead>负责人</TableHead>
-          <TableHead>状态</TableHead>
-          <TableHead className="text-end">任务数</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
+      <Table.Caption>团队项目，共 {projects.length} 项。</Table.Caption>
+      <Table.Header>
+        <Table.Row>
+          <Table.Head>项目</Table.Head>
+          <Table.Head>负责人</Table.Head>
+          <Table.Head>状态</Table.Head>
+          <Table.Head className="text-end">任务数</Table.Head>
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
         {projects.map((project) => (
-          <TableRow key={project.name}>
-            <TableCell className="font-medium">{project.name}</TableCell>
-            <TableCell>{project.owner}</TableCell>
-            <TableCell>
+          <Table.Row key={project.name}>
+            <Table.Cell className="font-medium">{project.name}</Table.Cell>
+            <Table.Cell>{project.owner}</Table.Cell>
+            <Table.Cell>
               <Badge color={project.status === "已完成" ? "success" : "default"}>
                 {project.status}
               </Badge>
-            </TableCell>
-            <TableCell className="text-end tabular-nums">{project.tasks}</TableCell>
-          </TableRow>
+            </Table.Cell>
+            <Table.Cell className="text-end tabular-nums">{project.tasks}</Table.Cell>
+          </Table.Row>
         ))}
-      </TableBody>
-      <TableFooter>
-        <TableRow>
-          <TableCell colSpan={3}>合计</TableCell>
-          <TableCell className="text-end tabular-nums">
+      </Table.Body>
+      <Table.Footer>
+        <Table.Row>
+          <Table.Cell colSpan={3}>合计</Table.Cell>
+          <Table.Cell className="text-end tabular-nums">
             {projects.reduce((sum, project) => sum + project.tasks, 0)}
-          </TableCell>
-        </TableRow>
-      </TableFooter>
+          </Table.Cell>
+        </Table.Row>
+      </Table.Footer>
     </Table>
   );
 }

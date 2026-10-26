@@ -18,36 +18,88 @@ icon: ListTodo
 
 ### 布局
 
-`orientation` 支持垂直、横向和响应式布局。`responsive` 根据外层 FieldGroup 的宽度切换排列。用 `FieldContent` 将控件和说明放在同一列。
+`orientation` 支持垂直、横向和响应式布局。`responsive` 根据外层 `Field.Group` 的宽度切换排列。用 `Field.Content` 将控件和说明放在同一列。
 
 <ComponentPreview name="field/orientation" />
 
 ### 状态
 
-在 Field 设置 `disabled` 或 `invalid`，状态会传给标签和控件。外部控制的错误文字使用 `FieldError match` 显示；只读状态设置在控件的 `readOnly` 上。
+在 `Field` 设置 `disabled` 或 `invalid`，状态会传给标签和控件。外部控制的错误文字使用 `Field.Error match` 显示；只读状态设置在控件的 `readOnly` 上。
 
 <ComponentPreview name="field/states" />
 
-### 复选框与说明
+### 复选框
 
-横向布局中，`FieldContent` 将标签和说明排列在复选框旁边。点击标签仍会切换勾选。
+横向布局中，`Field.Content` 将标签和说明排列在复选框旁边。点击标签仍会切换勾选。
 
 <ComponentPreview name="field/checkbox" />
 
-### 原生控件与字段值
+### 原生控件
 
-`FieldControl` 用来接入原生或自定义控件，`FieldValidity` 可以读取字段值和校验结果。Input、Select、Checkbox 已接入字段能力，不需要额外包裹 FieldControl。
+`Field.Control` 用来接入尚未集成字段能力的原生或自定义控件。Input、Select、Checkbox 已接入字段能力，不需要额外包裹它。
 
 <ComponentPreview name="field/validation" />
 
-### 校验与错误
+### 字段值
+
+`Field.Validity` 可读取字段值和校验结果，并将它们用于辅助内容。
+
+<ComponentPreview name="field/validity" />
+
+### 校验
 
 在 Form 内使用控件的 `required`、`type`、`minLength` 等规则，或通过 `Field.validate` 返回自定义错误。
 
-`FieldError` 不传内容时显示校验返回的消息；使用 `match="valueMissing"` 等条件可以替换特定错误文字。`match={true}` 可由外部表单库控制消息显示。完整提交示例见 [Form](/docs/components/form)。
+`Field.Error` 不传内容时显示校验返回的消息；使用 `match="valueMissing"` 等条件可以替换特定错误文字。`match={true}` 可由外部表单库控制消息显示。完整提交示例见 [Form](/docs/components/form)。
 
 ## 参数
 
-一个 `Field` 对应一个字段。`FieldLabel`、`FieldDescription` 和 `FieldError` 自动关联内部控件；`FieldGroup` 控制字段间距，`FieldSet` 和 `FieldLegend` 组织相关字段。
+一个 `Field` 对应一个字段。`Field.Label`、`Field.Description` 和 `Field.Error` 自动关联内部控件；`Field.Group` 控制字段间距，`Field.Set` 和 `Field.Legend` 组织相关字段。
+
+### Field
 
 <PropsTable name="field" />
+
+### Field.Label
+
+<PropsTable name="field-label" />
+
+### Field.Description
+
+<PropsTable name="field-description" />
+
+### Field.Error
+
+<PropsTable name="field-error" />
+
+### Field.Group
+
+<PropsTable name="field-group" />
+
+### Field.Set
+
+<PropsTable name="field-set" />
+
+### Field.Legend
+
+<PropsTable name="field-legend" />
+
+### Field.Content
+
+<PropsTable name="field-content" />
+
+### Field.Separator
+
+<PropsTable name="field-separator" />
+
+### Field.Title
+
+<PropsTable name="field-title" />
+
+### Field.Control
+
+<PropsTable name="field-control" />
+
+### Field.Validity
+
+<PropsTable name="field-validity" />

@@ -2,7 +2,7 @@ import { RotateCcw } from "lucide-react";
 import { colorSchemes, radiusOptions, themePresets } from "@lorelum/lumen-ui-theme";
 import { Button } from "@lorelum/lumen-ui/components/button";
 import { Select } from "@lorelum/lumen-ui/components/select";
-import { FieldGroup, Field, FieldLabel } from "@lorelum/lumen-ui/components/field";
+import { Field } from "@lorelum/lumen-ui/components/field";
 import { useAppearance } from "./appearance-context";
 import { usePreviewPortal, PreviewSurface } from "./PreviewSurface";
 function Controls() {
@@ -10,9 +10,9 @@ function Controls() {
   const portal = usePreviewPortal();
   return (
     <div className="flex w-full items-end justify-between gap-6 max-[600px]:flex-col max-[600px]:items-start max-[600px]:gap-4">
-      <FieldGroup className="grid w-full max-w-[760px] flex-1 grid-cols-[repeat(4,minmax(100px,1fr))] gap-5 max-[600px]:grid-cols-2 max-[600px]:gap-4">
+      <Field.Group className="grid w-full max-w-[760px] flex-1 grid-cols-[repeat(4,minmax(100px,1fr))] gap-5 max-[600px]:grid-cols-2 max-[600px]:gap-4">
         <Field>
-          <FieldLabel>模式</FieldLabel>
+          <Field.Label>模式</Field.Label>
           <Select
             items={[
               { value: "light", label: "亮色" },
@@ -35,7 +35,7 @@ function Controls() {
           </Select>
         </Field>
         <Field>
-          <FieldLabel>主题预设</FieldLabel>
+          <Field.Label>主题预设</Field.Label>
           <Select
             items={themePresets.map((t) => ({ value: t.id, label: t.name }))}
             value={settings.preset}
@@ -51,7 +51,7 @@ function Controls() {
           </Select>
         </Field>
         <Field>
-          <FieldLabel>颜色方案</FieldLabel>
+          <Field.Label>颜色方案</Field.Label>
           <Select
             items={colorSchemes.map((c) => ({ value: c.id, label: c.name }))}
             value={settings.color}
@@ -76,7 +76,7 @@ function Controls() {
           </Select>
         </Field>
         <Field>
-          <FieldLabel>圆角</FieldLabel>
+          <Field.Label>圆角</Field.Label>
           <Select
             items={radiusOptions.map((r) => ({
               value: String(r),
@@ -102,7 +102,7 @@ function Controls() {
             </Select.Content>
           </Select>
         </Field>
-      </FieldGroup>
+      </Field.Group>
       <Button variant="clear" color="default" size="sm" onClick={reset}>
         <RotateCcw data-icon="inline-start" />
         重置外观

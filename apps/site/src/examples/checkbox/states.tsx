@@ -1,40 +1,40 @@
 import { Checkbox } from "@lorelum/lumen-ui/components/checkbox";
-import { Field, FieldLabel } from "@lorelum/lumen-ui/components/field";
+import { Field } from "@lorelum/lumen-ui/components/field";
 
 export default function CheckboxStates() {
   return (
     <div className="flex w-fit max-w-full flex-col gap-3">
       <Field orientation="horizontal">
         <Checkbox id="checkbox-state-checked" defaultChecked />
-        <FieldLabel htmlFor="checkbox-state-checked">Checked</FieldLabel>
+        <Field.Label htmlFor="checkbox-state-checked">Checked</Field.Label>
       </Field>
       <Field orientation="horizontal">
         <Checkbox id="checkbox-state-unchecked" />
-        <FieldLabel htmlFor="checkbox-state-unchecked">Unchecked</FieldLabel>
+        <Field.Label htmlFor="checkbox-state-unchecked">Unchecked</Field.Label>
       </Field>
       <Field orientation="horizontal">
         <Checkbox id="checkbox-state-mixed" indeterminate />
-        <FieldLabel htmlFor="checkbox-state-mixed">Mixed</FieldLabel>
+        <Field.Label htmlFor="checkbox-state-mixed">Mixed</Field.Label>
       </Field>
       <Field orientation="horizontal">
         <Checkbox id="checkbox-state-disabled-checked" defaultChecked disabled />
-        <FieldLabel htmlFor="checkbox-state-disabled-checked">Disabled Checked</FieldLabel>
+        <Field.Label htmlFor="checkbox-state-disabled-checked">Disabled Checked</Field.Label>
       </Field>
       <Field orientation="horizontal">
         <Checkbox id="checkbox-state-disabled-unchecked" disabled />
-        <FieldLabel htmlFor="checkbox-state-disabled-unchecked">Disabled Unchecked</FieldLabel>
+        <Field.Label htmlFor="checkbox-state-disabled-unchecked">Disabled Unchecked</Field.Label>
       </Field>
       <Field orientation="horizontal">
         <Checkbox id="checkbox-state-read-only" defaultChecked readOnly />
-        <FieldLabel htmlFor="checkbox-state-read-only">Read Only</FieldLabel>
+        <Field.Label htmlFor="checkbox-state-read-only">Read Only</Field.Label>
       </Field>
       <Field orientation="horizontal">
         <Checkbox id="checkbox-state-invalid" defaultChecked aria-invalid />
-        <FieldLabel htmlFor="checkbox-state-invalid">Invalid Checked</FieldLabel>
+        <Field.Label htmlFor="checkbox-state-invalid">Invalid Checked</Field.Label>
       </Field>
       <Field orientation="horizontal">
         <Checkbox id="checkbox-state-invalid-unchecked" aria-invalid />
-        <FieldLabel htmlFor="checkbox-state-invalid-unchecked">Invalid Unchecked</FieldLabel>
+        <Field.Label htmlFor="checkbox-state-invalid-unchecked">Invalid Unchecked</Field.Label>
       </Field>
     </div>
   );

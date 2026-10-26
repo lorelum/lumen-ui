@@ -1,16 +1,7 @@
 import { useState } from "react";
 import { Button } from "@lorelum/lumen-ui/components/button";
 import { Checkbox } from "@lorelum/lumen-ui/components/checkbox";
-import {
-  Table,
-  TableHeader,
-  TableHead,
-  TableBody,
-  TableRow,
-  TableCell,
-  TableToolbar,
-  useTableSelection,
-} from "@lorelum/lumen-ui/components/table";
+import { Table, useTableSelection } from "@lorelum/lumen-ui/components/table";
 import { Pagination } from "@lorelum/lumen-ui/components/pagination";
 
 const pageSize = 4;
@@ -39,7 +30,7 @@ export default function TablePaginationExample() {
 
   return (
     <div className="grid w-full gap-3">
-      <TableToolbar className="flex items-center justify-between gap-3">
+      <Table.Toolbar className="flex items-center justify-between gap-3">
         <output aria-live="polite" className="text-sm text-muted-foreground">
           已选择 {selection.selectedKeys.length} 项
         </output>
@@ -52,41 +43,41 @@ export default function TablePaginationExample() {
         >
           清空选择
         </Button>
-      </TableToolbar>
+      </Table.Toolbar>
       <Table aria-label="可跨页选择的项目表格">
-        <TableHeader>
-          <TableRow>
-            <TableHead className="w-12">
+        <Table.Header>
+          <Table.Row>
+            <Table.Head className="w-12">
               <Checkbox
                 aria-label="选择当前页项目"
                 checked={selection.allSelected}
                 indeterminate={selection.indeterminate}
                 onCheckedChange={() => selection.toggleAll()}
               />
-            </TableHead>
-            <TableHead>项目</TableHead>
-            <TableHead>负责人</TableHead>
-            <TableHead className="text-end">任务数</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
+            </Table.Head>
+            <Table.Head>项目</Table.Head>
+            <Table.Head>负责人</Table.Head>
+            <Table.Head className="text-end">任务数</Table.Head>
+          </Table.Row>
+        </Table.Header>
+        <Table.Body>
           {pageProjects.map((project) => (
-            <TableRow key={project.id} selected={selection.isSelected(project.id)}>
-              <TableCell>
+            <Table.Row key={project.id} selected={selection.isSelected(project.id)}>
+              <Table.Cell>
                 <Checkbox
                   aria-label={`选择${project.name}`}
                   checked={selection.isSelected(project.id)}
                   onCheckedChange={() => selection.toggle(project.id)}
                 />
-              </TableCell>
-              <TableCell>{project.name}</TableCell>
-              <TableCell>{project.owner}</TableCell>
-              <TableCell className="text-end tabular-nums">{project.tasks}</TableCell>
-            </TableRow>
+              </Table.Cell>
+              <Table.Cell>{project.name}</Table.Cell>
+              <Table.Cell>{project.owner}</Table.Cell>
+              <Table.Cell className="text-end tabular-nums">{project.tasks}</Table.Cell>
+            </Table.Row>
           ))}
-        </TableBody>
+        </Table.Body>
       </Table>
-      <TableToolbar>
+      <Table.Toolbar>
         <span className="px-2 text-sm text-muted-foreground tabular-nums">
           共 {projects.length} 项，每页 {pageSize} 项
         </span>
@@ -96,7 +87,7 @@ export default function TablePaginationExample() {
           pageCount={pageCount}
           onPageChange={setPage}
         />
-      </TableToolbar>
+      </Table.Toolbar>
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { Field, FieldLabel, FieldDescription } from "@lorelum/lumen-ui/components/field";
+import { Field } from "@lorelum/lumen-ui/components/field";
 import { lumenPresets } from "@lorelum/lumen-ui/themes";
 import type { LumenModel } from "../view-models/use-lumen";
 
@@ -6,7 +6,7 @@ export function LumenPresetControl({ model }: { model: LumenModel }) {
   return (
     <Field>
       <div className="flex items-center justify-between gap-4">
-        <FieldLabel htmlFor="lumen-preset">材质预设</FieldLabel>
+        <Field.Label htmlFor="lumen-preset">材质预设</Field.Label>
         {model.modified && <span className="text-[10px] text-brand-ink">已微调</span>}
       </div>
       <select
@@ -24,7 +24,7 @@ export function LumenPresetControl({ model }: { model: LumenModel }) {
           </option>
         ))}
       </select>
-      <FieldDescription>{model.preset.description}</FieldDescription>
+      <Field.Description>{model.preset.description}</Field.Description>
     </Field>
   );
 }

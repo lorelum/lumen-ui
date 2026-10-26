@@ -46,14 +46,16 @@ icon: TextCursorInput
 
 也可以使用原生 `onChange`，通过 `event.target.value` 读取内容。非受控输入传 `defaultValue`。
 
-### 错误、只读与禁用
+### 状态
 
 <ComponentPreview name="input" />
 
-错误状态组合 `Field` 的 `data-invalid`、Input 的 `aria-invalid` 与 `FieldError`；用 `aria-describedby` 关联错误说明。`readOnly` 允许聚焦、选择和复制；`disabled` 禁止交互，也不会随原生表单提交。
+错误状态组合 `Field` 的 `data-invalid`、Input 的 `aria-invalid` 与 `Field.Error`；用 `aria-describedby` 关联错误说明。`readOnly` 允许聚焦、选择和复制；`disabled` 禁止交互，也不会随原生表单提交。
 
 ## 参数
 
 材质由外层表面承载，`className` 和 `style` 控制外观与布局；`ref`、`render`、事件及表单属性作用于内层原生输入。
+
+### Input
 
 <PropsTable name="input" />

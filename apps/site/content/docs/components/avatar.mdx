@@ -20,7 +20,7 @@ icon: CircleUser
 
 ### 动态玻璃头像
 
-`AvatarArtwork` 由多层磨砂曲面组成。通过 `Avatar.color` 或它自身的 `color` 染色，`paused` 暂停动画；系统开启减少动态效果时自动静止。下面默认跟随主题主色，可自选颜色；点击 Theme 恢复主题染色，Pause / Play 控制动画。
+`Avatar.Artwork` 由多层磨砂曲面组成。通过 `Avatar.color` 或它自身的 `color` 染色，`paused` 暂停动画；系统开启减少动态效果时自动静止。下面默认跟随主题主色，可自选颜色；点击 Theme 恢复主题染色，Pause / Play 控制动画。
 
 <ComponentPreview name="avatar/artwork" />
 
@@ -30,27 +30,33 @@ icon: CircleUser
 
 <ComponentPreview name="avatar/sizes" />
 
-### 形状与颜色
+### 形状
 
-`shape` 支持 `circle` 和 `rounded`。`color` 支持 `default`、`primary`、`success`、`warning`、`danger` 和任意 CSS 颜色。
+`shape` 支持 `circle` 和 `rounded`。
 
-<ComponentPreview name="avatar/shapes-colors" />
+<ComponentPreview name="avatar/shapes" />
+
+### 颜色
+
+`color` 支持 `default`、`primary`、`success`、`warning`、`danger` 和任意 CSS 颜色。
+
+<ComponentPreview name="avatar/colors" />
 
 ### 图片加载与回退
 
-按钮在本地切换有效图片、无效图片和无图片状态，展示 Base UI 的加载与 fallback 行为。
+`Avatar.Image` 显示图片，`Avatar.Fallback` 在图片加载失败或没有图片时提供回退内容。示例在本地切换有效图片、无效图片和无图片状态。
 
 <ComponentPreview name="avatar/fallback" />
 
 ### 状态
 
-`AvatarBadge` 支持 `online`、`offline`、`busy`、`away`。`label` 设置可访问名称，图标可继续作为 children 提供。
+`Avatar.Badge` 支持 `online`、`offline`、`busy`、`away`。`label` 设置可访问名称，图标可继续作为 children 提供。
 
 <ComponentPreview name="avatar/status" />
 
 ### 分组
 
-头像组不会额外添加分隔边框。`AvatarGroup` 的 `size` 和 `shape` 会被组内头像继承，单个头像可覆盖。`AvatarGroupCount` 的内容由调用方提供，不自动计算隐藏数量；本例通过按钮展开和收起额外成员。
+头像组不会额外添加分隔边框。`Avatar.Group` 的 `size` 和 `shape` 会被组内头像继承，单个头像可覆盖。`Avatar.GroupCount` 的内容由调用方提供，不自动计算隐藏数量；本例通过按钮展开和收起额外成员。
 
 <ComponentPreview name="avatar/group" />
 
@@ -62,4 +68,30 @@ icon: CircleUser
 
 ## 参数
 
+### Avatar
+
 <PropsTable name="avatar" />
+
+### Avatar.Image
+
+<PropsTable name="avatar-image" />
+
+### Avatar.Fallback
+
+<PropsTable name="avatar-fallback" />
+
+### Avatar.Group
+
+<PropsTable name="avatar-group" />
+
+### Avatar.GroupCount
+
+<PropsTable name="avatar-group-count" />
+
+### Avatar.Badge
+
+<PropsTable name="avatar-badge" />
+
+### Avatar.Artwork
+
+<PropsTable name="avatar-artwork" />

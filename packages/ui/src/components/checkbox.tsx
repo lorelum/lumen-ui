@@ -12,7 +12,7 @@ export type CheckboxProps = Omit<CheckboxPrimitive.Root.Props, "color"> & {
 };
 export type CheckboxGroupProps = CheckboxGroupPrimitive.Props;
 
-function Checkbox({
+function CheckboxRoot({
   variant = "solid",
   color = "primary",
   material,
@@ -54,5 +54,7 @@ function CheckboxGroup({ className, ...props }: CheckboxGroupProps) {
   );
 }
 
-export { Checkbox, CheckboxGroup };
+export const Checkbox = /* @__PURE__ */ Object.assign(CheckboxRoot, {
+  Group: CheckboxGroup,
+});
 export type { CheckboxVariant } from "./checkbox/appearance";

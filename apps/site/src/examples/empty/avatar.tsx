@@ -1,18 +1,18 @@
-import { Avatar, AvatarArtwork } from "@lorelum/lumen-ui/components/avatar";
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@lorelum/lumen-ui";
+import { Avatar } from "@lorelum/lumen-ui/components/avatar";
+import { Empty } from "@lorelum/lumen-ui/components/empty";
 
 export default function EmptyAvatar() {
   return (
     <Empty>
-      <EmptyHeader>
-        <EmptyMedia>
+      <Empty.Header>
+        <Empty.Media>
           <Avatar size="lg">
-            <AvatarArtwork aria-label="玻璃头像" />
+            <Avatar.Artwork aria-label="玻璃头像" />
           </Avatar>
-        </EmptyMedia>
-        <EmptyTitle>暂未分配负责人</EmptyTitle>
-        <EmptyDescription>分配后，负责人头像会显示在这里。</EmptyDescription>
-      </EmptyHeader>
+        </Empty.Media>
+        <Empty.Title>暂未分配负责人</Empty.Title>
+        <Empty.Description>分配后，负责人头像会显示在这里。</Empty.Description>
+      </Empty.Header>
     </Empty>
   );
 }

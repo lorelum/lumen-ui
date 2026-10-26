@@ -1,14 +1,7 @@
 import { useState } from "react";
 import { Search } from "lucide-react";
 import { Button } from "@lorelum/lumen-ui/components/button";
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@lorelum/lumen-ui";
+import { Empty } from "@lorelum/lumen-ui/components/empty";
 import { Input } from "@lorelum/lumen-ui/components/input";
 
 const projects = ["设计系统", "文档站", "发布清单"];
@@ -28,18 +21,18 @@ export default function EmptySearch() {
         </ul>
       ) : (
         <Empty>
-          <EmptyHeader>
-            <EmptyMedia variant="icon">
+          <Empty.Header>
+            <Empty.Media variant="icon">
               <Search />
-            </EmptyMedia>
-            <EmptyTitle>没有找到匹配的项目</EmptyTitle>
-            <EmptyDescription>清除关键词后查看全部项目。</EmptyDescription>
-          </EmptyHeader>
-          <EmptyContent>
+            </Empty.Media>
+            <Empty.Title>没有找到匹配的项目</Empty.Title>
+            <Empty.Description>清除关键词后查看全部项目。</Empty.Description>
+          </Empty.Header>
+          <Empty.Content>
             <Button variant="clear" color="default" size="sm" onClick={() => setQuery("")}>
               清除关键词
             </Button>
-          </EmptyContent>
+          </Empty.Content>
         </Empty>
       )}
     </div>

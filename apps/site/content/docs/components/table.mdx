@@ -18,29 +18,31 @@ icon: Table2
 
 ### 排序
 
-在 `TableHead` 上设置 `sortDirection` 和 `onSortChange`，组件会渲染可访问的排序按钮并同步 `aria-sort`。数据排序仍由使用方完成。
+在 `Table.Head` 上设置 `sortDirection` 和 `onSortChange`，组件会渲染可访问的排序按钮并同步 `aria-sort`。数据排序仍由使用方完成。
 
 <ComponentPreview name="table/sorting" />
 
 ### 选择行
 
-`useTableSelection` 管理单选或多选状态，可接收禁选项，也支持受控与非受控用法。把它与 Checkbox 组合，再用 `TableRow selected` 标记选中行；Table 不通过点击整行来切换选择。`TableToolbar` 是放在 Table 外部的工具栏。示例可切换单选／多选，品牌资源不可选择。
+`useTableSelection` 管理单选或多选状态，可接收禁选项，也支持受控与非受控用法。把它与 Checkbox 组合，再用 `Table.Row selected` 标记选中行；Table 不通过点击整行来切换选择。`Table.Toolbar` 是放在 Table 外部的工具栏。示例可切换单选／多选，品牌资源不可选择。
 
 <ComponentPreview name="table/selection" />
 
 ### 分页
 
-分页状态、数据切片和每页条数由使用方管理。把独立的 `Pagination` 放在 `TableToolbar` 中，并设置 `aria-label`；选择状态可以保留未显示页面的 key。
+分页状态、数据切片和每页条数由使用方管理。把独立的 `Pagination` 放在 `Table.Toolbar` 中，并设置 `aria-label`；选择状态可以保留未显示页面的 key。
 
 示例会随页码切换实际显示项目数据；在不同页勾选项目时，已选数量会保留，“清空选择”会清除所有页面的选择。
 
 <ComponentPreview name="table/pagination" />
 
-### 加载、空数据与错误
+### 加载状态
 
-`loading` 显示轻量加载提示，刷新时保留已有行。首次加载可在 `TableBody` 中使用 `TableLoading` 骨架；`TableState` 将空数据或错误消息渲染为跨列状态行。加载结束后，可以按应用的请求结果显示空状态或错误状态。
+`loading` 显示轻量加载提示，刷新时保留已有行。首次加载可在 `Table.Body` 中使用 `Table.Loading` 骨架；`Table.State` 将空数据或错误消息渲染为跨列状态行。加载结束后，可以按应用的请求结果显示空状态或错误状态。
 
 <ComponentPreview name="table/loading" />
+
+### 空数据
 
 搜索没有匹配项时，可以在合并单元格中使用 `Empty` 展示说明和可操作的清空按钮。
 
@@ -48,33 +50,41 @@ icon: Table2
 
 ### 滚动与固定
 
-Table 默认提供横向滚动容器；`containerProps` 可设置滚动区域高度，`stickyHeader` 让表头在容器内固定。单个起始列或末尾列可直接在 `TableHead` 和 `TableCell` 上设置 `sticky="start"` 或 `sticky="end"`。
+Table 默认提供横向滚动容器；`containerProps` 可设置滚动区域高度，`stickyHeader` 让表头在容器内固定。单个起始列或末尾列可直接在 `Table.Head` 和 `Table.Cell` 上设置 `sticky="start"` 或 `sticky="end"`。
 
 <ComponentPreview name="table/scroll" />
 
-多列固定、调整列宽时，用 `columns` 为列设置 `id`、宽度范围、`resizable` 和 `sticky`。对应的 `TableHead`、`TableCell` 通过 `column="id"` 继承固定方向，连续固定列的偏移会自动计算。
+### 调整列宽
+
+多列固定、调整列宽时，用 `columns` 为列设置 `id`、宽度范围、`resizable` 和 `sticky`。对应的 `Table.Head`、`Table.Cell` 通过 `column="id"` 继承固定方向，连续固定列的偏移会自动计算。
 
 <ComponentPreview name="table/resizing" />
 
-### 尺寸与颜色
+### 尺寸
 
 `size="sm"` 减少单元格内边距，适合信息较密的列表。
 
 <ComponentPreview name="table/sizes" />
 
+### 颜色
+
 `color` 使用接近白色／黑色的低色度染色，不直接填充原色。支持 `default`、`primary`、`success`、`warning`、`danger` 和 CSS 颜色（包括 CSS 变量）。默认亮色染白、暗色使用中性表面；固定表头和列跟随同一染色。`material` 可以与 `color` 组合，显式 `material.tint` 优先。`variant="plain"` 没有独立表面，单独设置 `color` 不会新增背景。
 
 <ComponentPreview name="table/colors" />
+
+### 斑马纹
 
 `striped` 为交替行添加底色，选中行继续使用共享的选中底色。
 
 <ComponentPreview name="table/striped" />
 
-### 放入卡片与材质
+### 嵌入卡片
 
 `variant="plain"` 保留表格布局和行状态，去掉外层材质，避免在 Card 内重复叠加表面。
 
 <ComponentPreview name="table/plain" />
+
+### 材质
 
 默认使用中性 Panel 和 `sm` 阴影，不启用鼠标跟随光。`material` 替换整个容器的表面；表头、行和单元格不分别绘制材质。
 
@@ -82,4 +92,52 @@ Table 默认提供横向滚动容器；`containerProps` 可设置滚动区域高
 
 ## 参数
 
+部件继续接受对应原生元素属性；`useTableSelection` 是独立 hook，不属于 `Table` 的点式成员。
+
+### Table
+
 <PropsTable name="table" />
+
+### Table.Header
+
+<PropsTable name="table-header" />
+
+### Table.Body
+
+<PropsTable name="table-body" />
+
+### Table.Footer
+
+<PropsTable name="table-footer" />
+
+### Table.Row
+
+<PropsTable name="table-row" />
+
+### Table.Head
+
+<PropsTable name="table-head" />
+
+### Table.Cell
+
+<PropsTable name="table-cell" />
+
+### Table.Caption
+
+<PropsTable name="table-caption" />
+
+### Table.SortButton
+
+<PropsTable name="table-sort-button" />
+
+### Table.Loading
+
+<PropsTable name="table-loading" />
+
+### Table.State
+
+<PropsTable name="table-state" />
+
+### Table.Toolbar
+
+<PropsTable name="table-toolbar" />

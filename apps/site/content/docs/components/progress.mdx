@@ -24,7 +24,7 @@ icon: LoaderCircle
 
 ### 不确定进度
 
-将 `value` 设为 `null` 表示当前无法确定完成比例。横向使用两段错时穿行的进度段，圆形使用持续旋转、交替增长和收短的圆弧；系统开启减少动态效果时静止显示。需要自定义文字时，`ProgressValue.children` 与 `CircularProgress.children` 回调都会收到格式化文字和原始值；横向的 ProgressValue 默认不显示百分比，圆形进度默认隐藏圆心数值。
+将 `value` 设为 `null` 表示当前无法确定完成比例。横向使用两段错时穿行的进度段，圆形使用持续旋转、交替增长和收短的圆弧；系统开启减少动态效果时静止显示。需要自定义文字时，`Progress.Value.children` 与 `Progress.Circular.children` 回调都会收到格式化文字和原始值；横向的 `Progress.Value` 默认不显示百分比，圆形进度默认隐藏圆心数值。
 
 <ComponentPreview name="progress/indeterminate" />
 
@@ -46,7 +46,7 @@ icon: LoaderCircle
 
 <ComponentPreview name="progress/colors" />
 
-### 数值与可访问文本
+### 数值格式
 
 `min`、`max`、`format` 和 `locale` 沿用 Base UI。非百分比数量可由两种回调按原始值显示，并通过 `getAriaValueText` 提供完整计量文本。`format` 和 `locale` 则用于显示地区化数值。
 
@@ -54,7 +54,7 @@ icon: LoaderCircle
 
 ### 材质组合
 
-横向进度用 `ProgressTrack.material` 和 `ProgressIndicator.material` 分别设置表面，轨道和进度段的颜色也可独立设置。圆形进度用 `trackMaterial`、`trackColor` 设置轨道，用 `material`、`color` 设置进度弧。
+横向进度用 `Progress.Track.material` 和 `Progress.Indicator.material` 分别设置表面，轨道和进度段的颜色也可独立设置。圆形进度用 `trackMaterial`、`trackColor` 设置轨道，用 `material`、`color` 设置进度弧。
 
 示例在两种形式中都使用 Clear 轨道并染为 Primary，Balanced 进度段并染为 Success。
 
@@ -62,7 +62,7 @@ icon: LoaderCircle
 
 ### 圆形中心内容
 
-`showValue` 开启格式化数值显示。需要自定义圆心内容时，传入 children；回调形式与 `ProgressValue.children` 相同。`thickness` 单独调整圆弧和轨道的线宽。
+`showValue` 开启格式化数值显示。需要自定义圆心内容时，传入 children；回调形式与 `Progress.Value.children` 相同。`thickness` 单独调整圆弧和轨道的线宽。
 
 <ComponentPreview name="progress/circular-custom" />
 
@@ -70,4 +70,26 @@ icon: LoaderCircle
 
 `value` 必填。没有可见标签时使用 `aria-label`；横向进度不传 children 时自动提供轨道与指示器，传入 children 时需显式组合。
 
+### Progress
+
 <PropsTable name="progress" />
+
+### Progress.Track
+
+<PropsTable name="progress-track" />
+
+### Progress.Indicator
+
+<PropsTable name="progress-indicator" />
+
+### Progress.Label
+
+<PropsTable name="progress-label" />
+
+### Progress.Value
+
+<PropsTable name="progress-value" />
+
+### Progress.Circular
+
+<PropsTable name="progress-circular" />

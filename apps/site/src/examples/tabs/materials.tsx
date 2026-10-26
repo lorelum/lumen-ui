@@ -1,20 +1,20 @@
-import { Tabs, TabsList, TabsTrigger, TabsIndicator } from "@lorelum/lumen-ui/components/tabs";
+import { Tabs } from "@lorelum/lumen-ui/components/tabs";
 export default function Materials() {
   return (
     <div className="flex flex-wrap justify-center gap-8">
       <Tabs defaultValue="balanced">
-        <TabsList material="clear" aria-label="独立材质">
-          <TabsTrigger value="balanced">Balanced</TabsTrigger>
-          <TabsTrigger value="details">Details</TabsTrigger>
-          <TabsIndicator material="balanced" />
-        </TabsList>
+        <Tabs.List material="clear" aria-label="独立材质">
+          <Tabs.Trigger value="balanced">Balanced</Tabs.Trigger>
+          <Tabs.Trigger value="details">Details</Tabs.Trigger>
+          <Tabs.Indicator material="balanced" />
+        </Tabs.List>
       </Tabs>
       <Tabs defaultValue="smoked">
-        <TabsList variant="line" aria-label="下划线材质">
-          <TabsTrigger value="smoked">Smoked</TabsTrigger>
-          <TabsTrigger value="details">Details</TabsTrigger>
-          <TabsIndicator material="smoked" />
-        </TabsList>
+        <Tabs.List variant="line" aria-label="下划线材质">
+          <Tabs.Trigger value="smoked">Smoked</Tabs.Trigger>
+          <Tabs.Trigger value="details">Details</Tabs.Trigger>
+          <Tabs.Indicator material="smoked" />
+        </Tabs.List>
       </Tabs>
     </div>
   );

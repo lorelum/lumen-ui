@@ -32,9 +32,15 @@ icon: Inbox
 
 <ComponentPreview name="empty/avatar" />
 
-### 媒体材质与颜色
+### 媒体颜色
 
-`EmptyMedia.material` 替换媒体表面，`color` 设置染色。
+`Empty.Media.color` 为媒体表面选择语义色。`variant="icon"` 默认使用 Glass 材质，因此无需显式传入 `material`。
+
+<ComponentPreview name="empty/colors" />
+
+### 媒体材质
+
+`Empty.Media.material` 替换 icon variant 的默认 Glass 表面。下面的示例保持默认颜色，只比较适合图标媒体的材质。
 
 <ComponentPreview name="empty/materials" />
 
@@ -44,6 +50,22 @@ icon: Inbox
 
 <PropsTable name="empty" />
 
-### EmptyMedia
+### Empty.Header
+
+<PropsTable name="empty-header" />
+
+### Empty.Media
 
 <PropsTable name="empty-media" />
+
+### Empty.Title
+
+<PropsTable name="empty-title" />
+
+### Empty.Description
+
+<PropsTable name="empty-description" />
+
+### Empty.Content
+
+<PropsTable name="empty-content" />

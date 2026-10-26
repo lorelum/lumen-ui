@@ -1,30 +1,30 @@
-import { Tabs, TabsList, TabsTrigger } from "@lorelum/lumen-ui/components/tabs";
+import { Tabs } from "@lorelum/lumen-ui/components/tabs";
 import { User, Shield, Bell } from "lucide-react";
 export default function Vertical() {
   return (
     <div className="flex flex-wrap justify-center gap-8">
       <Tabs defaultValue="account" orientation="vertical">
-        <TabsList aria-label="纵向玻璃标签">
-          <TabsTrigger value="account">
+        <Tabs.List aria-label="纵向玻璃标签">
+          <Tabs.Trigger value="account">
             <User />
             Account
-          </TabsTrigger>
-          <TabsTrigger value="security">
+          </Tabs.Trigger>
+          <Tabs.Trigger value="security">
             <Shield />
             Security
-          </TabsTrigger>
-          <TabsTrigger value="notifications">
+          </Tabs.Trigger>
+          <Tabs.Trigger value="notifications">
             <Bell />
             Notifications
-          </TabsTrigger>
-        </TabsList>
+          </Tabs.Trigger>
+        </Tabs.List>
       </Tabs>
       <Tabs defaultValue="account" orientation="vertical">
-        <TabsList aria-label="纵向线形标签" variant="line">
-          <TabsTrigger value="account">Account</TabsTrigger>
-          <TabsTrigger value="security">Security</TabsTrigger>
-          <TabsTrigger value="notifications">Notifications</TabsTrigger>
-        </TabsList>
+        <Tabs.List aria-label="纵向线形标签" variant="line">
+          <Tabs.Trigger value="account">Account</Tabs.Trigger>
+          <Tabs.Trigger value="security">Security</Tabs.Trigger>
+          <Tabs.Trigger value="notifications">Notifications</Tabs.Trigger>
+        </Tabs.List>
       </Tabs>
     </div>
   );

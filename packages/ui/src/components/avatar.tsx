@@ -4,6 +4,7 @@ import { mergeProps } from "@base-ui/react/merge-props";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 import { controlMaterial, useLumenTheme, useMaterial, type MaterialInput } from "../themes";
+import AvatarArtwork from "./avatar/artwork";
 
 const avatarAppearance = cva("", {
   variants: {
@@ -33,7 +34,7 @@ type AvatarProps = Omit<AvatarPrimitive.Root.Props, "color"> &
     material?: MaterialInput;
   };
 
-function Avatar({
+function AvatarRoot({
   className,
   material,
   style,
@@ -171,14 +172,21 @@ function AvatarGroup({
 
 function AvatarGroupCount({ children, ...props }: AvatarProps) {
   return (
-    <Avatar data-slot="avatar-group-count" {...props}>
+    <AvatarRoot data-slot="avatar-group-count" {...props}>
       <AvatarFallback>{children}</AvatarFallback>
-    </Avatar>
+    </AvatarRoot>
   );
 }
 
-export { Avatar, AvatarImage, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarBadge };
+export const Avatar = /* @__PURE__ */ Object.assign(AvatarRoot, {
+  Image: AvatarImage,
+  Fallback: AvatarFallback,
+  Group: AvatarGroup,
+  GroupCount: AvatarGroupCount,
+  Badge: AvatarBadge,
+  Artwork: AvatarArtwork,
+});
+
 export type { AvatarProps, AvatarColor, AvatarGroupProps, AvatarBadgeProps };
 
-export { AvatarArtwork } from "./avatar/artwork";
 export type { AvatarArtworkProps } from "./avatar/artwork";

@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { Checkbox, CheckboxGroup } from "../checkbox";
+import { Checkbox } from "../checkbox";
 
 test("半选使用横线与强调材质，状态和输入语义仍由 Base UI 提供", () => {
   const html = renderToStaticMarkup(<Checkbox indeterminate aria-label="选择全部" />);
@@ -31,9 +31,9 @@ test("自定义表面保留状态回调、样式和显式染色，Flat 关闭阴
 
 test("CheckboxGroup 的禁用状态传到真实表面和材质交互", () => {
   const html = renderToStaticMarkup(
-    <CheckboxGroup disabled>
+    <Checkbox.Group disabled>
       <Checkbox value="updates" />
-    </CheckboxGroup>,
+    </Checkbox.Group>,
   );
   expect(html).toContain('aria-disabled="true"');
   expect(html).not.toContain('data-material-interactive=""');

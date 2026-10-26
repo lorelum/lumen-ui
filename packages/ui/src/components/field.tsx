@@ -1,6 +1,18 @@
 import { Field as FieldPrimitive } from "@base-ui/react/field";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
+import { FieldLabel, FieldDescription, FieldError } from "./field/messages";
+import {
+  FieldContent,
+  FieldGroup,
+  FieldSet,
+  FieldLegend,
+  FieldTitle,
+  FieldSeparator,
+} from "./field/layout";
+
+const FieldControl = FieldPrimitive.Control;
+const FieldValidity = FieldPrimitive.Validity;
 
 const fieldVariants = cva("group/field flex w-full min-w-0 gap-2 data-invalid:text-destructive", {
   variants: {
@@ -16,7 +28,7 @@ const fieldVariants = cva("group/field flex w-full min-w-0 gap-2 data-invalid:te
 
 export type FieldProps = FieldPrimitive.Root.Props & VariantProps<typeof fieldVariants>;
 
-export function Field({ className, orientation = "vertical", ...props }: FieldProps) {
+function FieldRoot({ className, orientation = "vertical", ...props }: FieldProps) {
   return (
     <FieldPrimitive.Root
       data-slot="field"
@@ -31,15 +43,17 @@ export function Field({ className, orientation = "vertical", ...props }: FieldPr
   );
 }
 
-export { FieldLabel, FieldDescription, FieldError } from "./field/messages";
 export type { FieldLabelProps, FieldDescriptionProps, FieldErrorProps } from "./field/messages";
-export {
-  FieldContent,
-  FieldGroup,
-  FieldSet,
-  FieldLegend,
-  FieldTitle,
-  FieldSeparator,
-} from "./field/layout";
-export const FieldControl = FieldPrimitive.Control;
-export const FieldValidity = FieldPrimitive.Validity;
+export const Field = /* @__PURE__ */ Object.assign(FieldRoot, {
+  Label: FieldLabel,
+  Description: FieldDescription,
+  Error: FieldError,
+  Group: FieldGroup,
+  Set: FieldSet,
+  Legend: FieldLegend,
+  Content: FieldContent,
+  Separator: FieldSeparator,
+  Title: FieldTitle,
+  Control: FieldControl,
+  Validity: FieldValidity,
+});

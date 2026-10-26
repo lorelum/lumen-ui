@@ -1,10 +1,4 @@
-import {
-  CircularProgress,
-  Progress,
-  ProgressLabel,
-  ProgressTrack,
-  ProgressValue,
-} from "@lorelum/lumen-ui/components/progress";
+import { Progress } from "@lorelum/lumen-ui/components/progress";
 
 const colors = [
   { value: "primary", label: "Primary" },
@@ -19,11 +13,11 @@ export default function ProgressColors() {
       {colors.map(({ value, label }) => (
         <div key={value} className="flex items-center gap-6">
           <Progress value={68} color={value}>
-            <ProgressLabel>{label}</ProgressLabel>
-            <ProgressValue />
-            <ProgressTrack />
+            <Progress.Label>{label}</Progress.Label>
+            <Progress.Value />
+            <Progress.Track />
           </Progress>
-          <CircularProgress value={68} color={value} showValue aria-label={`${label} progress`} />
+          <Progress.Circular value={68} color={value} showValue aria-label={`${label} progress`} />
         </div>
       ))}
     </div>

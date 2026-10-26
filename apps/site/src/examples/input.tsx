@@ -1,17 +1,11 @@
 import { Input } from "@lorelum/lumen-ui";
-import {
-  FieldGroup,
-  Field,
-  FieldLabel,
-  FieldDescription,
-  FieldError,
-} from "@lorelum/lumen-ui/components/field";
+import { Field } from "@lorelum/lumen-ui/components/field";
 
 export default function States() {
   return (
-    <FieldGroup className="max-w-sm">
+    <Field.Group className="max-w-sm">
       <Field invalid>
-        <FieldLabel htmlFor="input-invalid">Invalid</FieldLabel>
+        <Field.Label htmlFor="input-invalid">Invalid</Field.Label>
         <Input
           id="input-invalid"
           type="email"
@@ -19,19 +13,19 @@ export default function States() {
           aria-invalid
           aria-describedby="input-invalid-error"
         />
-        <FieldError match id="input-invalid-error">
+        <Field.Error match id="input-invalid-error">
           请输入完整邮箱地址。
-        </FieldError>
+        </Field.Error>
       </Field>
       <Field>
-        <FieldLabel htmlFor="input-readonly">Read only</FieldLabel>
+        <Field.Label htmlFor="input-readonly">Read only</Field.Label>
         <Input id="input-readonly" readOnly value="只读内容可以选择和复制" />
-        <FieldDescription>允许聚焦与复制，不允许编辑。</FieldDescription>
+        <Field.Description>允许聚焦与复制，不允许编辑。</Field.Description>
       </Field>
       <Field disabled>
-        <FieldLabel htmlFor="input-disabled">Disabled</FieldLabel>
+        <Field.Label htmlFor="input-disabled">Disabled</Field.Label>
         <Input id="input-disabled" disabled defaultValue="Disabled" />
       </Field>
-    </FieldGroup>
+    </Field.Group>
   );
 }

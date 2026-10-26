@@ -38,6 +38,7 @@ export const registryComponents = {
   pagination: "LumenUI Pagination",
   separator: "LumenUI Separator",
   empty: "LumenUI Empty",
+  chart: "LumenUI Chart",
 } as const;
 export type RegistryComponentName = keyof typeof registryComponents;
 const componentRoot = new URL("../../../packages/ui/src/components/", import.meta.url);
@@ -72,7 +73,7 @@ export const registrySources = [
   new URL("dialog/appearance.ts", componentRoot),
   new URL("progress/appearance.ts", componentRoot),
   new URL("progress/context.ts", componentRoot),
-  new URL("circular-progress.tsx", componentRoot),
+  new URL("progress/circular.tsx", componentRoot),
   ...[
     "parts.tsx",
     "columns.tsx",
@@ -113,6 +114,7 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
       "class-variance-authority@0.7.1",
       "cn@0.5.0",
       "tw-animate-css@1.4.0",
+      ...(name === "chart" ? ["recharts@3.8.0"] : []),
       ...(name === "dropdown" ||
       name === "select" ||
       name === "badge" ||
@@ -197,7 +199,7 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
           )
         : []),
       ...(name === "progress"
-        ? ["progress/appearance.ts", "progress/context.ts", "circular-progress.tsx"].map(
+        ? ["progress/appearance.ts", "progress/context.ts", "progress/circular.tsx"].map(
             (path): RegistryFile => ({
               path: `components/ui/${path}`,
               type: "registry:ui",

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button } from "@lorelum/lumen-ui/components/button";
-import { Avatar, AvatarFallback, AvatarImage } from "@lorelum/lumen-ui/components/avatar";
+import { Avatar } from "@lorelum/lumen-ui/components/avatar";
 
 const brokenAvatar = "data:image/png;base64,AA==";
 const modes = ["image", "broken", "none"] as const;
@@ -14,8 +14,8 @@ export default function AvatarFallbackExample() {
   return (
     <div className="flex flex-col items-center gap-5">
       <Avatar size="xl">
-        {source && <AvatarImage src={source} alt="Illustrated profile avatar" />}
-        <AvatarFallback>MC</AvatarFallback>
+        {source && <Avatar.Image src={source} alt="Illustrated profile avatar" />}
+        <Avatar.Fallback>MC</Avatar.Fallback>
       </Avatar>
       <div className="flex flex-wrap justify-center gap-2">
         {modes.map((option) => (

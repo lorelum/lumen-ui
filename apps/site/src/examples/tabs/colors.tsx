@@ -1,4 +1,4 @@
-import { Tabs, TabsList, TabsTrigger } from "@lorelum/lumen-ui/components/tabs";
+import { Tabs } from "@lorelum/lumen-ui/components/tabs";
 const colors = [
   { value: "default", label: "Default" },
   { value: "primary", label: "Primary" },
@@ -12,10 +12,10 @@ export default function Colors() {
     <div className="flex flex-wrap justify-center gap-6">
       {colors.map(({ value, label }) => (
         <Tabs key={value} defaultValue="overview">
-          <TabsList color={value} aria-label={label}>
-            <TabsTrigger value="overview">{label}</TabsTrigger>
-            <TabsTrigger value="details">详情</TabsTrigger>
-          </TabsList>
+          <Tabs.List color={value} aria-label={label}>
+            <Tabs.Trigger value="overview">{label}</Tabs.Trigger>
+            <Tabs.Trigger value="details">详情</Tabs.Trigger>
+          </Tabs.List>
         </Tabs>
       ))}
     </div>

@@ -1,9 +1,4 @@
-import {
-  CircularProgress,
-  Progress,
-  ProgressLabel,
-  ProgressTrack,
-} from "@lorelum/lumen-ui/components/progress";
+import { Progress } from "@lorelum/lumen-ui/components/progress";
 
 const speeds = [
   { value: 0.5, label: "Slow · 0.5×" },
@@ -17,10 +12,10 @@ export default function ProgressSpeed() {
       {speeds.map(({ value, label }) => (
         <div key={value} className="flex items-center gap-6">
           <Progress value={null} speed={value}>
-            <ProgressLabel>{label}</ProgressLabel>
-            <ProgressTrack />
+            <Progress.Label>{label}</Progress.Label>
+            <Progress.Track />
           </Progress>
-          <CircularProgress value={null} speed={value} aria-label={label} />
+          <Progress.Circular value={null} speed={value} aria-label={label} />
         </div>
       ))}
     </div>

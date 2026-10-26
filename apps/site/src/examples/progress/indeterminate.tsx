@@ -1,12 +1,6 @@
 import { useState } from "react";
 import { Button } from "@lorelum/lumen-ui/components/button";
-import {
-  CircularProgress,
-  Progress,
-  ProgressLabel,
-  ProgressTrack,
-  ProgressValue,
-} from "@lorelum/lumen-ui/components/progress";
+import { Progress } from "@lorelum/lumen-ui/components/progress";
 
 export default function IndeterminateProgress() {
   const [value, setValue] = useState<number | null>(null);
@@ -15,13 +9,13 @@ export default function IndeterminateProgress() {
     <div className="flex w-md max-w-full flex-col gap-5">
       <div className="flex items-center gap-6">
         <Progress value={value}>
-          <ProgressLabel>任务进度</ProgressLabel>
-          <ProgressValue>
+          <Progress.Label>任务进度</Progress.Label>
+          <Progress.Value>
             {(formattedValue, rawValue) => (rawValue === null ? "处理中" : formattedValue)}
-          </ProgressValue>
-          <ProgressTrack />
+          </Progress.Value>
+          <Progress.Track />
         </Progress>
-        <CircularProgress value={value} showValue aria-label="任务进度" />
+        <Progress.Circular value={value} showValue aria-label="任务进度" />
       </div>
       <div className="flex flex-wrap gap-2">
         <Button

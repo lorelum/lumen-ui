@@ -20,27 +20,27 @@ icon: AppWindow
 
 ### 尺寸
 
-`DialogContent.size` 支持 `sm`、`default` 和 `lg`，分别设置最大宽度，并为视口边缘保留空间。
+`Dialog.Content.size` 支持 `sm`、`default` 和 `lg`，分别设置最大宽度，并为视口边缘保留空间。
 
 <ComponentPreview name="dialog/sizes" />
 
 ### 长内容滚动
 
-`scrollBehavior="inside"`（默认）限制弹窗高度，让 `DialogBody` 滚动，标题和底部操作保持可见。`outside` 让整个弹窗随弹层视口滚动；默认 `modal={true}` 时，两种模式都不会滚动背景页面。
+`scrollBehavior="inside"`（默认）限制弹窗高度，让 `Dialog.Body` 滚动，标题和底部操作保持可见。`outside` 让整个弹窗随弹层视口滚动；默认 `modal={true}` 时，两种模式都不会滚动背景页面。
 
 <ComponentPreview name="dialog/scroll" />
 
 ### 受控表单
 
-`Dialog` 的受控状态用于协调保存、取消和关闭行为。将 `DialogContent` 的 `render` 设为 `<form>`，即可使用原生提交；取消和关闭只丢弃草稿，提交后才更新外部值。
+`Dialog` 的受控状态用于协调保存、取消和关闭行为。将 `Dialog.Content` 的 `render` 设为 `<form>`，即可使用原生提交；取消和关闭只丢弃草稿，提交后才更新外部值。
 
 <ComponentPreview name="dialog/form" />
 
 ### 关闭按钮
 
-`DialogContent showCloseButton={false}` 隐藏右上关闭按钮，仅控制按钮显示，不会禁用 Escape 或点击遮罩关闭。
+`Dialog.Content showCloseButton={false}` 隐藏右上关闭按钮，仅控制按钮显示，不会禁用 Escape 或点击遮罩关闭。
 
-`DialogFooter showCloseButton` 添加底部关闭按钮。需要自定义文案和外观时，用 `DialogClose render={<Button />}>完成</DialogClose>` 组合自己的按钮。
+`Dialog.Footer showCloseButton` 添加底部关闭按钮。需要自定义文案和外观时，用 `Dialog.Close render={<Button />}>完成</Dialog.Close>` 组合自己的按钮。
 
 <ComponentPreview name="dialog/close-button" />
 
@@ -65,18 +65,64 @@ icon: AppWindow
 
 <ComponentPreview name="dialog/nested" />
 
-### 表面与颜色
+### 材质
 
-`material` 可将默认 Panel 表面替换为 Balanced 或 Smoked；`color="primary"` 使用共享材质颜色规则染色。它们不改变对话框的布局和交互。
+`material` 可将默认 Panel 表面替换为 Balanced 或 Smoked，不改变对话框的布局和交互。
 
 <ComponentPreview name="dialog/materials" />
+
+### 颜色
+
+`color` 按共享材质颜色规则为对话框表面染色。
+
+<ComponentPreview name="dialog/colors" />
 
 普通用法会将弹层挂载到最近的 `LumenProvider` 容器；显式传入 `portalContainer` 可覆盖该位置。
 
 ## 参数
 
-`DialogContent` 已包含 Portal、遮罩和默认关闭按钮；对话框需要 `DialogTitle`，补充说明使用 `DialogDescription`。
-
-根组件和各部件继续接受对应 Base UI 属性，以及适用的 `ref`、`className`、`style`、`render` 和无障碍属性。
+### Dialog
 
 <PropsTable name="dialog" />
+
+### Dialog.Trigger
+
+<PropsTable name="dialog-trigger" />
+
+### Dialog.Content
+
+默认包含 Portal、遮罩和关闭按钮。对话框需要 `Dialog.Title`，补充说明使用 `Dialog.Description`。
+
+<PropsTable name="dialog-content" />
+
+### Dialog.Header
+
+<PropsTable name="dialog-header" />
+
+### Dialog.Title
+
+<PropsTable name="dialog-title" />
+
+### Dialog.Description
+
+<PropsTable name="dialog-description" />
+
+### Dialog.Body
+
+<PropsTable name="dialog-body" />
+
+### Dialog.Footer
+
+<PropsTable name="dialog-footer" />
+
+### Dialog.Close
+
+<PropsTable name="dialog-close" />
+
+### Dialog.Portal
+
+<PropsTable name="dialog-portal" />
+
+### Dialog.Overlay
+
+<PropsTable name="dialog-overlay" />

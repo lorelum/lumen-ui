@@ -1,4 +1,4 @@
-import { Tabs, TabsList, TabsTrigger } from "@lorelum/lumen-ui/components/tabs";
+import { Tabs } from "@lorelum/lumen-ui/components/tabs";
 import { BookOpen, Rocket, Layers, Gamepad2, Search } from "lucide-react";
 const items = [
   { value: "today", label: "Today", icon: BookOpen },
@@ -10,14 +10,14 @@ const items = [
 export default function Stacked() {
   return (
     <Tabs defaultValue="today" className="w-full max-w-xl">
-      <TabsList sizing="equal" aria-label="浏览内容" className="h-20 w-full">
+      <Tabs.List sizing="equal" aria-label="浏览内容" className="h-20 w-full">
         {items.map(({ value, label, icon: Icon }) => (
-          <TabsTrigger key={value} value={value} className="flex-col gap-1 px-2">
+          <Tabs.Trigger key={value} value={value} className="flex-col gap-1 px-2">
             <Icon className="size-5" />
             {label}
-          </TabsTrigger>
+          </Tabs.Trigger>
         ))}
-      </TabsList>
+      </Tabs.List>
     </Tabs>
   );
 }

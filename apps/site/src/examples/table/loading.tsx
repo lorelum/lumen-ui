@@ -1,16 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@lorelum/lumen-ui/components/button";
-import {
-  Table,
-  TableHeader,
-  TableHead,
-  TableBody,
-  TableRow,
-  TableCell,
-  TableLoading,
-  TableState,
-  TableToolbar,
-} from "@lorelum/lumen-ui/components/table";
+import { Table } from "@lorelum/lumen-ui/components/table";
 
 type Project = { name: string; owner: string; tasks: number };
 type Operation = "first-load" | "refresh" | "failure" | "empty";
@@ -65,7 +55,7 @@ export default function TableLoadingStates() {
   const loadingLabel = projects.length > 0 ? "正在刷新项目" : "正在加载项目";
   return (
     <div className="grid w-full gap-3">
-      <TableToolbar className="flex flex-wrap items-center gap-2">
+      <Table.Toolbar className="flex flex-wrap items-center gap-2">
         <Button variant="clear" color="default" size="sm" onClick={() => run("first-load")}>
           首次加载
         </Button>
@@ -78,29 +68,29 @@ export default function TableLoadingStates() {
         <Button variant="clear" color="default" size="sm" onClick={() => run("empty")}>
           清空数据
         </Button>
-      </TableToolbar>
+      </Table.Toolbar>
       <Table loading={loading} loadingLabel={loadingLabel} aria-label="项目加载状态">
-        <TableHeader>
-          <TableRow>
-            <TableHead>项目</TableHead>
-            <TableHead>负责人</TableHead>
-            <TableHead className="text-end">任务数</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
+        <Table.Header>
+          <Table.Row>
+            <Table.Head>项目</Table.Head>
+            <Table.Head>负责人</Table.Head>
+            <Table.Head className="text-end">任务数</Table.Head>
+          </Table.Row>
+        </Table.Header>
+        <Table.Body>
           {loading && projects.length === 0 ? (
-            <TableLoading columns={3} rows={3} label={loadingLabel} />
+            <Table.Loading columns={3} rows={3} label={loadingLabel} />
           ) : (
             projects.map((project) => (
-              <TableRow key={project.name}>
-                <TableCell>{project.name}</TableCell>
-                <TableCell>{project.owner}</TableCell>
-                <TableCell className="text-end tabular-nums">{project.tasks}</TableCell>
-              </TableRow>
+              <Table.Row key={project.name}>
+                <Table.Cell>{project.name}</Table.Cell>
+                <Table.Cell>{project.owner}</Table.Cell>
+                <Table.Cell className="text-end tabular-nums">{project.tasks}</Table.Cell>
+              </Table.Row>
             ))
           )}
           {!loading && failed && (
-            <TableState colSpan={3}>
+            <Table.State colSpan={3}>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <span>
                   {projects.length > 0 ? "刷新失败，已有数据仍保留。" : "加载失败，请重试。"}
@@ -109,12 +99,12 @@ export default function TableLoadingStates() {
                   重试
                 </Button>
               </div>
-            </TableState>
+            </Table.State>
           )}
           {!loading && !failed && projects.length === 0 && (
-            <TableState colSpan={3}>暂无项目。点击“首次加载”获取数据。</TableState>
+            <Table.State colSpan={3}>暂无项目。点击“首次加载”获取数据。</Table.State>
           )}
-        </TableBody>
+        </Table.Body>
       </Table>
     </div>
   );

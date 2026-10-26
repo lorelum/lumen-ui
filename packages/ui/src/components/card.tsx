@@ -37,17 +37,19 @@ const cardMaterials = {
   MaterialInput | undefined
 >;
 
-function Card({
+type CardProps = React.ComponentProps<"div"> & {
+  size?: "default" | "sm";
+  material?: MaterialInput;
+} & VariantProps<typeof cardVariants>;
+
+function CardRoot({
   className,
   material,
   style,
   size = "default",
   variant = "default",
   ...props
-}: React.ComponentProps<"div"> & {
-  size?: "default" | "sm";
-  material?: MaterialInput;
-} & VariantProps<typeof cardVariants>) {
+}: CardProps) {
   const effectiveMaterial = material ?? cardMaterials[variant ?? "default"];
   const {
     className: materialClassName,
@@ -128,13 +130,14 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
     />
   );
 }
-export {
-  Card,
-  CardHeader,
-  CardFooter,
-  CardTitle,
-  CardAction,
-  CardDescription,
-  CardContent,
-  cardVariants,
-};
+export const Card = /* @__PURE__ */ Object.assign(CardRoot, {
+  Header: CardHeader,
+  Title: CardTitle,
+  Description: CardDescription,
+  Action: CardAction,
+  Content: CardContent,
+  Footer: CardFooter,
+});
+
+export { cardVariants };
+export type { CardProps };

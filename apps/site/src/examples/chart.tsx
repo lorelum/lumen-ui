@@ -1,10 +1,5 @@
 import { AreaChart, Area, CartesianGrid, XAxis } from "recharts";
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
-} from "@lorelum/lumen-ui/components/chart";
+import { Chart, type ChartConfig } from "@lorelum/lumen-ui/components/chart";
 const data = [
   { day: "周一", tasks: 8 },
   { day: "周二", tasks: 12 },
@@ -15,11 +10,11 @@ const data = [
 const config = { tasks: { label: "已完成任务", color: "var(--chart-1)" } } satisfies ChartConfig;
 export default function ChartExample() {
   return (
-    <ChartContainer config={config} className="h-56 w-full">
+    <Chart config={config} className="h-56 w-full">
       <AreaChart data={data} margin={{ left: 12, right: 12, top: 12 }}>
         <CartesianGrid vertical={false} strokeDasharray="3 5" />
         <XAxis dataKey="day" axisLine={false} tickLine={false} tickMargin={10} />
-        <ChartTooltip content={<ChartTooltipContent />} />
+        <Chart.Tooltip content={<Chart.TooltipContent />} />
         <Area
           dataKey="tasks"
           type="monotone"
@@ -30,6 +25,6 @@ export default function ChartExample() {
           isAnimationActive={false}
         />
       </AreaChart>
-    </ChartContainer>
+    </Chart>
   );
 }

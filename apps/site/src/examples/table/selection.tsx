@@ -2,16 +2,7 @@ import { useState } from "react";
 import { Select } from "@lorelum/lumen-ui/components/select";
 import { Checkbox } from "@lorelum/lumen-ui/components/checkbox";
 import { Button } from "@lorelum/lumen-ui/components/button";
-import {
-  Table,
-  TableHeader,
-  TableHead,
-  TableBody,
-  TableRow,
-  TableCell,
-  TableToolbar,
-  useTableSelection,
-} from "@lorelum/lumen-ui/components/table";
+import { Table, useTableSelection } from "@lorelum/lumen-ui/components/table";
 
 const projects = [
   { id: "ui", name: "组件库", tasks: 24 },
@@ -28,7 +19,7 @@ export default function TableSelection() {
   });
   return (
     <div className="grid w-full gap-3">
-      <TableToolbar>
+      <Table.Toolbar>
         <Select
           value={mode}
           items={[
@@ -59,11 +50,11 @@ export default function TableSelection() {
         >
           清空选择
         </Button>
-      </TableToolbar>
+      </Table.Toolbar>
       <Table aria-label="选择项目">
-        <TableHeader>
-          <TableRow>
-            <TableHead className="w-12" aria-label="选择">
+        <Table.Header>
+          <Table.Row>
+            <Table.Head className="w-12" aria-label="选择">
               {mode === "multiple" && (
                 <Checkbox
                   aria-label="选择全部项目"
@@ -72,31 +63,31 @@ export default function TableSelection() {
                   onCheckedChange={() => selection.toggleAll()}
                 />
               )}
-            </TableHead>
-            <TableHead>项目</TableHead>
-            <TableHead className="text-end">任务数</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
+            </Table.Head>
+            <Table.Head>项目</Table.Head>
+            <Table.Head className="text-end">任务数</Table.Head>
+          </Table.Row>
+        </Table.Header>
+        <Table.Body>
           {projects.map((project) => (
-            <TableRow
+            <Table.Row
               key={project.id}
               selected={selection.isSelected(project.id)}
               disabled={selection.isDisabled(project.id)}
             >
-              <TableCell>
+              <Table.Cell>
                 <Checkbox
                   aria-label={`选择${project.name}`}
                   checked={selection.isSelected(project.id)}
                   disabled={selection.isDisabled(project.id)}
                   onCheckedChange={() => selection.toggle(project.id)}
                 />
-              </TableCell>
-              <TableCell>{project.name}</TableCell>
-              <TableCell className="text-end tabular-nums">{project.tasks}</TableCell>
-            </TableRow>
+              </Table.Cell>
+              <Table.Cell>{project.name}</Table.Cell>
+              <Table.Cell className="text-end tabular-nums">{project.tasks}</Table.Cell>
+            </Table.Row>
           ))}
-        </TableBody>
+        </Table.Body>
       </Table>
     </div>
   );

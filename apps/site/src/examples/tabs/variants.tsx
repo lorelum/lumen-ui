@@ -1,4 +1,4 @@
-import { Tabs, TabsList, TabsTrigger } from "@lorelum/lumen-ui/components/tabs";
+import { Tabs } from "@lorelum/lumen-ui/components/tabs";
 const variants = [
   { value: "default", label: "Default" },
   { value: "flat", label: "Flat" },
@@ -9,10 +9,10 @@ export default function Variants() {
     <div className="flex flex-wrap justify-center gap-8">
       {variants.map(({ value, label }) => (
         <Tabs key={value} defaultValue="overview">
-          <TabsList variant={value} aria-label={label}>
-            <TabsTrigger value="overview">{label}</TabsTrigger>
-            <TabsTrigger value="details">Details</TabsTrigger>
-          </TabsList>
+          <Tabs.List variant={value} aria-label={label}>
+            <Tabs.Trigger value="overview">{label}</Tabs.Trigger>
+            <Tabs.Trigger value="details">Details</Tabs.Trigger>
+          </Tabs.List>
         </Tabs>
       ))}
     </div>

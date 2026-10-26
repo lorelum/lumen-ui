@@ -56,9 +56,7 @@ Line 的轨道与选中条都是细线：横向位于标签下方，纵向位于
 
 <ComponentPreview name="tabs/colors" />
 
-### 交互与布局
-
-点击切换，按住后可以拖动选中块。松手时位置、尺寸和材质同时开始恢复。未溢出时鼠标与触摸都可拖动选中块；溢出列表中的触摸手势用于滚动标签。
+### 布局
 
 #### 滚动标签
 
@@ -76,15 +74,21 @@ Line 的轨道与选中条都是细线：横向位于标签下方，纵向位于
 
 #### 圆角
 
-`radius` 默认 `full`，选中块使用胶囊圆角。纵向轨道的圆角按单行高度限制，避免整列变成椭圆。`sm`、`md`、`lg` 是跟随主题的小、中、大圆角，`none` 为直角。轨道与选中块统一调整，也可以在 `TabsIndicator` 上单独设置 `radius`。
+`radius` 默认 `full`，选中块使用胶囊圆角。纵向轨道的圆角按单行高度限制，避免整列变成椭圆。`sm`、`md`、`lg` 是跟随主题的小、中、大圆角，`none` 为直角。轨道与选中块统一调整，也可以在 `Tabs.Indicator` 上单独设置 `radius`。
 
 <ComponentPreview name="tabs/radius" />
 
-#### 不同宽度与禁用
+#### 不同宽度
 
-标签按内容决定宽度，选中块跟随宽度变化。`disabled` 标签不可选中。
+标签按内容决定宽度，选中块跟随宽度变化。
 
-<ComponentPreview name="tabs/widths-disabled" />
+<ComponentPreview name="tabs/widths" />
+
+#### 禁用标签
+
+设置 `disabled` 后标签不可选中，也不会接收键盘焦点。
+
+<ComponentPreview name="tabs/disabled" />
 
 #### 受控值
 
@@ -98,41 +102,53 @@ Line 的轨道与选中条都是细线：横向位于标签下方，纵向位于
 
 <ComponentPreview name="tabs/vertical" />
 
-#### 允许超出
+#### 拖动与允许超出
 
-默认按住时在轨道内部展开。`TabsIndicator allowOverflow` 让胶囊指示器的宽高分别在贴合尺寸上每侧扩展 6px，不等比缩放；Line 始终保持细线厚度，只沿标签排列方向伸展。
+按住标签后可拖动选中块。松手时位置、尺寸和材质同时开始恢复；未溢出时鼠标和触摸都可拖动，溢出列表中的触摸手势优先用于滚动标签。默认按住时在轨道内部展开。`Tabs.Indicator allowOverflow` 让胶囊指示器的宽高分别在贴合尺寸上每侧扩展 6px，不等比缩放；Line 始终保持细线厚度，只沿标签排列方向伸展。
 
 <ComponentPreview name="tabs/overflow" />
 
 ### Indicator slot
 
-不写 `TabsIndicator` 时，自动使用整套预设的选中效果。需要定制时，将一个 `TabsIndicator` 放在 `TabsList` 的直接子级，替换默认项；未指定的配置仍继承 `variant` 预设。
+不写 `Tabs.Indicator` 时，自动使用整套预设的选中效果。需要定制时，将一个 `Tabs.Indicator` 放在 `Tabs.List` 的直接子级，替换默认项；未指定的配置仍继承 `variant` 预设。
 
 #### 表面样式
 
-`TabsList` 管理轨道，`TabsIndicator` 管理选中块。两者分别设置自己的表面、材质和颜色。
+`Tabs.List` 管理轨道，`Tabs.Indicator` 管理选中块。两者分别设置自己的表面、材质和颜色。
 
 下面保留 Default 预设，轨道改为 Flat，选中块改为默认配色的 Solid，交互表面改为 Clear。
 
 <ComponentPreview name="tabs/customize" />
 
-`TabsList trackVariant` 支持 `solid`、`glass`、`flat`、`clear`、`none`。`TabsIndicator variant` 和 `motionVariant` 共用前四种配方。`TabsIndicator shape` 单独选择 `pill` 或 `line`，不改变轨道。
+`Tabs.List trackVariant` 支持 `solid`、`glass`、`flat`、`clear`、`none`。`Tabs.Indicator variant` 和 `motionVariant` 共用前四种配方。`Tabs.Indicator shape` 单独选择 `pill` 或 `line`，不改变轨道。
 
-#### 材质与颜色
+#### 材质
 
-`TabsList material` 只设置轨道，`TabsIndicator material` 只设置静止选中块。**显式材质优先于该部件的表面样式，表面样式优先于整套预设。**
-
-List 的 `color` 提供共同颜色，`trackColor` 只覆盖轨道；Indicator 的 `color` 只覆盖选中块。材质中的显式 `tint` 优先于颜色属性，`foreground` 独立设置文字色。
+`Tabs.List material` 只设置轨道，`Tabs.Indicator material` 只设置静止选中块。显式材质优先于该部件的表面样式，表面样式优先于整套预设。
 
 <ComponentPreview name="tabs/materials" />
 
-#### 交互材质与颜色
+#### 颜色
 
-在 `TabsIndicator` 上设置 `motionMaterial`、`motionColor`，控制按住和拖动时的外观。交互颜色省略时跟随 Indicator 的颜色。
+`Tabs.List color` 为轨道和选中块提供共同颜色，`trackColor` 只覆盖轨道；`Tabs.Indicator color` 只覆盖选中块。材质中的显式 `tint` 优先于颜色属性，`foreground` 独立设置文字色。
 
-按住下面的标签：第一组只将透明边缘变绿，第二组切换为绿色 Balanced 材质。松手立即开始恢复静止状态。
+<ComponentPreview name="tabs/indicator-colors" />
 
-<ComponentPreview name="tabs/motion" />
+#### 交互材质
+
+在 `Tabs.Indicator` 上设置 `motionMaterial`，控制按住和拖动时的表面。
+
+按住下面的标签查看两种交互材质，松手后立即开始恢复静止状态。
+
+<ComponentPreview name="tabs/motion-materials" />
+
+#### 交互颜色
+
+`motionColor` 只改变按住和拖动时的颜色；省略时沿用 `Tabs.Indicator color`。
+
+按住下面的标签查看交互状态的颜色变化。
+
+<ComponentPreview name="tabs/motion-colors" />
 
 #### 自定义渲染
 
@@ -150,4 +166,18 @@ Tab 聚焦标签栏，方向键移动焦点，Enter / Space 确认选择，Home 
 
 ## 参数
 
+### Tabs
+
 <PropsTable name="tabs" />
+
+### Tabs.List
+
+<PropsTable name="tabs-list" />
+
+### Tabs.Trigger
+
+<PropsTable name="tabs-trigger" />
+
+### Tabs.Indicator
+
+<PropsTable name="tabs-indicator" />

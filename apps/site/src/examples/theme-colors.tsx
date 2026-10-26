@@ -1,14 +1,6 @@
 import { useState } from "react";
-import {
-  Button,
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  LumenProvider,
-  defineTheme,
-} from "@lorelum/lumen-ui";
-import { Field, FieldLabel } from "@lorelum/lumen-ui/components/field";
+import { Button, Card, LumenProvider, defineTheme } from "@lorelum/lumen-ui";
+import { Field } from "@lorelum/lumen-ui/components/field";
 
 const steps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const;
 
@@ -18,7 +10,7 @@ export default function ThemeColors() {
   return (
     <LumenProvider theme={theme} className="flex w-full flex-col gap-6">
       <Field className="max-w-48">
-        <FieldLabel htmlFor="palette-brand">品牌色</FieldLabel>
+        <Field.Label htmlFor="palette-brand">品牌色</Field.Label>
         <input
           id="palette-brand"
           type="color"
@@ -58,12 +50,12 @@ export default function ThemeColors() {
               {mode === "light" ? "亮色" : "暗色"}
             </span>
             <Card>
-              <CardHeader>
-                <CardTitle>Default</CardTitle>
-              </CardHeader>
-              <CardContent>
+              <Card.Header>
+                <Card.Title>Default</Card.Title>
+              </Card.Header>
+              <Card.Content>
                 <span className="text-sm text-muted-foreground">表面、文字与边缘保持中性。</span>
-              </CardContent>
+              </Card.Content>
             </Card>
             <div className="flex flex-wrap gap-3">
               <Button size="sm">Primary</Button>

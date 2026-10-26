@@ -1,23 +1,16 @@
-import {
-  CircularProgress,
-  Progress,
-  ProgressIndicator,
-  ProgressLabel,
-  ProgressTrack,
-  ProgressValue,
-} from "@lorelum/lumen-ui/components/progress";
+import { Progress } from "@lorelum/lumen-ui/components/progress";
 
 export default function ProgressMaterials() {
   return (
     <div className="flex w-md max-w-full items-center gap-6">
       <Progress value={68} color="success" size="lg">
-        <ProgressLabel>Clear / Balanced</ProgressLabel>
-        <ProgressValue />
-        <ProgressTrack material="clear" color="primary">
-          <ProgressIndicator material="balanced" />
-        </ProgressTrack>
+        <Progress.Label>Clear / Balanced</Progress.Label>
+        <Progress.Value />
+        <Progress.Track material="clear" color="primary">
+          <Progress.Indicator material="balanced" />
+        </Progress.Track>
       </Progress>
-      <CircularProgress
+      <Progress.Circular
         value={68}
         color="success"
         trackColor="primary"

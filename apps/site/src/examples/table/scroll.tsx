@@ -1,11 +1,4 @@
-import {
-  Table,
-  TableHeader,
-  TableHead,
-  TableBody,
-  TableRow,
-  TableCell,
-} from "@lorelum/lumen-ui/components/table";
+import { Table } from "@lorelum/lumen-ui/components/table";
 
 const projects = Array.from({ length: 14 }, (_, index) => ({
   name: ["组件库", "文档站", "品牌资源", "管理面板"][index % 4],
@@ -28,36 +21,36 @@ export default function TableScroll() {
         "aria-label": "可滚动的项目明细",
       }}
     >
-      <TableHeader>
-        <TableRow>
-          <TableHead sticky="start" style={{ width: 180 }}>
+      <Table.Header>
+        <Table.Row>
+          <Table.Head sticky="start" style={{ width: 180 }}>
             项目
-          </TableHead>
-          <TableHead>负责人</TableHead>
-          <TableHead>团队</TableHead>
-          <TableHead>状态</TableHead>
-          <TableHead className="text-end">任务数</TableHead>
-          <TableHead sticky="end" style={{ width: 180 }}>
+          </Table.Head>
+          <Table.Head>负责人</Table.Head>
+          <Table.Head>团队</Table.Head>
+          <Table.Head>状态</Table.Head>
+          <Table.Head className="text-end">任务数</Table.Head>
+          <Table.Head sticky="end" style={{ width: 180 }}>
             更新时间
-          </TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
+          </Table.Head>
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
         {projects.map((project, index) => (
-          <TableRow key={`${project.name}-${index}`}>
-            <TableCell sticky="start" className="font-medium">
+          <Table.Row key={`${project.name}-${index}`}>
+            <Table.Cell sticky="start" className="font-medium">
               {project.name}
-            </TableCell>
-            <TableCell>{project.owner}</TableCell>
-            <TableCell>{project.team}</TableCell>
-            <TableCell>{project.status}</TableCell>
-            <TableCell className="text-end tabular-nums">{project.tasks}</TableCell>
-            <TableCell sticky="end" className="tabular-nums">
+            </Table.Cell>
+            <Table.Cell>{project.owner}</Table.Cell>
+            <Table.Cell>{project.team}</Table.Cell>
+            <Table.Cell>{project.status}</Table.Cell>
+            <Table.Cell className="text-end tabular-nums">{project.tasks}</Table.Cell>
+            <Table.Cell sticky="end" className="tabular-nums">
               {project.updated}
-            </TableCell>
-          </TableRow>
+            </Table.Cell>
+          </Table.Row>
         ))}
-      </TableBody>
+      </Table.Body>
     </Table>
   );
 }

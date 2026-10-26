@@ -1,10 +1,5 @@
 import { useState } from "react";
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarGroup,
-  AvatarGroupCount,
-} from "@lorelum/lumen-ui/components/avatar";
+import { Avatar } from "@lorelum/lumen-ui/components/avatar";
 
 const members = ["MC", "AL", "JD", "RK", "ST"];
 
@@ -13,13 +8,13 @@ export default function AvatarGroupExample() {
   const visibleMembers = expanded ? members : members.slice(0, 2);
 
   return (
-    <AvatarGroup size="lg" shape="circle">
+    <Avatar.Group size="lg" shape="circle">
       {visibleMembers.map((member) => (
         <Avatar key={member}>
-          <AvatarFallback>{member}</AvatarFallback>
+          <Avatar.Fallback>{member}</Avatar.Fallback>
         </Avatar>
       ))}
-      <AvatarGroupCount
+      <Avatar.GroupCount
         render={
           <button
             type="button"
@@ -30,7 +25,7 @@ export default function AvatarGroupExample() {
         onClick={() => setExpanded((current) => !current)}
       >
         {expanded ? "−3" : "+3"}
-      </AvatarGroupCount>
-    </AvatarGroup>
+      </Avatar.GroupCount>
+    </Avatar.Group>
   );
 }

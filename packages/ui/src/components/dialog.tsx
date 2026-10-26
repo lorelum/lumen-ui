@@ -15,7 +15,7 @@ import { XIcon } from "lucide-react";
 
 const DialogModalContext = React.createContext<DialogPrimitive.Root.Props["modal"]>(true);
 
-function Dialog<Payload>({ modal = true, ...props }: DialogPrimitive.Root.Props<Payload>) {
+function DialogRoot<Payload>({ modal = true, ...props }: DialogPrimitive.Root.Props<Payload>) {
   return (
     <DialogModalContext value={modal}>
       <DialogPrimitive.Root modal={modal} {...props} />
@@ -221,18 +221,17 @@ function DialogDescription({ className, ...props }: DialogPrimitive.Description.
   );
 }
 
-export {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogBody,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogOverlay,
-  DialogPortal,
-  DialogTitle,
-  DialogTrigger,
-};
+export const Dialog = /* @__PURE__ */ Object.assign(DialogRoot, {
+  Trigger: DialogTrigger,
+  Content: DialogContent,
+  Header: DialogHeader,
+  Title: DialogTitle,
+  Description: DialogDescription,
+  Body: DialogBody,
+  Footer: DialogFooter,
+  Close: DialogClose,
+  Portal: DialogPortal,
+  Overlay: DialogOverlay,
+});
 
 export type { DialogSize, DialogScrollBehavior } from "./dialog/appearance";

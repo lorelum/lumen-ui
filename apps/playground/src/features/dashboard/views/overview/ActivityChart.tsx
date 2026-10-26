@@ -1,19 +1,7 @@
 import { useId } from "react";
 import { Area, AreaChart, CartesianGrid, XAxis } from "recharts";
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@lorelum/lumen-ui/components/card";
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
-} from "@lorelum/lumen-ui/components/chart";
+import { Card } from "@lorelum/lumen-ui/components/card";
+import { Chart, type ChartConfig } from "@lorelum/lumen-ui/components/chart";
 import { Select } from "@lorelum/lumen-ui/components/select";
 import { activity } from "../../model/demo-data";
 import type { DateRange } from "../../model/project";
@@ -40,10 +28,10 @@ export function ActivityChart({
   const data = range === "week" ? activity.slice(-4) : activity;
   return (
     <Card className="min-w-0">
-      <CardHeader>
-        <CardTitle>任务完成趋势</CardTitle>
-        <CardDescription>任务完成与新增数量</CardDescription>
-        <CardAction>
+      <Card.Header>
+        <Card.Title>任务完成趋势</Card.Title>
+        <Card.Description>任务完成与新增数量</Card.Description>
+        <Card.Action>
           <Select
             items={ranges}
             value={range}
@@ -64,10 +52,10 @@ export function ActivityChart({
               </Select.Group>
             </Select.Content>
           </Select>
-        </CardAction>
-      </CardHeader>
-      <CardContent>
-        <ChartContainer config={config} className="h-[200px] w-full">
+        </Card.Action>
+      </Card.Header>
+      <Card.Content>
+        <Chart config={config} className="h-[200px] w-full">
           <AreaChart data={data} margin={{ left: 4, right: 4, top: 12, bottom: 0 }}>
             <defs>
               <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
@@ -84,7 +72,7 @@ export function ActivityChart({
               tickMargin={12}
               tickFormatter={(value: string) => `${value.slice(3)}日`}
             />
-            <ChartTooltip content={<ChartTooltipContent />} cursor={false} />
+            <Chart.Tooltip content={<Chart.TooltipContent />} cursor={false} />
             <Area
               dataKey="created"
               type="monotone"
@@ -103,7 +91,7 @@ export function ActivityChart({
               isAnimationActive={false}
             />
           </AreaChart>
-        </ChartContainer>
+        </Chart>
         <div className="mt-5 flex items-center gap-5 text-xs text-muted-foreground">
           <span className="flex items-center gap-2">
             <span className="h-px w-4 bg-chart-1" />
@@ -115,7 +103,7 @@ export function ActivityChart({
           </span>
           <span className="ml-auto hidden sm:inline">10 月演示数据</span>
         </div>
-      </CardContent>
+      </Card.Content>
     </Card>
   );
 }

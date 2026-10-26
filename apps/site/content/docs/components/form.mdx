@@ -24,7 +24,7 @@ icon: ClipboardList
 
 ### 外部错误
 
-将接口返回的错误传给 `errors`，键名对应 `Field.name`。`FieldError` 会显示消息，控件也会进入错误状态。下面用固定用户名 `taken` 在本地模拟占用错误，不发送请求。
+将接口返回的错误传给 `errors`，键名对应 `Field.name`。`Field.Error` 会显示消息，控件也会进入错误状态。下面用固定用户名 `taken` 在本地模拟占用错误，不发送请求。
 
 <ComponentPreview name="form/server-errors" />
 
@@ -33,5 +33,7 @@ icon: ClipboardList
 ## 参数
 
 字段通过 `Field.name` 命名。默认提交时校验，发生错误后随输入重新校验；校验通过后由 `onFormSubmit` 接收字段值并阻止页面跳转。
+
+### Form
 
 <PropsTable name="form" />

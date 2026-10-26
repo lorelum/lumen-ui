@@ -18,25 +18,25 @@ icon: List
 
 ## 示例
 
-### 图标、快捷键与自定义触发器
+### 快捷键提示
 
 在菜单项中放图标，使用 `data-icon="inline-start"` 对齐位置。`Dropdown.Shortcut` 只显示快捷键提示，不注册或执行热键。触发器可通过 `render` 使用 Button 或其他支持的元素。
 
 <ComponentPreview name="dropdown/shortcuts" />
 
-### 分组与复杂内容
+### 分组
 
 使用 `Dropdown.Group` 和 `Dropdown.Label` 关联一组菜单项，使用 `Dropdown.Separator` 分隔不同区域。菜单项可以包含标题和说明；当图标或说明改变了可见文本时，可用 `label` 指定键盘文本匹配使用的字符串。
 
 <ComponentPreview name="dropdown/descriptions" />
 
-### 受控展开、禁用项与危险操作
+### 操作状态
 
 传入 `open` 和 `onOpenChange` 后，由应用状态控制菜单展开。`disabled` 禁止单项交互；`color="danger"` 标记危险操作。下面的例子可删除并恢复文档，状态会随操作改变。
 
 <ComponentPreview name="dropdown/disabled-danger" />
 
-### 单选、复选与关闭行为
+### 选择设置
 
 `Dropdown.RadioGroup` 管理一组互斥值，`Dropdown.CheckboxItem` 管理各自的勾选状态。普通 `Dropdown.Item` 的 `closeOnClick` 默认是 `true`；复选项与单选项默认为 `false`，适合连续调整设置。需要在设置后关闭时，可显式设为 `true`。
 
@@ -100,9 +100,11 @@ icon: List
 
 <PropsTable name="dropdown-radio-item" />
 
-### Dropdown.Sub 与 Dropdown.SubTrigger
+### Dropdown.Sub
 
 <PropsTable name="dropdown-sub" />
+
+### Dropdown.SubTrigger
 
 <PropsTable name="dropdown-sub-trigger" />
 
@@ -110,14 +112,22 @@ icon: List
 
 <PropsTable name="dropdown-sub-content" />
 
-### Dropdown.Group、Dropdown.Portal、Dropdown.Label、Dropdown.Shortcut 与 Dropdown.Separator
+### Dropdown.Portal
 
 <PropsTable name="dropdown-portal" />
 
+### Dropdown.Group
+
 <PropsTable name="dropdown-group" />
+
+### Dropdown.Label
 
 <PropsTable name="dropdown-label" />
 
+### Dropdown.Shortcut
+
 <PropsTable name="dropdown-shortcut" />
+
+### Dropdown.Separator
 
 <PropsTable name="dropdown-separator" />

@@ -1,4 +1,4 @@
-import { Avatar, AvatarFallback } from "@lorelum/lumen-ui/components/avatar";
+import { Avatar } from "@lorelum/lumen-ui/components/avatar";
 import type { Member } from "../../model/project";
 
 export function MemberAvatar({
@@ -10,7 +10,7 @@ export function MemberAvatar({
 }) {
   return (
     <Avatar size={size} title={member.name}>
-      <AvatarFallback>{member.initials}</AvatarFallback>
+      <Avatar.Fallback>{member.initials}</Avatar.Fallback>
     </Avatar>
   );
 }

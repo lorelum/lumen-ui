@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Checkbox, CheckboxGroup } from "@lorelum/lumen-ui/components/checkbox";
-import { Field, FieldLabel } from "@lorelum/lumen-ui/components/field";
+import { Checkbox } from "@lorelum/lumen-ui/components/checkbox";
+import { Field } from "@lorelum/lumen-ui/components/field";
 
 const options = [
   { value: "email", label: "邮件通知" },
@@ -17,7 +17,7 @@ export default function CheckboxGroupExample() {
     .join("、");
 
   return (
-    <CheckboxGroup
+    <Checkbox.Group
       allValues={allValues}
       value={selected}
       onValueChange={setSelected}
@@ -26,15 +26,15 @@ export default function CheckboxGroupExample() {
     >
       <Field orientation="horizontal">
         <Checkbox id="checkbox-group-parent" parent />
-        <FieldLabel htmlFor="checkbox-group-parent">所有通知</FieldLabel>
+        <Field.Label htmlFor="checkbox-group-parent">所有通知</Field.Label>
       </Field>
       {options.map(({ value, label }) => (
         <Field key={value} orientation="horizontal">
           <Checkbox id={`checkbox-group-${value}`} value={value} />
-          <FieldLabel htmlFor={`checkbox-group-${value}`}>{label}</FieldLabel>
+          <Field.Label htmlFor={`checkbox-group-${value}`}>{label}</Field.Label>
         </Field>
       ))}
       <output className="text-sm text-muted-foreground">已选：{selectedLabels || "无"}</output>
-    </CheckboxGroup>
+    </Checkbox.Group>
   );
 }

@@ -1,5 +1,5 @@
 import { Checkbox } from "@lorelum/lumen-ui/components/checkbox";
-import { Field, FieldLabel } from "@lorelum/lumen-ui/components/field";
+import { Field } from "@lorelum/lumen-ui/components/field";
 
 const variants = [
   { value: "solid", label: "Solid" },
@@ -13,7 +13,7 @@ export default function CheckboxVariants() {
       {variants.map(({ value, label }) => (
         <Field key={value} orientation="horizontal">
           <Checkbox id={`checkbox-variant-${value}`} variant={value} defaultChecked />
-          <FieldLabel htmlFor={`checkbox-variant-${value}`}>{label}</FieldLabel>
+          <Field.Label htmlFor={`checkbox-variant-${value}`}>{label}</Field.Label>
         </Field>
       ))}
     </div>

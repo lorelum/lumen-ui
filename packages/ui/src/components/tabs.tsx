@@ -20,7 +20,7 @@ import {
 import { TabsAppearanceContext, type TabsColor } from "./tabs/context";
 import { TabsIndicator, hasTabsIndicator, type TabsIndicatorProps } from "./tabs/indicator";
 
-function Tabs({ className, orientation = "horizontal", ...props }: TabsPrimitive.Root.Props) {
+function TabsRoot({ className, orientation = "horizontal", ...props }: TabsPrimitive.Root.Props) {
   const motion = React.useMemo(() => createTabsMotionController(orientation), []);
   motion.orientation = orientation;
   const rootClassName: TabsPrimitive.Root.Props["className"] =
@@ -252,7 +252,13 @@ function TabsTrigger({ className, style, ...props }: TabsPrimitive.Tab.Props) {
   );
 }
 
-export { Tabs, TabsList, TabsTrigger, TabsIndicator, tabsListVariants };
+export const Tabs = /* @__PURE__ */ Object.assign(TabsRoot, {
+  List: TabsList,
+  Trigger: TabsTrigger,
+  Indicator: TabsIndicator,
+});
+
+export { tabsListVariants };
 export type {
   TabsListProps,
   TabsIndicatorProps,

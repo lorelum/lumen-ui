@@ -1,33 +1,14 @@
 import { ArrowDownWideNarrow, MoreHorizontal, Search, Star } from "lucide-react";
 import { Button } from "@lorelum/lumen-ui/components/button";
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-} from "@lorelum/lumen-ui/components/card";
+import { Card } from "@lorelum/lumen-ui/components/card";
 import { Input } from "@lorelum/lumen-ui/components/input";
 import { Checkbox } from "@lorelum/lumen-ui/components/checkbox";
 import { Progress } from "@lorelum/lumen-ui/components/progress";
-import {
-  Table,
-  TableHeader,
-  TableHead,
-  TableBody,
-  TableRow,
-  TableCell,
-} from "@lorelum/lumen-ui/components/table";
-import { Tabs, TabsList, TabsTrigger } from "@lorelum/lumen-ui/components/tabs";
+import { Table } from "@lorelum/lumen-ui/components/table";
+import { Tabs } from "@lorelum/lumen-ui/components/tabs";
 import { Select } from "@lorelum/lumen-ui/components/select";
 import { Dropdown } from "@lorelum/lumen-ui/components/dropdown";
-import {
-  Empty,
-  EmptyHeader,
-  EmptyTitle,
-  EmptyDescription,
-  EmptyContent,
-} from "@lorelum/lumen-ui/components/empty";
+import { Empty } from "@lorelum/lumen-ui/components/empty";
 import { members } from "../../model/demo-data";
 import { projectProgress, statusLabels } from "../../model/project";
 import type { DashboardModel } from "../../view-models/use-dashboard";
@@ -49,11 +30,11 @@ export function ProjectTable({
     m.filteredProjects.length > 0 && m.filteredProjects.every((p) => m.selected.has(p.id));
   return (
     <Card variant="plain" className="min-w-0">
-      <CardHeader>
-        <CardTitle>项目进展</CardTitle>
-        <CardDescription>{m.projects.length} 个项目，按团队分工持续推进</CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-5">
+      <Card.Header>
+        <Card.Title>项目进展</Card.Title>
+        <Card.Description>{m.projects.length} 个项目，按团队分工持续推进</Card.Description>
+      </Card.Header>
+      <Card.Content className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-4 max-[600px]:items-stretch">
           <Tabs
             value={m.tab}
@@ -61,11 +42,11 @@ export function ProjectTable({
               if (v === "all" || v === "active" || v === "starred") m.setTab(v);
             }}
           >
-            <TabsList aria-label="项目范围">
-              <TabsTrigger value="all">全部项目</TabsTrigger>
-              <TabsTrigger value="active">进行中</TabsTrigger>
-              <TabsTrigger value="starred">已收藏</TabsTrigger>
-            </TabsList>
+            <Tabs.List aria-label="项目范围">
+              <Tabs.Trigger value="all">全部项目</Tabs.Trigger>
+              <Tabs.Trigger value="active">进行中</Tabs.Trigger>
+              <Tabs.Trigger value="starred">已收藏</Tabs.Trigger>
+            </Tabs.List>
           </Tabs>
           <div className="flex flex-wrap items-center gap-2">
             <Input
@@ -147,9 +128,9 @@ export function ProjectTable({
         )}
         {m.filteredProjects.length ? (
           <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="w-10">
+            <Table.Header>
+              <Table.Row>
+                <Table.Head className="w-10">
                   <Checkbox
                     aria-label="选择本页项目"
                     checked={allSelected}
@@ -166,30 +147,30 @@ export function ProjectTable({
                       })
                     }
                   />
-                </TableHead>
-                <TableHead>项目名称</TableHead>
-                <TableHead>状态</TableHead>
-                <TableHead>负责人</TableHead>
-                <TableHead className="min-w-36">进度</TableHead>
-                <TableHead>截止日期</TableHead>
-                <TableHead>
+                </Table.Head>
+                <Table.Head>项目名称</Table.Head>
+                <Table.Head>状态</Table.Head>
+                <Table.Head>负责人</Table.Head>
+                <Table.Head className="min-w-36">进度</Table.Head>
+                <Table.Head>截止日期</Table.Head>
+                <Table.Head>
                   <span className="sr-only">操作</span>
-                </TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
+                </Table.Head>
+              </Table.Row>
+            </Table.Header>
+            <Table.Body>
               {m.filteredProjects.map((p) => {
                 const owner = members.find((x) => x.id === p.ownerId)!;
                 return (
-                  <TableRow key={p.id} data-state={m.selected.has(p.id) ? "selected" : undefined}>
-                    <TableCell>
+                  <Table.Row key={p.id} data-state={m.selected.has(p.id) ? "selected" : undefined}>
+                    <Table.Cell>
                       <Checkbox
                         aria-label={`选择${p.name}`}
                         checked={m.selected.has(p.id)}
                         onCheckedChange={(checked) => m.toggleSelected(p.id, checked)}
                       />
-                    </TableCell>
-                    <TableCell>
+                    </Table.Cell>
+                    <Table.Cell>
                       <button
                         className="cursor-pointer text-left font-medium hover:underline hover:underline-offset-4"
                         onClick={() => m.setDetailsId(p.id)}
@@ -197,17 +178,17 @@ export function ProjectTable({
                         {p.name}
                       </button>
                       <p className="mt-1 text-xs text-muted-foreground">{p.category}</p>
-                    </TableCell>
-                    <TableCell>
+                    </Table.Cell>
+                    <Table.Cell>
                       <ProjectStatusBadge status={p.status} />
-                    </TableCell>
-                    <TableCell>
+                    </Table.Cell>
+                    <Table.Cell>
                       <span className="flex items-center gap-2">
                         <MemberAvatar member={owner} size="sm" />
                         {owner.name}
                       </span>
-                    </TableCell>
-                    <TableCell>
+                    </Table.Cell>
+                    <Table.Cell>
                       <div className="flex items-center gap-3">
                         <Progress
                           size="sm"
@@ -219,11 +200,11 @@ export function ProjectTable({
                           {projectProgress(p)}%
                         </span>
                       </div>
-                    </TableCell>
-                    <TableCell className="text-muted-foreground">
+                    </Table.Cell>
+                    <Table.Cell className="text-muted-foreground">
                       {p.dueDate.slice(5).replace("-", "/")}
-                    </TableCell>
-                    <TableCell>
+                    </Table.Cell>
+                    <Table.Cell>
                       <div className="flex items-center gap-1">
                         <Button
                           variant="clear"
@@ -268,28 +249,28 @@ export function ProjectTable({
                           </Dropdown.Content>
                         </Dropdown>
                       </div>
-                    </TableCell>
-                  </TableRow>
+                    </Table.Cell>
+                  </Table.Row>
                 );
               })}
-            </TableBody>
+            </Table.Body>
           </Table>
         ) : (
           <Empty>
-            <EmptyHeader>
+            <Empty.Header>
               <Search />
-              <EmptyTitle>没有找到项目</EmptyTitle>
-              <EmptyDescription>试试其他关键词，或清除筛选条件。</EmptyDescription>
-            </EmptyHeader>
-            <EmptyContent>
+              <Empty.Title>没有找到项目</Empty.Title>
+              <Empty.Description>试试其他关键词，或清除筛选条件。</Empty.Description>
+            </Empty.Header>
+            <Empty.Content>
               <Button variant="glass" color="default" onClick={m.resetFilters}>
                 清除筛选
               </Button>
-            </EmptyContent>
+            </Empty.Content>
           </Empty>
         )}
         <p className="text-xs text-muted-foreground">显示 {m.filteredProjects.length} 个项目</p>
-      </CardContent>
+      </Card.Content>
     </Card>
   );
 }

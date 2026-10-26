@@ -1,11 +1,6 @@
 import { useState } from "react";
 import { Form } from "@lorelum/lumen-ui/components/form";
-import {
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldLabel,
-} from "@lorelum/lumen-ui/components/field";
+import { Field } from "@lorelum/lumen-ui/components/field";
 import { Input } from "@lorelum/lumen-ui/components/input";
 import { Button } from "@lorelum/lumen-ui/components/button";
 
@@ -27,10 +22,10 @@ export default function FormServerErrors() {
       }}
     >
       <Field name="username">
-        <FieldLabel>用户名</FieldLabel>
+        <Field.Label>用户名</Field.Label>
         <Input required defaultValue="taken" />
-        <FieldDescription>本地模拟：提交 taken 会返回占用错误，不发送网络请求。</FieldDescription>
-        <FieldError />
+        <Field.Description>本地模拟：提交 taken 会返回占用错误，不发送网络请求。</Field.Description>
+        <Field.Error />
       </Field>
       <Button type="submit" className="self-start">
         检查用户名

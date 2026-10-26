@@ -3,6 +3,18 @@ import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
 import { TableColumnLayout, type TableColumnLayoutProps } from "./table/columns";
 import { useStickyClipping } from "./table/use-sticky-clipping";
+import {
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "./table/parts";
+import { TableSortButton } from "./table/sort-button";
+import { TableLoading, TableState, TableToolbar } from "./table/feedback";
+import { useTableSelection } from "./table/selection";
 import { useMaterial, type MaterialColor, type MaterialInput } from "../themes";
 
 export type TableProps = ComponentProps<"table"> &
@@ -25,7 +37,7 @@ const tableMaterial: MaterialInput = {
   edgeTintStrength: 0,
 };
 
-export function Table({
+function TableRoot({
   className,
   variant = "default",
   size = "default",
@@ -149,23 +161,25 @@ export function Table({
   );
 }
 
-export {
-  TableHeader,
-  TableBody,
-  TableFooter,
-  TableHead,
-  TableRow,
-  TableCell,
-  TableCaption,
-} from "./table/parts";
+export const Table = /* @__PURE__ */ Object.assign(TableRoot, {
+  Header: TableHeader,
+  Body: TableBody,
+  Footer: TableFooter,
+  Row: TableRow,
+  Head: TableHead,
+  Cell: TableCell,
+  Caption: TableCaption,
+  SortButton: TableSortButton,
+  Loading: TableLoading,
+  State: TableState,
+  Toolbar: TableToolbar,
+});
 
 export type { TableHeadProps, TableCellProps, TableRowProps } from "./table/parts";
 
 export type { TableColumn, TableColumnWidths, TableColumnLayoutProps } from "./table/columns";
-export { TableSortButton } from "./table/sort-button";
 export type { TableSortDirection, TableSortButtonProps } from "./table/sort-button";
-export { useTableSelection } from "./table/selection";
 export type { UseTableSelectionOptions, TableSelection } from "./table/selection";
 export type { TableSelectionMode } from "./table/selection-state";
-export { TableLoading, TableState, TableToolbar } from "./table/feedback";
 export type { TableLoadingProps, TableStateProps } from "./table/feedback";
+export { useTableSelection };

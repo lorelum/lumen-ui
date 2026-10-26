@@ -1,17 +1,17 @@
 import { Input } from "@lorelum/lumen-ui";
-import { Field, FieldGroup, FieldLabel } from "@lorelum/lumen-ui/components/field";
+import { Field } from "@lorelum/lumen-ui/components/field";
 
 export default function Variants() {
   return (
-    <FieldGroup className="max-w-sm">
+    <Field.Group className="max-w-sm">
       <Field>
-        <FieldLabel htmlFor="input-glass">Glass</FieldLabel>
+        <Field.Label htmlFor="input-glass">Glass</Field.Label>
         <Input id="input-glass" variant="glass" placeholder="Glass" />
       </Field>
       <Field>
-        <FieldLabel htmlFor="input-flat">Flat</FieldLabel>
+        <Field.Label htmlFor="input-flat">Flat</Field.Label>
         <Input id="input-flat" variant="flat" placeholder="Flat" />
       </Field>
-    </FieldGroup>
+    </Field.Group>
   );
 }

@@ -6,24 +6,58 @@ icon: ChartNoAxesCombined
 
 ## 安装
 
-```bash
-bun add @lorelum/lumen-ui recharts
-```
+<ComponentInstallation name="chart" />
 
 首次使用请先完成 [安装配置](/docs/installation)。
 
+通过 shadcn 安装时，从 `@/components/ui/chart` 导入。
+
 ## 用法
 
-<ComponentPreview name="chart" />
+<ComponentPreview name="chart/basic" />
 
 ## 示例
 
-### 配色、提示与图例
+### 配色
 
-通过 `config` 为数据系列指定名称和语义颜色。`ChartContainer` 提供配色上下文和响应式布局，需要设置可测量的高度。
+`config` 定义数据系列的名称和颜色，图形通过 `--color-系列名` 读取配置。
 
-图形使用 Recharts 组件；`ChartTooltipContent`、`ChartLegendContent` 放在 `ChartContainer` 内，读取同一份配置。
+<ComponentPreview name="chart/colors" />
+
+### 提示
+
+将 `Chart.TooltipContent` 作为 `Chart.Tooltip` 的内容，悬停图形时显示对应数据。
+
+<ComponentPreview name="chart" />
+
+### 图例
+
+将 `Chart.LegendContent` 作为 `Chart.Legend` 的内容，显示系列名称和颜色。
+
+<ComponentPreview name="chart/legend" />
 
 ## 参数
 
+### Chart
+
 <PropsTable name="chart" />
+
+### Chart.Tooltip
+
+<PropsTable name="chart-tooltip" />
+
+### Chart.TooltipContent
+
+<PropsTable name="chart-tooltip-content" />
+
+### Chart.Legend
+
+<PropsTable name="chart-legend" />
+
+### Chart.LegendContent
+
+<PropsTable name="chart-legend-content" />
+
+### Chart.Style
+
+<PropsTable name="chart-style" />

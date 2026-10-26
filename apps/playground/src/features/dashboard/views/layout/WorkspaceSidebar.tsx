@@ -1,6 +1,6 @@
 import { LayoutGrid, FolderKanban, Users } from "lucide-react";
 import { cn } from "cn";
-import { Avatar, AvatarFallback } from "@lorelum/lumen-ui/components/avatar";
+import { Avatar } from "@lorelum/lumen-ui/components/avatar";
 import { Separator } from "@lorelum/lumen-ui/components/separator";
 import type { DashboardPage } from "../../model/project";
 
@@ -79,7 +79,7 @@ export function WorkspaceSidebar({
             title={collapsed ? "林予 · 产品设计" : undefined}
           >
             <Avatar>
-              <AvatarFallback>予</AvatarFallback>
+              <Avatar.Fallback>予</Avatar.Fallback>
             </Avatar>
             <div className="min-w-0 flex-1 group-data-[sidebar-collapsed=true]/application:hidden">
               <p className="text-sm font-medium">林予</p>

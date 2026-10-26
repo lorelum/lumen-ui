@@ -14,7 +14,7 @@ export type EmptyProps = ComponentProps<"div"> & {
   material?: MaterialInput;
 };
 
-function Empty({ className, material, style, size = "default", ...props }: EmptyProps) {
+function EmptyRoot({ className, material, style, size = "default", ...props }: EmptyProps) {
   const {
     className: materialClassName,
     style: materialStyle,
@@ -130,4 +130,10 @@ function EmptyContent({ className, ...props }: ComponentProps<"div">) {
   );
 }
 
-export { Empty, EmptyHeader, EmptyTitle, EmptyDescription, EmptyContent, EmptyMedia };
+export const Empty = /* @__PURE__ */ Object.assign(EmptyRoot, {
+  Header: EmptyHeader,
+  Media: EmptyMedia,
+  Title: EmptyTitle,
+  Description: EmptyDescription,
+  Content: EmptyContent,
+});

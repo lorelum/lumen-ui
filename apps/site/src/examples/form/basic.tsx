@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Form } from "@lorelum/lumen-ui/components/form";
-import { Field, FieldError, FieldLabel } from "@lorelum/lumen-ui/components/field";
+import { Field } from "@lorelum/lumen-ui/components/field";
 import { Input } from "@lorelum/lumen-ui/components/input";
 import { Button } from "@lorelum/lumen-ui/components/button";
 
@@ -14,15 +14,15 @@ export default function FormBasic() {
       onReset={() => setSaved(null)}
     >
       <Field name="name">
-        <FieldLabel>显示名称</FieldLabel>
+        <Field.Label>显示名称</Field.Label>
         <Input required placeholder="你的名字" />
-        <FieldError match="valueMissing">请输入显示名称。</FieldError>
+        <Field.Error match="valueMissing">请输入显示名称。</Field.Error>
       </Field>
       <Field name="email">
-        <FieldLabel>邮箱</FieldLabel>
+        <Field.Label>邮箱</Field.Label>
         <Input type="email" required placeholder="name@example.com" />
-        <FieldError match="valueMissing">请输入邮箱。</FieldError>
-        <FieldError match="typeMismatch">请输入完整的邮箱地址。</FieldError>
+        <Field.Error match="valueMissing">请输入邮箱。</Field.Error>
+        <Field.Error match="typeMismatch">请输入完整的邮箱地址。</Field.Error>
       </Field>
       <div className="flex gap-3">
         <Button type="submit">保存</Button>

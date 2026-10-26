@@ -1,11 +1,6 @@
 import { useState } from "react";
 import { Form } from "@lorelum/lumen-ui/components/form";
-import {
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldLabel,
-} from "@lorelum/lumen-ui/components/field";
+import { Field } from "@lorelum/lumen-ui/components/field";
 import { Input } from "@lorelum/lumen-ui/components/input";
 import { Button } from "@lorelum/lumen-ui/components/button";
 
@@ -26,10 +21,10 @@ export default function FormValidation() {
             : "以小写字母开头，只使用小写字母、数字和连字符。"
         }
       >
-        <FieldLabel>项目标识</FieldLabel>
+        <Field.Label>项目标识</Field.Label>
         <Input required placeholder="my-project" />
-        <FieldDescription>离开输入框后校验，也会在提交时检查。</FieldDescription>
-        <FieldError />
+        <Field.Description>离开输入框后校验，也会在提交时检查。</Field.Description>
+        <Field.Error />
       </Field>
       <Button type="submit" className="self-start">
         创建项目

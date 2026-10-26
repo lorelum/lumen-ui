@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Avatar, AvatarArtwork } from "@lorelum/lumen-ui/components/avatar";
+import { Avatar } from "@lorelum/lumen-ui/components/avatar";
 import { Button } from "@lorelum/lumen-ui/components/button";
 import { Input } from "@lorelum/lumen-ui/components/input";
 import { colorSchemes, defaultAppearance } from "@lorelum/lumen-ui/themes";
@@ -12,7 +12,7 @@ export default function AvatarArtworkExample() {
   const [paused, setPaused] = useState(false);
   return (
     <div className="flex w-full flex-col items-center gap-6">
-      <AvatarArtwork
+      <Avatar.Artwork
         color={color}
         paused={paused}
         className="size-64 sm:size-72"
@@ -20,7 +20,7 @@ export default function AvatarArtworkExample() {
       />
       <div className="flex items-center gap-4">
         <Avatar size="xl" color={color}>
-          <AvatarArtwork paused={paused} aria-label="实际尺寸的玻璃头像" />
+          <Avatar.Artwork paused={paused} aria-label="实际尺寸的玻璃头像" />
         </Avatar>
         <Input
           type="color"

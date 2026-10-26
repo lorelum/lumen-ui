@@ -36,13 +36,13 @@ icon: SquareCheck
 
 ### 全选与部分选中
 
-用 `CheckboxGroup.allValues` 提供所有子项的值，并将父项 Checkbox 标记为 `parent`。Base UI 根据组值管理父项的全选和部分选中状态；应用只需维护组的 `value`。
+用 `Checkbox.Group.allValues` 提供所有子项的值，并将父项 Checkbox 标记为 `parent`。Base UI 根据组值管理父项的全选和部分选中状态；应用只需维护组的 `value`。
 
 <ComponentPreview name="checkbox/group" />
 
 ### 表单
 
-`name` 和 `value` 沿用原生复选框提交规则；未选中时可用 `uncheckedValue` 提交自定义值。`required` 要求勾选后才能提交。配合 `Form` 和 `Field` 自动校验，`FieldError` 在字段下方显示错误，不弹浏览器提示气泡。
+`name` 和 `value` 沿用原生复选框提交规则；未选中时可用 `uncheckedValue` 提交自定义值。`required` 要求勾选后才能提交。配合 `Form` 和 `Field` 自动校验，`Field.Error` 在字段下方显示错误，不弹浏览器提示气泡。
 
 <ComponentPreview name="checkbox/form" />
 
@@ -54,6 +54,12 @@ icon: SquareCheck
 
 ## 参数
 
-通过 `FieldLabel.htmlFor` 关联 Checkbox 的 `id`，点击标签也能切换勾选。
+通过 `Field.Label.htmlFor` 关联 Checkbox 的 `id`，点击标签也能切换勾选。
+
+### Checkbox
 
 <PropsTable name="checkbox" />
+
+### Checkbox.Group
+
+<PropsTable name="checkbox-group" />

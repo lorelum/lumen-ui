@@ -1,22 +1,22 @@
-import { Field, FieldError, FieldGroup, FieldLabel } from "@lorelum/lumen-ui/components/field";
+import { Field } from "@lorelum/lumen-ui/components/field";
 import { Input } from "@lorelum/lumen-ui/components/input";
 
 export default function FieldStates() {
   return (
-    <FieldGroup className="max-w-sm">
+    <Field.Group className="max-w-sm">
       <Field disabled>
-        <FieldLabel>Disabled</FieldLabel>
+        <Field.Label>Disabled</Field.Label>
         <Input defaultValue="不可编辑" />
       </Field>
       <Field>
-        <FieldLabel>Read Only</FieldLabel>
+        <Field.Label>Read Only</Field.Label>
         <Input readOnly value="可以选择和复制" />
       </Field>
       <Field invalid>
-        <FieldLabel>Invalid</FieldLabel>
+        <Field.Label>Invalid</Field.Label>
         <Input type="email" defaultValue="example" />
-        <FieldError match>请输入完整邮箱地址。</FieldError>
+        <Field.Error match>请输入完整邮箱地址。</Field.Error>
       </Field>
-    </FieldGroup>
+    </Field.Group>
   );
 }

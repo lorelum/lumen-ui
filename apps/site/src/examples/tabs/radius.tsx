@@ -1,4 +1,4 @@
-import { Tabs, TabsList, TabsTrigger } from "@lorelum/lumen-ui/components/tabs";
+import { Tabs } from "@lorelum/lumen-ui/components/tabs";
 const radii = [
   { value: "full", label: "Full" },
   { value: "sm", label: "Small" },
@@ -11,10 +11,10 @@ export default function Radius() {
     <div className="flex flex-wrap justify-center gap-8">
       {radii.map(({ value, label }) => (
         <Tabs key={value} defaultValue="overview">
-          <TabsList radius={value} aria-label={label}>
-            <TabsTrigger value="overview">{label}</TabsTrigger>
-            <TabsTrigger value="details">Details</TabsTrigger>
-          </TabsList>
+          <Tabs.List radius={value} aria-label={label}>
+            <Tabs.Trigger value="overview">{label}</Tabs.Trigger>
+            <Tabs.Trigger value="details">Details</Tabs.Trigger>
+          </Tabs.List>
         </Tabs>
       ))}
     </div>

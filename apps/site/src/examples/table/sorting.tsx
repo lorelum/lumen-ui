@@ -1,12 +1,5 @@
 import { useState } from "react";
-import {
-  Table,
-  TableHeader,
-  TableHead,
-  TableBody,
-  TableRow,
-  TableCell,
-} from "@lorelum/lumen-ui/components/table";
+import { Table } from "@lorelum/lumen-ui/components/table";
 
 const projects = [
   { name: "组件库", tasks: 24 },
@@ -24,26 +17,26 @@ export default function TableSorting() {
         );
   return (
     <Table aria-label="按任务数排序的项目表">
-      <TableHeader>
-        <TableRow>
-          <TableHead>项目</TableHead>
-          <TableHead
+      <Table.Header>
+        <Table.Row>
+          <Table.Head>项目</Table.Head>
+          <Table.Head
             className="text-end"
             sortDirection={sortDirection}
             onSortChange={setSortDirection}
           >
             任务数
-          </TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
+          </Table.Head>
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
         {sorted.map((project) => (
-          <TableRow key={project.name}>
-            <TableCell>{project.name}</TableCell>
-            <TableCell className="text-end tabular-nums">{project.tasks}</TableCell>
-          </TableRow>
+          <Table.Row key={project.name}>
+            <Table.Cell>{project.name}</Table.Cell>
+            <Table.Cell className="text-end tabular-nums">{project.tasks}</Table.Cell>
+          </Table.Row>
         ))}
-      </TableBody>
+      </Table.Body>
     </Table>
   );
 }

@@ -1,19 +1,8 @@
 import { useState } from "react";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from "@lorelum/lumen-ui/components/card";
+import { Card } from "@lorelum/lumen-ui/components/card";
 import { Input } from "@lorelum/lumen-ui/components/input";
 import { Badge } from "@lorelum/lumen-ui/components/badge";
-import {
-  Empty,
-  EmptyHeader,
-  EmptyTitle,
-  EmptyDescription,
-} from "@lorelum/lumen-ui/components/empty";
+import { Empty } from "@lorelum/lumen-ui/components/empty";
 import { members } from "../../model/demo-data";
 import type { Project } from "../../model/project";
 import { MemberAvatar } from "../components/MemberAvatar";
@@ -32,28 +21,28 @@ export function MembersView({ projects }: { projects: Project[] }) {
       <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {filtered.map((m) => (
           <Card key={m.id}>
-            <CardHeader>
+            <Card.Header>
               <MemberAvatar member={m} size="lg" />
-              <CardTitle>{m.name}</CardTitle>
-              <CardDescription>{m.role}</CardDescription>
-            </CardHeader>
-            <CardContent className="flex items-center justify-between gap-3">
+              <Card.Title>{m.name}</Card.Title>
+              <Card.Description>{m.role}</Card.Description>
+            </Card.Header>
+            <Card.Content className="flex items-center justify-between gap-3">
               <span className="text-sm text-muted-foreground">
                 负责 {projects.filter((p) => p.ownerId === m.id).length} 个项目
               </span>
               <Badge color={m.online ? "success" : "default"} dot>
                 {m.online ? "在线" : "离线"}
               </Badge>
-            </CardContent>
+            </Card.Content>
           </Card>
         ))}
       </div>
       {!filtered.length && (
         <Empty>
-          <EmptyHeader>
-            <EmptyTitle>没有找到成员</EmptyTitle>
-            <EmptyDescription>请尝试其他姓名或职责。</EmptyDescription>
-          </EmptyHeader>
+          <Empty.Header>
+            <Empty.Title>没有找到成员</Empty.Title>
+            <Empty.Description>请尝试其他姓名或职责。</Empty.Description>
+          </Empty.Header>
         </Empty>
       )}
     </div>

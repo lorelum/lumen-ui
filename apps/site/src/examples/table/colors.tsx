@@ -1,13 +1,6 @@
 import { useState } from "react";
 import { Select } from "@lorelum/lumen-ui/components/select";
-import {
-  Table,
-  TableHeader,
-  TableHead,
-  TableBody,
-  TableRow,
-  TableCell,
-} from "@lorelum/lumen-ui/components/table";
+import { Table } from "@lorelum/lumen-ui/components/table";
 
 const colors = [
   { value: "default", label: "Default" },
@@ -37,30 +30,30 @@ export default function TableColors() {
         </Select.Content>
       </Select>
       <Table color={color} striped>
-        <TableHeader>
-          <TableRow>
-            <TableHead>项目</TableHead>
-            <TableHead className="text-end">任务数</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          <TableRow>
-            <TableCell>组件库</TableCell>
-            <TableCell className="text-end tabular-nums">24</TableCell>
-          </TableRow>
-          <TableRow>
-            <TableCell>文档站</TableCell>
-            <TableCell className="text-end tabular-nums">12</TableCell>
-          </TableRow>
-          <TableRow>
-            <TableCell>设计资源</TableCell>
-            <TableCell className="text-end tabular-nums">8</TableCell>
-          </TableRow>
-          <TableRow>
-            <TableCell>运营平台</TableCell>
-            <TableCell className="text-end tabular-nums">16</TableCell>
-          </TableRow>
-        </TableBody>
+        <Table.Header>
+          <Table.Row>
+            <Table.Head>项目</Table.Head>
+            <Table.Head className="text-end">任务数</Table.Head>
+          </Table.Row>
+        </Table.Header>
+        <Table.Body>
+          <Table.Row>
+            <Table.Cell>组件库</Table.Cell>
+            <Table.Cell className="text-end tabular-nums">24</Table.Cell>
+          </Table.Row>
+          <Table.Row>
+            <Table.Cell>文档站</Table.Cell>
+            <Table.Cell className="text-end tabular-nums">12</Table.Cell>
+          </Table.Row>
+          <Table.Row>
+            <Table.Cell>设计资源</Table.Cell>
+            <Table.Cell className="text-end tabular-nums">8</Table.Cell>
+          </Table.Row>
+          <Table.Row>
+            <Table.Cell>运营平台</Table.Cell>
+            <Table.Cell className="text-end tabular-nums">16</Table.Cell>
+          </Table.Row>
+        </Table.Body>
       </Table>
     </div>
   );

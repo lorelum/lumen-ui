@@ -1,6 +1,6 @@
 import { Pause, Play } from "lucide-react";
 import { Button } from "@lorelum/lumen-ui/components/button";
-import { Field, FieldGroup, FieldLabel } from "@lorelum/lumen-ui/components/field";
+import { Field } from "@lorelum/lumen-ui/components/field";
 import type { LumenModel } from "../view-models/use-lumen";
 
 export function LumenAnimationControls({ model }: { model: LumenModel }) {
@@ -24,10 +24,10 @@ export function LumenAnimationControls({ model }: { model: LumenModel }) {
           {model.animation.playing ? "暂停背景" : "播放背景"}
         </Button>
       </div>
-      <FieldGroup>
+      <Field.Group>
         <Field>
           <div className="flex items-center justify-between gap-4">
-            <FieldLabel htmlFor="lumen-speed">流动速度</FieldLabel>
+            <Field.Label htmlFor="lumen-speed">流动速度</Field.Label>
             <output
               className="font-mono text-[11px] text-muted-foreground tabular-nums"
               htmlFor="lumen-speed"
@@ -49,7 +49,7 @@ export function LumenAnimationControls({ model }: { model: LumenModel }) {
         </Field>
         <Field>
           <div className="flex items-center justify-between gap-4">
-            <FieldLabel htmlFor="lumen-amplitude">流动幅度</FieldLabel>
+            <Field.Label htmlFor="lumen-amplitude">流动幅度</Field.Label>
             <output
               className="font-mono text-[11px] text-muted-foreground tabular-nums"
               htmlFor="lumen-amplitude"
@@ -69,7 +69,7 @@ export function LumenAnimationControls({ model }: { model: LumenModel }) {
             onChange={(event) => model.updateAnimation({ amplitude: event.target.valueAsNumber })}
           />
         </Field>
-      </FieldGroup>
+      </Field.Group>
     </section>
   );
 }

@@ -1,11 +1,6 @@
 import { useState } from "react";
 import { Button } from "@lorelum/lumen-ui/components/button";
-import {
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldLabel,
-} from "@lorelum/lumen-ui/components/field";
+import { Field } from "@lorelum/lumen-ui/components/field";
 import { Form } from "@lorelum/lumen-ui/components/form";
 import { Select } from "@lorelum/lumen-ui/components/select";
 
@@ -37,7 +32,7 @@ export default function SelectForm() {
       }}
     >
       <Field name="language">
-        <FieldLabel htmlFor="select-language">Language</FieldLabel>
+        <Field.Label htmlFor="select-language">Language</Field.Label>
         <Select<Language>
           items={languageItems}
           required
@@ -59,10 +54,10 @@ export default function SelectForm() {
             </Select.Group>
           </Select.Content>
         </Select>
-        <FieldDescription id="select-language-description">请选择一种语言。</FieldDescription>
-        <FieldError id="select-language-error" match="valueMissing">
+        <Field.Description id="select-language-description">请选择一种语言。</Field.Description>
+        <Field.Error id="select-language-error" match="valueMissing">
           请选择语言后再提交。
-        </FieldError>
+        </Field.Error>
       </Field>
       <Button type="submit" variant="glass" color="default">
         Submit
