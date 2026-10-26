@@ -1,0 +1,45 @@
+[data-slot="pagination"] {
+  touch-action: pan-y;
+  --pagination-motion-duration: 260ms;
+  --pagination-motion-easing: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+[data-slot="pagination-highlight"] {
+  scale: 1;
+  transition: scale var(--pagination-motion-duration) var(--pagination-motion-easing);
+}
+
+[data-pagination-layer] {
+  transition: opacity var(--pagination-motion-duration) var(--pagination-motion-easing);
+}
+
+[data-pagination-layer="rest"] {
+  opacity: 1;
+}
+
+[data-pagination-layer="active"] {
+  opacity: 0;
+}
+
+[data-pagination-held] > [data-slot="pagination-highlight"] {
+  scale: var(--pagination-expand-x, 1) var(--pagination-expand-y, 1);
+}
+
+[data-pagination-held] [data-pagination-layer="rest"] {
+  opacity: 0;
+}
+
+[data-pagination-held] [data-pagination-layer="active"] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="pagination-highlight"],
+  [data-pagination-layer] {
+    transition: none;
+  }
+
+  [data-pagination-held] > [data-slot="pagination-highlight"] {
+    scale: 1;
+  }
+}

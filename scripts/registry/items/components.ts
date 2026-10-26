@@ -60,6 +60,7 @@ const styles = [
   "materials/focus.css",
   "materials/avatar-artwork.css",
   "materials/tabs.css",
+  "materials/pagination.css",
   "materials/progress.css",
   "materials/checkbox.css",
 ];
@@ -76,12 +77,14 @@ export const registrySources = [
     "columns.tsx",
     "resize-handle.tsx",
     "sort-button.tsx",
+    "use-sticky-clipping.ts",
     "selection.ts",
     "selection-state.ts",
     "feedback.tsx",
   ].map((path) => new URL(`table/${path}`, componentRoot)),
   new URL("pagination/page-button.tsx", componentRoot),
   new URL("pagination/range.ts", componentRoot),
+  new URL("pagination/use-indicator.ts", componentRoot),
   new URL("field/messages.tsx", componentRoot),
   new URL("field/layout.tsx", componentRoot),
   new URL("checkbox/appearance.ts", componentRoot),
@@ -133,6 +136,7 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
             "table/columns.tsx",
             "table/resize-handle.tsx",
             "table/sort-button.tsx",
+            "table/use-sticky-clipping.ts",
             "table/selection.ts",
             "table/selection-state.ts",
             "table/feedback.tsx",
@@ -149,17 +153,19 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
           }))
         : []),
       ...(name === "pagination"
-        ? ["pagination/page-button.tsx", "pagination/range.ts"].map((path): RegistryFile => ({
-            path: `components/ui/${path}`,
-            type: "registry:ui",
-            target: `@ui/${path}`,
-            content:
-              '"use client";\n\n' +
-              readFileSync(new URL(path, componentRoot), "utf8").replace(
-                'from "../../themes"',
-                'from "@/lib/lumen"',
-              ),
-          }))
+        ? ["pagination/page-button.tsx", "pagination/range.ts", "pagination/use-indicator.ts"].map(
+            (path): RegistryFile => ({
+              path: `components/ui/${path}`,
+              type: "registry:ui",
+              target: `@ui/${path}`,
+              content:
+                '"use client";\n\n' +
+                readFileSync(new URL(path, componentRoot), "utf8").replace(
+                  'from "../../themes"',
+                  'from "@/lib/lumen"',
+                ),
+            }),
+          )
         : []),
       ...(name === "field"
         ? ["field/messages.tsx", "field/layout.tsx", "separator.tsx"].map((path): RegistryFile => ({

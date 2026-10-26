@@ -1,7 +1,8 @@
-import type { ComponentProps } from "react";
+import { useCallback, useRef, type ComponentProps, type RefCallback } from "react";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
 import { TableColumnLayout, type TableColumnLayoutProps } from "./table/columns";
+import { useStickyClipping } from "./table/use-sticky-clipping";
 import { useMaterial, type MaterialColor, type MaterialInput } from "../themes";
 
 export type TableProps = ComponentProps<"table"> &
@@ -59,8 +60,32 @@ export function Table({
   const {
     className: containerClassName,
     style: containerStyle,
+    ref: containerPropsRef,
     ...viewportProps
   } = containerProps ?? {};
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const mergedContainerRef = useCallback<RefCallback<HTMLDivElement>>(
+    (element) => {
+      containerRef.current = element;
+      if (typeof containerPropsRef === "function") {
+        const cleanup = containerPropsRef(element);
+        return () => {
+          if (typeof cleanup === "function") cleanup();
+          else containerPropsRef(null);
+          if (containerRef.current === element) containerRef.current = null;
+        };
+      }
+      if (containerPropsRef) containerPropsRef.current = element;
+      return () => {
+        if (containerPropsRef && containerPropsRef.current === element) {
+          containerPropsRef.current = null;
+        }
+        if (containerRef.current === element) containerRef.current = null;
+      };
+    },
+    [containerPropsRef],
+  );
+  useStickyClipping(containerRef, stickyHeader);
   return (
     <TableColumnLayout
       columns={columns}
@@ -71,6 +96,7 @@ export function Table({
       {(layout) => (
         <div
           {...mergeProps<"div">(surfaceProps, viewportProps)}
+          ref={mergedContainerRef}
           data-slot="table-container"
           className={cn(
             surfaceClassName,

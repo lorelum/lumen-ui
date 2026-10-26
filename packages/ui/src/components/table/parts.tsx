@@ -9,7 +9,7 @@ export function TableHeader({ className, ...props }: ComponentProps<"thead">) {
     <thead
       data-slot="table-header"
       className={cn(
-        "group-data-sticky/table:[&_th]:sticky group-data-sticky/table:[&_th]:top-0 group-data-sticky/table:[&_th:not([data-sticky])]:z-2 group-data-sticky/table:[&_th]:[background-color:var(--lumen-tint,var(--card))]",
+        "group-data-sticky/table:[&_th]:sticky group-data-sticky/table:[&_th]:top-0 group-data-sticky/table:[&_th:not([data-sticky])]:z-2",
         className,
       )}
       {...props}
@@ -84,7 +84,7 @@ function stickyStyle(
 }
 
 const stickyClasses =
-  "sticky [background-color:var(--lumen-tint,var(--card))] data-[sticky=start]:[border-inline-end:1px_solid_var(--separator)] data-[sticky=end]:[border-inline-start:1px_solid_var(--separator)]";
+  "sticky data-[sticky=start]:[border-inline-end:1px_solid_var(--separator)] data-[sticky=end]:[border-inline-start:1px_solid_var(--separator)]";
 
 export function TableHead({
   className,
@@ -111,7 +111,7 @@ export function TableHead({
       className={cn(
         sticky ? cn(stickyClasses, "z-3") : "relative",
         column?.resizable && "pe-5",
-        "px-4 py-3 text-start align-middle text-xs leading-5 font-medium whitespace-nowrap text-muted-foreground group-data-[size=sm]/table:px-3 group-data-[size=sm]/table:py-2",
+        "[clip-path:var(--table-cell-clip,none)] px-4 py-3 text-start align-middle text-xs leading-5 font-medium whitespace-nowrap text-muted-foreground group-data-[size=sm]/table:px-3 group-data-[size=sm]/table:py-2",
         className,
       )}
       {...props}
@@ -150,7 +150,7 @@ export function TableCell({
       style={{ ...stickyStyle(sticky, stickyOffset ?? column?.offset ?? 0), ...style }}
       className={cn(
         sticky && cn(stickyClasses, "z-1"),
-        "px-4 py-3 align-middle leading-6 whitespace-nowrap group-data-[size=sm]/table:px-3 group-data-[size=sm]/table:py-2",
+        "[clip-path:var(--table-cell-clip,none)] px-4 py-3 align-middle leading-6 whitespace-nowrap group-data-[size=sm]/table:px-3 group-data-[size=sm]/table:py-2",
         className,
       )}
       {...props}
