@@ -137,6 +137,16 @@ const surface = useMaterial("clear", { color: "primary" });
 
 颜色优先级为：实例 `material.tint` → 非 default 的 `color` → 材质预设及主题配置。`color="default"` 保留所选材质的配色。显式材质的文字色保持独立，通过 `foreground` 设置，不跟随表面透明度变化。
 
+Table 等大面积表面使用 `colorTone: "subtle"`，把颜色转换为亮色接近白、暗色接近黑的低色度填充。明度和色度上限由 `--surface-tint-lightness`、`--surface-tint-chroma` 控制；显式 `tint` 不受转换影响。
+
+```tsx
+const surface = useMaterial("panel", {
+  color: "primary",
+  colorTone: "subtle",
+  interactive: false,
+});
+```
+
 表面染色受 `transmission` 控制；边缘染色通过 `edgeTintStrength` 独立控制，保留中性高光。`transmission: 100` 时表面完全透明，边缘仍可带色，不会为显色增加填充或模糊。设置 `edgeTintStrength: 0` 可关闭边缘染色。
 
 ```tsx

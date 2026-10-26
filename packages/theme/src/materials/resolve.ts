@@ -20,6 +20,7 @@ export function resolveMaterial(
   theme: ThemeDefinition = {},
   mode: "light" | "dark" = "light",
   color?: MaterialColor,
+  colorTone: "default" | "subtle" = "default",
 ): MaterialParameters {
   const name = typeof input === "string" ? input : input.preset;
   const definition = theme.materials?.[name];
@@ -35,8 +36,12 @@ export function resolveMaterial(
     ...overrides,
   };
   const colored = color !== undefined && color !== "default";
+  const colorTint = colored ? resolveMaterialColor(color, theme, mode) : parameters.tint;
   const tint =
-    overrides.tint ?? (colored ? resolveMaterialColor(color, theme, mode) : parameters.tint);
+    overrides.tint ??
+    (colored && colorTone === "subtle"
+      ? `oklch(from ${colorTint} var(--surface-tint-lightness) min(c, var(--surface-tint-chroma)) h)`
+      : colorTint);
   return {
     ...parameters,
     tint,

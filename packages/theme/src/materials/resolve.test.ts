@@ -3,6 +3,23 @@ import { defineTheme } from "./types";
 import { resolveMaterial, materialStyle } from "./resolve";
 
 describe("材质参数解析", () => {
+  test("低色度表面派生色阶，显式 tint 仍优先且不改变其他材质", () => {
+    for (const mode of ["light", "dark"] as const) {
+      const surface = resolveMaterial("panel", {}, mode, "primary", "subtle");
+      expect(surface.tint).toBe(
+        "oklch(from var(--primary) var(--surface-tint-lightness) min(c, var(--surface-tint-chroma)) h)",
+      );
+      expect(surface.edgeTint).toBe(surface.tint);
+      expect(resolveMaterial("panel", {}, mode, "default", "subtle").tint).toBe(
+        resolveMaterial("panel", {}, mode).tint,
+      );
+      expect(
+        resolveMaterial({ preset: "panel", tint: "var(--custom)" }, {}, mode, "primary", "subtle")
+          .tint,
+      ).toBe("var(--custom)");
+    }
+    expect(resolveMaterial("tinted", {}, "light", "primary").tint).toBe("var(--primary)");
+  });
   test("染色与透明度独立，纯透明玻璃仍保留有色边缘", () => {
     const resolved = resolveMaterial(
       { preset: "clear", transmission: 100, blur: 0 },

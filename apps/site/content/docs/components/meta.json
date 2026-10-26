@@ -16,6 +16,7 @@
     "dialog",
     "dropdown",
     "table",
+    "pagination",
     "separator",
     "empty",
     "chart"

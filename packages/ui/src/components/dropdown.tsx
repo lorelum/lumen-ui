@@ -263,7 +263,7 @@ function DropdownSeparator({ className, ...props }: MenuPrimitive.Separator.Prop
   return (
     <MenuPrimitive.Separator
       data-slot="dropdown-separator"
-      className={mergeClassName("mx-2.5 my-1.5 h-px bg-current/10", className)}
+      className={mergeClassName("mx-2.5 my-1.5 h-px bg-separator", className)}
       {...props}
     />
   );

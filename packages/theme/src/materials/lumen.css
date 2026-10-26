@@ -29,6 +29,11 @@
   --lumen-edge-emphasis: 1;
   --lumen-drop-shadow: 0 8px 15px rgb(0 0 0 / calc(var(--lumen-shadow) * 0.08));
   --muted-foreground: color-mix(in srgb, var(--lumen-ink) 65%, transparent);
+  --separator: color-mix(
+    in srgb,
+    var(--separator-color, var(--lumen-ink)) var(--separator-opacity),
+    transparent
+  );
   color: var(--lumen-ink);
   /* 不预留透明边框：inset 阴影需直接贴合外轮廓。 */
   border: 0;

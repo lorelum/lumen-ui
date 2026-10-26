@@ -1,112 +1,145 @@
-"use client";
-
-import * as React from "react";
+import type { ComponentProps } from "react";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
-import { useMaterial, type MaterialInput } from "../themes";
+import { TableColumnLayout, type TableColumnLayoutProps } from "./table/columns";
+import { useMaterial, type MaterialColor, type MaterialInput } from "../themes";
 
-function Table({
+export type TableProps = ComponentProps<"table"> &
+  TableColumnLayoutProps & {
+    variant?: "default" | "plain";
+    size?: "default" | "sm";
+    color?: MaterialColor;
+    striped?: boolean;
+    stickyHeader?: boolean;
+    material?: MaterialInput;
+    loading?: boolean;
+    loadingLabel?: string;
+    containerProps?: Omit<ComponentProps<"div">, "children">;
+  };
+
+const tableMaterial: MaterialInput = {
+  preset: "panel",
+  tint: "var(--card)",
+  foreground: "var(--card-foreground)",
+  edgeTintStrength: 0,
+};
+
+export function Table({
   className,
+  variant = "default",
+  size = "default",
+  color = "default",
+  striped = false,
+  stickyHeader = false,
   material,
+  containerProps,
+  columns,
+  columnWidths,
+  defaultColumnWidths,
+  onColumnWidthsChange,
+  loading = false,
+  loadingLabel = "正在更新",
+  children,
   style,
   ...props
-}: React.ComponentProps<"table"> & {
-  material?: MaterialInput;
-}) {
+}: TableProps) {
+  const effectiveMaterial =
+    material ?? (variant === "plain" ? undefined : color === "default" ? tableMaterial : "panel");
   const {
-    className: materialClassName,
-    style: materialStyle,
+    className: surfaceClassName,
+    style: surfaceStyle,
     ...surfaceProps
-  } = useMaterial(material);
+  } = useMaterial(effectiveMaterial, {
+    color,
+    colorTone: "subtle",
+    interactive: false,
+    surface: "control",
+    shadow: effectiveMaterial ? "sm" : "none",
+  });
+  const {
+    className: containerClassName,
+    style: containerStyle,
+    ...viewportProps
+  } = containerProps ?? {};
   return (
-    <div data-slot="table-container" className="relative w-full overflow-x-auto">
-      <table
-        data-slot="table"
-        className={cn(materialClassName, "relative w-full caption-bottom text-sm", className)}
-        style={{ ...materialStyle, ...style }}
-        {...mergeProps<"table">(surfaceProps, props)}
-      />
-    </div>
-  );
-}
-
-function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
-  return (
-    <thead
-      data-slot="table-header"
-      className={cn("bg-transparent [&_tr]:border-b [&_tr]:border-border", className)}
-      {...props}
-    />
-  );
-}
-
-function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
-  return (
-    <tbody
-      data-slot="table-body"
-      className={cn("[&_tr:last-child]:border-0", className)}
-      {...props}
-    />
-  );
-}
-
-function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
-  return (
-    <tfoot
-      data-slot="table-footer"
-      className={cn("border-t bg-muted/50 font-medium [&>tr]:last:border-b-0", className)}
-      {...props}
-    />
-  );
-}
-
-function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
-  return (
-    <tr
-      data-slot="table-row"
-      className={cn(
-        "border-b border-border transition-colors hover:bg-muted/50 has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted",
-        className,
+    <TableColumnLayout
+      columns={columns}
+      columnWidths={columnWidths}
+      defaultColumnWidths={defaultColumnWidths}
+      onColumnWidthsChange={onColumnWidthsChange}
+    >
+      {(layout) => (
+        <div
+          {...mergeProps<"div">(surfaceProps, viewportProps)}
+          data-slot="table-container"
+          className={cn(
+            surfaceClassName,
+            "relative isolate w-full min-w-0 overflow-auto",
+            effectiveMaterial && "rounded-xl",
+            containerClassName,
+          )}
+          style={{ ...surfaceStyle, ...containerStyle }}
+        >
+          {loading && (
+            <div role="status" className="pointer-events-none sticky top-0 start-0 z-5 h-0">
+              <span className="absolute top-2 end-3 flex items-center gap-2 rounded-full bg-card px-3 py-1 text-xs text-muted-foreground shadow-sm">
+                <span className="size-2 rounded-full bg-primary motion-safe:animate-pulse" />
+                {loadingLabel}
+              </span>
+            </div>
+          )}
+          <table
+            data-slot="table"
+            aria-busy={loading || undefined}
+            data-size={size}
+            data-striped={striped ? "" : undefined}
+            data-sticky={stickyHeader ? "" : undefined}
+            data-variant={variant}
+            className={cn(
+              "group/table w-full border-separate border-spacing-0 caption-bottom text-sm",
+              layout.length > 0 && "table-fixed",
+              className,
+            )}
+            style={{
+              ...(layout.length > 0
+                ? { width: layout.reduce((sum, column) => sum + column.width, 0) }
+                : {}),
+              ...style,
+            }}
+            {...props}
+          >
+            {layout.length > 0 && (
+              <colgroup>
+                {layout.map((column) => (
+                  <col key={column.id} style={{ width: column.width }} />
+                ))}
+              </colgroup>
+            )}
+            {children}
+          </table>
+        </div>
       )}
-      {...props}
-    />
+    </TableColumnLayout>
   );
 }
 
-function TableHead({ className, ...props }: React.ComponentProps<"th">) {
-  return (
-    <th
-      data-slot="table-head"
-      className={cn(
-        "h-11 px-4 text-left align-middle text-xs font-medium whitespace-nowrap text-muted-foreground [&:has([role=checkbox])]:pr-0",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+export {
+  TableHeader,
+  TableBody,
+  TableFooter,
+  TableHead,
+  TableRow,
+  TableCell,
+  TableCaption,
+} from "./table/parts";
 
-function TableCell({ className, ...props }: React.ComponentProps<"td">) {
-  return (
-    <td
-      data-slot="table-cell"
-      className={cn(
-        "px-4 py-3.5 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+export type { TableHeadProps, TableCellProps, TableRowProps } from "./table/parts";
 
-function TableCaption({ className, ...props }: React.ComponentProps<"caption">) {
-  return (
-    <caption
-      data-slot="table-caption"
-      className={cn("mt-4 text-sm text-muted-foreground", className)}
-      {...props}
-    />
-  );
-}
-
-export { Table, TableHeader, TableBody, TableFooter, TableHead, TableRow, TableCell, TableCaption };
+export type { TableColumn, TableColumnWidths, TableColumnLayoutProps } from "./table/columns";
+export { TableSortButton } from "./table/sort-button";
+export type { TableSortDirection, TableSortButtonProps } from "./table/sort-button";
+export { useTableSelection } from "./table/selection";
+export type { UseTableSelectionOptions, TableSelection } from "./table/selection";
+export type { TableSelectionMode } from "./table/selection-state";
+export { TableLoading, TableState, TableToolbar } from "./table/feedback";
+export type { TableLoadingProps, TableStateProps } from "./table/feedback";

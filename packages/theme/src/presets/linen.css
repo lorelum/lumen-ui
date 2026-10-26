@@ -6,6 +6,9 @@
   --foreground: var(--neutral-950);
   --surface: #ffffff;
   --surface-foreground: var(--foreground);
+  /* 大面积表面沿用色阶两端，保留色相但限制色度。 */
+  --surface-tint-lightness: 0.97;
+  --surface-tint-chroma: 0.014;
   --surface-control: var(--surface);
   --surface-solid: var(--surface);
   --surface-solid-foreground: #1c1c1e;
@@ -37,9 +40,12 @@
   --control-checked-foreground: var(--neutral-50);
   --muted: var(--neutral-100);
   --muted-foreground: var(--neutral-500);
+  --surface-striped: color-mix(in srgb, currentColor 3%, transparent);
+  --surface-selected: color-mix(in oklab, var(--primary) 10%, transparent);
   --accent: color-mix(in srgb, currentColor 6%, transparent);
   --accent-foreground: var(--neutral-950);
   --destructive: #ff3b30;
+  --separator-opacity: 12%;
   --border: var(--neutral-200);
   --input: var(--neutral-300);
   --ring: var(--primary);
@@ -72,6 +78,8 @@
   --background: var(--neutral-900);
   --foreground: var(--neutral-50);
   --surface: var(--neutral-800);
+  --surface-tint-lightness: 0.2;
+  --surface-tint-chroma: 0.04;
   --surface-control: oklch(
     from var(--surface) var(--control-glass-lightness) min(c, var(--control-glass-chroma)) h
   );

@@ -275,7 +275,7 @@ function SelectSeparator({ className, ...props }: SelectPrimitive.Separator.Prop
   return (
     <SelectPrimitive.Separator
       data-slot="select-separator"
-      className={mergeClassName("pointer-events-none -mx-1 my-1 h-px bg-border", className)}
+      className={mergeClassName("pointer-events-none -mx-1 my-1 h-px bg-separator", className)}
       {...props}
     />
   );

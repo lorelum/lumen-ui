@@ -34,6 +34,9 @@ export const registryComponents = {
   form: "LumenUI Form",
   field: "LumenUI Field",
   label: "LumenUI Label",
+  table: "LumenUI Table",
+  pagination: "LumenUI Pagination",
+  separator: "LumenUI Separator",
 } as const;
 export type RegistryComponentName = keyof typeof registryComponents;
 const componentRoot = new URL("../../../packages/ui/src/components/", import.meta.url);
@@ -68,9 +71,19 @@ export const registrySources = [
   new URL("progress/appearance.ts", componentRoot),
   new URL("progress/context.ts", componentRoot),
   new URL("circular-progress.tsx", componentRoot),
+  ...[
+    "parts.tsx",
+    "columns.tsx",
+    "resize-handle.tsx",
+    "sort-button.tsx",
+    "selection.ts",
+    "selection-state.ts",
+    "feedback.tsx",
+  ].map((path) => new URL(`table/${path}`, componentRoot)),
+  new URL("pagination/page-button.tsx", componentRoot),
+  new URL("pagination/range.ts", componentRoot),
   new URL("field/messages.tsx", componentRoot),
   new URL("field/layout.tsx", componentRoot),
-  new URL("separator.tsx", componentRoot),
   new URL("checkbox/appearance.ts", componentRoot),
   new URL("checkbox/surface.tsx", componentRoot),
   new URL("checkbox/mark.tsx", componentRoot),
@@ -96,7 +109,12 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
       "class-variance-authority@0.7.1",
       "cn@0.5.0",
       "tw-animate-css@1.4.0",
-      ...(name === "dropdown" || name === "select" || name === "badge" || name === "dialog"
+      ...(name === "dropdown" ||
+      name === "select" ||
+      name === "badge" ||
+      name === "dialog" ||
+      name === "table" ||
+      name === "pagination"
         ? ["lucide-react@1.59.0"]
         : []),
     ],
@@ -109,6 +127,40 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
           '"use client";\n\n' +
           readFileSync(componentSource, "utf8").replace('from "../themes"', 'from "@/lib/lumen"'),
       },
+      ...(name === "table"
+        ? [
+            "table/parts.tsx",
+            "table/columns.tsx",
+            "table/resize-handle.tsx",
+            "table/sort-button.tsx",
+            "table/selection.ts",
+            "table/selection-state.ts",
+            "table/feedback.tsx",
+          ].map((path): RegistryFile => ({
+            path: `components/ui/${path}`,
+            type: "registry:ui",
+            target: `@ui/${path}`,
+            content:
+              '"use client";\n\n' +
+              readFileSync(new URL(path, componentRoot), "utf8").replace(
+                'from "../themes"',
+                'from "@/lib/lumen"',
+              ),
+          }))
+        : []),
+      ...(name === "pagination"
+        ? ["pagination/page-button.tsx", "pagination/range.ts"].map((path): RegistryFile => ({
+            path: `components/ui/${path}`,
+            type: "registry:ui",
+            target: `@ui/${path}`,
+            content:
+              '"use client";\n\n' +
+              readFileSync(new URL(path, componentRoot), "utf8").replace(
+                'from "../../themes"',
+                'from "@/lib/lumen"',
+              ),
+          }))
+        : []),
       ...(name === "field"
         ? ["field/messages.tsx", "field/layout.tsx", "separator.tsx"].map((path): RegistryFile => ({
             path: `components/ui/${path}`,

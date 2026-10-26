@@ -21,6 +21,7 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-border: var(--border);
+  --color-separator: var(--separator);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-success: var(--success);
@@ -48,6 +49,11 @@
 .lumen-ui {
   color-scheme: light;
   --control-radius: 999px;
+  --separator: color-mix(
+    in srgb,
+    var(--separator-color, var(--foreground)) var(--separator-opacity),
+    transparent
+  );
   --font-ui:
     "Inter Variable", "Inter", "PingFang SC", "Microsoft YaHei", ui-sans-serif, system-ui,
     sans-serif;

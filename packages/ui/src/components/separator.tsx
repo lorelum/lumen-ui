@@ -1,42 +1,41 @@
-"use client";
-
 import { Separator as SeparatorPrimitive } from "@base-ui/react/separator";
-import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
-import { useMaterial, type MaterialInput } from "../themes";
 
-function Separator({
+export type SeparatorProps = SeparatorPrimitive.Props & {
+  variant?: "line" | "fade";
+  decorative?: boolean;
+};
+
+export function Separator({
   className,
-  material,
-  style,
   orientation = "horizontal",
+  variant = "line",
+  decorative = true,
   ...props
-}: SeparatorPrimitive.Props & { material?: MaterialInput }) {
-  const {
-    className: materialClassName,
-    style: materialStyle,
-    ...surfaceProps
-  } = useMaterial(material);
-  const separatorClasses =
-    "shrink-0 bg-border data-horizontal:h-px data-horizontal:w-full data-vertical:w-px data-vertical:self-stretch";
-  const mergedClassName =
-    typeof className === "function"
-      ? (state: SeparatorPrimitive.State) =>
-          cn(materialClassName, separatorClasses, className(state))
-      : cn(materialClassName, separatorClasses, className);
-  const mergedStyle =
-    typeof style === "function"
-      ? (state: SeparatorPrimitive.State) => ({ ...materialStyle, ...style(state) })
-      : { ...materialStyle, ...style };
+}: SeparatorProps) {
+  const classes = cn(
+    "shrink-0",
+    orientation === "horizontal" ? "h-px w-full" : "w-px self-stretch",
+    variant === "fade"
+      ? cn(
+          "from-transparent via-separator to-transparent",
+          orientation === "horizontal" ? "bg-linear-to-r" : "bg-linear-to-b",
+        )
+      : "bg-separator",
+  );
   return (
     <SeparatorPrimitive
       data-slot="separator"
+      data-variant={variant}
       orientation={orientation}
-      className={mergedClassName}
-      style={mergedStyle}
-      {...mergeProps<"div">(surfaceProps, props)}
+      role={decorative ? "presentation" : "separator"}
+      aria-orientation={decorative ? undefined : orientation}
+      className={
+        typeof className === "function"
+          ? (state) => cn(classes, className(state))
+          : cn(classes, className)
+      }
+      {...props}
     />
   );
 }
-
-export { Separator };

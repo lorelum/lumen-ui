@@ -1,26 +1,44 @@
 ---
 title: Separator 分隔线
-description: 表示内容之间的水平或垂直分隔。
+description: 分隔相邻内容，随所在表面调整线条颜色。
 icon: Minus
 ---
 
-## 预览
+## 安装
 
-<ComponentPreview name="separator" />
+<ComponentInstallation name="separator" />
 
 ## 基本用法
 
-```tsx
-import { Separator } from "@lorelum/lumen-ui/components/separator";
+默认绘制水平细线。线条使用低对比度颜色，不增加阴影或玻璃高光。
 
-<Separator />;
-```
+<ComponentPreview name="separator/basic" />
 
-## 组合与状态
+## 垂直分隔
 
-相邻内容存在明确分组关系时使用，不给每段文字都增加线条。组件提供分隔语义，不使用空 div 或 hr 重新绘制一套外观。
+使用 `orientation="vertical"`，由外层提供高度。
 
-基础控件沿用对应的原生 HTML 或 Base UI 属性。下面列出本库的主要参数及常用控制项，具体值受 TypeScript 类型检查。
+<ComponentPreview name="separator/vertical" />
+
+## 两端渐隐
+
+`variant="fade"` 让线条向两端逐渐消失，水平和垂直方向都适用。
+
+<ComponentPreview name="separator/fade" />
+
+## 在材质中使用
+
+分隔线跟随所在表面的文字色生成低对比度颜色。在烟色材质中会自动使用柔和的浅色线条，不会沿用亮色主题的实心灰白边框。Separator 本身不再铺一层材质。
+
+<ComponentPreview name="separator/materials" />
+
+## 自定义颜色
+
+主题变量 `--separator-opacity` 控制线条强度，默认 `12%`；`--separator-color` 可覆盖其颜色来源。不设置颜色时，线条跟随所在材质的文字色，普通页面则跟随正文色。Table、Select 和 Dropdown 的分隔线使用同一套变量。
+
+## 可访问性
+
+默认 `decorative` 为 `true`，只提供视觉分隔。需要辅助技术识别内容分组时，设为 `false`，组件会提供 `separator` 语义和方向。
 
 ## 参数
 
