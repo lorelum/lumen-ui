@@ -1,0 +1,232 @@
+---
+title: 组件路线图
+description: 按 P0–P2 规划基础组件与 Pro 组件，覆盖 AI 对话、Agent 工作台和管理界面，并列明依赖。
+icon: Route
+---
+
+这份路线图以 AI 产品为主要使用场景，同时覆盖团队管理面板。先把提问、流式回复、引用、工具调用和确认请求做成可复用的组件，再扩展 Agent 任务、产物和完整工作台。
+
+## 阅读方式
+
+- **基础组件（原子层）**提供单一、通用的能力，例如选择、输入、浮层或 Markdown 渲染。原子层不等于单个 DOM；Dialog、Table、Chart 也属于这一层。
+- **Pro 组件**组合多个基础组件，处理一段完整的界面交互，例如 Sidebar、Conversation、PromptInput。复杂度不是唯一标准，完整且可复用的交互职责才是。
+- **P0**支撑第一套可用的 AI 对话界面和应用骨架；**P1**补齐 Agent 任务与管理流程；**P2**覆盖专业工作台、复杂编辑和多模态能力。
+- 每个优先级内按组件英文名称 **A–Z** 排序，方便查找；真正开工按依赖顺序，不按字母顺序。
+- 表格规划的是新增能力。已有基础组件不重复计入数量，也不把一个组件的子部件拆开凑数。
+
+| 优先级 | 新基础组件 | 新 Pro 组件 | 主要结果                          |
+| ------ | ---------: | ----------: | --------------------------------- |
+| P0     |         15 |          12 | 完成 AI 对话与应用导航            |
+| P1     |         16 |          14 | 管理 Agent 任务、上下文和业务数据 |
+| P2     |         13 |          14 | 构建 AI 工作台与专业工具          |
+
+### 复用基础
+
+[Avatar](/docs/components/avatar)、[Badge](/docs/components/badge)、[Button](/docs/components/button)、[Card](/docs/components/card)、[Chart](/docs/components/chart)、[Checkbox](/docs/components/checkbox)、[Dialog](/docs/components/dialog)、[Dropdown](/docs/components/dropdown)、[Empty](/docs/components/empty)、[Field](/docs/components/field)、[Form](/docs/components/form)、[Input](/docs/components/input)、[Label](/docs/components/label)、[Pagination](/docs/components/pagination)、[Popup](/docs/components/popup)、[Progress](/docs/components/progress)、[Select](/docs/components/select)、[Separator](/docs/components/separator)、[Table](/docs/components/table)、[Tabs](/docs/components/tabs)、[Tooltip](/docs/components/tooltip)。
+
+Pro 表格列出直接使用的基础组件及其他 Pro 组件。没有阶段标记的基础组件来自上面这份清单；新增依赖标注 P0、P1 或 P2。依赖另一个 Pro 时，也需要满足该 Pro 自己的依赖；标为“可选”的部件可通过插槽按需组合，不阻塞最小用法。
+
+### AI 产品需要完成的交互
+
+| 用户要完成什么                               | 主要组件                                                     | 阶段 |
+| -------------------------------------------- | ------------------------------------------------------------ | ---- |
+| 输入问题、选择模型、添加附件、停止生成       | PromptInput、ModelSelector、Attachment、Dropzone             | P0   |
+| 阅读流式回复、代码和多轮消息                 | Conversation、Message、Markdown、CodeBlock                   | P0   |
+| 查看回答依据与引用                           | Citation、Sources                                            | P0   |
+| 理解工具调用，确认或拒绝操作                 | ToolCall、ToolConfirmation、Reasoning、Status                | P0   |
+| 补充上下文、回答追问、查看计划和任务         | ContextPanel、Question、Plan、TaskQueue、AgentRun            | P1   |
+| 管理产物、回复分支与使用量                   | Artifact、MessageBranch、UsagePanel                          | P1   |
+| 调试运行、比较评测结果、使用语音或代码工作台 | RunTrace、EvaluationPanel、VoiceConversation、AgentWorkspace | P2   |
+
+## 基础组件
+
+### P0：对话与导航所需的基础能力
+
+| 组件           | 首版能力                                                                       | 复用与边界                                                               |
+| -------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| **Accordion**  | 分组展开、单项或多项展开、键盘操作；用于侧栏、工具详情和过程说明。             | Base UI Accordion；子部件采用 Accordion.Item 等点式 API。                |
+| **Alert**      | 行内信息、警告与错误，可放操作按钮；区分普通状态提示和需要立即播报的错误。     | 语义化内容与共享颜色，不把它做成弹窗。                                   |
+| **Attachment** | 文件名、类型、大小、缩略图、上传状态与移除操作；同一份数据可用于输入区和消息。 | 组合 Badge、Button、Progress；选择文件由 Dropzone 负责。                 |
+| **Breadcrumb** | 层级路径、当前页和长路径省略；链接由调用方提供。                               | Button、Dropdown；不绑定 Router。                                        |
+| **Citation**   | 正文中的引用编号、定位目标和来源预览入口；编号与来源数据由调用方提供。         | Popup、Tooltip；来源列表交给 Sources。                                   |
+| **CodeBlock**  | 代码高亮、语言标签、复制、长内容滚动与展开；流式代码块未闭合时仍能阅读。       | 复用成熟高亮内核；按需加载语言，不执行代码。                             |
+| **Combobox**   | 可搜索单选与多选、分组、清空、自定义选项；允许调用方传入异步结果。             | Base UI Combobox；请求与结果排序留给调用方。                             |
+| **Drawer**     | 四向滑出面板、关闭、焦点返回与内容滚动；支持侧栏和详情面板。                   | Base UI Drawer，复用浮层材质；不另外做功能重复的 Sheet。                 |
+| **Dropzone**   | 点击选择、拖入文件、文件类型及大小限制、错误提示；输出所选 File。              | 原生文件选择与拖放；不内置上传地址或存储服务。                           |
+| **Markdown**   | Markdown、表格、链接和代码块；增量回复时保持可读，不因未闭合语法整段闪烁。     | 复用流式 Markdown 解析能力并组合 CodeBlock、Table；默认不执行原始 HTML。 |
+| **Skeleton**   | 文本、头像、表格等加载占位；支持减少动态效果，不改变已有内容布局。             | 共享主题与 CSS；加载状态由使用方决定。                                   |
+| **Spinner**    | 紧凑的不确定加载指示；可用于按钮、消息和工具调用，保留可访问名称。             | 复用 Progress 的颜色和动画规范，不复制一套色阶。                         |
+| **Status**     | 用图标、文字与颜色统一表达等待、运行、完成、失败和取消。                       | Badge、Spinner；状态只读展示，不自行推断任务是否成功。                   |
+| **Textarea**   | 多行输入、自适应高度、禁用、只读和错误状态；支持表单关联与输入法组合输入。     | 延续 Input 的材质与 Field 关联；发送快捷键属于 PromptInput。             |
+| **Toast**      | 成功、错误和进度通知，可关闭并携带操作；多条通知有统一队列与停留规则。         | Base UI Toast；不再为复制、保存等操作各写一套提示。                      |
+
+### P1：复杂输入与任务界面
+
+| 组件             | 首版能力                                                     | 复用与边界                                                                     |
+| ---------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| **AlertDialog**  | 明确的确认与取消操作、危险操作提示和焦点管理。               | Base UI AlertDialog；与展示一般内容的 Dialog 区分。                            |
+| **Calendar**     | 单日与区间选择、禁选日期、月份和年份导航、语言配置。         | 使用成熟日期交互内核；不自行维护日期计算规则。                                 |
+| **Cascader**     | 按层级选择路径、逐级展开与结果清除；支持受控路径值。         | 复用选择与浮层能力，服务于分类路径，不与普通 Select 重复。                     |
+| **ColorPicker**  | 颜色面板、透明度与文本输入；统一解析和输出颜色值。           | Popup、Input、Slider、NumberInput；颜色算法复用成熟实现。                      |
+| **Command**      | 搜索输入、分组结果、键盘选择和快捷动作列表。                 | 采用成熟命令列表交互；跨资源搜索属于 GlobalSearch。                            |
+| **DatePicker**   | 输入日期、打开日历、单日或区间选择、清空与错误状态。         | Calendar、Input、Popup、Field；日期限制与显示格式由调用方指定。                |
+| **HoverCard**    | 悬停或键盘访问时显示较丰富的预览内容，支持移入面板继续查看。 | Base UI PreviewCard；简短说明继续使用 Tooltip。                                |
+| **NumberInput**  | 步进、范围、精度、格式化与空值，支持表单校验。               | Base UI NumberField；不把合法中间输入立即改回数值。                            |
+| **Radio**        | 单选项与选项组、说明、禁用与错误状态。                       | Base UI Radio/RadioGroup，公开为 Radio 与 Radio.Group。                        |
+| **ScrollArea**   | 保留原生滚动的可定制滚动区域，处理横向、纵向和滚动条。       | Base UI ScrollArea；不在滚动时移动外部操作按钮。                               |
+| **Shimmer**      | 用于等待或处理中短文本的光感效果，可暂停并尊重减少动态效果。 | 共享光感与主题；不把等待动画伪装成实际生成进度。                               |
+| **Slider**       | 单值和范围、步长、刻度、键盘和触摸交互。                     | Base UI Slider；数值显示与表单组合保持可选。                                   |
+| **Switch**       | 即时开关、说明、禁用与表单关联。                             | Base UI Switch；与需要提交的多选 Checkbox 区分。                               |
+| **Toggle**       | 可按下的按钮状态及单选、多选组合。                           | Base UI Toggle/ToggleGroup，公开为 Toggle 与 Toggle.Group。                    |
+| **TokenCounter** | 已用量、上限、剩余量和接近上限的提示；能区分估算值和实际值。 | Progress、Tooltip；token 数由调用方或 tokenizer 提供，不按字符数冒充精确结果。 |
+| **Tree**         | 节点展开、选择、禁用、键盘导航与按需加载入口。               | 优先复用成熟树形交互；虚拟化作为 VirtualList 接入后的增强。                    |
+
+### P2：专业交互与多模态
+
+| 组件            | 首版能力                                               | 复用与边界                                                   |
+| --------------- | ------------------------------------------------------ | ------------------------------------------------------------ |
+| **AudioPlayer** | 音频播放、暂停、进度、音量、加载和错误；支持转写关联。 | 原生媒体能力与 Slider；不自行连接语音服务。                  |
+| **Carousel**    | 内容切换、拖动、前后控制与键盘操作。                   | 复用成熟轮播行为；用于媒体内容，不代替 Tabs 导航。           |
+| **ContextMenu** | 右键或键盘唤起的菜单、分组、子菜单与禁用项。           | Base UI ContextMenu，复用 Dropdown 菜单项外观。              |
+| **Image**       | 图片加载、失败回退、尺寸占位与可选说明。               | 原生图片和 Skeleton；缩放、相册与编辑属于组合能力。          |
+| **InputOtp**    | 验证码分段输入、粘贴、自动填充和错误状态。             | Base UI OTP Field；验证请求与倒计时口径由调用方提供。        |
+| **Kbd**         | 单个按键和组合键的显示，支持平台相关的键名。           | 统一字体、边框与语义；只展示，不注册快捷键。                 |
+| **Mention**     | 输入中的 @提及、键盘选择、标识与展示文本分离。         | Textarea、Popup 与列表交互；实体搜索由调用方提供。           |
+| **Rating**      | 评分、只读展示、清空、键盘操作和可访问文本。           | 单一评分输入，不承接评价提交流程。                           |
+| **Resizable**   | 相邻面板拖动、键盘调整、最小尺寸和受控布局。           | 复用成熟面板尺寸行为；布局持久化由调用方负责。               |
+| **Stepper**     | 步骤状态、当前步骤、可进入条件与方向布局。             | 只处理步骤导航；表单提交与业务推进属于 Pro 流程组件。        |
+| **Timeline**    | 时间节点、状态标记、分组及自定义内容。                 | 组合 Status 与结构布局；不建立事件存储或日志协议。           |
+| **VirtualList** | 长列表窗口化渲染、可变高度与滚动定位。                 | 采用成熟虚拟化内核；与 Conversation 的历史消息锚点一起验证。 |
+| **Waveform**    | 展示录音音量或音频波形，可显示播放位置与静音状态。     | 接收采样或音量数据；音频采集与分析由宿主提供。               |
+
+## Pro 组件
+
+### P0：可用的 AI 对话与应用骨架
+
+| 组件                 | 首版范围                                                                           | 原子组件依赖                                                                                                     | Pro 组件依赖                                                           |
+| -------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| **AppShell**         | 应用主框架：固定导航、内容区滚动、侧栏收缩和窄屏布局，允许接入不同 Router。        | `Button`、`Separator`、`Skeleton`（P0）                                                                          | `PageHeader`（P0）、`Sidebar`（P0）                                    |
+| **Conversation**     | 消息列表、生成时跟随底部、用户滚离后停止跟随、回到底部和加载旧消息时保持位置。     | `Button`、`Empty`、`Spinner`（P0）                                                                               | `Message`（P0）                                                        |
+| **Message**          | 单条消息的身份、内容、附件与状态；提供复制、编辑、重试的操作入口。                 | `Attachment`（P0）、`Avatar`、`Button`、`Dropdown`、`Markdown`（P0）、`Status`（P0）                             | `Reasoning`（P0，可选）、`Sources`（P0，可选）、`ToolCall`（P0，可选） |
+| **ModelSelector**    | 模型搜索、分组、能力标签与选中态；模型列表由调用方提供。                           | `Avatar`、`Badge`、`Button`、`Combobox`（P0）、`Spinner`（P0）                                                   | —                                                                      |
+| **PageHeader**       | 面包屑、标题、说明和操作区；空间不足时收纳次要操作。                               | `Badge`、`Breadcrumb`（P0）、`Button`、`Dropdown`                                                                | —                                                                      |
+| **PromptInput**      | 自适应输入、附件、发送与停止、输入法处理；工具栏留出模型与上下文选择位置。         | `Alert`（P0）、`Attachment`（P0）、`Button`、`Dropzone`（P0）、`Spinner`（P0）、`Status`（P0）、`Textarea`（P0） | `ModelSelector`（P0，可选）                                            |
+| **Reasoning**        | 折叠展示服务端提供的过程说明、公开摘要、运行状态和耗时；不自行补写推理内容。       | `Accordion`（P0）、`Markdown`（P0）、`Spinner`（P0）、`Status`（P0）                                             | —                                                                      |
+| **Sidebar**          | 分组导航、选中态、展开收缩、滚动与窄屏抽屉；品牌区和账户区使用插槽组合。           | `Accordion`（P0）、`Avatar`、`Badge`、`Button`、`Drawer`（P0）、`Dropdown`、`Separator`、`Tooltip`               | —                                                                      |
+| **Sources**          | 来源列表、标题、摘要、出处与正文引用定位；保留真实来源标识和链接。                 | `Badge`、`Button`、`Card`、`Citation`（P0）、`Popup`、`Skeleton`（P0）                                           | —                                                                      |
+| **SuggestionList**   | 分组建议、快捷追问与空白会话起始建议；选择行为交给调用方。                         | `Badge`、`Button`                                                                                                | —                                                                      |
+| **ToolCall**         | 工具名、参数、等待/运行/结果/错误，支持展开结构化输入输出。                        | `Accordion`（P0）、`Alert`（P0）、`Button`、`CodeBlock`（P0）、`Status`（P0）                                    | `ToolConfirmation`（P0，可选）                                         |
+| **ToolConfirmation** | 展示待执行动作和参数，支持同意、拒绝、处理中和已处理状态；服务端确认授权后再执行。 | `Alert`（P0）、`Button`、`CodeBlock`（P0）、`Status`（P0）                                                       | —                                                                      |
+
+### P1：Agent 任务与管理流程
+
+| 组件                   | 首版范围                                                                                  | 原子组件依赖                                                                                          | Pro 组件依赖                                                                      |
+| ---------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| **AgentRun**           | 展示单次 Agent 运行的状态、步骤与错误；提供取消、重试和查看工具详情的入口。               | `Accordion`（P0）、`Alert`（P0）、`Button`、`Progress`、`Status`（P0）                                | `Plan`（P1，可选）、`Reasoning`（P0）、`ToolCall`（P0）、`ToolConfirmation`（P0） |
+| **Artifact**           | 文本、Markdown 和代码产物，预览/源码切换、版本选择、复制和下载；首版不执行生成代码。      | `Button`、`Card`、`CodeBlock`（P0）、`Empty`、`Markdown`（P0）、`Popup`、`Skeleton`（P0）、`Tabs`     | —                                                                                 |
+| **ContextPanel**       | 展示选入会话的文件、资料和工具，允许增删并显示上下文预算。                                | `Attachment`（P0）、`Badge`、`Button`、`Checkbox`、`TokenCounter`（P1）、`Tree`（P1）                 | `Sources`（P0，可选）                                                             |
+| **DataTable**          | 整合搜索、过滤、批量操作、分页与加载/空/错误状态；沿用现有 Table，不引入 TanStack Table。 | `Button`、`Checkbox`、`Dropdown`、`Empty`、`Input`、`Pagination`、`Select`、`Skeleton`（P0）、`Table` | `FilterBar`（P1，可选）                                                           |
+| **FilterBar**          | 组合关键词、枚举、日期和选择条件，显示已选条件并支持重置；向调用方输出过滤值。            | `Badge`、`Button`、`Checkbox`、`Combobox`（P0）、`DatePicker`（P1）、`Input`、`Popup`、`Select`       | —                                                                                 |
+| **GlobalSearch**       | 跨会话、资源和页面的分组搜索、历史记录及跳转入口；数据源与导航回调外置。                  | `Badge`、`Button`、`Command`（P1）、`Empty`、`Input`、`Spinner`（P0）                                 | —                                                                                 |
+| **MessageBranch**      | 切换同一位置的多版回复，关联编辑、重试产生的分支；消息树由调用方管理。                    | `Button`、`Dropdown`、`Status`（P0）、`Tooltip`                                                       | `Message`（P0）                                                                   |
+| **NotificationCenter** | 未读与历史通知、分类、批量已读、加载和空状态。                                            | `Badge`、`Button`、`Empty`、`Popup`、`ScrollArea`（P1）、`Skeleton`（P0）、`Tabs`                     | —                                                                                 |
+| **Plan**               | 步骤说明、执行状态、进度和可编辑计划项；修改与执行分别回调。                              | `Accordion`（P0）、`Button`、`Checkbox`、`Progress`、`Status`（P0）、`Textarea`（P0）                 | —                                                                                 |
+| **Question**           | Agent 的结构化追问：单选、多选和文本答复、必填校验、提交与已答复状态。                    | `Button`、`Checkbox`、`Field`、`Form`、`Input`、`Radio`（P1）、`Status`（P0）、`Textarea`（P0）       | —                                                                                 |
+| **SettingsPanel**      | 分类设置、字段说明、即时开关与提交型设置，统一保存和错误反馈。                            | `Alert`（P0）、`Button`、`Field`、`Form`、`Input`、`Radio`（P1）、`Select`、`Switch`（P1）、`Tabs`    | —                                                                                 |
+| **TaskQueue**          | 等待中与运行中任务、取消、调整顺序、重试和进度；队列执行逻辑由宿主管理。                  | `Button`、`Dropdown`、`Empty`、`Progress`、`ScrollArea`（P1）、`Status`（P0）                         | `AgentRun`（P1，可选）                                                            |
+| **UploadQueue**        | 多文件上传队列、进度、取消、失败重试与完成结果。                                          | `Alert`（P0）、`Attachment`（P0）、`Button`、`Dropzone`（P0）、`Progress`、`Toast`（P0）              | —                                                                                 |
+| **UsagePanel**         | 展示输入/输出 token、上下文额度、耗时与费用；计数和计费口径来自调用方。                   | `Badge`、`Chart`、`Progress`、`Select`、`TokenCounter`（P1）、`Tooltip`                               | —                                                                                 |
+
+### P2：专业工作台
+
+| 组件                  | 首版范围                                                                         | 原子组件依赖                                                                                                                | Pro 组件依赖                                                                                                        |
+| --------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| **AgentWorkspace**    | 将对话、产物、编辑器和运行记录组合成可调整布局的 AI 工作台。                     | `Button`、`Empty`、`Resizable`（P2）、`Tabs`、`Tree`（P1）                                                                  | `AppShell`（P0）、`Artifact`（P1）、`CodeEditor`（P2）、`Conversation`（P0）、`PromptInput`（P0）、`RunTrace`（P2） |
+| **AuditExplorer**     | 按时间和条件检索操作记录，查看差异与详情，支持长记录列表。                       | `Badge`、`Button`、`CodeBlock`（P0）、`DatePicker`（P1）、`Timeline`（P2）、`VirtualList`（P2）                             | `DataTable`（P1）、`FilterBar`（P1）                                                                                |
+| **CodeEditor**        | 代码编辑、高亮、查找、只读模式和语言选择；编辑内核单独接入，不执行代码。         | `Badge`、`Button`、`Dropdown`、`Select`、`Tooltip`                                                                          | —                                                                                                                   |
+| **DashboardBuilder**  | 组合图表与内容卡片，调整顺序和尺寸，输出受控布局。                               | `Button`、`Card`、`Chart`、`Dropdown`、`Resizable`（P2）                                                                    | `DataTable`（P1，可选）、`UsagePanel`（P1，可选）                                                                   |
+| **EvaluationPanel**   | 比较多次运行的输出、评分和指标，查看样本与运行详情；不在组件内执行模型评测。     | `Badge`、`Button`、`Chart`、`Markdown`（P0）、`Select`、`Table`                                                             | `DataTable`（P1）、`RunTrace`（P2）                                                                                 |
+| **FileManager**       | 目录导航、文件列表、上传、重命名和删除操作入口；文件服务与权限由宿主提供。       | `AlertDialog`（P1）、`Breadcrumb`（P0）、`Button`、`Dropdown`、`Dropzone`（P0）、`Empty`、`Input`、`Progress`、`Tree`（P1） | `DataTable`（P1）、`UploadQueue`（P1）                                                                              |
+| **ImportWizard**      | 文件选择、字段映射、预览校验、提交与结果；解析格式与导入接口由调用方接入。       | `Alert`（P0）、`Button`、`Dropzone`（P0）、`Field`、`Form`、`Progress`、`Select`、`Stepper`（P2）、`Table`                  | `DataTable`（P1）、`UploadQueue`（P1）                                                                              |
+| **Inspector**         | 结构化数据树、搜索、复制和只读代码视图，支持较大对象的分段显示。                 | `Button`、`CodeBlock`（P0）、`Input`、`Tabs`、`Tooltip`、`Tree`（P1）、`VirtualList`（P2）                                  | —                                                                                                                   |
+| **PermissionEditor**  | 权限树、继承状态、批量勾选和修改差异；不在前端实现业务授权裁决。                 | `Alert`（P0）、`Badge`、`Button`、`Checkbox`、`Field`、`Form`、`Tree`（P1）                                                 | —                                                                                                                   |
+| **RunTrace**          | 运行时间线、嵌套步骤、耗时、输入输出与错误定位；关联实际事件标识。               | `Badge`、`Button`、`CodeBlock`（P0）、`Status`（P0）、`Timeline`（P2）、`Tree`（P1）、`VirtualList`（P2）                   | `AgentRun`（P1）                                                                                                    |
+| **Terminal**          | ANSI 输出、连接状态、复制与清屏；交互输入通过显式终端适配器接入。                | `Button`、`CodeBlock`（P0）、`ScrollArea`（P1）、`Status`（P0）                                                             | —                                                                                                                   |
+| **VoiceConversation** | 语音输入、转写、朗读和打断的界面状态；录音权限与实时连接由宿主处理。             | `AudioPlayer`（P2）、`Button`、`Spinner`（P0）、`Status`（P0）、`Waveform`（P2）                                            | `Conversation`（P0）、`PromptInput`（P0）                                                                           |
+| **WebPreview**        | 地址、加载、失败和刷新控件，以及生成页面的隔离预览入口。                         | `Alert`（P0）、`Button`、`Input`、`Skeleton`（P0）、`Tabs`                                                                  | —                                                                                                                   |
+| **WorkflowBuilder**   | 节点与连接编辑、参数面板和校验结果；图形交互采用成熟内核，工作流执行由宿主提供。 | `Button`、`Card`、`Field`、`Form`、`Input`、`Popup`、`Resizable`（P2）、`Select`、`Tooltip`                                 | `Inspector`（P2，可选）                                                                                             |
+
+## 建议开工顺序
+
+优先交付完整使用路径，不要求先把某一优先级的所有基础组件做完才开始 Pro。
+
+| 批次          | 先补基础                                                                                       | 随后交付 Pro                                                                            | 可直接验证的结果                                                             |
+| ------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| 1：文字对话   | Textarea、Spinner、Status、Alert、CodeBlock、Markdown                                          | SuggestionList、Message 的文本部分、PromptInput 的文本部分、Conversation                | 从输入问题到流式回复、停止、失败后重试；用户向上阅读时不被拉回底部。         |
+| 2：模型与附件 | Attachment、Dropzone、Combobox、Skeleton、Toast                                                | ModelSelector；扩展 PromptInput 与 Message                                              | 选择模型、附加和移除文件、发送时展示真实状态；上传服务通过回调接入。         |
+| 3：来源与工具 | Citation、Accordion                                                                            | Sources、Reasoning、ToolConfirmation、ToolCall；扩展 Message                            | 引用能定位来源；工具输入输出可展开；确认请求不会重复提交或误显示成功。       |
+| 4：应用骨架   | Breadcrumb、Drawer                                                                             | Sidebar、PageHeader、AppShell                                                           | 把对话页放入完整应用布局，侧栏收缩和内容滚动正常。                           |
+| 5：任务与管理 | 先完成 Calendar 再做 DatePicker；按需补 Command、Tree、Radio、Switch、ScrollArea、TokenCounter | 先做 Plan、FilterBar，再做 AgentRun、DataTable；其余 P1 按真实页面接入                  | Agent 状态、追问、上下文和管理数据形成可用页面；公开 UI 不绑定具体业务服务。 |
+| 6：专业工作台 | Resizable、Timeline、VirtualList；语音能力先有 AudioPlayer、Waveform                           | 先 RunTrace、CodeEditor、Inspector，再 AgentWorkspace、EvaluationPanel、WorkflowBuilder | 各工作台能分别使用，也能通过插槽组合。                                       |
+
+P1 的基础层还有明确的同层顺序：NumberInput 与 Slider 先于 ColorPicker。P2 的 Pro 层也要先完成 UploadQueue、DataTable 等依赖，才能交付 FileManager 和 ImportWizard。标为可选的部件可以后补，但不能把缺失的必需依赖藏在示例里。
+
+## 代码与接入边界
+
+### 目录和命名
+
+基础组件继续放在 `packages/ui/src/components`。Pro 交付时使用独立目录与包子路径，文档也分区：
+
+```text
+packages/ui/src/
+  components/                 # 基础组件
+    markdown.tsx
+    citation.tsx
+  pro/                        # 完整交互的组合组件
+    conversation.tsx
+    conversation/             # 有独立职责时再拆模块
+    prompt-input.tsx
+    sidebar.tsx
+apps/site/content/docs/
+  components/                 # 基础组件文档，A–Z
+  pro/                        # Pro 组件文档，A–Z
+  roadmap.mdx                 # 本路线图
+apps/site/src/examples/
+  conversation/
+  prompt-input/
+  sidebar/
+```
+
+Pro 包入口采用 `@lorelum/lumen-ui/pro/sidebar` 这类路径；新增时同步更新构建入口、包导出和 shadcn registry。Pro 的 registry 条目声明真实基础依赖，用户安装一个 Pro 时能够获得所需组件，不复制第二份主题或材质实现。规划条目不生成空文档，文档侧栏只登记可使用的组件。
+
+根组件仍可直接渲染，部件沿用点式 API，例如 `Sidebar.Item`、`Message.Content`；不能重新引入 `SidebarItem` 一类平铺值导出。`Message` 负责单条消息，`Conversation` 负责消息列表与滚动；`PromptInput` 可以独立使用，不要求先挂载完整 Conversation。
+
+### 谁拥有状态和数据
+
+- **基础层**拥有单个控件的交互，继续复用 Base UI 或适合该能力的成熟内核。
+- **Pro 层**组织临时界面状态，例如侧栏展开、输入草稿、查看哪个分支和是否跟随到底部；受控时不另建一份同步状态。
+- **宿主应用**拥有已保存消息、运行事件、上传、工具执行、模型目录、费用和业务权限。Pro 通过数据与回调接入，不自行请求模型厂商 API。
+- **SDK 适配层**只负责把调用方的数据和事件映射为组件需要的内容。核心组件不强制依赖 Vercel AI SDK、特定 Agent 框架、Next.js 或某个后端协议；演示可以使用适配器，但不能成为唯一接入方式。
+
+流式消息只更新发生变化的内容，保留消息标识和已展开状态。取消请求和服务端确认取消分开显示；失败、重试、工具确认与运行结束以实际事件为准，不用动画或超时推测成功。Reasoning 只显示来源提供的过程说明或公开摘要，不合成“思考过程”。
+
+对于工具确认，UI 的同意回调只是用户意图；请求是否仍有效、是否已经处理以及执行权限由服务端判断。Markdown 默认不执行原始 HTML；Artifact 首版只展示内容。WebPreview 的执行环境由宿主提供隔离，不能把生成页面和应用凭据放在同一个可信运行环境。
+
+### 引擎与组件分开
+
+代码编辑、终端、虚拟列表、图编辑、日期计算、Markdown 解析和音频处理，都不能仅靠拼接按钮完成。到对应组件实施时，再核对已有库、功能、许可证、体积和扩展能力，选择最小合适的内核；本路线图不提前安装整套依赖，也不自研这些引擎。
+
+同样，DataTable 继续组合现有 Table；上传组件不指定存储服务；AI 组件不自行统计模型账单或建立会话数据库。替换 SDK、上传服务或 Router 时，应只调整调用方或适配器，不能迫使组件重写样式与交互。
+
+## 每项交付要包含什么
+
+每个组件应同时交付类型与点式 API、主题和材质接入、包与 shadcn 安装入口，以及真实可运行的中文示例。基础文档和 Pro 文档都沿用“安装、用法、示例、参数”，各公开部件单列参数表，预览、源码和 Markdown 使用同一份 TSX。
+
+有真实表面的部件复用共享材质与阴影，结构层不重复铺玻璃；亮暗模式改变颜色，预览背景不改变组件参数。新组件需要实际检查它的主要交互：普通表单检查输入与提交，AI 对话检查流式更新、停止、错误、滚动和工具确认，不能只展示静态截图。验证范围按组件行为确定，不为小组件堆积与实现重复的测试。
+
+## 参考依据
+
+- 仓库中的组件开发规范、已导出的基础组件、主题实现和 registry 构建方式。
+- [Base UI](https://base-ui.com/)：通用交互与可访问行为；具体 API 以项目安装版本核对。
+- [shadcn Sidebar](https://ui.shadcn.com/docs/components/sidebar)：侧栏的组合方式。
+- [AI Elements](https://elements.ai-sdk.dev/)：对话、输入、引用、工具调用和 Agent 界面的能力覆盖。借鉴交互职责，LumenUI 的 API、材质和依赖边界按本库规范设计。
