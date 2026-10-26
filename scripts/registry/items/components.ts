@@ -39,6 +39,7 @@ export const registryComponents = {
   separator: "LumenUI Separator",
   empty: "LumenUI Empty",
   chart: "LumenUI Chart",
+  tooltip: "LumenUI Tooltip",
 } as const;
 export type RegistryComponentName = keyof typeof registryComponents;
 const componentRoot = new URL("../../../packages/ui/src/components/", import.meta.url);

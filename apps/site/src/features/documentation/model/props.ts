@@ -2536,5 +2536,165 @@ export const componentProps = {
       description: "排序字段名称。",
     },
   ],
+  tooltip: [
+    {
+      name: "open / defaultOpen",
+      type: "boolean",
+      defaultValue: "— / false",
+      description: "受控展开状态或初始展开状态。",
+    },
+    {
+      name: "onOpenChange",
+      type: "(open: boolean, eventDetails) => void",
+      defaultValue: "—",
+      description: "提示请求展开或关闭时调用。",
+    },
+    {
+      name: "onOpenChangeComplete",
+      type: "(open: boolean) => void",
+      defaultValue: "—",
+      description: "进入或退出动画完成后调用。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁止提示展开，不禁用触发器本身。",
+    },
+    {
+      name: "disableHoverablePopup",
+      type: "boolean",
+      defaultValue: "false",
+      description: "设为 true 时，鼠标移向提示面板不再保持展开。",
+    },
+    {
+      name: "trackCursorAxis",
+      type: '"none" | "x" | "y" | "both"',
+      defaultValue: '"none"',
+      description: "选择提示位置跟随鼠标的坐标轴。",
+    },
+  ],
+  "tooltip-trigger": [
+    {
+      name: "render",
+      type: "ReactElement | render function",
+      defaultValue: "button",
+      description: "组合已有控件；不要在默认 button 中再嵌套 Button。",
+    },
+    {
+      name: "delay",
+      type: "number",
+      defaultValue: "600，或 Provider.delay",
+      description: "鼠标悬停后展开的等待时间，单位毫秒；键盘焦点立即显示。",
+    },
+    {
+      name: "closeDelay",
+      type: "number",
+      defaultValue: "0，或 Provider.closeDelay",
+      description: "鼠标离开后的关闭延迟，单位毫秒。",
+    },
+    {
+      name: "closeOnClick",
+      type: "boolean",
+      defaultValue: "true",
+      description: "点击触发器时关闭提示。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁止此触发器展开提示，不设置底层按钮的 disabled。",
+    },
+    {
+      name: "className / style / ref",
+      type: "TooltipTriggerProps",
+      defaultValue: "—",
+      description: "作用于真实触发元素；className 和 style 支持读取 open 状态的函数。",
+    },
+  ],
+  "tooltip-content": [
+    {
+      name: "side",
+      type: '"top" | "bottom" | "left" | "right" | "inline-start" | "inline-end"',
+      defaultValue: '"top"',
+      description: "提示方向，空间不足时由定位器自动避让。",
+    },
+    {
+      name: "align",
+      type: '"start" | "center" | "end"',
+      defaultValue: '"center"',
+      description: "提示在所选方向上的对齐方式。",
+    },
+    {
+      name: "sideOffset / alignOffset",
+      type: "number | OffsetFunction",
+      defaultValue: "8 / 0",
+      description:
+        "与触发器的间距、沿对齐方向的偏移；数字单位 px，也可根据锚点与浮层尺寸动态计算。",
+    },
+    {
+      name: "collisionPadding",
+      type: 'number | Partial<Record<"top" | "right" | "bottom" | "left", number>>',
+      defaultValue: "8",
+      description: "避让边界保留的间距。",
+    },
+    {
+      name: "collisionBoundary",
+      type: 'TooltipContentProps["collisionBoundary"]',
+      defaultValue: "clipping-ancestors",
+      description: "沿用 Base UI 的碰撞边界配置。",
+    },
+    {
+      name: "material",
+      type: "MaterialInput",
+      defaultValue: "中性 Panel",
+      description: "覆盖提示面板的默认材质；明暗、填充和阴影由共享主题控制。",
+    },
+    {
+      name: "portalContainer",
+      type: 'TooltipContentProps["portalContainer"]',
+      defaultValue: "最近的 LumenProvider portal 容器",
+      description: "指定提示的挂载位置。",
+    },
+    {
+      name: "render",
+      type: "ReactElement | render function",
+      defaultValue: "div",
+      description: "替换提示内容元素，保留传入属性、ref 和 children。",
+    },
+    {
+      name: "className / style / ref",
+      type: "TooltipContentProps",
+      defaultValue: "—",
+      description:
+        "作用于提示面板；className 和 style 可读取 Primitive 状态。id 和 role 由 Tooltip 管理，以关联触发器的 aria-describedby。",
+    },
+  ],
+  "tooltip-provider": [
+    {
+      name: "delay",
+      type: "number",
+      defaultValue: "600",
+      description: "一组提示共享的悬停展开延迟；Trigger 可单独覆盖。",
+    },
+    {
+      name: "closeDelay",
+      type: "number",
+      defaultValue: "0",
+      description: "一组提示共享的关闭延迟。",
+    },
+    {
+      name: "timeout",
+      type: "number",
+      defaultValue: "400",
+      description: "提示关闭后，在这段毫秒时间内移入同组另一触发器可立即展开。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "需要共享延迟的 Tooltip；Provider 不增加布局元素。",
+    },
+  ],
 } satisfies Record<string, PropDefinition[]>;
 export type ComponentName = keyof typeof componentProps;

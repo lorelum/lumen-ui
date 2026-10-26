@@ -1,0 +1,73 @@
+---
+title: Tooltip 提示
+description: 在触发器获得焦点或悬停时显示简短补充信息。
+icon: MessageSquare
+---
+
+## 安装
+
+<ComponentInstallation name="tooltip" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+通过 shadcn 安装时，从 `@/components/ui/tooltip` 导入。
+
+## 用法
+
+<ComponentPreview name="tooltip/basic" />
+
+## 示例
+
+### 弹出方向
+
+`Tooltip.Content` 的 `side` 支持 `top`、`right`、`bottom` 和 `left`。
+
+<ComponentPreview name="tooltip/positions" />
+
+### 对齐方式
+
+`align` 控制内容在触发器边缘上的 `start`、`center` 或 `end` 对齐。
+
+<ComponentPreview name="tooltip/alignments" />
+
+### 显示延迟
+
+`Tooltip.Trigger.delay` 可单独调整触发器的显示延迟。
+
+<ComponentPreview name="tooltip/delay" />
+
+### 工具栏提示
+
+同一工具栏内的提示共享 `Tooltip.Provider` 设置，指针移到相邻操作时不必重新等待完整延迟。
+
+<ComponentPreview name="tooltip/provider" />
+
+### 禁用按钮
+
+原生禁用按钮无法通过键盘聚焦。将提示触发器放在可聚焦的 `span` 上，可为禁用操作补充说明。
+
+<ComponentPreview name="tooltip/disabled-trigger" />
+
+### 内容材质
+
+`Tooltip.Content.material` 替换提示浮层的默认表面。下面选用适合浮层阅读的 Clear、Balanced 和 Smoked。
+
+<ComponentPreview name="tooltip/materials" />
+
+## 参数
+
+### Tooltip
+
+<PropsTable name="tooltip" />
+
+### Tooltip.Trigger
+
+<PropsTable name="tooltip-trigger" />
+
+### Tooltip.Content
+
+<PropsTable name="tooltip-content" />
+
+### Tooltip.Provider
+
+<PropsTable name="tooltip-provider" />
