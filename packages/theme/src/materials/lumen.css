@@ -182,3 +182,18 @@
   outline: 1px solid var(--ring, var(--lumen-ink));
   outline-offset: 0;
 }
+
+/* 非矩形表面保留同一材质填充，外轮廓由组件提供的闭合路径绘制。 */
+.lumen-material[data-material-shape="host"] {
+  isolation: isolate;
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: var(--lumen-drop-shadow);
+}
+.lumen-material[data-material-shape="fill"] {
+  box-shadow: none;
+}
+.lumen-material[data-material-shape]::before {
+  display: none;
+}

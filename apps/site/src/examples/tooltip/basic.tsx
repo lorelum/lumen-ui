@@ -5,7 +5,7 @@ export default function TooltipBasic() {
   return (
     <Tooltip>
       <Tooltip.Trigger render={<Button variant="clear" color="default" />}>
-        查看说明
+        Hover 显示提示
       </Tooltip.Trigger>
       <Tooltip.Content>这里显示与当前操作相关的补充信息。</Tooltip.Content>
     </Tooltip>

@@ -9,42 +9,45 @@ export default function TooltipProviderExample() {
   return (
     <Tooltip.Provider delay={350} closeDelay={80} timeout={150}>
       <div className="flex flex-col items-center gap-4">
-        <div className="flex items-center gap-1" role="group" aria-label="文本格式">
-          <Tooltip>
-            <Tooltip.Trigger
-              render={
-                <Button
-                  variant="clear"
-                  color="default"
-                  size="icon-sm"
-                  aria-label="粗体"
-                  aria-pressed={bold}
-                />
-              }
-              onClick={() => setBold((current) => !current)}
-            >
-              B
-            </Tooltip.Trigger>
-            <Tooltip.Content>切换粗体</Tooltip.Content>
-          </Tooltip>
-          <Tooltip>
-            <Tooltip.Trigger
-              render={
-                <Button
-                  variant="clear"
-                  color="default"
-                  size="icon-sm"
-                  aria-label="斜体"
-                  aria-pressed={italic}
-                />
-              }
-              onClick={() => setItalic((current) => !current)}
-            >
-              I
-            </Tooltip.Trigger>
-            <Tooltip.Content>切换斜体</Tooltip.Content>
-          </Tooltip>
-        </div>
+        <Tooltip<string>>
+          {({ payload }) => (
+            <>
+              <div className="flex items-center gap-1" role="group" aria-label="文本格式">
+                <Tooltip.Trigger
+                  payload="切换粗体"
+                  render={
+                    <Button
+                      variant="clear"
+                      color="default"
+                      size="icon-sm"
+                      aria-label="粗体"
+                      aria-pressed={bold}
+                    />
+                  }
+                  onClick={() => setBold((current) => !current)}
+                >
+                  B
+                </Tooltip.Trigger>
+                <Tooltip.Trigger
+                  payload="切换斜体"
+                  render={
+                    <Button
+                      variant="clear"
+                      color="default"
+                      size="icon-sm"
+                      aria-label="斜体"
+                      aria-pressed={italic}
+                    />
+                  }
+                  onClick={() => setItalic((current) => !current)}
+                >
+                  I
+                </Tooltip.Trigger>
+              </div>
+              <Tooltip.Content>{payload}</Tooltip.Content>
+            </>
+          )}
+        </Tooltip>
         <p
           className="m-0 text-sm"
           style={{ fontWeight: bold ? 700 : 400, fontStyle: italic ? "italic" : "normal" }}

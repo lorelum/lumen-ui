@@ -2,8 +2,10 @@
 
 import { createContext, useContext, useId } from "react";
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip";
+import { useDirection } from "@base-ui/react/direction-provider";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
+import { TooltipSurface } from "./tooltip/surface";
 import { useLumenTheme, useMaterial, type MaterialInput } from "../themes";
 
 export type TooltipProps<Payload = unknown> = TooltipPrimitive.Root.Props<Payload>;
@@ -11,6 +13,7 @@ export type TooltipTriggerProps<Payload = unknown> = TooltipPrimitive.Trigger.Pr
 export type TooltipProviderProps = TooltipPrimitive.Provider.Props;
 export type TooltipContentProps = Omit<TooltipPrimitive.Popup.Props, "id" | "role"> & {
   material?: MaterialInput;
+  showArrow?: boolean;
   portalContainer?: TooltipPrimitive.Portal.Props["container"];
 } & Pick<
     TooltipPrimitive.Positioner.Props,
@@ -43,6 +46,8 @@ function TooltipTrigger<Payload>({
 }
 
 function TooltipContent({
+  showArrow = true,
+  children,
   side = "top",
   align = "center",
   sideOffset = 8,
@@ -62,6 +67,17 @@ function TooltipContent({
 }: TooltipContentProps) {
   const descriptionId = useContext(TooltipDescriptionContext);
   const { portalContainer: themeContainer } = useLumenTheme();
+  const direction = useDirection();
+  const physicalSide =
+    side === "inline-start"
+      ? direction === "rtl"
+        ? "right"
+        : "left"
+      : side === "inline-end"
+        ? direction === "rtl"
+          ? "left"
+          : "right"
+        : side;
   const {
     className: materialClass,
     style: materialStyle,
@@ -77,18 +93,19 @@ function TooltipContent({
       container={portalContainer ?? themeContainer ?? undefined}
     >
       <TooltipPrimitive.Positioner
-        side={side}
+        side={physicalSide}
         align={align}
         sideOffset={sideOffset}
         alignOffset={alignOffset}
         collisionBoundary={collisionBoundary}
         collisionPadding={collisionPadding}
         positionMethod="fixed"
-        className="isolate z-50"
+        className="isolate z-50 transition-[top,left,right,bottom,transform] duration-250 ease-out data-instant:transition-none motion-reduce:transition-none"
       >
         <TooltipPrimitive.Popup
           {...mergeProps<"div">(surface, props)}
           data-slot="tooltip-content"
+          data-material-shape={showArrow ? "host" : undefined}
           id={descriptionId}
           role="tooltip"
           className={
@@ -101,7 +118,16 @@ function TooltipContent({
               ? (state) => ({ ...materialStyle, ...style(state) })
               : { ...materialStyle, ...style }
           }
-        />
+        >
+          {showArrow && <TooltipSurface />}
+          {children}
+          {showArrow && (
+            <TooltipPrimitive.Arrow
+              data-slot="tooltip-arrow"
+              className="pointer-events-none h-1.5 w-3 data-[side=top]:-bottom-1.5 data-[side=bottom]:-top-1.5 data-[side=bottom]:rotate-180 data-[side=left]:-right-[9px] data-[side=left]:-rotate-90 data-[side=right]:-left-[9px] data-[side=right]:rotate-90"
+            ></TooltipPrimitive.Arrow>
+          )}
+        </TooltipPrimitive.Popup>
       </TooltipPrimitive.Positioner>
     </TooltipPrimitive.Portal>
   );

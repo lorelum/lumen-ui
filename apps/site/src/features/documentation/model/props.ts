@@ -2538,6 +2538,12 @@ export const componentProps = {
   ],
   tooltip: [
     {
+      name: "children",
+      type: "ReactNode | ({ payload }) => ReactNode",
+      defaultValue: "—",
+      description: "普通内容，或读取当前触发器 payload 的渲染函数；多个触发器可共享同一浮层。",
+    },
+    {
       name: "open / defaultOpen",
       type: "boolean",
       defaultValue: "— / false",
@@ -2576,6 +2582,12 @@ export const componentProps = {
   ],
   "tooltip-trigger": [
     {
+      name: "payload",
+      type: "Payload",
+      defaultValue: "—",
+      description: "触发器激活时传给 Tooltip 渲染函数的数据。",
+    },
+    {
       name: "render",
       type: "ReactElement | render function",
       defaultValue: "button",
@@ -2613,6 +2625,12 @@ export const componentProps = {
     },
   ],
   "tooltip-content": [
+    {
+      name: "showArrow",
+      type: "boolean",
+      defaultValue: "true",
+      description: "显示指向触发器的箭头，方向跟随浮层定位，颜色和透明度继承当前材质。",
+    },
     {
       name: "side",
       type: '"top" | "bottom" | "left" | "right" | "inline-start" | "inline-end"',
