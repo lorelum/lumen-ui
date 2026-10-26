@@ -8,22 +8,26 @@ icon: Tag
 
 <ComponentInstallation name="label" />
 
-## 基本用法
+通过 shadcn 安装时，从 `@/components/ui/label` 导入。
 
-将 `htmlFor` 设置为控件的 `id`，点击标签即可聚焦控件。Label 保留原生 `<label>` 的属性和行为。
+## 用法
 
 <ComponentPreview name="label/basic" />
 
-## 复选框
+## 示例
+
+### 复选框
 
 点击标签可以切换关联的 Checkbox。
 
 <ComponentPreview name="label/checkbox" />
 
-## 与 FieldLabel 的区别
+### 与 FieldLabel 的区别
 
 Label 用于独立控件，需要显式关联 `htmlFor`。在 Field 内使用 FieldLabel，可自动关联控件，并跟随字段的禁用和错误状态。
 
 ## 参数
+
+`htmlFor` 对应控件的 `id`，点击标签即可聚焦或切换该控件。
 
 <PropsTable name="label" />

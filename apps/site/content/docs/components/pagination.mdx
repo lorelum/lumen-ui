@@ -8,25 +8,27 @@ icon: Ellipsis
 
 <ComponentInstallation name="pagination" />
 
-## 基本用法
+通过 shadcn 安装时，从 `@/components/ui/pagination` 导入。
 
-设置必填的 `pageCount` 指定总页数。默认从第 1 页开始，页码变化时组件会更新内部状态。
+## 用法
 
 <ComponentPreview name="pagination/basic" />
 
-## 受控分页
+## 示例
+
+### 受控分页
 
 传入 `page` 和 `onPageChange` 由应用维护当前页。组件负责页码导航，不会跳转页面或请求数据。
 
 <ComponentPreview name="pagination/controlled" />
 
-## 页码范围
+### 页码范围
 
 `boundaryCount` 控制两端各显示多少页，`siblingCount` 控制当前页两侧显示的页数。`showControls` 可隐藏前后页箭头。
 
 <ComponentPreview name="pagination/ranges" />
 
-## 尺寸与颜色
+### 尺寸与颜色
 
 `size` 支持 `sm`、`default` 和 `lg`。`color` 只染当前页的 Glass 按钮，支持 `default`、`primary`、`success`、`warning`、`danger` 和 CSS 颜色。
 
@@ -34,13 +36,13 @@ icon: Ellipsis
 
 <ComponentPreview name="pagination/colors" />
 
-## 禁用
+### 禁用
 
 设置 `disabled` 后，所有页码和前后页箭头都不可操作。
 
 <ComponentPreview name="pagination/disabled" />
 
-## 根轨道材质
+### 根轨道材质
 
 根轨道默认使用中性 Clear 材质。传入 `material` 可替换轨道材质；它不会改变当前页按钮的 Glass 材质。
 

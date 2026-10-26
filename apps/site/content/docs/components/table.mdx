@@ -8,25 +8,27 @@ icon: Table2
 
 <ComponentInstallation name="table" />
 
-## 基本用法
+通过 shadcn 安装时，从 `@/components/ui/table` 导入。
 
-组合表头、正文、汇总和标题。数字列使用 `text-end tabular-nums` 对齐，`colSpan` 合并汇总单元格。
+## 用法
 
 <ComponentPreview name="table/basic" />
 
-## 排序
+## 示例
+
+### 排序
 
 在 `TableHead` 上设置 `sortDirection` 和 `onSortChange`，组件会渲染可访问的排序按钮并同步 `aria-sort`。数据排序仍由使用方完成。
 
 <ComponentPreview name="table/sorting" />
 
-## 选择行
+### 选择行
 
 `useTableSelection` 管理单选或多选状态，可接收禁选项，也支持受控与非受控用法。把它与 Checkbox 组合，再用 `TableRow selected` 标记选中行；Table 不通过点击整行来切换选择。`TableToolbar` 是放在 Table 外部的工具栏。示例可切换单选／多选，品牌资源不可选择。
 
 <ComponentPreview name="table/selection" />
 
-## 分页
+### 分页
 
 分页状态、数据切片和每页条数由使用方管理。把独立的 `Pagination` 放在 `TableToolbar` 中，并设置 `aria-label`；选择状态可以保留未显示页面的 key。
 
@@ -34,7 +36,7 @@ icon: Table2
 
 <ComponentPreview name="table/pagination" />
 
-## 加载、空数据与错误
+### 加载、空数据与错误
 
 `loading` 显示轻量加载提示，刷新时保留已有行。首次加载可在 `TableBody` 中使用 `TableLoading` 骨架；`TableState` 将空数据或错误消息渲染为跨列状态行。加载结束后，可以按应用的请求结果显示空状态或错误状态。
 
@@ -44,7 +46,7 @@ icon: Table2
 
 <ComponentPreview name="table/empty" />
 
-## 滚动与固定
+### 滚动与固定
 
 Table 默认提供横向滚动容器；`containerProps` 可设置滚动区域高度，`stickyHeader` 让表头在容器内固定。单个起始列或末尾列可直接在 `TableHead` 和 `TableCell` 上设置 `sticky="start"` 或 `sticky="end"`。
 
@@ -54,7 +56,7 @@ Table 默认提供横向滚动容器；`containerProps` 可设置滚动区域高
 
 <ComponentPreview name="table/resizing" />
 
-## 尺寸与颜色
+### 尺寸与颜色
 
 `size="sm"` 减少单元格内边距，适合信息较密的列表。
 
@@ -68,7 +70,7 @@ Table 默认提供横向滚动容器；`containerProps` 可设置滚动区域高
 
 <ComponentPreview name="table/striped" />
 
-## 放入卡片与材质
+### 放入卡片与材质
 
 `variant="plain"` 保留表格布局和行状态，去掉外层材质，避免在 Card 内重复叠加表面。
 

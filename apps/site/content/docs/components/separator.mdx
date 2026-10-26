@@ -8,35 +8,37 @@ icon: Minus
 
 <ComponentInstallation name="separator" />
 
-## 基本用法
+通过 shadcn 安装时，从 `@/components/ui/separator` 导入。
 
-默认绘制水平细线。线条使用低对比度颜色，不增加阴影或玻璃高光。
+## 用法
 
 <ComponentPreview name="separator/basic" />
 
-## 垂直分隔
+## 示例
+
+### 垂直分隔
 
 使用 `orientation="vertical"`，由外层提供高度。
 
 <ComponentPreview name="separator/vertical" />
 
-## 两端渐隐
+### 两端渐隐
 
 `variant="fade"` 让线条向两端逐渐消失，水平和垂直方向都适用。
 
 <ComponentPreview name="separator/fade" />
 
-## 在材质中使用
+### 在材质中使用
 
 分隔线跟随所在表面的文字色生成低对比度颜色。在烟色材质中会自动使用柔和的浅色线条，不会沿用亮色主题的实心灰白边框。Separator 本身不再铺一层材质。
 
 <ComponentPreview name="separator/materials" />
 
-## 自定义颜色
+### 自定义颜色
 
 主题变量 `--separator-opacity` 控制线条强度，默认 `12%`；`--separator-color` 可覆盖其颜色来源。不设置颜色时，线条跟随所在材质的文字色，普通页面则跟随正文色。Table、Select 和 Dropdown 的分隔线使用同一套变量。
 
-## 可访问性
+### 可访问性
 
 默认 `decorative` 为 `true`，只提供视觉分隔。需要辅助技术识别内容分组时，设为 `false`，组件会提供 `separator` 语义和方向。
 

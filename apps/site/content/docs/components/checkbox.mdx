@@ -8,48 +8,52 @@ icon: SquareCheck
 
 <ComponentInstallation name="checkbox" />
 
-## 基本用法
+通过 shadcn 安装时，从 `@/components/ui/checkbox` 导入。
 
-通过 `FieldLabel.htmlFor` 关联 Checkbox 的 `id`，点击标签也能切换勾选。
+## 用法
 
 <ComponentPreview name="checkbox/basic" />
 
-## 样式预设
+## 示例
+
+### 样式预设
 
 `variant` 支持 `solid`、`glass` 和 `flat`。Solid 与 Glass 未选中时使用中性玻璃表面，Flat 未选中时使用中性 Flat 表面；选中和部分选中状态使用 `color`。预设复选框都可直接点击切换。
 
 <ComponentPreview name="checkbox/variants" />
 
-## 颜色
+### 颜色
 
 `color` 默认是 `primary`，支持 `success`、`danger` 和 CSS 颜色；颜色只应用于选中或部分选中状态。
 
 <ComponentPreview name="checkbox/colors" />
 
-## 状态
+### 状态
 
 `indeterminate` 显示半选横线，`disabled` 禁用交互，`readOnly` 保持值不变。`aria-invalid` 使用淡红表面和错误边缘，未选中时也会显示，Flat 保留原有表面样式。
 
 <ComponentPreview name="checkbox/states" />
 
-## 全选与部分选中
+### 全选与部分选中
 
 用 `CheckboxGroup.allValues` 提供所有子项的值，并将父项 Checkbox 标记为 `parent`。Base UI 根据组值管理父项的全选和部分选中状态；应用只需维护组的 `value`。
 
 <ComponentPreview name="checkbox/group" />
 
-## 表单
+### 表单
 
 `name` 和 `value` 沿用原生复选框提交规则；未选中时可用 `uncheckedValue` 提交自定义值。`required` 要求勾选后才能提交。配合 `Form` 和 `Field` 自动校验，`FieldError` 在字段下方显示错误，不弹浏览器提示气泡。
 
 <ComponentPreview name="checkbox/form" />
 
-## 材质
+### 材质
 
 `material` 显式覆盖所选 `variant` 在选中和未选中状态下的默认表面。示例中的 Balanced、Clear 和 Smoked 复选框都可以切换。
 
 <ComponentPreview name="checkbox/materials" />
 
 ## 参数
+
+通过 `FieldLabel.htmlFor` 关联 Checkbox 的 `id`，点击标签也能切换勾选。
 
 <PropsTable name="checkbox" />

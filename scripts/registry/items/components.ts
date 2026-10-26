@@ -37,6 +37,7 @@ export const registryComponents = {
   table: "LumenUI Table",
   pagination: "LumenUI Pagination",
   separator: "LumenUI Separator",
+  empty: "LumenUI Empty",
 } as const;
 export type RegistryComponentName = keyof typeof registryComponents;
 const componentRoot = new URL("../../../packages/ui/src/components/", import.meta.url);

@@ -1,107 +1,131 @@
-import { cva, type VariantProps } from "class-variance-authority";
+import type { ComponentProps } from "react";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
-import { useMaterial, type MaterialInput } from "../themes";
+import {
+  controlMaterial,
+  useLumenTheme,
+  useMaterial,
+  type MaterialColor,
+  type MaterialInput,
+} from "../themes";
 
-function Empty({
-  className,
-  material,
-  style,
-  ...props
-}: React.ComponentProps<"div"> & {
+export type EmptyProps = ComponentProps<"div"> & {
+  size?: "default" | "sm";
   material?: MaterialInput;
-}) {
+};
+
+function Empty({ className, material, style, size = "default", ...props }: EmptyProps) {
   const {
     className: materialClassName,
     style: materialStyle,
     ...surfaceProps
-  } = useMaterial(material);
+  } = useMaterial(material, {
+    interactive: false,
+    shadow: material ? "sm" : "none",
+    surface: "control",
+  });
   return (
     <div
+      {...mergeProps<"div">(surfaceProps, props)}
       data-slot="empty"
+      data-size={size}
       className={cn(
         materialClassName,
-        "flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-4 rounded-xl border-dashed p-6 text-center text-balance",
+        "group/empty flex min-w-0 flex-col items-center justify-center gap-6 rounded-2xl px-6 py-10 text-center data-[size=sm]:gap-4 data-[size=sm]:p-5",
+        !material && "text-foreground",
         className,
       )}
       style={{ ...materialStyle, ...style }}
-      {...mergeProps<"div">(surfaceProps, props)}
     />
   );
 }
 
-function EmptyHeader({ className, ...props }: React.ComponentProps<"div">) {
+function EmptyHeader({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
-      data-slot="empty-header"
-      className={cn("flex max-w-sm flex-col items-center gap-2", className)}
       {...props}
+      data-slot="empty-header"
+      className={cn("flex w-full max-w-sm flex-col items-center gap-2 text-balance", className)}
     />
   );
 }
 
-const emptyMediaVariants = cva(
-  "mb-2 flex shrink-0 items-center justify-center [&_svg]:pointer-events-none [&_svg]:shrink-0",
-  {
-    variants: {
-      variant: {
-        default: "bg-transparent",
-        icon: "flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground [&_svg:not([class*='size-'])]:size-4",
-      },
-    },
-    defaultVariants: {
-      variant: "default",
-    },
-  },
-);
+export type EmptyMediaProps = Omit<ComponentProps<"div">, "color"> & {
+  variant?: "default" | "icon";
+  material?: MaterialInput;
+  color?: MaterialColor;
+};
 
 function EmptyMedia({
   className,
+  style,
   variant = "default",
+  color = "default",
+  material,
   ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof emptyMediaVariants>) {
+}: EmptyMediaProps) {
+  const { theme, mode } = useLumenTheme();
+  const effectiveMaterial =
+    material ?? (variant === "icon" ? controlMaterial("glass", color, theme, mode) : undefined);
+  const {
+    className: materialClassName,
+    style: materialStyle,
+    ...surfaceProps
+  } = useMaterial(effectiveMaterial, {
+    color,
+    interactive: false,
+    shadow: effectiveMaterial ? "sm" : "none",
+    surface: "control",
+  });
   return (
     <div
-      data-slot="empty-icon"
+      {...mergeProps<"div">(surfaceProps, props)}
+      data-slot="empty-media"
       data-variant={variant}
-      className={cn(emptyMediaVariants({ variant, className }))}
-      {...props}
+      className={cn(
+        materialClassName,
+        "mb-2 flex shrink-0 items-center justify-center rounded-2xl [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        variant === "icon" &&
+          "size-12 [&_svg]:size-6 group-data-[size=sm]/empty:size-10 group-data-[size=sm]/empty:rounded-xl group-data-[size=sm]/empty:[&_svg]:size-5",
+        className,
+      )}
+      style={{ ...materialStyle, ...style }}
     />
   );
 }
 
-function EmptyTitle({ className, ...props }: React.ComponentProps<"div">) {
+function EmptyTitle({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
+      {...props}
       data-slot="empty-title"
-      className={cn("text-sm font-medium tracking-tight", className)}
-      {...props}
+      className={cn(
+        "text-base leading-snug font-medium tracking-tight group-data-[size=sm]/empty:text-sm",
+        className,
+      )}
     />
   );
 }
 
-function EmptyDescription({ className, ...props }: React.ComponentProps<"p">) {
+function EmptyDescription({ className, ...props }: ComponentProps<"p">) {
   return (
-    <div
+    <p
+      {...props}
       data-slot="empty-description"
       className={cn(
-        "text-sm/relaxed text-muted-foreground [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
+        "m-0 text-sm/relaxed text-muted-foreground [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-foreground",
         className,
       )}
-      {...props}
     />
   );
 }
 
-function EmptyContent({ className, ...props }: React.ComponentProps<"div">) {
+function EmptyContent({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
-      data-slot="empty-content"
-      className={cn(
-        "flex w-full max-w-sm min-w-0 flex-col items-center gap-2.5 text-sm text-balance",
-        className,
-      )}
       {...props}
+      data-slot="empty-content"
+      className={cn("flex w-full max-w-sm min-w-0 flex-col items-center gap-3 text-sm", className)}
     />
   );
 }

@@ -8,49 +8,51 @@ icon: LoaderCircle
 
 <ComponentInstallation name="progress" />
 
-## 用法
+通过 shadcn 安装时，从 `@/components/ui/progress` 导入。
 
-`Progress` 与 `CircularProgress` 共用 `value`、`min`、`max`、`format`、`locale` 和 ARIA 行为。`value` 必填；没有可见标签时，用 `aria-label` 命名进度。横向形式省略 children 时自动提供 Track 和 Indicator；写出 children 时，明确组合 `ProgressLabel`、`ProgressValue` 和 `ProgressTrack`。
+## 用法
 
 <ComponentPreview name="progress/basic" />
 
-## 进度变化
+## 示例
+
+### 进度变化
 
 通过同一个受控 `value` 更新两种进度。示例可设为 0、完成、增减数值或重置；进度不会自行推进。
 
 <ComponentPreview name="progress/controlled" />
 
-## 不确定进度
+### 不确定进度
 
 将 `value` 设为 `null` 表示当前无法确定完成比例。横向使用两段错时穿行的进度段，圆形使用持续旋转、交替增长和收短的圆弧；系统开启减少动态效果时静止显示。需要自定义文字时，`ProgressValue.children` 与 `CircularProgress.children` 回调都会收到格式化文字和原始值；横向的 ProgressValue 默认不显示百分比，圆形进度默认隐藏圆心数值。
 
 <ComponentPreview name="progress/indeterminate" />
 
-## 动画速度
+### 动画速度
 
 `speed` 控制不确定进度的播放倍率，两种形状共用。默认 `1`，一个循环为 3 秒；`0.5` 为半速，`2` 为双倍速度。值须大于 0，无效值按默认速度处理。它不改变确定进度的数值过渡，也不会覆盖系统的减少动态效果设置。
 
 <ComponentPreview name="progress/speed" />
 
-## 尺寸
+### 尺寸
 
 两种形式都支持 `sm`、`default` 和 `lg`。横向进度的轨道高度分别为 4、6、10px；圆形进度的直径分别为 40、64、96px，默认线宽分别为 4、5、7px。
 
 <ComponentPreview name="progress/sizes" />
 
-## 颜色
+### 颜色
 
 `color` 默认是 `primary`，也支持 `success`、`warning`、`danger`、`default` 和 CSS 颜色。颜色作用于横向 Indicator 或圆形进度弧；轨道颜色可单独设置。
 
 <ComponentPreview name="progress/colors" />
 
-## 数值与可访问文本
+### 数值与可访问文本
 
 `min`、`max`、`format` 和 `locale` 沿用 Base UI。非百分比数量可由两种回调按原始值显示，并通过 `getAriaValueText` 提供完整计量文本。`format` 和 `locale` 则用于显示地区化数值。
 
 <ComponentPreview name="progress/format" />
 
-## 材质组合
+### 材质组合
 
 横向进度用 `ProgressTrack.material` 和 `ProgressIndicator.material` 分别设置表面，轨道和进度段的颜色也可独立设置。圆形进度用 `trackMaterial`、`trackColor` 设置轨道，用 `material`、`color` 设置进度弧。
 
@@ -58,12 +60,14 @@ icon: LoaderCircle
 
 <ComponentPreview name="progress/materials" />
 
-## 圆形中心内容
+### 圆形中心内容
 
 `showValue` 开启格式化数值显示。需要自定义圆心内容时，传入 children；回调形式与 `ProgressValue.children` 相同。`thickness` 单独调整圆弧和轨道的线宽。
 
 <ComponentPreview name="progress/circular-custom" />
 
 ## 参数
+
+`value` 必填。没有可见标签时使用 `aria-label`；横向进度不传 children 时自动提供轨道与指示器，传入 children 时需显式组合。
 
 <PropsTable name="progress" />

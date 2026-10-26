@@ -1,37 +1,49 @@
 ---
 title: Empty 空状态
-description: 在没有数据时显示说明和操作按钮。
+description: 组合图标、标题、说明和可选内容，表达区域暂无可显示内容。
 icon: Inbox
 ---
 
-## 预览
+## 安装
 
-<ComponentPreview name="empty" />
+<ComponentInstallation name="empty" />
 
-## 基本用法
+首次使用请先完成 [安装配置](/docs/installation)。
 
-```tsx
-import {
-  Empty,
-  EmptyHeader,
-  EmptyTitle,
-  EmptyDescription,
-} from "@lorelum/lumen-ui/components/empty";
+通过 shadcn 安装时，从 `@/components/ui/empty` 导入。
 
-<Empty>
-  <EmptyHeader>
-    <EmptyTitle>没有找到项目</EmptyTitle>
-    <EmptyDescription>试试其他关键词。</EmptyDescription>
-  </EmptyHeader>
-</Empty>;
-```
+## 用法
 
-## 组合与状态
+<ComponentPreview name="empty/basic" />
 
-建议组合 EmptyHeader、EmptyMedia、EmptyTitle、EmptyDescription 与 EmptyContent。空结果、尚未创建和权限不足应使用不同文案；不要用同一个占位句掩盖原因。
+## 示例
 
-基础控件沿用对应的原生 HTML 或 Base UI 属性。下面列出本库的主要参数及常用控制项，具体值受 TypeScript 类型检查。
+### 搜索无结果
+
+<ComponentPreview name="empty/search" />
+
+### 卡片中的紧凑空状态
+
+`size="sm"` 减少空状态的间距和内边距；外层 `Card` 提供卡片表面。
+
+<ComponentPreview name="empty/card" />
+
+### 自定义媒体
+
+<ComponentPreview name="empty/avatar" />
+
+### 媒体材质与颜色
+
+`EmptyMedia.material` 替换媒体表面，`color` 设置染色。
+
+<ComponentPreview name="empty/materials" />
 
 ## 参数
 
+### Empty
+
 <PropsTable name="empty" />
+
+### EmptyMedia
+
+<PropsTable name="empty-media" />

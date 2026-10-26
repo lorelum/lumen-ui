@@ -513,6 +513,48 @@ export const componentProps = {
       description: "放在 CardHeader 内，作为右侧动作区域。",
     },
   ],
+  empty: [
+    {
+      name: "size",
+      type: '"default" | "sm"',
+      defaultValue: '"default"',
+      description: "调整空状态的间距与内边距，不改变表面材质。",
+    },
+    {
+      name: "material",
+      type: "MaterialInput",
+      defaultValue: "undefined（无表面）",
+      description: "显式传入时为整个 Empty 区域添加材质；默认不绘制表面，适合嵌入卡片或其他容器。",
+    },
+    {
+      name: "className / style / ref / 原生属性",
+      type: 'ComponentProps<"div">',
+      defaultValue: "—",
+      description:
+        "Empty、EmptyHeader、EmptyMedia、EmptyTitle 和 EmptyContent 使用 div；EmptyDescription 使用 p。各部件保留对应元素的原生属性与 ref。",
+    },
+  ],
+  "empty-media": [
+    {
+      name: "variant",
+      type: '"default" | "icon"',
+      defaultValue: '"default"',
+      description: "icon 提供图标布局，并默认使用 Glass 材质和 sm 阴影；媒体表面不跟随光。",
+    },
+    {
+      name: "material",
+      type: "MaterialInput",
+      defaultValue: 'variant="icon" 时为 Glass；否则无表面',
+      description: "设置 EmptyMedia 自身的材质，不影响 Empty 根区域。",
+    },
+    {
+      name: "color",
+      type: "MaterialColor",
+      defaultValue: '"default"',
+      description:
+        "设置媒体材质的颜色，支持 default、primary、success、warning、danger 或 CSS 颜色。",
+    },
+  ],
   badge: [
     {
       name: "material",
@@ -1448,44 +1490,6 @@ export const componentProps = {
       type: "Ref<HTMLDivElement>",
       defaultValue: "—",
       description: "访问实际分隔元素。",
-    },
-  ],
-  empty: [
-    {
-      name: "Empty.material",
-      type: "MaterialInput",
-      defaultValue: "—",
-      description: "为完整空状态区域应用显式材质。",
-    },
-    {
-      name: "Empty.children",
-      type: "ReactNode",
-      defaultValue: "—",
-      description: "组合标题、说明、图形与动作区域。",
-    },
-    {
-      name: "EmptyMedia.variant",
-      type: '"default" | "icon"',
-      defaultValue: '"default"',
-      description: "原始媒体或带底色的图标区域。",
-    },
-    {
-      name: "EmptyTitle.children",
-      type: "ReactNode",
-      defaultValue: "—",
-      description: "简短描述空状态。",
-    },
-    {
-      name: "EmptyDescription.children",
-      type: "ReactNode",
-      defaultValue: "—",
-      description: "说明原因或下一步。",
-    },
-    {
-      name: "EmptyContent.children",
-      type: "ReactNode",
-      defaultValue: "—",
-      description: "放入可实际执行的操作。",
     },
   ],
   tabs: [

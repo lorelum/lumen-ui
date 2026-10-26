@@ -10,11 +10,9 @@ icon: AppWindow
 
 首次使用请先完成 [安装配置](/docs/installation)。
 
+通过 shadcn 安装时，从 `@/components/ui/dialog` 导入。
+
 ## 用法
-
-`Dialog` 管理打开状态，`DialogTrigger` 通过 `render` 与 Button 等触发器组合。`DialogContent` 会自动组合 Portal 和遮罩；常规用法不需要单独添加 `DialogPortal` 或 `DialogOverlay`。对话框应包含 `DialogTitle`；`DialogDescription` 用于补充说明。
-
-`DialogHeader` 放标题和说明，`DialogBody` 放主要内容，`DialogFooter` 放操作按钮；这些布局部件不会额外绘制表面。右上关闭按钮默认由 `DialogContent` 提供。
 
 <ComponentPreview name="dialog/basic" />
 
@@ -76,6 +74,8 @@ icon: AppWindow
 普通用法会将弹层挂载到最近的 `LumenProvider` 容器；显式传入 `portalContainer` 可覆盖该位置。
 
 ## 参数
+
+`DialogContent` 已包含 Portal、遮罩和默认关闭按钮；对话框需要 `DialogTitle`，补充说明使用 `DialogDescription`。
 
 根组件和各部件继续接受对应 Base UI 属性，以及适用的 `ref`、`className`、`style`、`render` 和无障碍属性。
 

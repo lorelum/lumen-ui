@@ -4,29 +4,25 @@ description: 基于 Recharts，提供配色、提示和图例组件。
 icon: ChartNoAxesCombined
 ---
 
-## 预览
+## 安装
+
+```bash
+bun add @lorelum/lumen-ui recharts
+```
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+## 用法
 
 <ComponentPreview name="chart" />
 
-## 基本用法
+## 示例
 
-```tsx
-import { ChartContainer, type ChartConfig } from "@lorelum/lumen-ui/components/chart";
-import { AreaChart, Area } from "recharts";
+### 配色、提示与图例
 
-const config = { tasks: { label: "已完成", color: "var(--chart-1)" } } satisfies ChartConfig;
-<ChartContainer config={config} className="h-56">
-  <AreaChart data={data}>
-    <Area dataKey="tasks" stroke="var(--color-tasks)" />
-  </AreaChart>
-</ChartContainer>;
-```
+通过 `config` 为数据系列指定名称和语义颜色。`ChartContainer` 提供配色上下文和响应式布局，需要设置可测量的高度。
 
-## 组合与状态
-
-ChartContainer 提供 config 上下文和 ResponsiveContainer；TooltipContent、LegendContent 必须位于其中。图形直接使用 Recharts，不另建第二套图表 API。设置可测量高度，并通过语义变量为系列配色。
-
-基础控件沿用对应的原生 HTML 或 Base UI 属性。下面列出本库的主要参数及常用控制项，具体值受 TypeScript 类型检查。
+图形使用 Recharts 组件；`ChartTooltipContent`、`ChartLegendContent` 放在 `ChartContainer` 内，读取同一份配置。
 
 ## 参数
 

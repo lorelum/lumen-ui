@@ -8,21 +8,21 @@ icon: ClipboardList
 
 <ComponentInstallation name="form" />
 
-## 基本用法
+通过 shadcn 安装时，从 `@/components/ui/form` 导入。
 
-把字段的 `name` 放在 `Field` 上，输入控件直接使用 `required`、`type` 等属性。校验通过后，`onFormSubmit` 收到字段值，并阻止页面跳转。
-
-默认在提交时校验；出现错误后，随输入修改重新校验。错误显示在字段下方，不弹浏览器提示气泡。
+## 用法
 
 <ComponentPreview name="form/basic" />
 
-## 自定义校验
+## 示例
+
+### 自定义校验
 
 `Field.validate` 返回错误文字，返回 `null` 表示通过。`validationMode` 可设为 `onSubmit`、`onBlur` 或 `onChange`；字段自己的设置优先于 Form。
 
 <ComponentPreview name="form/validation" />
 
-## 外部错误
+### 外部错误
 
 将接口返回的错误传给 `errors`，键名对应 `Field.name`。`FieldError` 会显示消息，控件也会进入错误状态。下面用固定用户名 `taken` 在本地模拟占用错误，不发送请求。
 
@@ -31,5 +31,7 @@ icon: ClipboardList
 需要阻止提交的校验应同步完成。异步请求放在提交处理函数里，结果通过 `errors` 显示；异步 `Field.validate` 不会等待完成后再提交。
 
 ## 参数
+
+字段通过 `Field.name` 命名。默认提交时校验，发生错误后随输入重新校验；校验通过后由 `onFormSubmit` 接收字段值并阻止页面跳转。
 
 <PropsTable name="form" />
