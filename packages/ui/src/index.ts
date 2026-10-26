@@ -18,4 +18,5 @@ export * from "./components/separator";
 export * from "./components/table";
 export * from "./components/tabs";
 export * from "./components/tooltip";
+export * from "./components/popup";
 export * from "./themes";

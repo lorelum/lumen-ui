@@ -2536,6 +2536,168 @@ export const componentProps = {
       description: "排序字段名称。",
     },
   ],
+  popup: [
+    {
+      name: "open / defaultOpen",
+      type: "boolean",
+      defaultValue: "— / false",
+      description: "受控展开状态或初始展开状态。默认非模态，不会锁定页面交互。",
+    },
+    {
+      name: "onOpenChange",
+      type: "(open: boolean, eventDetails) => void",
+      defaultValue: "—",
+      description: "面板请求展开或关闭时调用；受控状态由调用方更新。",
+    },
+    {
+      name: "modal",
+      type: 'boolean | "trap-focus"',
+      defaultValue: "false",
+      description: 'false 保持非模态；true 或 "trap-focus" 按对应模式限制外部交互或焦点。',
+    },
+    {
+      name: "其余 Base UI Root 属性",
+      type: "PopupProps<Payload>",
+      defaultValue: "沿用 Base UI 默认值",
+      description: "继续支持 Base UI Popover.Root 的其他属性。",
+    },
+    {
+      name: "children",
+      type: 'PopupProps<Payload>["children"]',
+      defaultValue: "—",
+      description: "组合 Popup.Trigger 和 Popup.Content；支持普通内容或读取 payload 的渲染函数。",
+    },
+  ],
+  "popup-trigger": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "触发面板的可见内容。",
+    },
+    {
+      name: "render",
+      type: "ReactElement | render function",
+      defaultValue: "button",
+      description: "替换触发器元素，常用于组合 Button。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁止此触发器打开面板。",
+    },
+    {
+      name: "className / style / ref / 原生属性",
+      type: "PopupTriggerProps<Payload>",
+      defaultValue: "—",
+      description: "沿用 Base UI Trigger 属性并作用于真实触发元素。",
+    },
+  ],
+  "popup-content": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "面板内容；可组合 Popup.Title、Popup.Description 和 Popup.Close。",
+    },
+    {
+      name: "side / align",
+      type: '"top" | "bottom" | "left" | "right" | "inline-start" | "inline-end" / "start" | "center" | "end"',
+      defaultValue: '"bottom" / "center"',
+      description: "设置面板相对触发器的方向和对齐方式；空间不足时自动避让。",
+    },
+    {
+      name: "sideOffset / alignOffset",
+      type: 'PopupContentProps["sideOffset"] / PopupContentProps["alignOffset"]',
+      defaultValue: "8 / 0",
+      description: "可用固定像素值或定位函数调整面板与触发器的距离、以及沿对齐方向的偏移。",
+    },
+    {
+      name: "showArrow",
+      type: "boolean",
+      defaultValue: "false",
+      description: "显示指向触发器的材质箭头。",
+    },
+    {
+      name: "material",
+      type: "MaterialInput",
+      defaultValue: "中性 Panel",
+      description: "替换面板材质，沿用主题的中等阴影。",
+    },
+    {
+      name: "portalContainer",
+      type: 'PopupContentProps["portalContainer"]',
+      defaultValue: "最近的 LumenProvider portal 容器；否则 body",
+      description: "指定浮层的挂载位置。",
+    },
+    {
+      name: "collisionBoundary / collisionPadding",
+      type: 'PopupContentProps["collisionBoundary"] / PopupContentProps["collisionPadding"]',
+      defaultValue: "clipping ancestors / 8",
+      description: "设置碰撞边界及边界内保留的间距。",
+    },
+    {
+      name: "initialFocus / finalFocus",
+      type: 'PopupContentProps["initialFocus"] / PopupContentProps["finalFocus"]',
+      defaultValue: "—",
+      description: "控制面板打开时的初始焦点和关闭后的焦点恢复目标。",
+    },
+    {
+      name: "render / className / style / ref",
+      type: "PopupContentProps",
+      defaultValue: "div / —",
+      description: "替换面板元素或设置状态样式，ref 访问实际 Popup 元素。",
+    },
+  ],
+  "popup-title": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "面板标题；同时为辅助技术提供弹出内容的名称。",
+    },
+    {
+      name: "className / style / ref / 原生属性",
+      type: "PopupTitleProps",
+      defaultValue: "—",
+      description: "沿用 Base UI Title 属性并设置标题样式。",
+    },
+  ],
+  "popup-description": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "为弹出面板提供补充说明。",
+    },
+    {
+      name: "className / style / ref / 原生属性",
+      type: "PopupDescriptionProps",
+      defaultValue: "—",
+      description: "沿用 Base UI Description 属性并设置说明样式。",
+    },
+  ],
+  "popup-close": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "关闭操作的可见内容。",
+    },
+    {
+      name: "render",
+      type: "ReactElement | render function",
+      defaultValue: "button",
+      description: "组合关闭操作与 Button；Popup 不会自动添加关闭按钮。",
+    },
+    {
+      name: "className / style / ref / 原生属性",
+      type: "PopupCloseProps",
+      defaultValue: "—",
+      description: "沿用 Base UI Close 属性并作用于关闭控件。",
+    },
+  ],
   tooltip: [
     {
       name: "children",

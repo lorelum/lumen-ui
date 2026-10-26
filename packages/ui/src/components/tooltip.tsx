@@ -5,7 +5,7 @@ import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip";
 import { useDirection } from "@base-ui/react/direction-provider";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
-import { TooltipSurface } from "./tooltip/surface";
+import { PopupSurface, popupArrowClassName } from "./shared/popup-surface";
 import { useLumenTheme, useMaterial, type MaterialInput } from "../themes";
 
 export type TooltipProps<Payload = unknown> = TooltipPrimitive.Root.Props<Payload>;
@@ -119,13 +119,14 @@ function TooltipContent({
               : { ...materialStyle, ...style }
           }
         >
-          {showArrow && <TooltipSurface />}
+          {showArrow && <PopupSurface />}
           {children}
           {showArrow && (
             <TooltipPrimitive.Arrow
               data-slot="tooltip-arrow"
-              className="pointer-events-none h-1.5 w-3 data-[side=top]:-bottom-1.5 data-[side=bottom]:-top-1.5 data-[side=bottom]:rotate-180 data-[side=left]:-right-[9px] data-[side=left]:-rotate-90 data-[side=right]:-left-[9px] data-[side=right]:rotate-90"
-            ></TooltipPrimitive.Arrow>
+              data-popup-arrow=""
+              className={popupArrowClassName}
+            />
           )}
         </TooltipPrimitive.Popup>
       </TooltipPrimitive.Positioner>

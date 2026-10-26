@@ -1,0 +1,81 @@
+---
+title: Popup 弹出面板
+description: 在触发器附近显示可交互的补充内容。
+icon: PanelsTopLeft
+---
+
+## 安装
+
+<ComponentInstallation name="popup" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+通过 shadcn 安装时，从 `@/components/ui/popup` 导入。
+
+## 用法
+
+<ComponentPreview name="popup/basic" />
+
+## 示例
+
+### 弹出方向
+
+`Popup.Content.side` 控制面板相对触发器的方向；空间不足时会自动避让。
+
+<ComponentPreview name="popup/positions" />
+
+### 对齐方式
+
+`Popup.Content.align` 支持相对触发器的 `start`、`center` 和 `end` 对齐。
+
+<ComponentPreview name="popup/alignments" />
+
+### 箭头
+
+箭头默认隐藏。需要强调面板与触发器的对应关系时，可启用 `showArrow`。
+
+<ComponentPreview name="popup/arrows" />
+
+### 编辑表单
+
+保存后会更新页面上的项目名称；关闭或取消时，未保存的草稿不会生效。
+
+<ComponentPreview name="popup/form" />
+
+### 受控状态
+
+通过 `open` 和 `onOpenChange` 由调用方管理面板状态。
+
+<ComponentPreview name="popup/controlled" />
+
+### 面板材质
+
+`Popup.Content.material` 可替换默认的 Panel 表面。示例只展示适合信息面板的 Clear、Balanced 和 Smoked。
+
+<ComponentPreview name="popup/materials" />
+
+## 参数
+
+### Popup
+
+<PropsTable name="popup" />
+
+### Popup.Trigger
+
+<PropsTable name="popup-trigger" />
+
+### Popup.Content
+
+<PropsTable name="popup-content" />
+
+### Popup.Title
+
+<PropsTable name="popup-title" />
+
+### Popup.Description
+
+<PropsTable name="popup-description" />
+
+### Popup.Close
+
+<PropsTable name="popup-close" />

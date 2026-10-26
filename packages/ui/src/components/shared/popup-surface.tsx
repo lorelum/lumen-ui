@@ -1,5 +1,8 @@
 import { useId, useLayoutEffect, useRef, useState } from "react";
 
+export const popupArrowClassName =
+  "pointer-events-none h-1.5 w-3 data-[side=top]:-bottom-1.5 data-[side=bottom]:-top-1.5 data-[side=bottom]:rotate-180 data-[side=left]:-right-[9px] data-[side=left]:-rotate-90 data-[side=right]:-left-[9px] data-[side=right]:rotate-90";
+
 const extension = 6;
 
 /** 箭头与圆角矩形使用一条闭合路径，连接处没有内部边缘。 */
@@ -31,14 +34,14 @@ function outline(width: number, height: number, radius: number, side: string, ce
   return `M${x + r} ${y} ${top} H${right - r} Q${right} ${y} ${right} ${y + r} ${end} V${bottom - r} Q${right} ${bottom} ${right - r} ${bottom} ${lower} H${x + r} Q${x} ${bottom} ${x} ${bottom - r} ${start} V${y + r} Q${x} ${y} ${x + r} ${y} Z`;
 }
 
-export function TooltipSurface() {
+export function PopupSurface() {
   const ref = useRef<HTMLDivElement>(null);
   const id = useId().replace(/:/g, "");
   const [geometry, setGeometry] = useState({ path: "", width: 0, height: 0 });
 
   useLayoutEffect(() => {
     const host = ref.current?.parentElement;
-    const arrow = host?.querySelector<HTMLElement>('[data-slot="tooltip-arrow"]');
+    const arrow = host?.querySelector<HTMLElement>("[data-popup-arrow]");
     if (!host || !arrow) return;
     const update = () => {
       const side = arrow.dataset.side ?? "top";

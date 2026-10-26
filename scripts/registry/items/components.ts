@@ -40,6 +40,7 @@ export const registryComponents = {
   empty: "LumenUI Empty",
   chart: "LumenUI Chart",
   tooltip: "LumenUI Tooltip",
+  popup: "LumenUI Popup",
 } as const;
 export type RegistryComponentName = keyof typeof registryComponents;
 const componentRoot = new URL("../../../packages/ui/src/components/", import.meta.url);
@@ -85,7 +86,7 @@ export const registrySources = [
     "selection-state.ts",
     "feedback.tsx",
   ].map((path) => new URL(`table/${path}`, componentRoot)),
-  new URL("tooltip/surface.tsx", componentRoot),
+  new URL("shared/popup-surface.tsx", componentRoot),
   new URL("pagination/page-button.tsx", componentRoot),
   new URL("pagination/range.ts", componentRoot),
   new URL("pagination/use-indicator.ts", componentRoot),
@@ -135,13 +136,13 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
           '"use client";\n\n' +
           readFileSync(componentSource, "utf8").replace('from "../themes"', 'from "@/lib/lumen"'),
       },
-      ...(name === "tooltip"
+      ...(name === "tooltip" || name === "popup"
         ? [
             {
-              path: "components/ui/tooltip/surface.tsx",
+              path: "components/ui/shared/popup-surface.tsx",
               type: "registry:ui" as const,
-              target: "@ui/tooltip/surface.tsx",
-              content: readFileSync(new URL("tooltip/surface.tsx", componentRoot), "utf8"),
+              target: "@ui/shared/popup-surface.tsx",
+              content: readFileSync(new URL("shared/popup-surface.tsx", componentRoot), "utf8"),
             },
           ]
         : []),
