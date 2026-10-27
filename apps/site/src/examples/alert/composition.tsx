@@ -8,26 +8,24 @@ export default function AlertComposition() {
   const [connected, setConnected] = useState(false);
   const [synced, setSynced] = useState(false);
   return (
-    <div className="grid w-full max-w-2xl gap-4">
-      <Alert color="success" open={savedOpen} onOpenChange={setSavedOpen}>
+    <div className="grid w-full max-w-2xl">
+      <Button
+        className="mb-4 justify-self-start"
+        variant="clear"
+        size="sm"
+        color="default"
+        onClick={() => setSavedOpen(true)}
+      >
+        再次显示更新提示
+      </Button>
+      <Alert className="mb-4" color="success" open={savedOpen} onOpenChange={setSavedOpen}>
         <Alert.Icon />
         <Alert.Content>
           <Alert.Title>个人资料已更新</Alert.Title>
         </Alert.Content>
         <Alert.Close aria-label="关闭资料更新提示" />
       </Alert>
-      {!savedOpen && (
-        <Button
-          className="justify-self-start"
-          variant="clear"
-          size="sm"
-          color="default"
-          onClick={() => setSavedOpen(true)}
-        >
-          再次显示更新提示
-        </Button>
-      )}
-      <Alert color={connected ? "success" : "danger"}>
+      <Alert className="mb-4" color={connected ? "success" : "danger"}>
         <Alert.Icon />
         <Alert.Content>
           <Alert.Title>{connected ? "连接已恢复" : "无法连接到工作区"}</Alert.Title>
@@ -57,7 +55,7 @@ export default function AlertComposition() {
           </Button>
         </Alert.Actions>
       </Alert>
-      <Alert color={synced ? "success" : "primary"}>
+      <Alert className="mb-4" color={synced ? "success" : "primary"}>
         <Alert.Icon>{synced ? undefined : <Spinner color="primary" label={null} />}</Alert.Icon>
         <Alert.Content>
           <Alert.Title>{synced ? "同步完成" : "正在同步文档"}</Alert.Title>

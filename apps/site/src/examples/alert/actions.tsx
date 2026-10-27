@@ -7,7 +7,7 @@ export default function AlertActions() {
   const [saved, setSaved] = useState(false);
   const restoreRef = useRef<HTMLButtonElement>(null);
   return (
-    <div className="flex w-full max-w-xl flex-col gap-4">
+    <div className="flex w-full max-w-xl flex-col">
       <Button
         ref={restoreRef}
         className="self-start"
@@ -22,6 +22,7 @@ export default function AlertActions() {
         重新演示
       </Button>
       <Alert
+        className="mt-4"
         color={saved ? "success" : "danger"}
         role={saved ? "status" : "alert"}
         open={open}

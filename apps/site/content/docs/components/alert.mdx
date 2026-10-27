@@ -44,7 +44,7 @@ icon: Info
 
 ### 恢复操作与关闭
 
-把恢复按钮放进 `Alert.Actions`。`Alert.Close` 请求关闭提示，收合完成后内容卸载；用户设置了减少动态效果时，直接切换状态。默认展开，非受控用法可通过 `defaultOpen` 指定初始状态；传入 `open` 和 `onOpenChange` 后由应用控制。不要用条件渲染立即移除整个 Alert，否则无法播放退出过渡。
+把恢复按钮放进 `Alert.Actions`。`Alert.Close` 请求关闭提示，收合完成后内容卸载；用户设置了减少动态效果时，直接切换状态。默认展开，非受控用法可通过 `defaultOpen` 指定初始状态；传入 `open` 和 `onOpenChange` 后由应用控制。不要用条件渲染立即移除整个 Alert，否则无法播放退出过渡。需要随提示一起收合的间距，使用 Alert 的 `className` 设置 `mt-*` 或 `mb-*`；父容器的 `gap` 属于外部布局，会在提示卸载时移除。
 
 关闭按钮必须有可理解的 `aria-label`；关闭后如需继续操作，应用可以把焦点放回合适的入口。`onOpenChange` 的第二个参数包含原始事件，并可通过 `cancel()` 阻止本次变更。
 

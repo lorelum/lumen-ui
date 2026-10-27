@@ -1,4 +1,5 @@
 .presence {
+  display: flow-root;
   width: 100%;
   min-width: 0;
   overflow: clip;
