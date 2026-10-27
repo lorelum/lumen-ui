@@ -22,25 +22,11 @@ icon: TextCursorInput
 
 <ComponentPreview name="input-variants" />
 
-### 输入类型
+### 尺寸
 
-`type` 使用原生输入类型；`placeholder` 只提供空值提示，不能代替标签。邮箱与网址的格式校验由表单触发，`tel` 本身不校验电话号码格式。
+<ComponentPreview name="input-sizes" />
 
-<ComponentPreview name="input/types" />
-
-### 数字
-
-`min`、`max` 和 `step` 定义数值范围与步长，超出范围由校验反馈，不表示不能键入超出范围的内容。`onValueChange` 仍提供字符串；需要数值时，先处理空值，再转换或通过原生事件的 `valueAsNumber` 读取。
-
-<ComponentPreview name="input/number" />
-
-编号、电话和可能有前导零的内容使用文本或电话输入；`inputMode="numeric"` 只提示数字键盘，不改变值类型或校验规则。
-
-### 密码
-
-通过切换 `type="password"` 与 `type="text"` 显示或隐藏内容。登录密码使用 `autoComplete="current-password"`，设置新密码使用 `"new-password"`；切换按钮不提交表单。
-
-<ComponentPreview name="input/password" />
+`size` 控制高度、内边距和文字尺寸；宽度由布局控制。
 
 ### 更换材质
 
@@ -50,39 +36,33 @@ icon: TextCursorInput
 
 ### 聚焦
 
+点击输入框比较 Glass 与 Flat 的焦点反馈。`focusEffect={false}` 关闭柔光，保留可见焦点。
+
 <ComponentPreview name="input-focus" />
 
-聚焦时强调材质边缘并显示柔光，错误时使用红色；编辑期间保持静止。Flat 仅显示细轮廓与表面反馈。设为 `focusEffect={false}` 使用基础焦点轮廓。
+### 状态
 
-### 尺寸
+`readOnly` 保留选择与复制；`disabled` 禁止交互且不参与原生表单提交。外部错误可通过 `Field invalid` 或 Input 的 `aria-invalid` 标记。
 
-<ComponentPreview name="input-sizes" />
+<ComponentPreview name="input" />
 
-`size` 控制组件尺寸。原生 input 的数字 `size` 改由 `htmlSize` 传入；宽度通常用布局 className 控制。
+### 输入行为
 
-### 受控输入
+数量使用 `min`、`max`、`step` 校验范围与步长，试着输入 11 后移开焦点。密码按钮切换明文与掩码，保留已输入的内容。
 
-<ComponentPreview name="input-controlled" />
+<ComponentPreview name="input/behaviors" />
 
-也可以使用原生 `onChange`，通过 `event.target.value` 读取内容。非受控输入传 `defaultValue`。
+### 受控输入与校验
 
-### 长度校验
-
-通过 `Field.validate` 检查长度，超出后显示错误并保留全部输入；删回范围后恢复。原生 `maxLength` 会阻止继续输入，这个示例不使用它。
+用 `value` 和 `onValueChange` 同步内容、计数与清空操作。超过 32 个字符时，`Field.validate` 显示错误并保留全部输入，删回范围后恢复；这里不使用会截断输入的原生 `maxLength`。
 
 <ComponentPreview name="input/length-limit" />
 
 ### 表单校验
 
-通过 `Field name` 关联提交字段；`required` 和输入类型负责校验约束，`Field.Error` 显示对应的内联错误。
+提交空值或无效邮箱时显示内联错误，填写完整邮箱后可保存。`Field name` 关联提交字段，`Field.Error` 显示校验结果。
 
 <ComponentPreview name="input/form" />
-
-### 状态
-
-<ComponentPreview name="input" />
-
-外部校验可以通过 `Field invalid` 显示错误，或用 Input 的 `aria-invalid` 标记状态。使用 Field 时标签、描述和错误由其关联，不必手动复制一套状态。`readOnly` 允许聚焦、选择和复制；`disabled` 禁止交互，也不会随原生表单提交。
 
 ## 参数
 
