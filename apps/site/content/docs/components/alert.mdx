@@ -18,6 +18,12 @@ icon: Info
 
 ## 示例
 
+### 内容组合
+
+单行结果只放 Title；需要说明时追加 Description，列表直接放在说明里。图标始终对齐标题首行，内容自然撑高。操作放在正文下方，或使用 `placement="end"` 放在右上方；窄容器中尾部操作会移到正文下方并保持文字列对齐。自定义图标可表达处理中状态，无需改变提示的布局。
+
+<ComponentPreview name="alert/composition" />
+
 ### 状态与图标
 
 `color` 控制语义色，`Alert.Icon` 自动选择对应图标。图标和文字共同说明结果，不只靠颜色传达含义。不需要图标时省略该部件，传入 `children` 可以替换图标。
@@ -26,13 +32,13 @@ icon: Info
 
 ### 表面样式
 
-Soft 用带颜色的表面承载日常反馈；Glass 用较轻的玻璃层融入页面；Solid 用实色强调重要消息。`variant` 选择整套表面，`color` 独立决定状态色。
+默认 Panel 使用主题的中性面板表面，通过标题和图标表达状态。Soft 使用带颜色的填充；Glass 用较轻的玻璃层融入页面；Solid 用实色强调重要消息。`variant` 选择整套表面，`color` 独立决定状态色。
 
 <ComponentPreview name="alert/variants" />
 
 ### 尺寸
 
-`size` 同时调整留白、图标和文字层级。Small 适合紧凑表单，Default 适合页面内反馈，Large 适合重点说明；内容长度不受尺寸限制。
+`size` 只调整内容密度，正文保持相同的阅读字号：Small 收紧纵向留白并使用随高度形成的胶囊轮廓，Default 用于普通页面，Large 留出更多空间。单行、多行和长列表由内容自然决定，不需要切换尺寸来修正对齐。
 
 <ComponentPreview name="alert/sizes" />
 

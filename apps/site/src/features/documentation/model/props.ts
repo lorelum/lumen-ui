@@ -151,15 +151,16 @@ export const componentProps = {
     },
     {
       name: "variant",
-      type: '"soft" | "glass" | "solid"',
-      defaultValue: '"soft"',
-      description: "柔和实色、轻透玻璃或强调实色。",
+      type: '"panel" | "soft" | "glass" | "solid"',
+      defaultValue: '"panel"',
+      description: "Panel 中性面板（默认）；Soft 柔和实色；Glass 轻透玻璃；Solid 强调实色。",
     },
     {
       name: "size",
       type: '"sm" | "default" | "lg"',
       defaultValue: '"default"',
-      description: "控制文字、图标和间距。",
+      description:
+        "调整内边距和图标密度，正文保持相同阅读字号；Small 使用随高度变化的胶囊轮廓，内容自然决定高度。",
     },
     {
       name: "banner",
@@ -313,7 +314,7 @@ export const componentProps = {
       name: "placement",
       type: '"below" | "end"',
       defaultValue: '"below"',
-      description: "Below 放在正文下方；End 对齐内容尾部，窄屏可换行。",
+      description: "Below 放在正文下方；End 放在根下的右上操作区，窄容器移到正文下方并对齐文字列。",
     },
     {
       name: "children",
@@ -411,15 +412,16 @@ export const componentProps = {
     },
     {
       name: "variant",
-      type: '"soft" | "glass" | "solid"',
-      defaultValue: '"soft"',
-      description: "Soft 鲜明淡色表面；Glass 轻透；Solid 完整强调色。",
+      type: '"panel" | "soft" | "glass" | "solid"',
+      defaultValue: '"panel"',
+      description: "Panel 中性面板（默认）；Soft 鲜明淡色表面；Glass 轻透；Solid 强调色。",
     },
     {
       name: "size",
       type: '"sm" | "default" | "lg"',
       defaultValue: '"default"',
-      description: "文字、图标和间距密度。",
+      description:
+        "调整紧凑、常规与宽松留白，保持正文阅读字号和图标比例；Small 使用胶囊轮廓，关闭按钮不额外撑高。",
     },
     {
       name: "material",
@@ -455,15 +457,16 @@ export const componentProps = {
     },
     {
       name: "variant",
-      type: '"soft" | "glass" | "solid"',
-      defaultValue: '"soft"',
-      description: "Soft 鲜明淡色表面；Glass 轻透；Solid 完整强调色。",
+      type: '"panel" | "soft" | "glass" | "solid"',
+      defaultValue: '"panel"',
+      description: "Panel 中性面板（默认）；Soft 鲜明淡色表面；Glass 轻透；Solid 强调色。",
     },
     {
       name: "size",
       type: '"sm" | "default" | "lg"',
       defaultValue: '"default"',
-      description: "文字、图标和间距密度。",
+      description:
+        "调整紧凑、常规与宽松留白，保持正文阅读字号和图标比例；Small 使用胶囊轮廓，关闭按钮不额外撑高。",
     },
     {
       name: "material",
@@ -515,7 +518,7 @@ export const componentProps = {
       name: "children",
       type: "ReactNode",
       defaultValue: "—",
-      description: "可见操作名称。",
+      description: "可见操作名称；默认内容中位于文字列之后，与关闭按钮对齐。",
     },
     {
       name: "onClick",
@@ -598,7 +601,7 @@ export const componentProps = {
     },
     {
       name: "variant",
-      type: '"soft" | "glass" | "solid"',
+      type: '"panel" | "soft" | "glass" | "solid"',
       defaultValue: "继承 Provider",
       description: "覆盖单条表面。",
     },
@@ -606,7 +609,7 @@ export const componentProps = {
       name: "size",
       type: '"sm" | "default" | "lg"',
       defaultValue: "继承 Provider",
-      description: "覆盖单条内容密度。",
+      description: "覆盖单条留白密度，不改变正文阅读字号与内容结构。",
     },
     {
       name: "placement",

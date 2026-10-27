@@ -3,7 +3,7 @@ import { Alert } from "@lorelum/lumen-ui/components/alert";
 export default function AlertVariants() {
   return (
     <div className="grid w-full max-w-xl gap-4">
-      {(["soft", "glass", "solid"] as const).map((variant) => (
+      {(["panel", "soft", "glass", "solid"] as const).map((variant) => (
         <Alert key={variant} variant={variant} color="primary">
           <Alert.Icon />
           <Alert.Content>

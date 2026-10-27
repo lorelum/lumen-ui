@@ -12,14 +12,14 @@ export default function Example() {
           color="default"
           onClick={() =>
             toast.add({
-              title: "文件已保存",
-              description: "所有更改已同步。",
+              title: "文档已保存",
+              description: size === "sm" ? undefined : "修改已同步到团队空间。",
               type: "success",
               data: { size },
             })
           }
         >
-          {size === "sm" ? "Small" : size === "lg" ? "Large" : "Default"}
+          {size === "sm" ? "Compact" : size === "lg" ? "Relaxed" : "Default"}
         </Button>
       ))}
     </div>

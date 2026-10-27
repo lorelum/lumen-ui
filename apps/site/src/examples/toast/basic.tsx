@@ -1,7 +1,7 @@
 import { Button } from "@lorelum/lumen-ui/components/button";
 import { useToastManager } from "@lorelum/lumen-ui/components/toast";
 
-export default function Example() {
+export default function SaveChanges() {
   const toast = useToastManager();
   return (
     <Button

@@ -16,13 +16,40 @@ import { Toast } from "@lorelum/lumen-ui/components/toast";
 
 通过 shadcn 安装时，从 `@/components/ui/toast` 导入。
 
+### 应用入口
+
+沿用安装配置中的主题 Provider，把 `Toast.Provider` 放在它的内部、页面或路由树的外部。它为整个应用提供同一条通知队列和屏幕出口，只需设置一次。
+
+下面以 `App` 作为应用入口，`SaveChanges` 是用法部分的完整组件，可保存为 `src/SaveChanges.tsx`。已有路由时，将 `<SaveChanges />` 替换为你的路由组件即可。
+
+```tsx title="src/App.tsx"
+import { Toast } from "@lorelum/lumen-ui/components/toast";
+import SaveChanges from "./SaveChanges";
+
+export default function App() {
+  return (
+    <Toast.Provider>
+      <main>
+        <SaveChanges />
+      </main>
+    </Toast.Provider>
+  );
+}
+```
+
 ## 用法
 
-在应用入口放置一次 `<Toast.Provider>{children}</Toast.Provider>`，它同时提供队列和屏幕通知出口。内部组件调用 `useToastManager()`，示例不再重复创建 Provider。通知继承 Provider 所在位置的主题，页面滚动不改变屏幕位置。
+`SaveChanges` 位于上面的 Provider 内，使用 `useToastManager()` 触发通知。通知显示在屏幕右下角，继承 Provider 所在位置的主题，页面滚动不改变位置。
 
 <ComponentPreview name="toast/basic" />
 
 ## 示例
+
+### 内容组合
+
+单行结果保持紧凑；标题与说明共用文字列，长说明自然换行。图标、标题首行、尾部操作和关闭按钮使用同一对齐基准，操作不会随着多行正文下移。
+
+<ComponentPreview name="toast/content" />
 
 ### 状态
 
@@ -32,13 +59,13 @@ import { Toast } from "@lorelum/lumen-ui/components/toast";
 
 ### 表面
 
-Soft 使用清晰的语义色背景与中性正文；Glass 保留较轻的玻璃透射；Solid 用完整状态色强调需要注意的结果。表面不改变通知的计时或优先级。
+默认 Panel 使用中性面板，由图标和标题颜色表达状态。Soft 使用语义色背景与中性正文；Glass 保留较轻的玻璃透射；Solid 用完整状态色强调需要注意的结果。表面不改变通知的计时或优先级。
 
 <ComponentPreview name="toast/variants" />
 
 ### 尺寸
 
-`data.size` 调整文字、图标与间距。Small 适合简短结果，Default 适合标题与说明，Large 适合需要更突出阅读的通知。Provider 的 `size` 设置全局默认值。
+`data.size` 调整紧凑、常规与宽松留白，保持相同的正文阅读字号和图标比例。Small 采用胶囊轮廓，适合简短结果；关闭按钮不额外撑高通知。单行或多行由实际内容决定，不由 size 决定。Provider 的 `size` 设置全局默认值。
 
 <ComponentPreview name="toast/sizes" />
 
@@ -50,7 +77,7 @@ Soft 使用清晰的语义色背景与中性正文；Glass 保留较轻的玻璃
 
 ### 操作与关闭
 
-`actionProps` 为默认内容添加操作。动作完成后是否关闭由回调决定。`timeout: 0` 禁止自动关闭，关闭按钮、滑动关闭和 `close(id)` 仍可使用。鼠标悬停或键盘聚焦通知区域时暂停计时。
+`actionProps` 在文字列之后添加操作，与关闭按钮组成尾部区域。动作完成后是否关闭由回调决定。`timeout: 0` 禁止自动关闭，关闭按钮、滑动关闭和 `close(id)` 仍可使用。鼠标悬停或键盘聚焦通知区域时暂停计时。
 
 <ComponentPreview name="toast/actions" />
 

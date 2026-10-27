@@ -5,7 +5,7 @@ export default function Example() {
   const toast = useToastManager();
   return (
     <div className="flex gap-2">
-      {(["soft", "glass", "solid"] as const).map((variant) => (
+      {(["panel", "soft", "glass", "solid"] as const).map((variant) => (
         <Button
           key={variant}
           variant="glass"
@@ -19,7 +19,13 @@ export default function Example() {
             })
           }
         >
-          {variant === "soft" ? "Soft" : variant === "glass" ? "Glass" : "Solid"}
+          {variant === "panel"
+            ? "Panel"
+            : variant === "soft"
+              ? "Soft"
+              : variant === "glass"
+                ? "Glass"
+                : "Solid"}
         </Button>
       ))}
     </div>

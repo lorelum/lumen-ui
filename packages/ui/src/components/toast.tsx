@@ -39,7 +39,7 @@ function colorForType(type?: string) {
 }
 function ToastRoot({
   toast,
-  variant = "soft",
+  variant = "panel",
   size = "default",
   color = colorForType(toast.type),
   material,
@@ -72,15 +72,15 @@ function ToastRoot({
   const classes = cn(
     materialClass,
     styles.surface,
-    "group/toast flex items-start rounded-2xl outline-none",
+    "group/toast flex items-start rounded-xl text-sm leading-5 outline-none [&>[data-slot=toast-close]]:-my-1 [&>[data-slot=toast-action]]:-my-1",
     size === "sm"
-      ? "gap-2.5 px-3 py-2.5 text-xs"
+      ? "gap-2 rounded-full px-4 py-2.5"
       : size === "lg"
-        ? "gap-4 p-5 text-base"
-        : "gap-3 p-4 text-sm",
+        ? "gap-3 p-4"
+        : "gap-2.5 p-3.5",
   );
   return (
-    <ToastAppearanceContext value={{ variant, size, type: toast.type }}>
+    <ToastAppearanceContext value={{ variant, type: toast.type }}>
       <ToastPrimitive.Root
         {...mergeProps<"div">(surface, props)}
         toast={toast}
@@ -102,7 +102,7 @@ function ToastRoot({
   );
 }
 function ToastIndicator({ children, className, ...props }: ToastIndicatorProps) {
-  const { type, size, variant } = useContext(ToastAppearanceContext);
+  const { type, variant } = useContext(ToastAppearanceContext);
   const Icon =
     type === "success"
       ? Check
@@ -119,12 +119,7 @@ function ToastIndicator({ children, className, ...props }: ToastIndicatorProps) 
       {...props}
       data-slot="toast-indicator"
       className={cn(
-        "flex shrink-0 items-center justify-center",
-        size === "sm"
-          ? "size-6 [&_svg]:size-3.5"
-          : size === "lg"
-            ? "size-10 [&_svg]:size-5"
-            : "size-8 [&_svg]:size-4",
+        "flex size-5 shrink-0 items-center justify-center [&_svg]:size-[18px]",
         className,
       )}
       style={{
@@ -143,7 +138,7 @@ function ToastIndicator({ children, className, ...props }: ToastIndicatorProps) 
   );
 }
 function ToastContent({ className, ...props }: ToastContentProps) {
-  const classes = "min-w-0 flex-1 space-y-1 self-center";
+  const classes = "min-w-0 flex-1 space-y-0.5";
   return (
     <ToastPrimitive.Content
       {...props}
@@ -155,7 +150,7 @@ function ToastContent({ className, ...props }: ToastContentProps) {
   );
 }
 function ToastTitle({ className, ...props }: ToastTitleProps) {
-  const classes = "font-semibold leading-snug [overflow-wrap:anywhere]";
+  const classes = "font-medium leading-5 text-(--toast-ink) [overflow-wrap:anywhere]";
   return (
     <ToastPrimitive.Title
       {...props}
@@ -167,7 +162,7 @@ function ToastTitle({ className, ...props }: ToastTitleProps) {
   );
 }
 function ToastDescription({ className, ...props }: ToastDescriptionProps) {
-  const classes = "leading-relaxed opacity-75 [overflow-wrap:anywhere]";
+  const classes = "leading-5 opacity-70 [overflow-wrap:anywhere]";
   return (
     <ToastPrimitive.Description
       {...props}
@@ -180,7 +175,7 @@ function ToastDescription({ className, ...props }: ToastDescriptionProps) {
 }
 function ToastAction({ className, ...props }: ToastActionProps) {
   const classes =
-    "mt-2 inline-flex cursor-pointer items-center rounded-lg bg-current/10 px-3 py-1.5 text-xs font-semibold text-(--toast-ink) hover:bg-current/15 focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50";
+    "inline-flex min-h-7 shrink-0 cursor-pointer items-center justify-center rounded-md bg-current/10 px-2.5 py-1 text-xs leading-5 font-medium text-(--toast-ink) hover:bg-current/15 focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50";
   return (
     <ToastPrimitive.Action
       {...props}
@@ -198,7 +193,7 @@ function ToastClose({
   ...props
 }: ToastCloseProps) {
   const classes =
-    "-me-1 -mt-1 flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-lg opacity-60 hover:bg-current/10 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50";
+    "flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md opacity-55 hover:bg-current/10 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50";
   return (
     <ToastPrimitive.Close
       {...props}
@@ -219,16 +214,18 @@ function DefaultContent({ toast }: { toast: ToastObject }) {
       <ToastContent>
         {toast.title != null && <ToastTitle>{toast.title}</ToastTitle>}
         {toast.description != null && <ToastDescription>{toast.description}</ToastDescription>}
-        {toast.actionProps && <ToastAction {...toast.actionProps} />}
       </ToastContent>
-      <ToastClose />
+      <div className="-my-1 flex max-w-[40%] shrink-0 items-start gap-1">
+        {toast.actionProps && <ToastAction />}
+        <ToastClose />
+      </div>
     </>
   );
 }
 function ToastViewport({
   placement = "bottom-end",
   size = "default",
-  variant = "soft",
+  variant = "panel",
   color,
   material,
   renderToast,
