@@ -127,7 +127,8 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
       "cn@0.5.0",
       "tw-animate-css@1.4.0",
       ...(name === "chart" ? ["recharts@3.8.0"] : []),
-      ...(name === "dropdown" ||
+      ...(name === "input" ||
+      name === "dropdown" ||
       name === "select" ||
       name === "badge" ||
       name === "dialog" ||

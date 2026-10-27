@@ -1,6 +1,7 @@
 import { Input as InputPrimitive } from "@base-ui/react/input";
 import { useRender } from "@base-ui/react/use-render";
-import { useState, type ReactElement } from "react";
+import { useRef, useState, type ReactElement, type ComponentPropsWithRef } from "react";
+import { Minus, Plus } from "lucide-react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 import { controlMaterial, MaterialFocus, useMaterial, type MaterialInput } from "../themes";
@@ -37,8 +38,26 @@ function InputSurface({
   focusEffect: boolean;
   render: InputPrimitive.Props["render"];
 }) {
-  const { className, style, ref, ...props } = nativeProps;
+  const { className, style, ref, ...props } = nativeProps as ComponentPropsWithRef<"input">;
   const [focused, setFocused] = useState(false);
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const isNumber = props.type === "number";
+  const step = (direction: 1 | -1) => {
+    const element = inputRef.current;
+    if (!element || element.type !== "number" || element.disabled || element.readOnly) return;
+    const previousValue = element.value;
+    // Native stepping handles decimal precision, bounds, empty values and step alignment.
+    // `any` permits arbitrary typing; mouse stepping uses one unit.
+    const anyStep = element.step === "any";
+    if (anyStep) element.step = "1";
+    if (direction === 1) element.stepUp();
+    else element.stepDown();
+    if (anyStep) element.step = "any";
+    // stepUp/stepDown do not emit input events. Dispatch through React and Field
+    // so controlled values, onChange and validation use the same path as typing.
+    if (element.value !== previousValue)
+      element.dispatchEvent(new Event("input", { bubbles: true }));
+  };
   const surface = useMaterial(material, {
     interactive: !state.disabled,
     shadow,
@@ -56,13 +75,15 @@ function InputSurface({
   const input = useRender({
     defaultTagName: "input",
     render,
-    ref,
+    ref: [ref ?? null, inputRef],
     state: { ...state },
     props: {
       ...props,
       className: cn(
         className,
         "absolute inset-0 z-1 size-full min-w-0 rounded-[inherit] border-0 bg-transparent [font:inherit] text-inherit outline-none selection:bg-primary/20 selection:text-foreground file:mr-3 file:inline-flex file:h-7 file:items-center file:rounded-md file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground placeholder:opacity-100 data-disabled:opacity-100 data-invalid:outline-none disabled:cursor-not-allowed",
+        isNumber &&
+          "pr-18 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none",
       ),
     },
   });
@@ -82,6 +103,30 @@ function InputSurface({
         <MaterialFocus active={focused && !state.disabled} glow={shadow !== "none"} />
       )}
       {input}
+      {isNumber && (
+        <span className="absolute inset-y-0 right-1.5 z-2 flex items-center gap-0.5">
+          {([-1, 1] as const).map((direction) => {
+            const Icon = direction === 1 ? Plus : Minus;
+            return (
+              <button
+                key={direction}
+                type="button"
+                aria-label={direction === 1 ? "增加数值" : "减少数值"}
+                aria-controls={props.id}
+                disabled={state.disabled || props.readOnly}
+                className="inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-foreground/5 hover:text-foreground active:bg-foreground/10 focus-visible:ring-2 focus-visible:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-muted-foreground motion-reduce:transition-none"
+                onMouseDown={(event) => event.preventDefault()}
+                onClick={(event) => {
+                  if (event.detail > 0) inputRef.current?.focus();
+                  step(direction);
+                }}
+              >
+                <Icon aria-hidden="true" className="size-4" />
+              </button>
+            );
+          })}
+        </span>
+      )}
     </span>
   );
 }
