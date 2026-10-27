@@ -2102,16 +2102,10 @@ export const componentProps = {
   ],
   chart: [
     {
-      name: "variant",
-      type: '"default" | "plain"',
-      defaultValue: '"default"',
-      description: "default 使用中性 Panel 表面与 sm 阴影；plain 不添加表面，适合嵌入已有容器。",
-    },
-    {
       name: "material",
       type: "MaterialInput",
-      defaultValue: "按 variant 选择",
-      description: "显式替换 variant 对应的材质。",
+      defaultValue: "—",
+      description: "按需为图表添加材质表面；省略时无背景、模糊、边缘反光和阴影。",
     },
     {
       name: "config",

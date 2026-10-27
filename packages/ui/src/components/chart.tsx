@@ -15,24 +15,16 @@ export type { ChartLegendProps, ChartLegendContentProps } from "./chart/legend";
 export type ChartProps = Omit<ComponentProps<"div">, "children"> & {
   config: ChartConfig;
   children: ComponentProps<typeof ResponsiveContainer>["children"];
-  variant?: "default" | "plain";
   material?: MaterialInput;
   initialDimension?: { width: number; height: number };
 };
 
-const chartMaterial = {
-  preset: "panel",
-  tint: "var(--card)",
-  foreground: "var(--card-foreground)",
-  edgeTintStrength: 0,
-} satisfies MaterialInput;
 const initialSize = { width: 320, height: 200 };
 
 function ChartRoot({
   id,
   className,
   material,
-  variant = "default",
   style,
   children,
   config,
@@ -53,12 +45,11 @@ function ChartRoot({
     [config, mode],
   );
   const context = useMemo(() => ({ config, colors }), [config, colors]);
-  const effectiveMaterial = material ?? (variant === "default" ? chartMaterial : undefined);
   const {
     className: materialClass,
     style: materialStyle,
     ...surface
-  } = useMaterial(effectiveMaterial, { interactive: false, surface: "control", shadow: "sm" });
+  } = useMaterial(material, { interactive: false, surface: "control", shadow: "sm" });
   return (
     <ChartContext value={context}>
       <div
@@ -66,11 +57,10 @@ function ChartRoot({
         id={chartId}
         data-slot="chart"
         data-chart={chartId}
-        data-variant={variant}
         className={cn(
           materialClass,
-          "relative min-w-0 aspect-video text-xs [&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-(--separator) [&_.recharts-curve.recharts-tooltip-cursor]:stroke-(--separator) [&_.recharts-dot[stroke='#fff']]:stroke-transparent [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-(--separator) [&_.recharts-radial-bar-background-sector]:fill-muted [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-accent [&_.recharts-reference-line_[stroke='#ccc']]:stroke-(--separator) [&_.recharts-sector[stroke='#fff']]:stroke-transparent [&_.recharts-surface:focus-visible]:outline-2 [&_.recharts-surface:focus-visible]:outline-offset-2 [&_.recharts-surface:focus-visible]:outline-ring",
-          effectiveMaterial && "rounded-2xl p-4",
+          "relative min-w-0 aspect-video text-xs [&_.recharts-cartesian-axis-tick-value[fill='#666']]:fill-muted-foreground [&_.recharts-cartesian-axis-line[stroke='#666']]:stroke-(--separator) [&_.recharts-cartesian-axis-tick-line[stroke='#666']]:stroke-(--separator) [&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-(--separator) [&_.recharts-curve.recharts-tooltip-cursor[stroke='#ccc']]:stroke-(--separator) [&_.recharts-dot[stroke='#fff']]:stroke-transparent [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-(--separator) [&_.recharts-radial-bar-background-sector]:fill-muted [&_.recharts-rectangle.recharts-tooltip-cursor[fill='#ccc']]:fill-accent [&_.recharts-rectangle.recharts-tooltip-cursor[stroke='#ccc']]:stroke-none [&_.recharts-reference-line_[stroke='#ccc']]:stroke-(--separator) [&_.recharts-sector[stroke='#fff']]:stroke-transparent [&_.recharts-surface:focus-visible]:outline-2 [&_.recharts-surface:focus-visible]:outline-offset-2 [&_.recharts-surface:focus-visible]:outline-ring",
+          material && "rounded-2xl p-4",
           className,
         )}
         style={{ ...materialStyle, ...colors, ...style }}

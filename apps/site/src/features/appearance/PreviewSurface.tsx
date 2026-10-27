@@ -25,7 +25,7 @@ export function PreviewSurface({
         "data-[background=white]:bg-white data-[background=black]:bg-black",
         className,
       )}
-      mode={settings.mode}
+      mode={background === "white" ? "light" : background === "black" ? "dark" : settings.mode}
       data-background={background}
       style={{
         ...(appearanceStyle(settings) as CSSProperties),

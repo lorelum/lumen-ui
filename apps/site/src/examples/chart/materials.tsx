@@ -1,5 +1,6 @@
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts";
 import { Chart, type ChartConfig } from "@lorelum/lumen-ui/components/chart";
+import { lumenPresets } from "@lorelum/lumen-ui/themes";
 
 const data = [
   { week: "一", orders: 18 },
@@ -8,30 +9,26 @@ const data = [
 ];
 
 const config = {
-  orders: { label: "订单数" },
+  orders: { label: "订单数", color: "var(--lumen-ink)" },
 } satisfies ChartConfig;
-
-const materials = [
-  { label: "Panel", material: "panel" },
-  { label: "Balanced", material: "balanced" },
-  { label: "Smoked", material: "smoked" },
-] as const;
 
 export default function ChartMaterials() {
   return (
-    <div className="grid w-full max-w-3xl gap-4 sm:grid-cols-3">
-      {materials.map(({ label, material }) => (
-        <div key={material} className="flex min-w-0 flex-col gap-2">
-          <p className="m-0 text-sm font-medium">{label}</p>
-          <Chart config={config} material={material} className="h-40 w-full">
-            <BarChart data={data} margin={{ left: 4, right: 4, top: 8, bottom: 0 }}>
-              <CartesianGrid vertical={false} strokeDasharray="3 5" />
-              <XAxis dataKey="week" axisLine={false} tickLine={false} tickMargin={6} />
-              <Bar dataKey="orders" fill="var(--color-orders)" radius={3} />
-            </BarChart>
-          </Chart>
-        </div>
-      ))}
+    <div className="@container w-full max-w-3xl">
+      <div className="grid gap-4 @min-[29rem]:grid-cols-2 @min-[44rem]:grid-cols-3">
+        {lumenPresets.map(({ id }) => (
+          <div key={id} className="flex min-w-0 flex-col gap-2">
+            <p className="m-0 text-sm font-medium">{id.charAt(0).toUpperCase() + id.slice(1)}</p>
+            <Chart config={config} material={id} className="h-44 w-full">
+              <BarChart data={data} margin={{ left: 4, right: 4, top: 8, bottom: 0 }}>
+                <CartesianGrid vertical={false} strokeDasharray="3 5" />
+                <XAxis dataKey="week" axisLine={false} tickLine={false} tickMargin={6} />
+                <Bar dataKey="orders" fill="var(--color-orders)" radius={4} maxBarSize={36} />
+              </BarChart>
+            </Chart>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
