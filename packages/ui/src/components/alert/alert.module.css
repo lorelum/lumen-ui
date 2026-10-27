@@ -59,9 +59,7 @@
   justify-content: center;
   width: var(--alert-icon-size);
   height: var(--alert-icon-size);
-  border-radius: 50%;
   color: var(--alert-accent);
-  background: color-mix(in oklab, var(--alert-accent) 12%, transparent);
 }
 .icon svg {
   width: 56%;

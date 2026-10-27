@@ -68,7 +68,6 @@ function ToastRoot({
     ...materialStyle,
     "--toast-accent": accent,
     "--toast-ink": ink,
-    "--toast-icon-ink": controlMaterial("solid", color, theme, mode).foreground,
   } as CSSProperties;
   const classes = cn(
     materialClass,
@@ -120,7 +119,7 @@ function ToastIndicator({ children, className, ...props }: ToastIndicatorProps) 
       {...props}
       data-slot="toast-indicator"
       className={cn(
-        "flex shrink-0 items-center justify-center rounded-full",
+        "flex shrink-0 items-center justify-center",
         size === "sm"
           ? "size-6 [&_svg]:size-3.5"
           : size === "lg"
@@ -129,11 +128,7 @@ function ToastIndicator({ children, className, ...props }: ToastIndicatorProps) 
         className,
       )}
       style={{
-        background:
-          variant === "solid"
-            ? "color-mix(in oklab, currentColor 15%, transparent)"
-            : "var(--toast-accent)",
-        color: variant === "solid" ? "inherit" : "var(--toast-icon-ink)",
+        color: variant === "solid" ? "inherit" : "var(--toast-accent)",
         ...props.style,
       }}
     >
