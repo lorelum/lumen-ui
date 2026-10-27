@@ -11,6 +11,8 @@
 
 ## 组件开发
 
+- 开发、扩展或修复组件及其文档时，使用仓库内 [lumen-ui-components Skill](.agents/skills/lumen-ui-components/SKILL.md)。它提供执行步骤和按需参考；具体组件约定继续以本文件与组件开发规范为准。
+
 - 新增或调整组件前阅读 [组件开发规范](docs/development/组件开发规范.md)。先确定真实表面、行为元素、默认材质与阴影，再实现；调用共享 Hook 不等于完成主题与材质接入，必须检查颜色来源、属性合并和实际绘制。
 
 - 基于 shadcn 的 Base UI 路线，保留标准组合、交互和类型。按需通过官方 CLI 查 `info`、`docs`、`dry-run`；更新先看 diff，不批量安装、不覆盖已有定制。

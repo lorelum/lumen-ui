@@ -1,0 +1,4 @@
+interface:
+  display_name: "LumenUI 组件开发"
+  short_description: "开发 LumenUI 基础与 AI 组合组件，统一材质、交互、安装和中文文档"
+  default_prompt: "使用 $lumen-ui-components 完成这个组件，复用共享主题与行为，并同步可运行示例、参数文档和安装入口。"
