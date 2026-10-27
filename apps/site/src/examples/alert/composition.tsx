@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Alert } from "@lorelum/lumen-ui/components/alert";
 import { Button } from "@lorelum/lumen-ui/components/button";
-import { LoaderCircleIcon } from "lucide-react";
+import { Spinner } from "@lorelum/lumen-ui/components/spinner";
 
 export default function AlertComposition() {
   const [savedOpen, setSavedOpen] = useState(true);
@@ -58,9 +58,7 @@ export default function AlertComposition() {
         </Alert.Actions>
       </Alert>
       <Alert color={synced ? "success" : "primary"}>
-        <Alert.Icon>
-          {synced ? undefined : <LoaderCircleIcon className="motion-safe:animate-spin" />}
-        </Alert.Icon>
+        <Alert.Icon>{synced ? undefined : <Spinner label={null} />}</Alert.Icon>
         <Alert.Content>
           <Alert.Title>{synced ? "同步完成" : "正在同步文档"}</Alert.Title>
           <Alert.Description>

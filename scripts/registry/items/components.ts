@@ -161,6 +161,8 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
       },
       ...(name === "toast"
         ? [
+            "spinner.tsx",
+            "progress/appearance.ts",
             "shared/feedback-material.ts",
             "toast/types.ts",
             "toast/context.ts",
@@ -168,15 +170,16 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
           ]
         : name === "alert"
           ? ["shared/feedback-material.ts", "alert/alert.module.css"]
-          : []
+          : name === "spinner"
+            ? ["progress/appearance.ts"]
+            : []
       ).map((path): RegistryFile => ({
         path: `components/ui/${path}`,
         type: "registry:ui",
         target: `@ui/${path}`,
-        content: readFileSync(new URL(path, componentRoot), "utf8").replaceAll(
-          'from "../../themes"',
-          'from "@/lib/lumen"',
-        ),
+        content: readFileSync(new URL(path, componentRoot), "utf8")
+          .replaceAll('from "../../themes"', 'from "@/lib/lumen"')
+          .replaceAll('from "../themes"', 'from "@/lib/lumen"'),
       })),
       ...(name === "chart"
         ? [

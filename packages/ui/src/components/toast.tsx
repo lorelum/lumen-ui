@@ -4,8 +4,9 @@ import { Toast as ToastPrimitive } from "@base-ui/react/toast";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
 import { useContext, type ComponentProps, type CSSProperties } from "react";
-import { Check, CircleAlert, Info, LoaderCircle, TriangleAlert, X } from "lucide-react";
+import { Check, CircleAlert, Info, TriangleAlert, X } from "lucide-react";
 import { controlMaterial, useLumenTheme, useMaterial } from "../themes";
+import { Spinner } from "./spinner";
 import { feedbackMaterial } from "./shared/feedback-material";
 import { ToastAppearanceContext } from "./toast/context";
 import type {
@@ -105,9 +106,7 @@ function ToastIndicator({ children, className, ...props }: ToastIndicatorProps) 
         ? CircleAlert
         : type === "warning"
           ? TriangleAlert
-          : type === "loading"
-            ? LoaderCircle
-            : Info;
+          : Info;
   return (
     <span
       aria-hidden="true"
@@ -122,13 +121,7 @@ function ToastIndicator({ children, className, ...props }: ToastIndicatorProps) 
         ...props.style,
       }}
     >
-      {children === undefined ? (
-        <Icon
-          className={type === "loading" ? "animate-spin motion-reduce:animate-none" : undefined}
-        />
-      ) : (
-        children
-      )}
+      {children === undefined ? type === "loading" ? <Spinner label={null} /> : <Icon /> : children}
     </span>
   );
 }

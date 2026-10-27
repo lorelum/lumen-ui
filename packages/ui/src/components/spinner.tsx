@@ -1,5 +1,6 @@
 import type { ComponentProps, CSSProperties } from "react";
 import { cn } from "cn";
+import { progressMotionStyle } from "./progress/appearance";
 import { resolveMaterialColor, useLumenTheme, type MaterialColor } from "../themes";
 
 export type SpinnerSize = "sm" | "default" | "lg";
@@ -7,6 +8,7 @@ export type SpinnerProps = Omit<ComponentProps<"span">, "children" | "color"> & 
   size?: SpinnerSize;
   color?: MaterialColor;
   label?: string | null;
+  speed?: number;
 };
 
 const sizes = { sm: "size-4", default: "size-5", lg: "size-8" };
@@ -15,13 +17,14 @@ export function Spinner({
   size = "default",
   color = "default",
   label = "加载中",
+  speed = 1,
   className,
   style,
   ...props
 }: SpinnerProps) {
   const { theme, mode } = useLumenTheme();
   const spinnerStyle = {
-    "--lumen-progress-duration": "3s",
+    ...progressMotionStyle(speed),
     color: color === "default" ? "currentColor" : resolveMaterialColor(color, theme, mode),
     ...style,
   } as CSSProperties;

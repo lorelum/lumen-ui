@@ -797,6 +797,13 @@ export const componentProps = {
   ],
   spinner: [
     {
+      name: "speed",
+      type: "number",
+      defaultValue: "1",
+      description:
+        "动画速度倍数，0.5 为半速、2 为两倍速；非正数或非有限数回退为 1。减少动态效果设置仍优先。",
+    },
+    {
       name: "size",
       type: '"sm" | "default" | "lg"',
       defaultValue: '"default"',

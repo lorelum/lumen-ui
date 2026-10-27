@@ -1,5 +1,6 @@
 [data-slot="progress"],
-[data-slot="circular-progress"] {
+[data-slot="circular-progress"],
+[data-slot="spinner"] {
   --lumen-progress-duration: calc(3s / var(--lumen-progress-speed, 1));
 }
 
