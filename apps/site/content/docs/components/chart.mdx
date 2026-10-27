@@ -54,15 +54,9 @@ icon: ChartNoAxesCombined
 
 ### 嵌入 Card
 
-`variant="plain"` 让图表沿用外层 Card 的表面。
+图表不重复绘制表面，可直接嵌入 Card，由 Card 承载标题、说明与背景。
 
 <ComponentPreview name="chart/card-plain" />
-
-### 指定材质
-
-显式设置 `material` 会替换图表默认的 Panel 表面。下面对比 Panel、Balanced 与 Smoked。
-
-<ComponentPreview name="chart/materials" />
 
 ## 参数
 
@@ -85,3 +79,9 @@ icon: ChartNoAxesCombined
 ### Chart.LegendContent
 
 <PropsTable name="chart-legend-content" />
+
+## 材质
+
+通过 `material` 为图表添加独立表面。以下使用同一组数据对比六种内置材质；柱体沿用材质前景色，避免与强调表面的底色混淆。
+
+<ComponentPreview name="chart/materials" />

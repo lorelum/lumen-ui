@@ -1,4 +1,5 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 
 // Tailwind 指令必须保留原文，普通 CSS 打包器会改写 @utility 等语法。
 const source = await readFile(new URL("./src/theme.css", import.meta.url), "utf8");
@@ -18,11 +19,11 @@ await mkdir(new URL("./dist/", import.meta.url), { recursive: true });
 await writeFile(new URL("./dist/theme.css", import.meta.url), css);
 const result = await Bun.build({
   entrypoints: [
-    new URL("./src/index.ts", import.meta.url).pathname,
-    new URL("./src/react.ts", import.meta.url).pathname,
+    fileURLToPath(new URL("./src/index.ts", import.meta.url)),
+    fileURLToPath(new URL("./src/react.ts", import.meta.url)),
   ],
   external: ["react", "react/jsx-runtime"],
-  outdir: new URL("./dist/", import.meta.url).pathname,
+  outdir: fileURLToPath(new URL("./dist/", import.meta.url)),
   target: "browser",
   format: "esm",
 });

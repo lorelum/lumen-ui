@@ -171,9 +171,6 @@
   outline: 2px solid var(--ring, var(--lumen-ink));
   outline-offset: 3px;
 }
-[data-slot="card"].lumen-material {
-  --card-foreground: var(--lumen-ink);
-}
 
 /* 输入框的焦点显示在同一个材质轮廓上，原生输入只负责文字和编辑。 */
 [data-slot="input-surface"].lumen-material:has([data-slot="input"]:focus-visible):not(
