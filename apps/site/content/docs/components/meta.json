@@ -19,8 +19,11 @@
     "progress",
     "select",
     "separator",
+    "skeleton",
+    "spinner",
     "table",
     "tabs",
+    "textarea",
     "tooltip"
   ],
   "icon": "Blocks"

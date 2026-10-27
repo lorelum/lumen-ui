@@ -1,0 +1,47 @@
+---
+title: Skeleton 骨架屏
+description: 在内容加载时保留布局，用中性色占位呈现文字、图片和头像轮廓。
+icon: PanelsTopLeft
+---
+
+## 安装
+
+<ComponentInstallation name="skeleton" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+通过 shadcn 安装时，从 `@/components/ui/skeleton` 导入。
+
+## 用法
+
+<ComponentPreview name="skeleton/basic" />
+
+## 示例
+
+### 文本组合
+
+用 `className` 或原生 `style` 控制宽高，让占位接近实际内容的布局。
+
+<ComponentPreview name="skeleton/text" />
+
+### 头像与内容
+
+<ComponentPreview name="skeleton/avatar" />
+
+### 动画开关
+
+`animate={false}` 关闭 pulse。系统开启减少动态效果时，默认动画也会停用。
+
+<ComponentPreview name="skeleton/animation" />
+
+### 加载切换
+
+由调用方切换占位和真实内容，并在整个加载区域设置 `aria-busy`。Skeleton 自带 `aria-hidden`，不会逐条播报。这里用按钮切换状态，实际使用时接入请求的加载状态。
+
+<ComponentPreview name="skeleton/loading" />
+
+## 参数
+
+### Skeleton
+
+<PropsTable name="skeleton" />

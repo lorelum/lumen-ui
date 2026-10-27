@@ -1,0 +1,47 @@
+---
+title: Spinner 加载指示
+description: 在按钮或内容区域中提示尚未完成的操作。
+icon: LoaderCircle
+---
+
+## 安装
+
+<ComponentInstallation name="spinner" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+通过 shadcn 安装时，从 `@/components/ui/spinner` 导入。
+
+## 用法
+
+<ComponentPreview name="spinner/basic" />
+
+## 示例
+
+### 尺寸
+
+<ComponentPreview name="spinner/sizes" />
+
+### 颜色
+
+默认继承周围文字颜色；也可使用语义色或 CSS 颜色。
+
+<ComponentPreview name="spinner/colors" />
+
+### 按钮中
+
+按钮已有加载文案时，设置 `label={null}`，避免加载图标重复播报。
+
+<ComponentPreview name="spinner/button" />
+
+### 加载区域
+
+由调用方控制加载状态和区域的 `aria-busy`。减少动态效果时，指示器保留静态圆弧。
+
+<ComponentPreview name="spinner/loading-area" />
+
+## 参数
+
+### Spinner
+
+<PropsTable name="spinner" />

@@ -19,4 +19,7 @@ export * from "./components/table";
 export * from "./components/tabs";
 export * from "./components/tooltip";
 export * from "./components/popup";
+export * from "./components/skeleton";
+export * from "./components/spinner";
+export * from "./components/textarea";
 export * from "./themes";

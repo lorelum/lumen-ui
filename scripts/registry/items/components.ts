@@ -20,6 +20,9 @@ export interface RegistryItem {
 
 const themeRoot = new URL("../../../packages/theme/src/", import.meta.url);
 export const registryComponents = {
+  skeleton: "LumenUI Skeleton",
+  spinner: "LumenUI Spinner",
+  textarea: "LumenUI Textarea",
   button: "LumenUI Button",
   input: "LumenUI Input",
   dropdown: "LumenUI Dropdown",

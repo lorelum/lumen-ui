@@ -5,6 +5,124 @@ export interface PropDefinition {
   description: string;
 }
 export const componentProps = {
+  textarea: [
+    {
+      name: "variant",
+      type: '"glass" | "flat"',
+      defaultValue: '"glass"',
+      description: "表面样式；Flat 不显示阴影。",
+    },
+    {
+      name: "material",
+      type: "MaterialInput",
+      defaultValue: "随 variant 使用共享控件材质",
+      description: "覆盖默认表面配方；支持材质预设名和参数对象。",
+    },
+    {
+      name: "autoSize",
+      type: "boolean",
+      defaultValue: "true",
+      description:
+        "随内容和可用宽度增高或收缩，以 rows 为最小行数；默认上限 20rem，可用 style.maxHeight 修改，超出后内部滚动。关闭后允许原生手动调整高度。",
+    },
+    {
+      name: "focusEffect",
+      type: "boolean",
+      defaultValue: "true",
+      description: "启用共享 MaterialFocus；关闭后保留基础键盘焦点轮廓。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string, eventDetails: FieldPrimitive.Control.ChangeEventDetails) => void",
+      defaultValue: "—",
+      description: "值变化回调；可与 value 配合使用，事件详情来自 Base UI Field.Control。",
+    },
+    {
+      name: "rows",
+      type: "number",
+      defaultValue: "3",
+      description: "原生可见行数；自动高度时作为最小行数。",
+    },
+    {
+      name: "value / defaultValue",
+      type: "string | number | readonly string[]",
+      defaultValue: "—",
+      description: "原生受控值或初始值；多行文本通常使用 string。",
+    },
+    {
+      name: "disabled / readOnly",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用或只读；同时支持继承 Field 的禁用状态。",
+    },
+    {
+      name: "ref",
+      type: "React.Ref<HTMLTextAreaElement>",
+      defaultValue: "—",
+      description: "指向原生 textarea，可用于聚焦和读取选区。",
+    },
+    {
+      name: "其他原生属性",
+      type: 'Omit<React.ComponentPropsWithRef<"textarea">, "children">',
+      defaultValue: "—",
+      description:
+        "支持 name、required、minLength、maxLength、onChange 等。className 与 style 作用于原生 textarea。",
+    },
+  ],
+  skeleton: [
+    {
+      name: "animate",
+      type: "boolean",
+      defaultValue: "true",
+      description: "启用轻微 pulse；系统开启减少动态效果时自动停用。",
+    },
+    {
+      name: "className",
+      type: "string",
+      defaultValue: "—",
+      description: "控制宽高、圆角与布局；默认高 1rem、宽 100%、圆角 md。",
+    },
+    {
+      name: "style",
+      type: "React.CSSProperties",
+      defaultValue: "—",
+      description: "原生行内样式，可控制占位尺寸。",
+    },
+    {
+      name: "...props",
+      type: 'React.ComponentProps<"div">',
+      defaultValue: "—",
+      description:
+        "透传原生 div 属性和 ref；aria-hidden 固定为 true，加载区域的 aria-busy 由调用方设置。",
+    },
+  ],
+  spinner: [
+    {
+      name: "size",
+      type: '"sm" | "default" | "lg"',
+      defaultValue: '"default"',
+      description: "指示器尺寸，分别为 16、20、32px。",
+    },
+    {
+      name: "color",
+      type: "MaterialColor",
+      defaultValue: '"default"',
+      description: "默认继承文字颜色；支持 primary、danger 语义色或 CSS 颜色。",
+    },
+    {
+      name: "label",
+      type: "string | null",
+      defaultValue: '"加载中"',
+      description: "独立指示器的可访问名称；已有加载文案时设为 null，隐藏图标语义以避免重复播报。",
+    },
+    {
+      name: "...props",
+      type: 'React.ComponentProps<"span">',
+      defaultValue: "—",
+      description: "支持原生 span 属性和 ref；不接受 children，可通过 className/style 调整布局。",
+    },
+  ],
+
   button: [
     {
       name: "material",

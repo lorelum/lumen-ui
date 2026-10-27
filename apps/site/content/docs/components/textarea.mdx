@@ -1,0 +1,55 @@
+---
+title: Textarea 多行输入
+description: 输入多行文本，支持自动高度、材质和表单校验。
+icon: AlignLeft
+---
+
+## 安装
+
+<ComponentInstallation name="textarea" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+通过 shadcn 安装时，从 `@/components/ui/textarea` 导入。
+
+## 用法
+
+<ComponentPreview name="textarea/basic" />
+
+## 示例
+
+### 样式
+
+<ComponentPreview name="textarea/variants" />
+
+### 自动高度
+
+默认随内容增高和收缩，以 `rows` 为最小行数，超过 20rem 后内部滚动。通过原生 `style.maxHeight` 调整上限；`autoSize={false}` 恢复原生高度和手动拖动。
+
+<ComponentPreview name="textarea/auto-size" />
+
+### 受控值
+
+<ComponentPreview name="textarea/controlled" />
+
+### 禁用与只读
+
+<ComponentPreview name="textarea/states" />
+
+### 表单校验
+
+空白提交显示内联错误，填写后可保存。Enter 保留原生换行行为。
+
+<ComponentPreview name="textarea/form" />
+
+### 指定材质
+
+`material` 覆盖样式的默认材质配方。Flat 仍不显示阴影。
+
+<ComponentPreview name="textarea/materials" />
+
+## 参数
+
+### Textarea
+
+<PropsTable name="textarea" />
