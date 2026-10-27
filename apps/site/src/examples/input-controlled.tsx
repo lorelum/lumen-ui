@@ -11,10 +11,9 @@ export default function Controlled() {
         id="input-controlled"
         value={name}
         onValueChange={setName}
-        maxLength={32}
         placeholder="输入项目名称"
       />
-      <Field.Description>{name.length} / 32</Field.Description>
+      <Field.Description>已输入：{name || "尚未填写"}</Field.Description>
     </Field>
   );
 }

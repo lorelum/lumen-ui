@@ -66,7 +66,8 @@ export const componentProps = {
       name: "maxLength",
       type: "number",
       defaultValue: "—",
-      description: "限制可输入的最大长度，遵循原生 textarea 的 UTF-16 代码单元计数。",
+      description:
+        "原生硬限制，会阻止继续输入；超长仍保留内容并报错时不要传此属性，使用 Field.validate。计数遵循原生 UTF-16 代码单元。",
     },
     {
       name: "minLength",
@@ -239,17 +240,10 @@ export const componentProps = {
   ],
   input: [
     {
-      name: "focusEffect",
-      type: "boolean",
-      defaultValue: "true",
-      description: "强调材质边缘并显示柔光，错误时跟随错误色；false 使用基础焦点轮廓。禁用时关闭。",
-    },
-    {
       name: "variant",
       type: '"glass" | "flat"',
       defaultValue: '"glass"',
-      description:
-        "glass 与 Button 共用玻璃染色和边缘；flat 为淡填充，无边缘反光和模糊，无外部阴影。",
+      description: "Glass 使用共享玻璃表面；Flat 为淡填充，无边缘反光、模糊和外部阴影。",
     },
     {
       name: "size",
@@ -258,58 +252,171 @@ export const componentProps = {
       description: "控制输入框高度、内边距和文字尺寸。",
     },
     {
-      name: "htmlSize",
-      type: "number",
-      defaultValue: "—",
-      description: "传给原生 input 的 size；不改变组件视觉尺寸。",
-    },
-    {
-      name: "material",
-      type: "MaterialInput",
-      defaultValue: "按 variant 选择",
-      description: "完整覆盖 variant 默认材质；支持预设名或 { preset, ...参数 }。",
-    },
-    {
       name: "type",
       type: "React.HTMLInputTypeAttribute",
-      defaultValue: '"text"（浏览器默认）',
-      description: "选择文本、邮箱、日期等原生输入类型。",
-    },
-    {
-      name: "value / defaultValue",
-      type: "string | number | readonly string[]",
-      defaultValue: "—",
-      description: "分别用于受控和非受控输入。",
+      defaultValue: '"text"',
+      description:
+        "原生输入类型，例如 text、email、password、number、search、tel、url；类型对应的行为由浏览器提供。",
     },
     {
       name: "placeholder",
       type: "string",
       defaultValue: "—",
-      description: "提供输入示例，不能替代可见标签。",
+      description: "空值时显示输入提示，不能替代 Field.Label 或 aria-label。",
     },
     {
-      name: "disabled / readOnly",
-      type: "boolean",
-      defaultValue: "false",
-      description: "分别禁用输入或允许查看但不编辑。",
-    },
-    {
-      name: "aria-invalid",
-      type: 'boolean | "grammar" | "spelling"',
+      name: "value",
+      type: "string | number | readonly string[]",
       defaultValue: "—",
-      description: "表达验证错误，并显示错误边界。",
+      description:
+        "受控内容；配合 onValueChange 或 onChange 更新。number 类型也会通过值回调返回字符串。",
+    },
+    {
+      name: "defaultValue",
+      type: "string | number | readonly string[]",
+      defaultValue: "—",
+      description: "非受控输入的初始值，不用于持续同步外部状态。",
     },
     {
       name: "onValueChange",
       type: "(value: string, eventDetails: Input.ChangeEventDetails) => void",
       defaultValue: "—",
-      description: "Base UI 的值变化回调，直接接收输入字符串。",
+      description: "直接接收输入字符串；数字输入为空时仍返回空字符串，不自动转换为 0。",
     },
     {
       name: "onChange",
-      type: "ChangeEventHandler<HTMLInputElement>",
+      type: "React.ChangeEventHandler<HTMLInputElement>",
       defaultValue: "—",
-      description: "从 event.target.value 读取输入内容。",
+      description:
+        "原生变化事件，从 event.currentTarget.value 读取文本；数字可读取 valueAsNumber，空值或无效值为 NaN。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false（也可继承 Field）",
+      description: "禁用交互，字段不参与原生表单提交。",
+    },
+    {
+      name: "readOnly",
+      type: "boolean",
+      defaultValue: "false",
+      description: "阻止编辑，保留聚焦、选择、复制和原生表单提交。",
+    },
+    {
+      name: "required",
+      type: "boolean",
+      defaultValue: "false",
+      description: "要求填写后提交；配合 Form 和 Field.Error 展示内联错误。",
+    },
+    {
+      name: "name",
+      type: "string",
+      defaultValue: "继承所属 Field 的字段名",
+      description: "提交字段名；使用 Field name 时通常不必重复填写。",
+    },
+    {
+      name: "id",
+      type: "string",
+      defaultValue: "由 Primitive 生成或继承",
+      description: "原生输入标识；可用于 Label 的 htmlFor 关联。",
+    },
+    {
+      name: "autoComplete",
+      type: "string",
+      defaultValue: "—",
+      description: "浏览器自动填充提示，例如 email、username、current-password、new-password。",
+    },
+    {
+      name: "inputMode",
+      type: 'React.HTMLAttributes<HTMLInputElement>["inputMode"]',
+      defaultValue: "—",
+      description: "提示输入键盘，例如 numeric、decimal；不会改变值类型，也不会自动校验内容。",
+    },
+    {
+      name: "min",
+      type: "string | number",
+      defaultValue: "—",
+      description: "number、日期等适用类型的最小值；用于范围校验，不保证阻止键入越界值。",
+    },
+    {
+      name: "max",
+      type: "string | number",
+      defaultValue: "—",
+      description: "number、日期等适用类型的最大值；配合 Field.Error 显示越界错误。",
+    },
+    {
+      name: "step",
+      type: "string | number",
+      defaultValue: "浏览器按 type 决定；number 默认 1",
+      description: "允许的步长，例如 1、0.01 或 any；小数显示不自动补零。",
+    },
+    {
+      name: "minLength",
+      type: "number",
+      defaultValue: "—",
+      description: "适用文本类型的最小长度约束；非空要求另外设置 required。",
+    },
+    {
+      name: "maxLength",
+      type: "number",
+      defaultValue: "—",
+      description:
+        "原生文本长度硬限制，会阻止继续输入；需要超长保留内容并报错时改用 Field.validate。不适用于 number。",
+    },
+    {
+      name: "pattern",
+      type: "string",
+      defaultValue: "—",
+      description: "适用文本类型的原生格式约束，不包含正则分隔符；不适用于 number。",
+    },
+    {
+      name: "htmlSize",
+      type: "number",
+      defaultValue: "—",
+      description:
+        "传给原生 input 的数字 size；组件视觉尺寸仍由 size 控制，宽度通常用布局 className 调整。",
+    },
+    {
+      name: "material",
+      type: "MaterialInput",
+      defaultValue: "按 variant 选择",
+      description: "覆盖默认表面配方，接受材质预设名或参数对象。",
+    },
+    {
+      name: "focusEffect",
+      type: "boolean",
+      defaultValue: "true",
+      description: "启用材质边缘与柔光焦点反馈；false 保留基础焦点轮廓，禁用时关闭。",
+    },
+    {
+      name: "aria-invalid",
+      type: 'boolean | "grammar" | "spelling"',
+      defaultValue: "—",
+      description: "标记外部校验错误；在 Field/Form 内也会根据校验状态自动反馈。",
+    },
+    {
+      name: "ref",
+      type: "React.Ref<HTMLElement>",
+      defaultValue: "—",
+      description: "指向实际行为元素；默认是原生 input，可用于聚焦。",
+    },
+    {
+      name: "render",
+      type: "ReactElement | render function",
+      defaultValue: "原生 input",
+      description: "替换实际输入元素，保留 Primitive 的事件、ref 与可访问属性。",
+    },
+    {
+      name: "className",
+      type: "string | ((state: Input.State) => string | undefined)",
+      defaultValue: "—",
+      description: "合并到外层表面和输入样式；控制布局、间距与排版，不用于单独覆盖内部材质。",
+    },
+    {
+      name: "style",
+      type: "React.CSSProperties | ((state: Input.State) => React.CSSProperties | undefined)",
+      defaultValue: "—",
+      description: "合并到外层表面的行内样式；事件与表单属性仍归内层输入。",
     },
   ],
   select: [

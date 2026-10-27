@@ -34,9 +34,11 @@ icon: AlignLeft
 
 <ComponentPreview name="textarea/controlled" />
 
-### 长度限制
+### 长度校验
 
-`maxLength` 限制输入长度，示例同时显示已输入的长度。
+使用 `Field.validate` 和 `validationMode="onChange"` 校验长度。超过 120 后仍可继续输入，内容不会被截断；错误会显示在输入框下方，删回范围后自动消失。
+
+此例不传原生 `maxLength`，因为它会阻止继续输入。计数使用字符串的 `length`。
 
 <ComponentPreview name="textarea/length-limit" />
 

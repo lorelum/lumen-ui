@@ -22,6 +22,26 @@ icon: TextCursorInput
 
 <ComponentPreview name="input-variants" />
 
+### 输入类型
+
+`type` 使用原生输入类型；`placeholder` 只提供空值提示，不能代替标签。邮箱与网址的格式校验由表单触发，`tel` 本身不校验电话号码格式。
+
+<ComponentPreview name="input/types" />
+
+### 数字
+
+`min`、`max` 和 `step` 定义数值范围与步长，超出范围由校验反馈，不表示不能键入超出范围的内容。`onValueChange` 仍提供字符串；需要数值时，先处理空值，再转换或通过原生事件的 `valueAsNumber` 读取。
+
+<ComponentPreview name="input/number" />
+
+编号、电话和可能有前导零的内容使用文本或电话输入；`inputMode="numeric"` 只提示数字键盘，不改变值类型或校验规则。
+
+### 密码
+
+通过切换 `type="password"` 与 `type="text"` 显示或隐藏内容。登录密码使用 `autoComplete="current-password"`，设置新密码使用 `"new-password"`；切换按钮不提交表单。
+
+<ComponentPreview name="input/password" />
+
 ### 更换材质
 
 `material` 覆盖 `variant` 的默认表面，输入行为保持不变。
@@ -46,11 +66,23 @@ icon: TextCursorInput
 
 也可以使用原生 `onChange`，通过 `event.target.value` 读取内容。非受控输入传 `defaultValue`。
 
+### 长度校验
+
+通过 `Field.validate` 检查长度，超出后显示错误并保留全部输入；删回范围后恢复。原生 `maxLength` 会阻止继续输入，这个示例不使用它。
+
+<ComponentPreview name="input/length-limit" />
+
+### 表单校验
+
+通过 `Field name` 关联提交字段；`required` 和输入类型负责校验约束，`Field.Error` 显示对应的内联错误。
+
+<ComponentPreview name="input/form" />
+
 ### 状态
 
 <ComponentPreview name="input" />
 
-错误状态组合 `Field` 的 `data-invalid`、Input 的 `aria-invalid` 与 `Field.Error`；用 `aria-describedby` 关联错误说明。`readOnly` 允许聚焦、选择和复制；`disabled` 禁止交互，也不会随原生表单提交。
+外部校验可以通过 `Field invalid` 显示错误，或用 Input 的 `aria-invalid` 标记状态。使用 Field 时标签、描述和错误由其关联，不必手动复制一套状态。`readOnly` 允许聚焦、选择和复制；`disabled` 禁止交互，也不会随原生表单提交。
 
 ## 参数
 

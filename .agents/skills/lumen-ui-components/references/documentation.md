@@ -10,17 +10,21 @@
 
 先列覆盖表，再写 TSX 和正文。表放工作记录即可，不展示给文档读者。每项代表一个读者需求，不要求每个 prop 都单独开示例。
 
-| 读者要做什么（以 Textarea 为例） | 参数或组合                                  | 例子放哪里                 | 必须讲清什么                                             |
-| -------------------------------- | ------------------------------------------- | -------------------------- | -------------------------------------------------------- |
-| 输入带提示的文本                 | placeholder、Field.Label                    | 最小用法                   | 空值提示不代替标签；参数表列 placeholder                 |
-| 设置初始内容或控制值             | defaultValue、value、onValueChange/onChange | 受控示例                   | 初始值与受控值不同；回调参数不同，不要求同时使用两种回调 |
-| 控制输入区高度                   | rows、autoSize、style.maxHeight             | 自动高度                   | 最小行数、上限、超出滚动和关闭自适应后的行为             |
-| 限制内容长度                     | maxLength，必要时 minLength/required        | 长度限制或表单             | 最大长度与提交校验不同，中文说明不冒充复杂字符计算       |
-| 显示不可编辑内容                 | disabled、readOnly                          | 各自例子或一个明确状态对比 | 不能编辑的原因及是否参与提交不同，参数不能合成一个布尔值 |
-| 接入表单                         | name、required、Field.Error、Form           | 表单                       | 字段关联、内联错误和保存回调                             |
-| 定制外观                         | variant、material、focusEffect              | 样式、适合的材质、焦点     | 哪个表面被替换，不能拿无意义的染色证明 API 存在          |
+| 读者要做什么（以 Textarea 为例） | 参数或组合                                              | 例子放哪里                 | 必须讲清什么                                                |
+| -------------------------------- | ------------------------------------------------------- | -------------------------- | ----------------------------------------------------------- |
+| 输入带提示的文本                 | placeholder、Field.Label                                | 最小用法                   | 空值提示不代替标签；参数表列 placeholder                    |
+| 设置初始内容或控制值             | defaultValue、value、onValueChange/onChange             | 受控示例                   | 初始值与受控值不同；回调参数不同，不要求同时使用两种回调    |
+| 控制输入区高度                   | rows、autoSize、style.maxHeight                         | 自动高度                   | 最小行数、上限、超出滚动和关闭自适应后的行为                |
+| 校验内容长度                     | Field.validate、validationMode；原生 maxLength 是硬限制 | 长度校验或表单             | 超长保留内容并报错，删回范围后恢复；不要误用 maxLength 截断 |
+| 显示不可编辑内容                 | disabled、readOnly                                      | 各自例子或一个明确状态对比 | 不能编辑的原因及是否参与提交不同，参数不能合成一个布尔值    |
+| 接入表单                         | name、required、Field.Error、Form                       | 表单                       | 字段关联、内联错误和保存回调                                |
+| 定制外观                         | variant、material、focusEffect                          | 样式、适合的材质、焦点     | 哪个表面被替换，不能拿无意义的染色证明 API 存在             |
 
 覆盖等级：最小用法已清楚展示的 placeholder 不必重复开章节；会改变交互的自适应、受控和校验要有真实示例；不常用 DOM 属性可归入继承说明。**placeholder、rows、value、defaultValue、disabled、readOnly、name、required、maxLength、常用值变化回调等不得藏在“其他原生属性”里。**先按组件用途选常用项，不对所有组件强行添加同一清单。
+
+输入类文档需要覆盖常用输入类型，不只展示默认 text：数字输入说明 min/max/step、空值与字符串回调；密码说明 type 切换和 autoComplete；邮箱、搜索、电话等给出有用途的用法。不要把原生 number 宣称为带格式化、精确小数计算的专用 NumberInput。
+
+长度场景先分清软校验与硬限制。Input/Textarea 的超长反馈示例使用 Field.validate 和适当的 validationMode，允许继续输入并显示错误，内容删回范围后恢复；原生 maxLength 会阻止输入，保留原生含义并说明区别，不为此在组件里维护第二套错误状态或悄悄重定义属性。
 
 参数表来自需求与真实签名的交集，不是只收集新写的类型字段。独立属性分别成行：value 与 defaultValue、disabled 与 readOnly 不是一个参数。默认值没有声明就写“—”或明确浏览器行为，不编造默认值。
 
