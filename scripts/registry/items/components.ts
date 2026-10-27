@@ -21,6 +21,9 @@ export interface RegistryItem {
 const themeRoot = new URL("../../../packages/theme/src/", import.meta.url);
 export const registryComponents = {
   accordion: "LumenUI Accordion",
+  status: "LumenUI Status",
+  "code-block": "LumenUI CodeBlock",
+  markdown: "LumenUI Markdown",
   alert: "LumenUI Alert",
   toast: "LumenUI Toast",
   skeleton: "LumenUI Skeleton",
@@ -84,6 +87,8 @@ export const registrySources = [
     "alert/alert.module.css",
   ].map((path) => new URL(path, componentRoot)),
   ...Object.keys(registryComponents).map((name) => new URL(`${name}.tsx`, componentRoot)),
+  new URL("markdown/markdown.module.css", componentRoot),
+  new URL("code-block/highlight.ts", componentRoot),
   new URL("avatar/artwork.tsx", componentRoot),
   new URL("dialog/appearance.ts", componentRoot),
   new URL("progress/appearance.ts", componentRoot),
@@ -137,6 +142,8 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
       "cn@0.5.0",
       "tw-animate-css@1.4.0",
       ...(name === "chart" ? ["recharts@3.8.0"] : []),
+      ...(name === "code-block" || name === "markdown" ? ["shiki@4.5.0"] : []),
+      ...(name === "markdown" ? ["streamdown@2.7.1"] : []),
       ...(name === "toast" ||
       name === "alert" ||
       name === "accordion" ||
@@ -146,11 +153,34 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
       name === "badge" ||
       name === "dialog" ||
       name === "table" ||
+      name === "status" ||
+      name === "code-block" ||
+      name === "markdown" ||
       name === "pagination"
         ? ["lucide-react@1.59.0"]
         : []),
     ],
     files: [
+      ...(name === "status"
+        ? ["badge.tsx", "spinner.tsx", "progress/appearance.ts"]
+        : name === "markdown"
+          ? ["markdown/markdown.module.css"]
+          : name === "code-block"
+            ? ["button.tsx", "separator.tsx", "code-block/highlight.ts"]
+            : []
+      ).map((path): RegistryFile => ({
+        path: `components/ui/${path}`,
+        type: "registry:ui",
+        target: `@ui/${path}`,
+        content: readFileSync(new URL(path, componentRoot), "utf8")
+          .replaceAll('from "../themes"', 'from "@/lib/lumen"')
+          .replaceAll('from "../../themes"', 'from "@/lib/lumen"'),
+      })),
+      ...(name === "markdown"
+        ? (["code-block", "table"] as const).flatMap((dependency) =>
+            createComponentRegistry(dependency).files.filter((file) => file.type === "registry:ui"),
+          )
+        : []),
       {
         path: `components/ui/${name}.tsx`,
         type: "registry:ui",

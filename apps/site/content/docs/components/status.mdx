@@ -1,0 +1,75 @@
+---
+title: Status 状态
+description: 用图标与文字显示等待、运行、完成、失败和取消。
+icon: CircleCheck
+---
+
+## 安装
+
+<ComponentInstallation name="status" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+通过 shadcn 安装时，从 `@/components/ui/status` 导入。
+
+## 用法
+
+<ComponentPreview name="status/basic" />
+
+## 示例
+
+### 状态
+
+`state` 决定默认图标与文字。运行状态使用 Primary Spinner，完成与失败使用主题语义色；默认标签表面保持中性。图标和文字共同表达状态，不只依赖颜色。
+
+<ComponentPreview name="status/states" />
+
+### 外观
+
+Glass 使用共享玻璃表面，Flat 使用淡填充，Clear 减少表面填充。静态状态标签不提供按钮的按压反馈。
+
+<ComponentPreview name="status/variants" />
+
+### 尺寸
+
+<ComponentPreview name="status/sizes" />
+
+### 颜色
+
+`color` 同时调整标签表面与指示图标，接受语义色或 CSS 颜色。颜色不会改变 `state`；例如 Warning 仍可表达等待确认。
+
+<ComponentPreview name="status/colors" />
+
+### 自定义内容
+
+传入 `children` 后替换默认内容，用 `Status.Indicator` 和 `Status.Label` 组合图标与文案。Indicator 的 `children` 可以替换图标；省略 Indicator 则只显示文字。图标对辅助技术隐藏，始终保留可理解的文字标签。
+
+<ComponentPreview name="status/composition" />
+
+### 更新状态
+
+Status 只展示调用方提供的状态。下面的按钮直接改变演示状态；实际应用应根据任务事件更新，不能把请求取消等同于已经取消，也不能用等待时长推断成功。
+
+根元素默认使用 `role="status"` 与礼貌播报，更新时读取完整标签。静态列表无需逐项播报时，可设置 `aria-live="off"`。
+
+<ComponentPreview name="status/controlled" />
+
+### 表面材质
+
+`material` 替换 `variant` 的表面。Balanced 适合需要柔和底色的标签，Clear 适合让底层内容透出的轻量标记；两者沿用共享主题，不额外添加阴影。
+
+<ComponentPreview name="status/materials" />
+
+## 参数
+
+### Status
+
+<PropsTable name="status" />
+
+### Status.Indicator
+
+<PropsTable name="status-indicator" />
+
+### Status.Label
+
+<PropsTable name="status-label" />

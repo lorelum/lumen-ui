@@ -25,4 +25,7 @@ export * from "./components/popup";
 export * from "./components/skeleton";
 export * from "./components/spinner";
 export * from "./components/textarea";
+export * from "./components/status";
+export * from "./components/code-block";
+export * from "./components/markdown";
 export * from "./themes";

@@ -1,0 +1,71 @@
+.root {
+  min-width: 0;
+  width: 100%;
+  overflow-wrap: anywhere;
+  font-size: 0.875rem;
+  line-height: 1.75;
+  color: inherit;
+}
+.root > div > * + * {
+  margin-top: 1rem;
+}
+.root :where(h1, h2, h3, h4, h5, h6) {
+  font-weight: 600;
+  line-height: 1.4;
+}
+.root :where(h1) {
+  font-size: 1.75rem;
+}
+.root :where(h2) {
+  font-size: 1.375rem;
+}
+.root :where(h3) {
+  font-size: 1.125rem;
+}
+.root :where(ul, ol) {
+  padding-inline-start: 1.5rem;
+}
+.root :where(ul) {
+  list-style-type: disc;
+}
+.root :where(ol) {
+  list-style-type: decimal;
+}
+.root :where(li + li) {
+  margin-top: 0.25rem;
+}
+.root :where(li > p + p, blockquote > p + p) {
+  margin-top: 0.75rem;
+}
+.root :where(blockquote) {
+  border-inline-start: 2px solid var(--separator);
+  padding-inline-start: 1rem;
+  opacity: 0.8;
+}
+.root :where(a) {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.root :where(p, li, th, td) > code {
+  padding: 0.125rem 0.3rem;
+  border-radius: 0.25rem;
+  background: var(--muted);
+  font-size: 0.875em;
+}
+.root :where(hr) {
+  border: 0;
+  border-top: 1px solid var(--separator);
+}
+.root :where(img) {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+.root :where(input[type="checkbox"]) {
+  margin-inline-end: 0.4rem;
+  accent-color: var(--primary);
+}
+.root :where(li:has(> input[type="checkbox"])) {
+  list-style: none;
+}

@@ -1,0 +1,51 @@
+---
+title: CodeBlock 代码块
+description: 阅读高亮代码，复制内容，并展开长代码。
+icon: Code
+---
+
+## 安装
+
+<ComponentInstallation name="code-block" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+通过 shadcn 安装时，从 `@/components/ui/code-block` 导入。
+
+## 用法
+
+<ComponentPreview name="code-block/basic" />
+
+## 示例
+
+### 文件与纯文本
+
+`filename` 提供文件上下文，`language` 指定语法。支持 TypeScript、JavaScript、JSON、Python、HTML、CSS、SQL、Shell 等 Shiki Web 语言及常见别名；语言按需加载。省略语言或传入未知语言时保留原始文本，不自动猜测。`copyable={false}` 隐藏复制操作。
+
+<ComponentPreview name="code-block/filename" />
+
+### 长内容
+
+`maxHeight` 默认是 320px，超出后在代码区内滚动；展开后显示完整高度，仍可收起。横向长行保留缩进并滚动，不自动换行。复制始终取得完整代码，不受折叠状态影响。
+
+<ComponentPreview name="code-block/long-content" />
+
+### 持续生成
+
+持续更新 `code` 即可呈现生成中的片段，未闭合的字符串或括号也可阅读。组件不补写源代码、不执行代码，也不自动滚到底部；生成、暂停和重新开始由使用方管理。复制取得点击时的片段。
+
+<ComponentPreview name="code-block/streaming" />
+
+### 表面材质
+
+默认使用中性 Panel；较轻的 Balanced 适合嵌入已有内容区域。`material` 替换整个表面配方，代码语法颜色继续跟随共享主题。
+
+<ComponentPreview name="code-block/material" />
+
+## 参数
+
+### CodeBlock
+
+<PropsTable name="code-block" />
+
+根容器接受原生 `div` 的 `ref`、`id`、无障碍属性、事件、`className` 和 `style`。代码区可用键盘聚焦后滚动。复制使用浏览器剪贴板能力，需要安全上下文；失败时显示手动复制提示。

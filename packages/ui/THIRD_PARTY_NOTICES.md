@@ -25,3 +25,11 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Streamdown — Apache-2.0
+
+Markdown 使用 Streamdown 作为外部运行依赖，遵循其 Apache-2.0 许可。许可证随 streamdown 包分发。
+
+## Shiki — MIT
+
+CodeBlock 使用 Shiki 作为外部运行依赖，遵循其 MIT 许可。许可证随 shiki 包分发。

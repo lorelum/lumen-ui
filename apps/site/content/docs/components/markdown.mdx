@@ -1,0 +1,49 @@
+---
+title: Markdown 富文本
+description: 渲染 Markdown、表格与代码，支持可读的增量回复。
+icon: BookOpen
+---
+
+## 安装
+
+<ComponentInstallation name="markdown" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+通过 shadcn 安装时，从 `@/components/ui/markdown` 导入。
+
+## 用法
+
+<ComponentPreview name="markdown/basic" />
+
+## 示例
+
+### 表格与代码
+
+表格组合 Table，代码块组合 CodeBlock；代码只展示，不执行。
+
+<ComponentPreview name="markdown/content" />
+
+### 流式内容
+
+每次传入累计文本，并在接收期间设置 `streaming`。未闭合的强调、链接和代码围栏由流式内核补全显示；组件不请求模型、不控制页面滚动。暂停示例保留尚未完成的文本。
+
+<ComponentPreview name="markdown/streaming" />
+
+### 链接操作
+
+`onLinkClick` 可以接入应用路由或来源面板。调用 `event.preventDefault()` 阻止默认导航；示例只在预览内显示选择结果。
+
+<ComponentPreview name="markdown/links" />
+
+### 自定义元素
+
+`components` 按 Markdown 对应的 HTML 标签覆盖渲染。组件自行负责语义和交互；自定义实现属于应用代码。原始 HTML 默认被忽略，不作为可执行内容渲染。
+
+<ComponentPreview name="markdown/custom" />
+
+## 参数
+
+### Markdown
+
+<PropsTable name="markdown" />

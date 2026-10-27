@@ -5,6 +5,181 @@ export interface PropDefinition {
   description: string;
 }
 export const componentProps = {
+  "code-block": [
+    {
+      name: "code",
+      type: "string",
+      defaultValue: "必填",
+      description: "原始代码；持续更新时立即呈现，复制保留完整内容。",
+    },
+    {
+      name: "language",
+      type: "string",
+      defaultValue: "text",
+      description: "Shiki Web 支持的语言或别名，按需加载；未知语言显示纯文本。",
+    },
+    {
+      name: "filename",
+      type: "string",
+      defaultValue: "—",
+      description: "标题栏文件名，不改变高亮语言。",
+    },
+    {
+      name: "maxHeight",
+      type: "number | string",
+      defaultValue: "320",
+      description: "折叠时最大高度；数字为 px，字符串可用 CSS 长度。溢出可滚动、展开。",
+    },
+    {
+      name: "copyable",
+      type: "boolean",
+      defaultValue: "true",
+      description: "显示复制按钮，复制点击时的完整代码；失败显示手动复制提示。",
+    },
+    {
+      name: "material",
+      type: "MaterialInput",
+      defaultValue: "中性 Panel",
+      description: "替换根表面材质；默认 control 表面、sm 阴影，关闭跟随光。",
+    },
+    {
+      name: "className / style / ref",
+      type: "原生 div 属性",
+      defaultValue: "—",
+      description: "作用于根容器，支持原生事件及可访问属性。",
+    },
+  ],
+  status: [
+    {
+      name: "state",
+      type: '"waiting" | "running" | "completed" | "failed" | "cancelled"',
+      defaultValue: "必填",
+      description: "调用方提供的真实状态；决定默认文字及图标，不执行任务或推断结果。",
+    },
+    {
+      name: "variant",
+      type: '"glass" | "flat" | "clear"',
+      defaultValue: '"glass"',
+      description: "标签表面外观；复用 Badge 的共享材质，不提供按压反馈。",
+    },
+    {
+      name: "size",
+      type: '"sm" | "default" | "lg"',
+      defaultValue: '"default"',
+      description: "同步调整标签高度、文字与图标大小。",
+    },
+    {
+      name: "color",
+      type: '"default" | "primary" | "success" | "warning" | "danger" | CSS 颜色',
+      defaultValue: '"default"',
+      description: "显式颜色调整标签表面和默认指示图标；Default 保持中性表面，图标按状态取语义色。",
+    },
+    {
+      name: "material",
+      type: "MaterialInput",
+      defaultValue: "由 variant 决定",
+      description: "替换标签表面的完整材质；显式 tint 优先于 color，foreground 独立。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "默认 Indicator 与 Label",
+      description: "替换内部内容；自定义文案时组合 Status.Indicator 与 Status.Label。",
+    },
+    {
+      name: "role",
+      type: "AriaRole",
+      defaultValue: '"status"',
+      description: "默认作为状态信息呈现；可按宿主上下文调整。",
+    },
+    {
+      name: "aria-live",
+      type: '"off" | "polite" | "assertive"',
+      defaultValue: '"polite"',
+      description: "状态变化的播报优先级；静态列表可使用 off，默认 aria-atomic=true 读取完整标签。",
+    },
+    {
+      name: "render",
+      type: "ReactElement | render function",
+      defaultValue: "span",
+      description:
+        "替换实际根元素；保留 ref、原生属性、className 和 style。状态标签本身不承担操作。",
+    },
+  ],
+  "status-indicator": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "按 state 显示图标或 Spinner",
+      description: "替换指示图标；整个部件 aria-hidden=true，语义由可见 Label 提供。",
+    },
+    {
+      name: "color",
+      type: "BadgeColor",
+      defaultValue: "继承根颜色或状态语义色",
+      description: "只覆盖图标颜色；运行默认 primary、完成 success、失败 danger，其余继承前景色。",
+    },
+    {
+      name: "className / style / ref",
+      type: "原生 span 属性",
+      defaultValue: "—",
+      description: "调整指示器元素，尺寸默认随根 size。",
+    },
+  ],
+  "status-label": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "按 state 提供中文文字",
+      description: "替换默认文案，适用于业务名称或其他语言；保留能独立理解的状态文字。",
+    },
+    {
+      name: "className / style / ref",
+      type: "原生 span 属性",
+      defaultValue: "—",
+      description: "传递至标签文字元素。",
+    },
+  ],
+
+  markdown: [
+    {
+      name: "children",
+      type: "string",
+      defaultValue: "必填",
+      description: "完整 Markdown 文本；增量更新时传入累计内容。",
+    },
+    {
+      name: "streaming",
+      type: "boolean",
+      defaultValue: "false",
+      description: "接收期间补全未闭合语法以保持可读；完成后设为 false。",
+    },
+    {
+      name: "components",
+      type: "MarkdownComponents",
+      defaultValue: "—",
+      description: "按 HTML 标签覆盖渲染；inlineCode 对应行内代码，pre 对应整块代码。",
+    },
+    {
+      name: "codeBlockProps",
+      type: 'Pick<CodeBlockProps, "maxHeight" | "copyable" | "material">',
+      defaultValue: "CodeBlock 默认值",
+      description: "统一配置内置代码块的高度、复制入口和材质。",
+    },
+    {
+      name: "onLinkClick",
+      type: "(href: string, event: MouseEvent<HTMLAnchorElement>) => void",
+      defaultValue: "—",
+      description: "接收链接点击；调用 preventDefault 阻止默认导航。",
+    },
+    {
+      name: "className / style / ref",
+      type: "原生 div 属性",
+      defaultValue: "—",
+      description: "控制正文容器布局，保留原生事件与可访问属性。",
+    },
+  ],
+
   accordion: [
     {
       name: "variant",

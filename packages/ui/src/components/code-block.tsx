@@ -1,0 +1,191 @@
+import * as React from "react";
+import { mergeProps } from "@base-ui/react/merge-props";
+import { CheckIcon, ChevronDownIcon, ChevronUpIcon, CopyIcon } from "lucide-react";
+import { cn } from "cn";
+import type { BundledLanguage, Highlighter } from "shiki/bundle/web";
+import { useMaterial, type MaterialInput } from "../themes";
+import { Button } from "./button";
+import { Separator } from "./separator";
+
+export type CodeBlockProps = Omit<React.ComponentProps<"div">, "children"> & {
+  code: string;
+  language?: string;
+  filename?: string;
+  maxHeight?: number | string;
+  copyable?: boolean;
+  material?: MaterialInput;
+};
+
+export function CodeBlock({
+  code,
+  language = "text",
+  filename,
+  maxHeight = 320,
+  copyable = true,
+  material,
+  className,
+  style,
+  ...props
+}: CodeBlockProps) {
+  const normalizedLanguage = language.trim().toLowerCase() || "text";
+  const [loaded, setLoaded] = React.useState<{ language: string; engine: Highlighter }>();
+  const [expanded, setExpanded] = React.useState(false);
+  const [overflowing, setOverflowing] = React.useState(false);
+  const [copyState, setCopyState] = React.useState<{ code: string; status: "copied" | "error" }>();
+  const viewportRef = React.useRef<HTMLPreElement>(null);
+  const contentRef = React.useRef<HTMLElement>(null);
+  const contentId = React.useId();
+  const copyStatus = copyState?.code === code ? copyState.status : undefined;
+  const {
+    className: surfaceClassName,
+    style: surfaceStyle,
+    ...surface
+  } = useMaterial(
+    material ?? {
+      preset: "panel",
+      tint: "var(--card)",
+      foreground: "var(--card-foreground)",
+      edgeTintStrength: 0,
+    },
+    { shadow: "sm", interactive: false, surface: "control" },
+  );
+
+  React.useEffect(() => {
+    let active = true;
+    void import("./code-block/highlight")
+      .then(({ loadCodeHighlighter }) => loadCodeHighlighter(normalizedLanguage))
+      .then((engine) => {
+        if (active) setLoaded(engine ? { language: normalizedLanguage, engine } : undefined);
+      })
+      .catch(() => {
+        if (active) setLoaded(undefined);
+      });
+    return () => {
+      active = false;
+    };
+  }, [normalizedLanguage]);
+
+  const tokens = React.useMemo(() => {
+    if (loaded?.language !== normalizedLanguage) return undefined;
+    return loaded.engine.codeToTokens(code, {
+      lang: normalizedLanguage as BundledLanguage,
+      theme: "lumen",
+    }).tokens;
+  }, [code, loaded, normalizedLanguage]);
+
+  React.useEffect(() => {
+    const viewport = viewportRef.current;
+    const content = contentRef.current;
+    if (!viewport || !content || expanded) return;
+    const measure = () => setOverflowing(viewport.scrollHeight > viewport.clientHeight + 1);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(viewport);
+    observer.observe(content);
+    return () => observer.disconnect();
+  }, [code, tokens, maxHeight, expanded]);
+
+  React.useEffect(() => {
+    if (!copyState) return;
+    const timer = setTimeout(() => setCopyState(undefined), 2500);
+    return () => clearTimeout(timer);
+  }, [copyState]);
+
+  async function copyCode() {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopyState({ code, status: "copied" });
+    } catch {
+      setCopyState({ code, status: "error" });
+    }
+  }
+
+  return (
+    <div
+      {...mergeProps<"div">(surface, props)}
+      data-slot="code-block"
+      className={cn(surfaceClassName, "min-w-0 w-full rounded-xl text-sm", className)}
+      style={{ ...surfaceStyle, ...style }}
+    >
+      <div className="flex min-h-12 items-center justify-between gap-3 px-4 py-2">
+        <div className="flex min-w-0 items-center gap-3">
+          {filename && (
+            <span className="truncate font-medium" title={filename}>
+              {filename}
+            </span>
+          )}
+          <span className="shrink-0 font-mono text-xs opacity-60">{normalizedLanguage}</span>
+        </div>
+        {copyable && (
+          <Button
+            variant="clear"
+            color="default"
+            size="icon-xs"
+            aria-label={copyStatus === "copied" ? "已复制代码" : "复制代码"}
+            onClick={copyCode}
+          >
+            {copyStatus === "copied" ? <CheckIcon /> : <CopyIcon />}
+          </Button>
+        )}
+      </div>
+      <Separator />
+      <pre
+        ref={viewportRef}
+        id={contentId}
+        tabIndex={0}
+        aria-label={filename ? `${filename} 代码` : `${normalizedLanguage} 代码`}
+        className="m-0 overflow-auto overscroll-contain rounded-b-xl p-4 font-mono text-[13px] leading-6 outline-none focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:ring-inset"
+        style={{ maxHeight: expanded ? undefined : maxHeight }}
+      >
+        <code ref={contentRef} className="block min-w-max font-[inherit] text-[inherit]">
+          {tokens
+            ? tokens.map((line, lineIndex) => (
+                <React.Fragment key={lineIndex}>
+                  {line.map((token, tokenIndex) => (
+                    <span
+                      key={tokenIndex}
+                      style={{
+                        color: token.color,
+                        fontStyle: token.fontStyle && token.fontStyle & 1 ? "italic" : undefined,
+                        fontWeight: token.fontStyle && token.fontStyle & 2 ? 600 : undefined,
+                        textDecoration:
+                          token.fontStyle && token.fontStyle & 4 ? "underline" : undefined,
+                      }}
+                    >
+                      {token.content}
+                    </span>
+                  ))}
+                  {lineIndex < tokens.length - 1 ? "\n" : null}
+                </React.Fragment>
+              ))
+            : code}
+        </code>
+      </pre>
+      {(overflowing || expanded) && (
+        <div className="px-3 pb-3">
+          <Button
+            variant="clear"
+            color="default"
+            size="sm"
+            aria-expanded={expanded}
+            aria-controls={contentId}
+            onClick={() => setExpanded(!expanded)}
+          >
+            {expanded ? <ChevronUpIcon /> : <ChevronDownIcon />}
+            {expanded ? "收起代码" : "展开全部"}
+          </Button>
+        </div>
+      )}
+      <span
+        role="status"
+        className={copyStatus === "error" ? "block px-4 pb-3 text-xs text-destructive" : "sr-only"}
+      >
+        {copyStatus === "copied"
+          ? "代码已复制"
+          : copyStatus === "error"
+            ? "复制失败，请选中代码手动复制。"
+            : ""}
+      </span>
+    </div>
+  );
+}
