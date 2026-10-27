@@ -12,6 +12,7 @@ export type CodeBlockProps = Omit<React.ComponentProps<"div">, "children"> & {
   language?: string;
   filename?: string;
   maxHeight?: number | string;
+  maxLines?: number;
   copyable?: boolean;
   material?: MaterialInput;
 };
@@ -21,12 +22,18 @@ export function CodeBlock({
   language = "text",
   filename,
   maxHeight = 320,
+  maxLines,
   copyable = true,
   material,
   className,
   style,
   ...props
 }: CodeBlockProps) {
+  const scrollLines =
+    typeof maxLines === "number" && Number.isInteger(maxLines) && maxLines > 0
+      ? maxLines
+      : undefined;
+  const scrollMode = scrollLines !== undefined;
   const normalizedLanguage = language.trim().toLowerCase() || "text";
   const [loaded, setLoaded] = React.useState<{ language: string; engine: Highlighter }>();
   const [expanded, setExpanded] = React.useState(false);
@@ -81,7 +88,8 @@ export function CodeBlock({
     const pre = preRef.current;
     if (!viewport || !content || !pre) return;
     const measure = () => {
-      if (!expanded) setOverflowing(pre.offsetHeight > viewport.clientHeight + 1);
+      if (scrollMode) setOverflowing(pre.scrollHeight > pre.clientHeight + 1);
+      else if (!expanded) setOverflowing(pre.offsetHeight > viewport.clientHeight + 1);
       setHorizontalOverflow(pre.scrollWidth > pre.clientWidth + 1);
     };
     measure();
@@ -90,7 +98,7 @@ export function CodeBlock({
     observer.observe(content);
     observer.observe(pre);
     return () => observer.disconnect();
-  }, [code, tokens, maxHeight, expanded]);
+  }, [code, tokens, maxHeight, expanded, scrollMode, scrollLines]);
 
   React.useEffect(() => {
     if (!copyState) return;
@@ -143,19 +151,27 @@ export function CodeBlock({
           data-slot="code-block-viewport"
           className={cn(
             "overflow-clip rounded-b-xl",
+            scrollMode && "py-4",
             overflowing &&
+              !scrollMode &&
               !expanded &&
               "[mask-image:linear-gradient(to_bottom,black_calc(100%_-_96px),transparent_100%)]",
           )}
-          style={{ maxHeight: expanded ? undefined : maxHeight }}
+          style={{ maxHeight: scrollMode || expanded ? undefined : maxHeight }}
         >
           <pre
             ref={preRef}
-            tabIndex={horizontalOverflow ? 0 : undefined}
+            tabIndex={horizontalOverflow || (scrollMode && overflowing) ? 0 : undefined}
+            style={{ maxHeight: scrollMode ? `${scrollLines}lh` : undefined }}
             aria-label={filename ? `${filename} 代码` : `${normalizedLanguage} 代码`}
             className={cn(
               "m-0 p-4 font-mono text-[13px] leading-6 outline-none focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:ring-inset",
-              horizontalOverflow ? "overflow-x-auto overflow-y-hidden" : "overflow-visible",
+              scrollMode && "py-0",
+              scrollMode && overflowing
+                ? "overflow-auto"
+                : horizontalOverflow
+                  ? "overflow-x-auto overflow-y-hidden"
+                  : "overflow-visible",
             )}
           >
             <code ref={contentRef} className="block min-w-max font-[inherit] text-[inherit]">
@@ -184,7 +200,7 @@ export function CodeBlock({
             </code>
           </pre>
         </div>
-        {(overflowing || expanded) && (
+        {!scrollMode && (overflowing || expanded) && (
           <div
             className={
               expanded

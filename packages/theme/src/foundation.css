@@ -71,3 +71,18 @@
     border-color: var(--border);
   }
 }
+
+/* 只统一原生滚动条外观，容器是否滚动仍由组件或应用决定。 */
+@layer base {
+  :where(.lumen-ui, .lumen-ui *) {
+    scrollbar-width: var(--scrollbar-width, thin);
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  @media (forced-colors: active) {
+    :where(.lumen-ui, .lumen-ui *) {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
+  }
+}

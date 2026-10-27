@@ -104,6 +104,38 @@ const appTheme = defineTheme({
 
 颜色变量可用于 Tailwind 的语义类，例如 `bg-background`、`text-foreground` 和 `bg-primary`。不要在各个页面分别覆盖组件样式；公共外观统一在主题中修改。
 
+## 滚动条
+
+`LumenProvider` 作用域内的原生滚动条共用主题，默认是细、中性的滑块与透明轨道。嵌套 Provider 与默认 portal 都沿用同一套变量，不需要额外的滚动条 Provider。样式只决定外观，不设置高度、`overflow`、滚动锁或自动滚动；页面和组件继续决定各自的滚动行为。
+
+| token               | 默认值                    | 用途                                                    |
+| ------------------- | ------------------------- | ------------------------------------------------------- |
+| `--scrollbar-width` | `thin`                    | 原生滚动条粗细，使用 `thin` 或 `auto`；不支持像素宽度。 |
+| `--scrollbar-thumb` | `var(--muted-foreground)` | 滑块颜色，随亮暗模式使用共享中性色。                    |
+| `--scrollbar-track` | `transparent`             | 轨道颜色；需要更明确的滚动区域时可设为 `var(--muted)`。 |
+
+在已有主题的 `variables.default` 中配置，只有亮暗需要不同值时再使用 `variables.light` / `variables.dark`：
+
+```tsx
+const appTheme = defineTheme({
+  variables: {
+    default: {
+      "--scrollbar-width": "auto",
+      "--scrollbar-thumb": "var(--muted-foreground)",
+      "--scrollbar-track": "transparent",
+    },
+  },
+});
+```
+
+下面用局部主题展示宽度切换与颜色覆盖，外部页面保持原来的配置：
+
+<ComponentPreview name="theme-scrollbars" />
+
+采用标准 CSS `scrollbar-width` 与 `scrollbar-color`；不支持这些属性的浏览器保留系统外观。原生 CSS 能统一颜色与粗细倾向，但圆角、按钮、覆盖式显示、是否常驻以及实际宽度仍由浏览器和系统决定，不能保证 Windows、macOS 等平台像素级一致。不隐藏滚动条；`forced-colors` 模式恢复系统颜色与标准宽度，保留高对比度设置。应用不要将宽度设为 `none`，并为可滚动内容保留键盘访问能力。
+
+样式限于 `.lumen-ui` 及后代，不修改该作用域之外的文档滚动条。显式挂到外部容器的 portal 需要由该容器提供主题作用域。
+
 ## 默认表面颜色
 
 普通表面的颜色统一从 `--surface` 和 `--surface-foreground` 读取。默认亮色是白色，暗色是深灰；品牌色仍由 `--brand` 单独控制。

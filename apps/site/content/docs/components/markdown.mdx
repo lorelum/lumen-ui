@@ -20,9 +20,15 @@ icon: BookOpen
 
 ### 表格与代码
 
-表格组合 Table，代码块组合 CodeBlock；代码只展示，不执行。
+表格组合 Table，代码块组合 CodeBlock；代码只展示，不执行。可通过 `codeBlockProps={{ maxLines: 6 }}` 为所有代码块启用按行限高滚动；未设置时沿用 CodeBlock 的折叠展开。
 
 <ComponentPreview name="markdown/content" />
+
+### 代码高度
+
+`codeBlockProps` 统一配置内置 CodeBlock。设置 `maxLines` 后按行限制高度，复制仍取得完整内容。
+
+<ComponentPreview name="markdown/code-height" />
 
 ### 流式内容
 

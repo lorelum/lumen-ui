@@ -29,7 +29,14 @@ export const componentProps = {
       type: "number | string",
       defaultValue: "320",
       description:
-        "折叠时最大高度；数字为 px，字符串可用 CSS 长度。超出后裁切并渐隐，展开后随页面阅读，不产生内部纵向滚动。",
+        "折叠时最大高度；数字为 px，字符串可用 CSS 长度。超出后裁切并渐隐，展开后随页面阅读。设置有效 maxLines 时忽略此值。",
+    },
+    {
+      name: "maxLines",
+      type: "number",
+      defaultValue: "—",
+      description:
+        "正整数。设置后按代码行数限制最大高度，超出时原生纵向滚动，不显示展开按钮；优先于 maxHeight。短内容自然撑高。无效值按未设置处理。",
     },
     {
       name: "copyable",
@@ -163,7 +170,7 @@ export const componentProps = {
     },
     {
       name: "codeBlockProps",
-      type: 'Pick<CodeBlockProps, "maxHeight" | "copyable" | "material">',
+      type: 'Pick<CodeBlockProps, "maxHeight" | "maxLines" | "copyable" | "material">',
       defaultValue: "CodeBlock 默认值",
       description: "统一配置内置代码块的高度、复制入口和材质。",
     },

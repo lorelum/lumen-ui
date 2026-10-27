@@ -2,6 +2,9 @@
 .lumen-ui:not([data-preset]),
 .lumen-ui[data-preset="linen"] {
   --radius: 1rem;
+  --scrollbar-width: thin;
+  --scrollbar-thumb: var(--muted-foreground);
+  --scrollbar-track: transparent;
   --background: var(--neutral-50);
   --foreground: var(--neutral-950);
   --surface: #ffffff;

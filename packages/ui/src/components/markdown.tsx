@@ -10,7 +10,7 @@ export type MarkdownProps = Omit<ComponentProps<"div">, "children"> & {
   children: string;
   streaming?: boolean;
   components?: MarkdownComponents;
-  codeBlockProps?: Pick<CodeBlockProps, "maxHeight" | "copyable" | "material">;
+  codeBlockProps?: Pick<CodeBlockProps, "maxHeight" | "maxLines" | "copyable" | "material">;
   onLinkClick?: (href: string, event: MouseEvent<HTMLAnchorElement>) => void;
 };
 
