@@ -5,12 +5,16 @@ export default function TextareaMaterials() {
   return (
     <div className="grid w-full max-w-sm gap-6">
       <Field>
-        <Field.Label>Clear</Field.Label>
-        <Textarea material="clear" placeholder="通透材质" />
+        <Field.Label>Balanced</Field.Label>
+        <Textarea
+          material="balanced"
+          placeholder="填写备注"
+          defaultValue="请在交接时补充处理结果。"
+        />
       </Field>
       <Field>
-        <Field.Label>Tinted</Field.Label>
-        <Textarea material="tinted" placeholder="品牌染色材质" />
+        <Field.Label>Clear</Field.Label>
+        <Textarea material="clear" placeholder="填写备注" defaultValue="请在交接时补充处理结果。" />
       </Field>
     </div>
   );

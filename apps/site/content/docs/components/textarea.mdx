@@ -30,11 +30,31 @@ icon: AlignLeft
 
 ### 受控值
 
+使用 `value` 和 `onValueChange` 管理内容；使用原生 `onChange` 时，通过 `event.currentTarget.value` 取值。只设置初始内容使用 `defaultValue`。
+
 <ComponentPreview name="textarea/controlled" />
 
-### 禁用与只读
+### 长度限制
 
-<ComponentPreview name="textarea/states" />
+`maxLength` 限制输入长度，示例同时显示已输入的长度。
+
+<ComponentPreview name="textarea/length-limit" />
+
+### 禁用
+
+<ComponentPreview name="textarea/disabled" />
+
+### 只读
+
+`readOnly` 保留选择、复制和表单提交；`disabled` 禁止交互，字段不参与原生表单提交。
+
+<ComponentPreview name="textarea/read-only" />
+
+### 焦点反馈
+
+`focusEffect={false}` 关闭材质聚焦效果，保留基础键盘焦点轮廓。
+
+<ComponentPreview name="textarea/focus" />
 
 ### 表单校验
 
@@ -44,11 +64,13 @@ icon: AlignLeft
 
 ### 指定材质
 
-`material` 覆盖样式的默认材质配方。Flat 仍不显示阴影。
+`material` 替换默认表面。下面展示适合文本输入的 Balanced 和 Clear；Flat 仍不显示外部阴影。
 
 <ComponentPreview name="textarea/materials" />
 
 ## 参数
+
+原生 `textarea` 的常用属性列于下表；也支持适用的其他原生和无障碍属性。
 
 ### Textarea
 
