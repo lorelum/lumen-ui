@@ -5,7 +5,7 @@ import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
 import { useContext, type ComponentProps, type CSSProperties } from "react";
 import { Check, CircleAlert, Info, LoaderCircle, TriangleAlert, X } from "lucide-react";
-import { controlMaterial, resolveMaterialColor, useLumenTheme, useMaterial } from "../themes";
+import { controlMaterial, useLumenTheme, useMaterial } from "../themes";
 import { feedbackMaterial } from "./shared/feedback-material";
 import { ToastAppearanceContext } from "./toast/context";
 import type {
@@ -54,19 +54,18 @@ function ToastRoot({
     ...surface
   } = useMaterial(material ?? feedbackMaterial(variant, color, theme, mode), {
     color: material ? color : undefined,
+    colorTone: "subtle",
     interactive: false,
     surface: "control",
     shadow: "md",
   });
-  const accent =
-    color === "default" ? "var(--muted-foreground)" : resolveMaterialColor(color, theme, mode);
   const ink =
     variant === "solid" || material
       ? "currentColor"
       : controlMaterial("flat", color, theme, mode).foreground;
   const css = {
     ...materialStyle,
-    "--toast-accent": accent,
+    "--toast-accent": ink,
     "--toast-ink": ink,
   } as CSSProperties;
   const classes = cn(

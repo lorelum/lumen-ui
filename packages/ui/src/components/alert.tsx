@@ -62,7 +62,7 @@ function AlertRoot({
     interactive: false,
   });
   const accent =
-    variant === "solid" && !material
+    variant === "solid" || material
       ? "currentColor"
       : controlMaterial("flat", color, theme, mode).foreground;
   return (

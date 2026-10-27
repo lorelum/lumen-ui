@@ -1,6 +1,6 @@
 import {
   controlMaterial,
-  resolveMaterialColor,
+  resolveMaterial,
   type MaterialColor,
   type MaterialInput,
   type ThemeDefinition,
@@ -23,13 +23,18 @@ export function feedbackMaterial(
     };
   if (variant === "solid") return controlMaterial("solid", color, theme, mode);
   if (variant === "glass") return controlMaterial("glass", color, theme, mode);
-  const accent = resolveMaterialColor(color, theme, mode);
+  const { tint, edgeTint, edgeTintStrength } = resolveMaterial(
+    "panel",
+    theme,
+    mode,
+    color,
+    "subtle",
+  );
   return {
     preset: "panel",
-    tint:
-      color === "default" ? "var(--popover)" : `color-mix(in oklab, ${accent} 18%, var(--popover))`,
+    tint: color === "default" ? "var(--popover)" : tint,
     foreground: "var(--popover-foreground)",
-    edgeTint: accent,
-    edgeTintStrength: color === "default" ? 0 : 28,
+    edgeTint,
+    edgeTintStrength: color === "default" ? 0 : edgeTintStrength,
   };
 }
