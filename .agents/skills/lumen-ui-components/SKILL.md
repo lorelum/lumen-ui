@@ -52,6 +52,8 @@ API 取舍与完整示例见 [实现设计](references/implementation.md)。不�
 
 按 [文档开发](references/documentation.md) 同步真实示例、四段文档、逐部件参数、图标和 A–Z 侧栏。
 
+组件完成时同步 `apps/site/content/docs/roadmap.mdx`：移入已实现清单，更新待开发数量、Pro 依赖标记和后续批次；只有源码、公开导出、安装入口及文档都交付后才标记完成。
+
 按 [安装链路](references/delivery.md) 检查 npm 子路径、shadcn 的文件闭包、依赖和 import 重写。基础组件新增一般不需要改包 exports；Pro 子路径不能假定现有构建自动支持。禁止只做 npm 可用、shadcn 缺文件的半套交付。
 
 ## 第五步：用实际行为判断是否完成
