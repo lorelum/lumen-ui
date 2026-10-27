@@ -1,44 +1,37 @@
-import { useState } from "react";
 import { Button } from "@lorelum/lumen-ui/components/button";
-import {
-  Toast,
-  useToastManager,
-  type ToastViewportProps,
-} from "@lorelum/lumen-ui/components/toast";
+import { useToastManager } from "@lorelum/lumen-ui/components/toast";
 
-function Controls({
-  onPlacement,
-}: {
-  onPlacement: (placement: NonNullable<ToastViewportProps["placement"]>) => void;
-}) {
+export default function Example() {
   const toast = useToastManager();
   return (
-    <>
-      {(["top-start", "top-end", "bottom-start", "bottom-end"] as const).map((placement) => (
+    <div className="grid grid-cols-3 gap-2">
+      {(
+        [
+          ["top-start", "上左"],
+          ["top", "上中"],
+          ["top-end", "上右"],
+          ["bottom-start", "下左"],
+          ["bottom", "下中"],
+          ["bottom-end", "下右"],
+        ] as const
+      ).map(([placement, label]) => (
         <Button
           key={placement}
           size="sm"
           variant="glass"
           color="default"
-          onClick={() => {
-            onPlacement(placement);
-            toast.add({ id: "placement", title: "通知位置", description: placement });
-          }}
+          onClick={() =>
+            toast.add({
+              id: `position-${placement}`,
+              title: `${label}通知`,
+              type: "info",
+              data: { placement },
+            })
+          }
         >
-          {placement}
+          {label}
         </Button>
       ))}
-    </>
-  );
-}
-export default function Example() {
-  const [placement, setPlacement] = useState<ToastViewportProps["placement"]>("bottom-end");
-  return (
-    <Toast.Provider>
-      <div className="flex flex-wrap justify-center gap-2">
-        <Controls onPlacement={setPlacement} />
-      </div>
-      <Toast.Viewport placement={placement} />
-    </Toast.Provider>
+    </div>
   );
 }

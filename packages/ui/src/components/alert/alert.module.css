@@ -1,0 +1,148 @@
+.presence {
+  width: 100%;
+  min-width: 0;
+  overflow: clip;
+  overflow-clip-margin: 12px;
+  height: var(--collapsible-panel-height);
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    height 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.presence[data-starting-style],
+.presence[data-ending-style] {
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-6px);
+}
+.surface {
+  --alert-padding: 18px;
+  --alert-icon-size: 36px;
+  --alert-title-size: 14px;
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  padding: var(--alert-padding);
+  border-radius: 16px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.surface[data-size="sm"] {
+  --alert-padding: 12px;
+  --alert-icon-size: 24px;
+  --alert-title-size: 13px;
+  gap: 10px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+.surface[data-size="lg"] {
+  --alert-padding: 24px;
+  --alert-icon-size: 44px;
+  --alert-title-size: 16px;
+  gap: 16px;
+  font-size: 14px;
+}
+.surface[data-banner] {
+  border-radius: 0;
+}
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--alert-icon-size);
+  height: var(--alert-icon-size);
+  border-radius: 50%;
+  color: var(--alert-accent);
+  background: color-mix(in oklab, var(--alert-accent) 12%, transparent);
+}
+.icon svg {
+  width: 56%;
+  height: 56%;
+  flex-shrink: 0;
+}
+.content {
+  flex: 1;
+  min-width: 100px;
+  align-self: center;
+}
+.title {
+  font-size: var(--alert-title-size);
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.description {
+  margin-top: 4px;
+  opacity: 0.82;
+  overflow-wrap: anywhere;
+}
+.description a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+}
+.actions[data-placement="end"] {
+  padding-top: 0;
+  align-self: center;
+  margin-inline-start: auto;
+}
+.close {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 4px;
+  margin: -4px -4px 0 0;
+  border: 0;
+  border-radius: 8px;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0.65;
+  transition:
+    background-color 150ms,
+    opacity 150ms;
+}
+.close:hover {
+  background: color-mix(in oklab, currentColor 10%, transparent);
+  opacity: 1;
+}
+.close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  opacity: 1;
+}
+.close:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.close svg {
+  width: 16px;
+  height: 16px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .presence,
+  .close {
+    transition: none;
+  }
+  .presence[data-starting-style],
+  .presence[data-ending-style] {
+    transform: none;
+  }
+}

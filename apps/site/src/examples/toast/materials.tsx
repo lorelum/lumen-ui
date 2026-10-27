@@ -1,28 +1,26 @@
 import { Button } from "@lorelum/lumen-ui/components/button";
-import { Toast, useToastManager } from "@lorelum/lumen-ui/components/toast";
-
-function Controls() {
-  const toast = useToastManager();
-  return (
-    <Button
-      variant="glass"
-      color="default"
-      onClick={() =>
-        toast.add({ title: "预览已更新", description: "Smoked 适合需要更深表面的通知。" })
-      }
-    >
-      Smoked
-    </Button>
-  );
-}
+import { useToastManager } from "@lorelum/lumen-ui/components/toast";
 
 export default function Example() {
+  const toast = useToastManager();
   return (
-    <Toast.Provider>
-      <div className="flex flex-wrap justify-center gap-3">
-        <Controls />
-      </div>
-      <Toast.Viewport material="smoked" />
-    </Toast.Provider>
+    <div className="flex gap-2">
+      {(["panel", "smoked"] as const).map((material) => (
+        <Button
+          key={material}
+          variant="glass"
+          color="default"
+          onClick={() =>
+            toast.add({
+              title: "预览已更新",
+              description: "已应用新的通知材质。",
+              data: { material },
+            })
+          }
+        >
+          {material === "panel" ? "Panel" : "Smoked"}
+        </Button>
+      ))}
+    </div>
   );
 }

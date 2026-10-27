@@ -76,6 +76,13 @@ const styles = [
 ];
 
 export const registrySources = [
+  ...[
+    "shared/feedback-material.ts",
+    "toast/types.ts",
+    "toast/context.ts",
+    "toast/toast.module.css",
+    "alert/alert.module.css",
+  ].map((path) => new URL(path, componentRoot)),
   ...Object.keys(registryComponents).map((name) => new URL(`${name}.tsx`, componentRoot)),
   new URL("avatar/artwork.tsx", componentRoot),
   new URL("dialog/appearance.ts", componentRoot),
@@ -130,7 +137,9 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
       "cn@0.5.0",
       "tw-animate-css@1.4.0",
       ...(name === "chart" ? ["recharts@3.8.0"] : []),
-      ...(name === "accordion" ||
+      ...(name === "toast" ||
+      name === "alert" ||
+      name === "accordion" ||
       name === "input" ||
       name === "dropdown" ||
       name === "select" ||
@@ -150,6 +159,25 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
           '"use client";\n\n' +
           readFileSync(componentSource, "utf8").replace('from "../themes"', 'from "@/lib/lumen"'),
       },
+      ...(name === "toast"
+        ? [
+            "shared/feedback-material.ts",
+            "toast/types.ts",
+            "toast/context.ts",
+            "toast/toast.module.css",
+          ]
+        : name === "alert"
+          ? ["shared/feedback-material.ts", "alert/alert.module.css"]
+          : []
+      ).map((path): RegistryFile => ({
+        path: `components/ui/${path}`,
+        type: "registry:ui",
+        target: `@ui/${path}`,
+        content: readFileSync(new URL(path, componentRoot), "utf8").replaceAll(
+          'from "../../themes"',
+          'from "@/lib/lumen"',
+        ),
+      })),
       ...(name === "chart"
         ? [
             "chart/context.tsx",
@@ -157,7 +185,7 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
             "chart/legend.tsx",
             "shared/floating-material.ts",
           ]
-        : name === "toast" || name === "tooltip" || name === "popup"
+        : name === "tooltip" || name === "popup"
           ? ["shared/floating-material.ts"]
           : []
       ).map((path): RegistryFile => ({

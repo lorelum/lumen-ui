@@ -1,4 +1,5 @@
 import { fileURLToPath, URL } from "node:url";
+import { posix } from "node:path";
 import { readFileSync, readdirSync } from "node:fs";
 import { defineConfig } from "vite";
 
@@ -10,6 +11,29 @@ const componentEntries = Object.fromEntries(
     .map((name) => [`components/${name.slice(0, -4)}`, `src/components/${name}`]),
 );
 export default defineConfig({
+  plugins: [
+    {
+      name: "lumen-component-css",
+      generateBundle(_options, bundle) {
+        for (const output of Object.values(bundle)) {
+          if (output.type !== "chunk") continue;
+          const css = (output as typeof output & { viteMetadata?: { importedCss?: Set<string> } })
+            .viteMetadata?.importedCss;
+          if (!css?.size) continue;
+          const imports = [...css]
+            .map((file) => {
+              const relative = posix.relative(posix.dirname(output.fileName), file);
+              return `import ${JSON.stringify(relative.startsWith(".") ? relative : `./${relative}`)};`;
+            })
+            .join("\n");
+          const directive = '"use client";';
+          output.code = output.code.startsWith(directive)
+            ? `${directive}\n${imports}\n${output.code.slice(directive.length)}`
+            : `${imports}\n${output.code}`;
+        }
+      },
+    },
+  ],
   resolve: {
     alias: {
       "@lorelum/lumen-ui-theme/react": fileURLToPath(
@@ -20,6 +44,7 @@ export default defineConfig({
     },
   },
   build: {
+    cssCodeSplit: true,
     minify: false,
     lib: {
       entry: { index: "src/index.ts", themes: "src/themes.ts", ...componentEntries },

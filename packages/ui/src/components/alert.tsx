@@ -1,121 +1,160 @@
-import type { ComponentProps } from "react";
+import { createContext, useContext, type ComponentProps, type CSSProperties } from "react";
+import { Collapsible } from "@base-ui/react/collapsible";
 import { mergeProps } from "@base-ui/react/merge-props";
+import { CircleCheckIcon, CircleXIcon, InfoIcon, TriangleAlertIcon, XIcon } from "lucide-react";
 import { cn } from "cn";
-import { useMaterial, type MaterialColor, type MaterialInput } from "../themes";
+import {
+  controlMaterial,
+  useLumenTheme,
+  useMaterial,
+  type MaterialColor,
+  type MaterialInput,
+} from "../themes";
+import { feedbackMaterial } from "./shared/feedback-material";
+import styles from "./alert/alert.module.css";
 
 export type AlertProps = Omit<ComponentProps<"div">, "color"> & {
   color?: MaterialColor;
+  variant?: "soft" | "glass" | "solid";
+  size?: "sm" | "default" | "lg";
+  banner?: boolean;
   material?: MaterialInput;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: Collapsible.Root.Props["onOpenChange"];
 };
 export type AlertIconProps = ComponentProps<"span">;
 export type AlertContentProps = ComponentProps<"div">;
 export type AlertTitleProps = ComponentProps<"div">;
 export type AlertDescriptionProps = ComponentProps<"div">;
-export type AlertActionsProps = ComponentProps<"div">;
+export type AlertActionsProps = ComponentProps<"div"> & { placement?: "below" | "end" };
+export type AlertCloseProps = Omit<Collapsible.Trigger.Props, "aria-label"> & {
+  "aria-label": string;
+};
 
-const neutralPanel = {
-  preset: "panel",
-  tint: "var(--card)",
-  foreground: "var(--card-foreground)",
-  edgeTintStrength: 0,
-} satisfies MaterialInput;
+const AlertContext = createContext<MaterialColor>("default");
 
 function AlertRoot({
   color = "default",
+  variant = "soft",
+  size = "default",
+  banner = false,
   material,
+  open,
+  defaultOpen = true,
+  onOpenChange,
   role = "note",
   className,
   style,
+  children,
   ...props
 }: AlertProps) {
+  const { theme, mode } = useLumenTheme();
   const {
     className: surfaceClassName,
     style: surfaceStyle,
     ...surface
-  } = useMaterial(material ?? (color === "default" ? neutralPanel : "panel"), {
-    color,
+  } = useMaterial(material ?? feedbackMaterial(variant, color, theme, mode), {
+    color: material ? color : undefined,
     colorTone: "subtle",
     surface: "control",
-    shadow: "sm",
+    shadow: banner || variant === "soft" ? "none" : "sm",
     interactive: false,
   });
+  const accent =
+    variant === "solid" && !material
+      ? "currentColor"
+      : controlMaterial("flat", color, theme, mode).foreground;
   return (
-    <div
-      {...mergeProps<"div">(surface, props)}
-      role={role}
-      data-slot="alert"
-      data-color={color}
-      className={cn(
-        surfaceClassName,
-        "flex w-full min-w-0 items-start gap-3 rounded-2xl p-4 text-sm",
-        className,
-      )}
-      style={{ ...surfaceStyle, ...style }}
-    />
+    <AlertContext value={color}>
+      <Collapsible.Root
+        open={open}
+        defaultOpen={defaultOpen}
+        onOpenChange={onOpenChange}
+        className="contents"
+      >
+        <Collapsible.Panel className={styles.presence}>
+          <div
+            {...mergeProps<"div">(surface, props)}
+            role={role}
+            data-slot="alert"
+            data-color={color}
+            data-variant={variant}
+            data-size={size}
+            data-banner={banner || undefined}
+            className={cn(surfaceClassName, styles.surface, className)}
+            style={{ ...surfaceStyle, "--alert-accent": accent, ...style } as CSSProperties}
+          >
+            {children}
+          </div>
+        </Collapsible.Panel>
+      </Collapsible.Root>
+    </AlertContext>
   );
 }
 
-function AlertIcon({ className, ...props }: AlertIconProps) {
+function AlertIcon({ className, children, ...props }: AlertIconProps) {
+  const color = useContext(AlertContext);
+  const Icon =
+    color === "success"
+      ? CircleCheckIcon
+      : color === "warning"
+        ? TriangleAlertIcon
+        : color === "danger"
+          ? CircleXIcon
+          : InfoIcon;
   return (
     <span
       aria-hidden="true"
       {...props}
       data-slot="alert-icon"
-      className={cn(
-        "flex size-5 shrink-0 items-center justify-center [&_svg]:size-5 [&_svg]:shrink-0",
-        className,
-      )}
-    />
+      className={cn(styles.icon, className)}
+    >
+      {children === undefined ? <Icon /> : children}
+    </span>
   );
 }
-
 function AlertContent({ className, ...props }: AlertContentProps) {
-  return (
-    <div
-      {...props}
-      data-slot="alert-content"
-      className={cn("min-w-0 flex-1 space-y-1", className)}
-    />
-  );
+  return <div {...props} data-slot="alert-content" className={cn(styles.content, className)} />;
 }
-
 function AlertTitle({ className, ...props }: AlertTitleProps) {
-  return (
-    <div
-      {...props}
-      data-slot="alert-title"
-      className={cn("text-sm/5 font-medium [overflow-wrap:anywhere]", className)}
-    />
-  );
+  return <div {...props} data-slot="alert-title" className={cn(styles.title, className)} />;
 }
-
 function AlertDescription({ className, ...props }: AlertDescriptionProps) {
   return (
-    <div
-      {...props}
-      data-slot="alert-description"
-      className={cn(
-        "text-sm/relaxed opacity-75 [overflow-wrap:anywhere] [&_a]:underline [&_a]:underline-offset-4",
-        className,
-      )}
-    />
+    <div {...props} data-slot="alert-description" className={cn(styles.description, className)} />
   );
 }
-
-function AlertActions({ className, ...props }: AlertActionsProps) {
+function AlertActions({ className, placement = "below", ...props }: AlertActionsProps) {
   return (
     <div
       {...props}
       data-slot="alert-actions"
-      className={cn("flex flex-wrap items-center gap-2 pt-2", className)}
+      data-placement={placement}
+      className={cn(styles.actions, className)}
     />
   );
 }
-
+function AlertClose({ className, children, ...props }: AlertCloseProps) {
+  return (
+    <Collapsible.Trigger
+      {...props}
+      data-slot="alert-close"
+      className={
+        typeof className === "function"
+          ? (state) => cn(styles.close, className(state))
+          : cn(styles.close, className)
+      }
+    >
+      {children ?? <XIcon aria-hidden="true" />}
+    </Collapsible.Trigger>
+  );
+}
 export const Alert = /* @__PURE__ */ Object.assign(AlertRoot, {
   Icon: AlertIcon,
   Content: AlertContent,
   Title: AlertTitle,
   Description: AlertDescription,
   Actions: AlertActions,
+  Close: AlertClose,
 });

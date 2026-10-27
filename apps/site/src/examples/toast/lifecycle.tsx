@@ -1,17 +1,17 @@
 import { Button } from "@lorelum/lumen-ui/components/button";
-import { Toast, useToastManager } from "@lorelum/lumen-ui/components/toast";
+import { useToastManager } from "@lorelum/lumen-ui/components/toast";
 
-function Controls() {
+export default function Example() {
   const toast = useToastManager();
   return (
-    <>
+    <div className="flex flex-wrap gap-2">
       <Button
         onClick={() =>
           toast.add({
             id: "export",
             title: "正在导出",
-            description: "完成后可下载文件。",
-            timeout: 0,
+            description: "正在准备文件。",
+            type: "loading",
           })
         }
       >
@@ -34,17 +34,6 @@ function Controls() {
       <Button variant="flat" color="default" onClick={() => toast.close("export")}>
         关闭
       </Button>
-    </>
-  );
-}
-
-export default function Example() {
-  return (
-    <Toast.Provider>
-      <div className="flex flex-wrap justify-center gap-3">
-        <Controls />
-      </div>
-      <Toast.Viewport />
-    </Toast.Provider>
+    </div>
   );
 }
