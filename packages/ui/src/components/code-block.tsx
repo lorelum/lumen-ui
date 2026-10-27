@@ -1,6 +1,6 @@
 import * as React from "react";
 import { mergeProps } from "@base-ui/react/merge-props";
-import { CheckIcon, ChevronDownIcon, ChevronUpIcon, CopyIcon } from "lucide-react";
+import { CheckIcon, CopyIcon } from "lucide-react";
 import { cn } from "cn";
 import type { BundledLanguage, Highlighter } from "shiki/bundle/web";
 import { useMaterial, type MaterialInput } from "../themes";
@@ -32,7 +32,9 @@ export function CodeBlock({
   const [expanded, setExpanded] = React.useState(false);
   const [overflowing, setOverflowing] = React.useState(false);
   const [copyState, setCopyState] = React.useState<{ code: string; status: "copied" | "error" }>();
-  const viewportRef = React.useRef<HTMLPreElement>(null);
+  const [horizontalOverflow, setHorizontalOverflow] = React.useState(false);
+  const viewportRef = React.useRef<HTMLDivElement>(null);
+  const preRef = React.useRef<HTMLPreElement>(null);
   const contentRef = React.useRef<HTMLElement>(null);
   const contentId = React.useId();
   const copyStatus = copyState?.code === code ? copyState.status : undefined;
@@ -76,12 +78,17 @@ export function CodeBlock({
   React.useEffect(() => {
     const viewport = viewportRef.current;
     const content = contentRef.current;
-    if (!viewport || !content || expanded) return;
-    const measure = () => setOverflowing(viewport.scrollHeight > viewport.clientHeight + 1);
+    const pre = preRef.current;
+    if (!viewport || !content || !pre) return;
+    const measure = () => {
+      if (!expanded) setOverflowing(pre.offsetHeight > viewport.clientHeight + 1);
+      setHorizontalOverflow(pre.scrollWidth > pre.clientWidth + 1);
+    };
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(viewport);
     observer.observe(content);
+    observer.observe(pre);
     return () => observer.disconnect();
   }, [code, tokens, maxHeight, expanded]);
 
@@ -129,53 +136,76 @@ export function CodeBlock({
         )}
       </div>
       <Separator />
-      <pre
-        ref={viewportRef}
-        id={contentId}
-        tabIndex={0}
-        aria-label={filename ? `${filename} 代码` : `${normalizedLanguage} 代码`}
-        className="m-0 overflow-auto overscroll-contain rounded-b-xl p-4 font-mono text-[13px] leading-6 outline-none focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:ring-inset"
-        style={{ maxHeight: expanded ? undefined : maxHeight }}
-      >
-        <code ref={contentRef} className="block min-w-max font-[inherit] text-[inherit]">
-          {tokens
-            ? tokens.map((line, lineIndex) => (
-                <React.Fragment key={lineIndex}>
-                  {line.map((token, tokenIndex) => (
-                    <span
-                      key={tokenIndex}
-                      style={{
-                        color: token.color,
-                        fontStyle: token.fontStyle && token.fontStyle & 1 ? "italic" : undefined,
-                        fontWeight: token.fontStyle && token.fontStyle & 2 ? 600 : undefined,
-                        textDecoration:
-                          token.fontStyle && token.fontStyle & 4 ? "underline" : undefined,
-                      }}
-                    >
-                      {token.content}
-                    </span>
-                  ))}
-                  {lineIndex < tokens.length - 1 ? "\n" : null}
-                </React.Fragment>
-              ))
-            : code}
-        </code>
-      </pre>
-      {(overflowing || expanded) && (
-        <div className="px-3 pb-3">
-          <Button
-            variant="clear"
-            color="default"
-            size="sm"
-            aria-expanded={expanded}
-            aria-controls={contentId}
-            onClick={() => setExpanded(!expanded)}
+      <div className="relative rounded-b-xl">
+        <div
+          ref={viewportRef}
+          id={contentId}
+          data-slot="code-block-viewport"
+          className={cn(
+            "overflow-clip rounded-b-xl",
+            overflowing &&
+              !expanded &&
+              "[mask-image:linear-gradient(to_bottom,black_calc(100%_-_96px),transparent_100%)]",
+          )}
+          style={{ maxHeight: expanded ? undefined : maxHeight }}
+        >
+          <pre
+            ref={preRef}
+            tabIndex={horizontalOverflow ? 0 : undefined}
+            aria-label={filename ? `${filename} 代码` : `${normalizedLanguage} 代码`}
+            className={cn(
+              "m-0 p-4 font-mono text-[13px] leading-6 outline-none focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:ring-inset",
+              horizontalOverflow ? "overflow-x-auto overflow-y-hidden" : "overflow-visible",
+            )}
           >
-            {expanded ? <ChevronUpIcon /> : <ChevronDownIcon />}
-            {expanded ? "收起代码" : "展开全部"}
-          </Button>
+            <code ref={contentRef} className="block min-w-max font-[inherit] text-[inherit]">
+              {tokens
+                ? tokens.map((line, lineIndex) => (
+                    <React.Fragment key={lineIndex}>
+                      {line.map((token, tokenIndex) => (
+                        <span
+                          key={tokenIndex}
+                          style={{
+                            color: token.color,
+                            fontStyle:
+                              token.fontStyle && token.fontStyle & 1 ? "italic" : undefined,
+                            fontWeight: token.fontStyle && token.fontStyle & 2 ? 600 : undefined,
+                            textDecoration:
+                              token.fontStyle && token.fontStyle & 4 ? "underline" : undefined,
+                          }}
+                        >
+                          {token.content}
+                        </span>
+                      ))}
+                      {lineIndex < tokens.length - 1 ? "\n" : null}
+                    </React.Fragment>
+                  ))
+                : code}
+            </code>
+          </pre>
         </div>
-      )}
+        {(overflowing || expanded) && (
+          <div
+            className={
+              expanded
+                ? "flex justify-center px-4 pb-4"
+                : "absolute inset-x-0 bottom-4 flex justify-center"
+            }
+          >
+            <Button
+              variant="glass"
+              color="default"
+              size="sm"
+              className="rounded-xl px-4"
+              aria-expanded={expanded}
+              aria-controls={contentId}
+              onClick={() => setExpanded(!expanded)}
+            >
+              {expanded ? "收起代码" : "展开代码"}
+            </Button>
+          </div>
+        )}
+      </div>
       <span
         role="status"
         className={copyStatus === "error" ? "block px-4 pb-3 text-xs text-destructive" : "sr-only"}

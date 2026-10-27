@@ -28,7 +28,8 @@ export const componentProps = {
       name: "maxHeight",
       type: "number | string",
       defaultValue: "320",
-      description: "折叠时最大高度；数字为 px，字符串可用 CSS 长度。溢出可滚动、展开。",
+      description:
+        "折叠时最大高度；数字为 px，字符串可用 CSS 长度。超出后裁切并渐隐，展开后随页面阅读，不产生内部纵向滚动。",
     },
     {
       name: "copyable",
