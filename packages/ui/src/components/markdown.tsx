@@ -10,7 +10,10 @@ export type MarkdownProps = Omit<ComponentProps<"div">, "children"> & {
   children: string;
   streaming?: boolean;
   components?: MarkdownComponents;
-  codeBlockProps?: Pick<CodeBlockProps, "maxHeight" | "maxLines" | "copyable" | "material">;
+  codeBlockProps?: Pick<
+    CodeBlockProps,
+    "maxHeight" | "maxLines" | "copyable" | "showHeader" | "material"
+  >;
   onLinkClick?: (href: string, event: MouseEvent<HTMLAnchorElement>) => void;
 };
 
@@ -30,7 +33,14 @@ const renderers: Components = {
     const content = code.children
       .map((child) => (child.type === "text" ? child.value : ""))
       .join("");
-    return <CodeBlock {...codeBlockProps} code={content.replace(/\n$/, "")} language={language} />;
+    return (
+      <CodeBlock
+        showHeader={false}
+        {...codeBlockProps}
+        code={content.replace(/\n$/, "")}
+        language={language}
+      />
+    );
   },
   a: ({ node: _node, href, children, ...props }) => {
     const { onLinkClick } = useContext(MarkdownContext);

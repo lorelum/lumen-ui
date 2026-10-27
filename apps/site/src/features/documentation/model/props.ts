@@ -39,6 +39,13 @@ export const componentProps = {
         "正整数。设置后按代码行数限制最大高度，超出时原生纵向滚动，不显示展开按钮；优先于 maxHeight。短内容自然撑高。无效值按未设置处理。",
     },
     {
+      name: "showHeader",
+      type: "boolean",
+      defaultValue: "true",
+      description:
+        "显示语言、文件名和分割线。false 时移除标题栏，复制按钮悬浮在右上角，仅 hover 或焦点在组件内时显示；无 hover 的触屏保留可见入口。",
+    },
+    {
       name: "copyable",
       type: "boolean",
       defaultValue: "true",
@@ -170,8 +177,8 @@ export const componentProps = {
     },
     {
       name: "codeBlockProps",
-      type: 'Pick<CodeBlockProps, "maxHeight" | "maxLines" | "copyable" | "material">',
-      defaultValue: "CodeBlock 默认值",
+      type: 'Pick<CodeBlockProps, "maxHeight" | "maxLines" | "copyable" | "showHeader" | "material">',
+      defaultValue: "showHeader: false；其余沿用 CodeBlock",
       description: "统一配置内置代码块的高度、复制入口和材质。",
     },
     {

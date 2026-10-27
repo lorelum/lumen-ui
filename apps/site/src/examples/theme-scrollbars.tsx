@@ -24,6 +24,7 @@ export default function ThemeScrollbars() {
     variables: {
       default: {
         "--scrollbar-width": wide ? "auto" : "thin",
+        "--scrollbar-size": wide ? "12px" : "8px",
         "--scrollbar-thumb": "var(--primary)",
         "--scrollbar-track": "var(--muted)",
       },

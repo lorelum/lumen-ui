@@ -24,6 +24,12 @@ icon: Code
 
 <ComponentPreview name="code-block/filename" />
 
+### 隐藏标题栏
+
+`showHeader={false}` 隐藏语言、文件名和分割线，适合直接嵌入回复正文。复制按钮悬浮在右上角，鼠标移入或键盘焦点进入时显示；触屏等不支持 hover 的设备保留可见入口。代码区留出按钮的位置，不覆盖短代码。`copyable={false}` 会同时移除复制入口与预留空间。
+
+<ComponentPreview name="code-block/headerless" />
+
 ### 长内容
 
 `maxHeight` 默认是 320px，超出后裁切内容，并在底部渐隐处显示展开按钮；展开后显示完整高度，随页面阅读，仍可收起。未设置 `maxLines` 时，短内容与展开后的代码没有内部纵向滚动。横向长行保留缩进，仅超出宽度时滚动，不自动换行。复制始终取得完整代码，不受折叠状态影响。

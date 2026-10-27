@@ -34,7 +34,7 @@
 - Form 直接沿用 Base UI 的提交、校验时机和服务端 errors；Field 使用 Base UI Field.Root 管理字段状态，Field.Label、Field.Description、Field.Error 自动关联控件，不重复维护 checked/value/invalid。默认提交时校验，错误以内联消息显示；原生必填等规则留在控件，跨字段同步校验使用 Field.validate，异步服务端结果通过 Form.errors 接入。Field.Control 只用于需要接入字段能力的原生或自定义控件，Input/Checkbox/Select 不额外包一层。Label 保留原生 htmlFor 语义；表单布局和文字不默认绘制材质。横向复选框与输入字段的正文用 Field.Content 组织，不为了全宽布局拉伸 Checkbox。
 - Checkbox 由 Base UI 管理 checked、indeterminate、disabled、readOnly 和表单输入，材质从 render 回调的真实 state 派生，不维护第二份勾选状态。默认 Solid 选中态用强调材质，未选中用中性 Glass；Glass 和 Flat 共用 controlMaterial，Flat 无外部阴影。color 与 variant 分开，material 显式覆盖表面；固定 20px，不提供 size。半选用横线，选中用勾号；默认符号从起点沿路径绘制，取消时沿原路径反向擦除；快速切换从当前进度接续，不放大或淡入。Solid 强调色勾号共用 --control-checked-foreground，Glass/Flat 保留对应前景色；符号颜色不跟随勾选切换变黑再变白。invalid 使用共享 Glass 的 danger 淡染色与错误边缘，Flat 保持 Flat，不切换成整块实红，未选中也能辨认。表单示例以内联 Field.Error 展示校验失败，不弹浏览器原生校验气泡，修改值后清除旧提交结果。真实 span 同时承载材质、焦点与行为，保留 ref/render、函数 className/style 和原生表单属性；不新增包裹层或用伪元素扩展点击区覆盖材质边缘。Checkbox.Group 直接沿用 Base UI 的 allValues/parent 与值数组，组禁用也要关闭表面跟随光。
 - Markdown 使用 Streamdown 处理增量 Markdown，正文只负责排版，表格与代码组合 Table、CodeBlock。默认忽略原始 HTML，不开启 raw HTML 解析；累计文本由调用方提供，不绑定模型请求或滚动。自定义元素与链接操作由调用方接入。
-- CodeBlock 只展示和复制代码，不执行代码；Shiki Web 按需加载语言，未知语言显示纯文本。根表面沿用中性 Panel、control 表面与 sm 阴影，语法颜色从共享语义色和文字明度参数派生；增量代码与展开状态独立。长代码折叠时裁切并在底部渐隐处显示居中展开按钮，展开后随页面阅读；未设置 maxLines 时，短内容和展开后的代码不建立纵向滚动容器，仅真实横向溢出时开启横向滚动。有效 maxLines 为正整数，优先于 maxHeight，启用按行限高的原生纵向滚动并关闭折叠按钮，短内容仍自然撑高；Markdown.codeBlockProps 保留同样能力。
+- CodeBlock 只展示和复制代码，不执行代码；Shiki Web 按需加载语言，未知语言显示纯文本。根表面沿用中性 Panel、control 表面与 sm 阴影，语法颜色从共享语义色和文字明度参数派生；增量代码与展开状态独立。showHeader 默认 true；false 时隐藏标题与分割线，右上角复制仅 hover/focus-within 可见，无 hover 设备保留入口，并为代码留出复制位置。Markdown 默认 showHeader=false，codeBlockProps 可覆盖，copyable=false 关闭唯一复制入口。长代码折叠时裁切并在底部渐隐处显示居中展开按钮，展开后随页面阅读；未设置 maxLines 时，短内容和展开后的代码不建立纵向滚动容器，仅真实横向溢出时开启横向滚动。有效 maxLines 为正整数，优先于 maxHeight，启用按行限高的原生纵向滚动并关闭折叠按钮，短内容仍自然撑高；Markdown.codeBlockProps 保留同样能力。
 - Status 组合 Badge 与 Spinner，只展示调用方提供的 waiting、running、completed、failed、cancelled 状态，不用计时或动画推断成功；点式 Indicator/Label 保持图标和可访问文字一致，默认中性标签表面。
 - Card 只在根容器绘制材质，default 为 Panel、soft 为 Balanced，分别使用 md、sm 公共阴影；plain 无材质无阴影。Footer 默认不铺第二层底色或边框，Description 继承材质文字色并降低不透明度；根容器不统一裁剪内部控件的焦点或弹层。Card 是内容容器，不把整张卡片自动变成按钮，操作由内部真实控件承担。
 - Badge 的 variant 与 color 分开：solid、glass、flat、clear 共用 controlMaterial；默认 glass + default，颜色支持 default、primary、success、warning、danger 和 CSS 颜色。尺寸为 sm、default、lg，dot 在文字前显示状态点；Badge.Remove 是带可访问名称的内部按钮，由调用者维护删除状态。静态标签关闭跟随光和外部阴影，不复制Button的按压效果；有移除按钮时根元素保持非交互容器。旧颜色型 variant 不保留兼容。
@@ -59,8 +59,8 @@
 
 ### 公共滚动条
 
-- 原生滚动条样式由 theme foundation 在 `.lumen-ui` 及后代统一提供，通过 `--scrollbar-width`、`--scrollbar-thumb`、`--scrollbar-track` 配置，沿用 LumenProvider 的 variables 与局部主题/portal 继承，不新增滚动条 Provider。样式不设置 overflow、尺寸或滚动策略，不隐藏滚动条；forced-colors 恢复系统颜色与标准宽度。
-- 原生 CSS 统一颜色与粗细倾向，不承诺跨平台像素一致；ScrollArea 的专门交互仍按路线图独立交付，不以主题样式冒充自定义滚动引擎。
+- 原生滚动条样式由 theme foundation 在 `.lumen-ui` 及后代统一提供，通过 `--scrollbar-size`、`--scrollbar-width`、`--scrollbar-thumb`、`--scrollbar-track` 配置，沿用 LumenProvider 的 variables 与局部主题/portal 继承，不新增滚动条 Provider。样式不设置容器的 overflow、尺寸或滚动策略，不隐藏滚动条；forced-colors 恢复系统颜色与标准宽度。
+- Chromium/WebKit 用同一 --scrollbar-size 同时约束滚动条 width/height，不按轴或 hover 改变几何；其他浏览器使用标准 width/color 路径。保留浏览器原生滚动，不承诺跨平台像素一致；ScrollArea 的专门交互仍按路线图独立交付，不以主题样式冒充自定义滚动引擎。
 
 ### 通用规则
 

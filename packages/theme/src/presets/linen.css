@@ -3,6 +3,7 @@
 .lumen-ui[data-preset="linen"] {
   --radius: 1rem;
   --scrollbar-width: thin;
+  --scrollbar-size: 8px;
   --scrollbar-thumb: var(--muted-foreground);
   --scrollbar-track: transparent;
   --background: var(--neutral-50);

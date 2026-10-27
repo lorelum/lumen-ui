@@ -79,10 +79,45 @@
     scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   }
 
+  /* 两个轴共用同一几何尺寸，避免系统覆盖式滚动条分别扩张。 */
+  @supports selector(::-webkit-scrollbar) {
+    :where(.lumen-ui, .lumen-ui *) {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
+
+    :where(.lumen-ui, .lumen-ui *)::-webkit-scrollbar {
+      width: var(--scrollbar-size);
+      height: var(--scrollbar-size);
+    }
+
+    :where(.lumen-ui, .lumen-ui *)::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb);
+      border-radius: var(--radius);
+    }
+
+    :where(.lumen-ui, .lumen-ui *)::-webkit-scrollbar-track,
+    :where(.lumen-ui, .lumen-ui *)::-webkit-scrollbar-corner {
+      background: var(--scrollbar-track);
+    }
+  }
+
   @media (forced-colors: active) {
     :where(.lumen-ui, .lumen-ui *) {
       scrollbar-width: auto;
       scrollbar-color: auto;
+    }
+
+    :where(.lumen-ui, .lumen-ui *)::-webkit-scrollbar {
+      width: revert;
+      height: revert;
+    }
+
+    :where(.lumen-ui, .lumen-ui *)::-webkit-scrollbar-thumb,
+    :where(.lumen-ui, .lumen-ui *)::-webkit-scrollbar-track,
+    :where(.lumen-ui, .lumen-ui *)::-webkit-scrollbar-corner {
+      background: revert;
+      border-radius: revert;
     }
   }
 }

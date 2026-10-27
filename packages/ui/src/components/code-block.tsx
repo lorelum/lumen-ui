@@ -14,6 +14,7 @@ export type CodeBlockProps = Omit<React.ComponentProps<"div">, "children"> & {
   maxHeight?: number | string;
   maxLines?: number;
   copyable?: boolean;
+  showHeader?: boolean;
   material?: MaterialInput;
 };
 
@@ -24,6 +25,7 @@ export function CodeBlock({
   maxHeight = 320,
   maxLines,
   copyable = true,
+  showHeader = true,
   material,
   className,
   style,
@@ -115,42 +117,65 @@ export function CodeBlock({
     }
   }
 
+  const copyButton = copyable ? (
+    <Button
+      variant="clear"
+      color="default"
+      size="icon-xs"
+      data-code-block-copy=""
+      className={
+        showHeader
+          ? undefined
+          : "absolute top-3 right-3 z-10 opacity-0 pointer-events-none group-hover/code-block:opacity-100 group-hover/code-block:pointer-events-auto group-focus-within/code-block:opacity-100 group-focus-within/code-block:pointer-events-auto [@media(hover:none)]:opacity-100 [@media(hover:none)]:pointer-events-auto"
+      }
+      aria-label={copyStatus === "copied" ? "已复制代码" : "复制代码"}
+      onClick={copyCode}
+    >
+      {copyStatus === "copied" ? <CheckIcon /> : <CopyIcon />}
+    </Button>
+  ) : null;
+
   return (
     <div
       {...mergeProps<"div">(surface, props)}
       data-slot="code-block"
-      className={cn(surfaceClassName, "min-w-0 w-full rounded-xl text-sm", className)}
+      className={cn(
+        surfaceClassName,
+        "group/code-block relative min-w-0 w-full rounded-xl text-sm",
+        className,
+      )}
       style={{ ...surfaceStyle, ...style }}
     >
-      <div className="flex min-h-12 items-center justify-between gap-3 px-4 py-2">
-        <div className="flex min-w-0 items-center gap-3">
-          {filename && (
-            <span className="truncate font-medium" title={filename}>
-              {filename}
-            </span>
-          )}
-          <span className="shrink-0 font-mono text-xs opacity-60">{normalizedLanguage}</span>
-        </div>
-        {copyable && (
-          <Button
-            variant="clear"
-            color="default"
-            size="icon-xs"
-            aria-label={copyStatus === "copied" ? "已复制代码" : "复制代码"}
-            onClick={copyCode}
+      {showHeader ? (
+        <>
+          <div
+            data-slot="code-block-header"
+            className="flex min-h-12 items-center justify-between gap-3 px-4 py-2"
           >
-            {copyStatus === "copied" ? <CheckIcon /> : <CopyIcon />}
-          </Button>
-        )}
-      </div>
-      <Separator />
+            <div className="flex min-w-0 items-center gap-3">
+              {filename && (
+                <span className="truncate font-medium" title={filename}>
+                  {filename}
+                </span>
+              )}
+              <span className="shrink-0 font-mono text-xs opacity-60">{normalizedLanguage}</span>
+            </div>
+            {copyButton}
+          </div>
+          <Separator />
+        </>
+      ) : (
+        copyButton
+      )}
       <div className="relative rounded-b-xl">
         <div
           ref={viewportRef}
           id={contentId}
           data-slot="code-block-viewport"
           className={cn(
-            "overflow-clip rounded-b-xl",
+            "overflow-clip",
+            showHeader ? "rounded-b-xl" : "rounded-xl",
+            !showHeader && copyable && "pr-10",
             scrollMode && "py-4",
             overflowing &&
               !scrollMode &&
