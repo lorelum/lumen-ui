@@ -58,7 +58,7 @@ export default function AlertComposition() {
         </Alert.Actions>
       </Alert>
       <Alert color={synced ? "success" : "primary"}>
-        <Alert.Icon>{synced ? undefined : <Spinner label={null} />}</Alert.Icon>
+        <Alert.Icon>{synced ? undefined : <Spinner color="primary" label={null} />}</Alert.Icon>
         <Alert.Content>
           <Alert.Title>{synced ? "同步完成" : "正在同步文档"}</Alert.Title>
           <Alert.Description>
