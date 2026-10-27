@@ -1,0 +1,67 @@
+---
+title: Alert 提示
+description: 在页面或表单中说明状态，并提供必要的恢复操作。
+icon: Info
+---
+
+## 安装
+
+<ComponentInstallation name="alert" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+通过 shadcn 安装时，从 `@/components/ui/alert` 导入。
+
+## 用法
+
+<ComponentPreview name="alert/basic" />
+
+## 示例
+
+### 状态提示
+
+`color` 使用共享语义色淡染表面，不改变播报方式。标题、说明和图标共同说明结果，不依赖颜色传递含义。图标可替换或省略。
+
+<ComponentPreview name="alert/status" />
+
+### 恢复操作与关闭
+
+默认 `role="note"` 适用于页面中的普通说明，不主动打断读屏。操作后出现、需要及时处理的错误可设为 `role="alert"`；无需打断的更新用 `role="status"`。不要仅因为 `color="danger"` 就即时播报已有错误。
+
+`Alert.Actions` 放在 Content 内，按钮在窄容器中自动换行。显示、重试和关闭都由应用持有状态；关闭按钮使用明确的 `aria-label`。下面的按钮演示本地状态变化，不发起网络请求。
+
+<ComponentPreview name="alert/actions" />
+
+### 内容表面
+
+默认表面使用 Panel；未指定颜色时跟随主题的中性填充。`material` 替换表面配方，`color` 继续按共享规则淡染，显式 `tint` 优先。结构部件不增加材质和阴影。
+
+<ComponentPreview name="alert/materials" />
+
+## 参数
+
+各部件接受对应原生元素的属性，包括 `children`、`className`、`style` 和 `ref`。提示不会自动关联表单字段；需要关联时，由字段通过 `aria-describedby` 引用提示的 `id`。
+
+### Alert
+
+<PropsTable name="alert" />
+
+### Alert.Icon
+
+<PropsTable name="alert-icon" />
+
+### Alert.Content
+
+<PropsTable name="alert-content" />
+
+### Alert.Title
+
+<PropsTable name="alert-title" />
+
+### Alert.Description
+
+<PropsTable name="alert-description" />
+
+### Alert.Actions
+
+<PropsTable name="alert-actions" />

@@ -1,0 +1,103 @@
+---
+title: Toast 轻提示
+description: 在不中断操作的情况下反馈结果，支持排队、更新、操作与关闭。
+icon: Bell
+---
+
+## 安装
+
+<ComponentInstallation name="toast" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+通过 shadcn 安装时，从 `@/components/ui/toast` 导入。
+
+## 用法
+
+<ComponentPreview name="toast/basic" />
+
+应用入口放置一次 `Toast.Provider` 和 `Toast.Viewport`，内部组件通过 `useToastManager()` 添加通知。Viewport 自带标题、说明和关闭按钮，无需每次手写通知模板。通知默认显示在屏幕右下角，页面滚动时保持位置，并继承最近的主题。
+
+## 示例
+
+### 状态
+
+`type="success"` 和 `type="error"` 改变状态图标，正文保持中性表面。通知默认温和播报；只有必须立即告知的错误才使用 `priority="high"`。
+
+<ComponentPreview name="toast/status" />
+
+### 操作与关闭
+
+`actionProps` 设置默认模板中的操作按钮。操作是否关闭通知由回调决定；本例撤销后关闭原通知。`timeout: 0` 保留通知，直到点击关闭、调用 close 或滑动关闭。
+
+<ComponentPreview name="toast/actions" />
+
+### 更新同一条通知
+
+先点击开始，再标记完成。`add` 返回通知 ID，也可传固定 ID；重复添加相同 ID 会更新已有通知。`update` 修改内容，`close(id)` 关闭指定通知，`close()` 关闭全部。Provider 默认展示至多 3 条，超出限制的旧通知隐藏；鼠标悬停或键盘聚焦通知区域会暂停计时。
+
+<ComponentPreview name="toast/lifecycle" />
+
+真实异步任务也可使用 `manager.promise(promise, { loading, success, error })`，由同一条通知显示任务进度与结果。`onClose` 在关闭时调用，`onRemove` 在退出结束后调用；关闭提示不会取消业务请求。
+
+### 自定义组合
+
+向 Viewport 传入 children 后，由应用自行遍历 `toasts`。每个 `Toast` 必须接收对应的 `toast` 对象，使计时、播报和关闭行为保持关联。
+
+<ComponentPreview name="toast/composition" />
+
+### 通知位置
+
+`placement` 控制四个角的位置。start/end 随文字方向切换，同一个 Viewport 内的通知使用统一位置。
+
+<ComponentPreview name="toast/placement" />
+
+### 通知材质
+
+默认使用中性 Panel 表面。Smoked 提供较深表面；`material` 替换完整材质，状态颜色仅用于图标。
+
+<ComponentPreview name="toast/materials" />
+
+## 参数
+
+部件继续接受相应 Base UI 属性，包括适用的原生属性、ref、render，以及支持状态函数的 className 和 style。
+
+### Toast
+
+<PropsTable name="toast" />
+
+### Toast.Provider
+
+<PropsTable name="toast-provider" />
+
+### Toast.Viewport
+
+<PropsTable name="toast-viewport" />
+
+### Toast.Content
+
+<PropsTable name="toast-content" />
+
+### Toast.Title
+
+<PropsTable name="toast-title" />
+
+### Toast.Description
+
+<PropsTable name="toast-description" />
+
+### Toast.Action
+
+<PropsTable name="toast-action" />
+
+### Toast.Close
+
+<PropsTable name="toast-close" />
+
+### useToastManager
+
+<PropsTable name="toast-manager" />
+
+### createToastManager
+
+<PropsTable name="toast-create-manager" />

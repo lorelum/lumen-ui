@@ -20,6 +20,9 @@ export interface RegistryItem {
 
 const themeRoot = new URL("../../../packages/theme/src/", import.meta.url);
 export const registryComponents = {
+  accordion: "LumenUI Accordion",
+  alert: "LumenUI Alert",
+  toast: "LumenUI Toast",
   skeleton: "LumenUI Skeleton",
   spinner: "LumenUI Spinner",
   textarea: "LumenUI Textarea",
@@ -127,7 +130,8 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
       "cn@0.5.0",
       "tw-animate-css@1.4.0",
       ...(name === "chart" ? ["recharts@3.8.0"] : []),
-      ...(name === "input" ||
+      ...(name === "accordion" ||
+      name === "input" ||
       name === "dropdown" ||
       name === "select" ||
       name === "badge" ||
@@ -153,7 +157,7 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
             "chart/legend.tsx",
             "shared/floating-material.ts",
           ]
-        : name === "tooltip" || name === "popup"
+        : name === "toast" || name === "tooltip" || name === "popup"
           ? ["shared/floating-material.ts"]
           : []
       ).map((path): RegistryFile => ({

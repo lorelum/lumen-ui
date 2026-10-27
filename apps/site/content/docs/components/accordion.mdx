@@ -1,0 +1,69 @@
+---
+title: Accordion 折叠面板
+description: 按需展开内容，支持单项、多项与受控展开。
+icon: ListCollapse
+---
+
+## 安装
+
+<ComponentInstallation name="accordion" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+通过 shadcn 安装时，从 `@/components/ui/accordion` 导入。
+
+## 用法
+
+<ComponentPreview name="accordion/basic" />
+
+## 示例
+
+### 样式
+
+Default 将整组内容放在同一个中性表面上；Plain 适合嵌入已有容器，仅保留分隔和交互。每个 Item 不单独叠加材质。
+
+<ComponentPreview name="accordion/variants" />
+
+### 受控展开与禁用
+
+默认一次展开一项，再次点击可收起。`multiple` 允许同时展开多项；无论单项还是多项，`value` 与 `defaultValue` 都是 Item 值的数组。用 `value` 和 `onValueChange` 接入外部控制。
+
+`disabled` 可以禁用整组或单项，不会主动收起已经展开的内容。Tab 在可用触发器间移动，Enter 或 Space 切换展开。
+
+<ComponentPreview name="accordion/controlled" />
+
+### 保留折叠内容
+
+Panel 默认在收起动画结束后卸载。需要保留未受控输入或内容内部状态时设置 `keepMounted`；下面的备注在收起后仍会保留。
+
+<ComponentPreview name="accordion/keep-mounted" />
+
+### 材质
+
+`material` 替换整组表面，也可为 Plain 添加表面。Panel 适合内容较多的说明，Balanced 更轻透；触发器和内容区域不重复绘制玻璃。
+
+<ComponentPreview name="accordion/materials" />
+
+## 参数
+
+部件接受对应 Base UI 属性及适用的原生属性，`className`、`style` 可读取实际状态，`render` 和 `ref` 指向对应的真实元素。Header 默认是 `h3`，可通过 `render` 调整标题层级。
+
+### Accordion
+
+<PropsTable name="accordion" />
+
+### Accordion.Item
+
+<PropsTable name="accordion-item" />
+
+### Accordion.Header
+
+<PropsTable name="accordion-header" />
+
+### Accordion.Trigger
+
+<PropsTable name="accordion-trigger" />
+
+### Accordion.Panel
+
+<PropsTable name="accordion-panel" />

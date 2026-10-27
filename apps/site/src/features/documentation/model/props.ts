@@ -5,6 +5,489 @@ export interface PropDefinition {
   description: string;
 }
 export const componentProps = {
+  accordion: [
+    {
+      name: "variant",
+      type: '"default" | "plain"',
+      defaultValue: '"default"',
+      description: "Default 为整组提供中性 Panel 表面；Plain 仅保留布局和分隔。",
+    },
+    {
+      name: "material",
+      type: "MaterialInput",
+      defaultValue: "中性 Panel；Plain 无材质",
+      description: "替换整组材质，显式指定时也覆盖 Plain。",
+    },
+    {
+      name: "value",
+      type: "Value[]",
+      defaultValue: "—",
+      description: "受控展开项；单项模式也使用数组。",
+    },
+    {
+      name: "defaultValue",
+      type: "Value[]",
+      defaultValue: "[]",
+      description: "非受控初始展开项。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: Value[], details: AccordionRootChangeEventDetails) => void",
+      defaultValue: "—",
+      description: "展开项变化时调用。",
+    },
+    {
+      name: "multiple",
+      type: "boolean",
+      defaultValue: "false",
+      description: "允许同时展开多项。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁止整组交互，不改变已有展开状态。",
+    },
+    {
+      name: "keepMounted",
+      type: "boolean",
+      defaultValue: "false",
+      description: "折叠时保留所有 Panel 的 DOM，可被单个 Panel 覆盖。",
+    },
+    {
+      name: "hiddenUntilFound",
+      type: "boolean",
+      defaultValue: "false",
+      description: "允许浏览器页内查找发现并展开内容，优先于 keepMounted。",
+    },
+  ],
+  "accordion-item": [
+    {
+      name: "value",
+      type: "unknown",
+      defaultValue: "自动生成",
+      description: "项目唯一值；受控和初始展开时显式指定。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁止该项交互，整组禁用时仍保持禁用。",
+    },
+    {
+      name: "onOpenChange",
+      type: "(open: boolean, details: AccordionItemChangeEventDetails) => void",
+      defaultValue: "—",
+      description: "该项展开或收起时调用。",
+    },
+  ],
+  "accordion-header": [
+    {
+      name: "render",
+      type: "ReactElement | ((props, state) => ReactElement)",
+      defaultValue: "<h3>",
+      description: "调整标题元素和层级，内部放置 Trigger。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "标题中的触发器。",
+    },
+  ],
+  "accordion-trigger": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "标题文字或自定义内容，末尾自动显示展开箭头。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用触发器；同时遵循 Item 和根的禁用状态。",
+    },
+    {
+      name: "nativeButton",
+      type: "boolean",
+      defaultValue: "true",
+      description: "通过 render 改为非原生按钮时设为 false。",
+    },
+    {
+      name: "render",
+      type: "ReactElement | ((props, state) => ReactElement)",
+      defaultValue: "<button>",
+      description: "替换真实触发元素，保留内核交互与状态。",
+    },
+  ],
+  "accordion-panel": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "折叠内容，内置正文间距与开合动画。",
+    },
+    {
+      name: "keepMounted",
+      type: "boolean",
+      defaultValue: "继承 Accordion，默认 false",
+      description: "收起后保留 DOM 与内部状态。",
+    },
+    {
+      name: "hiddenUntilFound",
+      type: "boolean",
+      defaultValue: "继承 Accordion，默认 false",
+      description: "支持浏览器页内查找展开，优先于 keepMounted。",
+    },
+  ],
+  alert: [
+    {
+      name: "color",
+      type: "MaterialColor",
+      defaultValue: '"default"',
+      description: "语义色或 CSS 颜色，以低饱和度淡染表面。",
+    },
+    {
+      name: "material",
+      type: "MaterialInput",
+      defaultValue: "中性 Panel",
+      description: "替换默认材质，显式 tint 优先。",
+    },
+    {
+      name: "role",
+      type: "React.AriaRole",
+      defaultValue: '"note"',
+      description: "普通说明使用 note，即时错误可用 alert，温和更新可用 status。",
+    },
+    {
+      name: "id",
+      type: "string",
+      defaultValue: "—",
+      description: "用于字段 aria-describedby 关联。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "提示内容和部件。",
+    },
+    {
+      name: "className / style",
+      type: "string / CSSProperties",
+      defaultValue: "—",
+      description: "调整此部件布局和样式。",
+    },
+    {
+      name: "ref",
+      type: "React.Ref<HTMLElement>",
+      defaultValue: "—",
+      description: "访问原生元素；Icon 为 span，其余为 div。",
+    },
+  ],
+  "alert-icon": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "自备图标。",
+    },
+    {
+      name: "aria-hidden",
+      type: "Booleanish",
+      defaultValue: "true",
+      description: "默认将图标作为装饰。",
+    },
+    {
+      name: "className / style",
+      type: "string / CSSProperties",
+      defaultValue: "—",
+      description: "调整此部件布局和样式。",
+    },
+    {
+      name: "ref",
+      type: "React.Ref<HTMLElement>",
+      defaultValue: "—",
+      description: "访问原生元素；Icon 为 span，其余为 div。",
+    },
+  ],
+  "alert-content": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "正文容器。",
+    },
+    {
+      name: "className / style",
+      type: "string / CSSProperties",
+      defaultValue: "—",
+      description: "调整此部件布局和样式。",
+    },
+    {
+      name: "ref",
+      type: "React.Ref<HTMLElement>",
+      defaultValue: "—",
+      description: "访问原生元素；Icon 为 span，其余为 div。",
+    },
+  ],
+  "alert-title": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "提示标题。",
+    },
+    {
+      name: "className / style",
+      type: "string / CSSProperties",
+      defaultValue: "—",
+      description: "调整此部件布局和样式。",
+    },
+    {
+      name: "ref",
+      type: "React.Ref<HTMLElement>",
+      defaultValue: "—",
+      description: "访问原生元素；Icon 为 span，其余为 div。",
+    },
+  ],
+  "alert-description": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "说明文字，也可包含列表。",
+    },
+    {
+      name: "className / style",
+      type: "string / CSSProperties",
+      defaultValue: "—",
+      description: "调整此部件布局和样式。",
+    },
+    {
+      name: "ref",
+      type: "React.Ref<HTMLElement>",
+      defaultValue: "—",
+      description: "访问原生元素；Icon 为 span，其余为 div。",
+    },
+  ],
+  "alert-actions": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "操作按钮，空间不足时自动换行。",
+    },
+    {
+      name: "className / style",
+      type: "string / CSSProperties",
+      defaultValue: "—",
+      description: "调整此部件布局和样式。",
+    },
+    {
+      name: "ref",
+      type: "React.Ref<HTMLElement>",
+      defaultValue: "—",
+      description: "访问原生元素；Icon 为 span，其余为 div。",
+    },
+  ],
+  toast: [
+    {
+      name: "toast",
+      type: "ToastRootToastObject",
+      defaultValue: "必填",
+      description: "管理器返回的通知对象，连接播报、计时和关闭状态。",
+    },
+    {
+      name: "material",
+      type: "MaterialInput",
+      defaultValue: "中性 Panel",
+      description: "替换完整浮层材质。",
+    },
+    {
+      name: "swipeDirection",
+      type: '"up" | "down" | "left" | "right" | Array<方向>',
+      defaultValue: '["down", "right"]',
+      description: "允许滑动关闭的方向。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "自定义通知结构。",
+    },
+  ],
+  "toast-provider": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "使用通知的应用区域和 Viewport。",
+    },
+    {
+      name: "timeout",
+      type: "number",
+      defaultValue: "5000",
+      description: "默认自动关闭时间，毫秒；0 表示不自动关闭。",
+    },
+    {
+      name: "limit",
+      type: "number",
+      defaultValue: "3",
+      description: "同时可见通知数，超过限制的旧通知隐藏。",
+    },
+    {
+      name: "toastManager",
+      type: "ToastManager",
+      defaultValue: "—",
+      description: "由 createToastManager 创建，允许 React 外调用。",
+    },
+  ],
+  "toast-viewport": [
+    {
+      name: "placement",
+      type: '"top-start" | "top-end" | "bottom-start" | "bottom-end"',
+      defaultValue: '"bottom-end"',
+      description: "相对窗口的位置，start/end 随文字方向变化。",
+    },
+    {
+      name: "portalContainer",
+      type: "HTMLElement | ShadowRoot | RefObject | null",
+      defaultValue: "body",
+      description:
+        "指定挂载容器；默认挂载到 body，以免页面容器改变窗口定位。无论挂载位置如何，均继承最近主题。",
+    },
+    {
+      name: "material",
+      type: "MaterialInput",
+      defaultValue: "中性 Panel",
+      description: "默认模板中每条通知的表面。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "自动渲染通知列表",
+      description: "传入 children 后改为手动组合，此时各 Toast 自行指定材质。",
+    },
+    {
+      name: "className / style",
+      type: "string / CSSProperties 或状态函数",
+      defaultValue: "fixed 右下角布局",
+      description: "调整定位、尺寸、间距和样式。",
+    },
+  ],
+  "toast-content": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "标题、描述和操作区域，自动占满剩余宽度。",
+    },
+  ],
+  "toast-title": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "通知标题。",
+    },
+  ],
+  "toast-description": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "补充信息，与通知无障碍描述关联。",
+    },
+  ],
+  "toast-action": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "可见操作文字。",
+    },
+    {
+      name: "onClick",
+      type: "MouseEventHandler",
+      defaultValue: "—",
+      description: "执行操作；需要关闭时在回调调用 manager.close(id)。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用操作。",
+    },
+    {
+      name: "render / nativeButton",
+      type: "ReactElement / boolean",
+      defaultValue: "<button> / true",
+      description: "自定义真实元素；非原生按钮需设置 nativeButton=false。",
+    },
+  ],
+  "toast-close": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "关闭图标",
+      description: "替换关闭按钮内容。",
+    },
+    {
+      name: "aria-label",
+      type: "string",
+      defaultValue: '"关闭通知"',
+      description: "关闭按钮的无障碍名称。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用关闭按钮。",
+    },
+  ],
+  "toast-manager": [
+    {
+      name: "toasts",
+      type: "ToastObject[]",
+      defaultValue: "[]",
+      description: "当前 Provider 中的通知，用于自定义渲染。",
+    },
+    {
+      name: "add",
+      type: "(options) => string",
+      defaultValue: "—",
+      description:
+        "添加通知并返回 ID；options 支持 id、title、description、type、timeout、priority、actionProps、data、onClose、onRemove。type 为 success/error 时默认模板显示对应图标。",
+    },
+    {
+      name: "update",
+      type: "(id, options | updater) => void",
+      defaultValue: "—",
+      description: "更新已有通知；回调接收上一份通知。",
+    },
+    {
+      name: "close",
+      type: "(id?: string) => void",
+      defaultValue: "—",
+      description: "关闭一条通知；省略 ID 时关闭全部。",
+    },
+    {
+      name: "promise",
+      type: "(promise, { loading, success, error }) => Promise",
+      defaultValue: "—",
+      description: "根据任务状态更新同一条通知，返回传入任务结果。",
+    },
+  ],
+  "toast-create-manager": [
+    {
+      name: "createToastManager<Data>()",
+      type: "() => ToastManager<Data>",
+      defaultValue: "—",
+      description:
+        "在组件外创建管理器，并传给 Toast.Provider 的 toastManager；提供 add/update/close/promise，勿在每次渲染时重复创建。",
+    },
+  ],
   textarea: [
     {
       name: "variant",
