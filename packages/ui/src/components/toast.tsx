@@ -73,11 +73,7 @@ function ToastRoot({
     materialClass,
     styles.surface,
     "group/toast flex items-start rounded-xl text-sm leading-5 outline-none [&>[data-slot=toast-close]]:-my-1 [&>[data-slot=toast-action]]:-my-1",
-    size === "sm"
-      ? "gap-2 rounded-full px-4 py-2.5"
-      : size === "lg"
-        ? "gap-3 p-4"
-        : "gap-2.5 p-3.5",
+    size === "sm" ? "gap-2 px-4 py-2.5" : size === "lg" ? "gap-3 p-4" : "gap-2.5 p-3.5",
   );
   return (
     <ToastAppearanceContext value={{ variant, type: toast.type }}>

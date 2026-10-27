@@ -159,8 +159,7 @@ export const componentProps = {
       name: "size",
       type: '"sm" | "default" | "lg"',
       defaultValue: '"default"',
-      description:
-        "调整内边距和图标密度，正文保持相同阅读字号；Small 使用随高度变化的胶囊轮廓，内容自然决定高度。",
+      description: "调整内边距和图标密度，正文保持相同阅读字号；内容自然决定高度。",
     },
     {
       name: "banner",
@@ -420,8 +419,7 @@ export const componentProps = {
       name: "size",
       type: '"sm" | "default" | "lg"',
       defaultValue: '"default"',
-      description:
-        "调整紧凑、常规与宽松留白，保持正文阅读字号和图标比例；Small 使用胶囊轮廓，关闭按钮不额外撑高。",
+      description: "调整紧凑、常规与宽松留白，保持正文阅读字号和图标比例；关闭按钮不额外撑高。",
     },
     {
       name: "material",
@@ -465,8 +463,7 @@ export const componentProps = {
       name: "size",
       type: '"sm" | "default" | "lg"',
       defaultValue: '"default"',
-      description:
-        "调整紧凑、常规与宽松留白，保持正文阅读字号和图标比例；Small 使用胶囊轮廓，关闭按钮不额外撑高。",
+      description: "调整紧凑、常规与宽松留白，保持正文阅读字号和图标比例；关闭按钮不额外撑高。",
     },
     {
       name: "material",

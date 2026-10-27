@@ -85,7 +85,7 @@ function AlertRoot({
             className={cn(
               surfaceClassName,
               "@container/alert group/alert relative flex w-full min-w-0 flex-wrap items-start gap-x-3 gap-y-3 rounded-2xl px-4 py-3.5 text-sm/6 [--alert-icon-size:1.25rem] [--alert-gap:0.75rem] [--alert-leading:0px] has-[>[data-slot=alert-icon]]:[--alert-leading:calc(var(--alert-icon-size)+var(--alert-gap))]",
-              "data-[size=sm]:gap-x-2.5 data-[size=sm]:rounded-full data-[size=sm]:px-4 data-[size=sm]:py-2.5 data-[size=sm]:[--alert-icon-size:1rem] data-[size=sm]:[--alert-gap:0.625rem]",
+              "data-[size=sm]:gap-x-2.5 data-[size=sm]:rounded-xl data-[size=sm]:px-4 data-[size=sm]:py-2.5 data-[size=sm]:[--alert-icon-size:1rem] data-[size=sm]:[--alert-gap:0.625rem]",
               "data-[size=lg]:gap-x-4 data-[size=lg]:px-5 data-[size=lg]:py-5 data-[size=lg]:[--alert-gap:1rem] data-banner:rounded-none data-[size=sm]:data-banner:rounded-none",
               className,
             )}
