@@ -59,8 +59,9 @@
 
 ### 公共滚动条
 
-- 原生滚动条样式由 theme foundation 在 `.lumen-ui` 及后代统一提供，通过 `--scrollbar-size`、`--scrollbar-width`、`--scrollbar-thumb`、`--scrollbar-track` 配置，沿用 LumenProvider 的 variables 与局部主题/portal 继承，不新增滚动条 Provider。样式不设置容器的 overflow、尺寸或滚动策略，不隐藏滚动条；forced-colors 恢复系统颜色与标准宽度。
-- Chromium/WebKit 用同一 --scrollbar-size 同时约束滚动条 width/height，不按轴或 hover 改变几何；其他浏览器使用标准 width/color 路径。保留浏览器原生滚动，不承诺跨平台像素一致；ScrollArea 的专门交互仍按路线图独立交付，不以主题样式冒充自定义滚动引擎。
+- 公共滚动条由 theme foundation 与 LumenProvider 的被动 scroll 监听共同提供。静止隐藏，实际滚动显示细滑块，停止后按主题 hide-delay/fade-duration 淡出；不拦截 wheel、不修改 scrollTop/scrollLeft，不通过 React 逐帧渲染。
+- Chromium/WebKit 的轨道 width/height 共用固定 --scrollbar-size；细/粗滑块通过透明边框在轨道内部绘制，只有 thumb:hover 加粗，不能用内容区 hover 加粗。--scrollbar-thin-size、--scrollbar-hover-size、颜色和时间由主题配置。其他浏览器沿用标准 width/color 与系统 hover 外观。
+- 最近的 Provider 只处理自己的滚动目标，局部主题与内部 portal 继承相应变量。纯 CSS 用法保持可见滑块；forced-colors 保留系统常显滚动条，减少动态效果时直接隐藏。ScrollArea 的专门交互仍按路线图独立交付。
 
 ### 通用规则
 

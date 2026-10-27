@@ -1,5 +1,6 @@
 import { useMemo, useState, type ComponentProps, type CSSProperties } from "react";
 import type { ThemeDefinition } from "../materials/types";
+import { useScrollbarActivity } from "./use-scrollbar-activity";
 import { ThemeContext, useLumenTheme } from "./theme-context";
 
 export interface LumenProviderProps extends ComponentProps<"div"> {
@@ -17,6 +18,7 @@ export function LumenProvider({
 }: LumenProviderProps) {
   const parent = useLumenTheme();
   const [portalContainer, setPortalContainer] = useState<HTMLDivElement | null>(null);
+  useScrollbarActivity(portalContainer?.parentElement ?? null);
   const resolvedMode = mode ?? parent.mode;
   const resolvedTheme = useMemo<ThemeDefinition>(() => {
     const materials = { ...parent.theme.materials };

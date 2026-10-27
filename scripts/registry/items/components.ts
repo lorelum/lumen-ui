@@ -64,6 +64,7 @@ const sharedFiles = [
   "react/theme-context.ts",
   "react/use-material.ts",
   "react/use-material-interaction.ts",
+  "react/use-scrollbar-activity.ts",
 ];
 const styles = [
   "foundation.css",

@@ -19,12 +19,15 @@ const code = JSON.stringify(
 );
 
 export default function ThemeScrollbars() {
-  const [wide, setWide] = useState(false);
+  const [slowFade, setSlowFade] = useState(false);
   const theme = defineTheme({
     variables: {
       default: {
-        "--scrollbar-width": wide ? "auto" : "thin",
-        "--scrollbar-size": wide ? "12px" : "8px",
+        "--scrollbar-width": "thin",
+        "--scrollbar-size": "8px",
+        "--scrollbar-thin-size": "4px",
+        "--scrollbar-hover-size": "8px",
+        "--scrollbar-fade-duration": slowFade ? "800ms" : "180ms",
         "--scrollbar-thumb": "var(--primary)",
         "--scrollbar-track": "var(--muted)",
       },
@@ -38,9 +41,9 @@ export default function ThemeScrollbars() {
         size="sm"
         variant="solid"
         color="default"
-        onClick={() => setWide(!wide)}
+        onClick={() => setSlowFade(!slowFade)}
       >
-        {wide ? "切换为细滚动条" : "切换为标准宽度"}
+        {slowFade ? "恢复默认淡出" : "延长淡出时间"}
       </Button>
       <LumenProvider theme={theme}>
         <CodeBlock code={code} language="json" maxLines={4} copyable={false} />

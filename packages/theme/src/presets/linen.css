@@ -4,6 +4,10 @@
   --radius: 1rem;
   --scrollbar-width: thin;
   --scrollbar-size: 8px;
+  --scrollbar-thin-size: 4px;
+  --scrollbar-hover-size: 8px;
+  --scrollbar-hide-delay: 450ms;
+  --scrollbar-fade-duration: 180ms;
   --scrollbar-thumb: var(--muted-foreground);
   --scrollbar-track: transparent;
   --background: var(--neutral-50);
