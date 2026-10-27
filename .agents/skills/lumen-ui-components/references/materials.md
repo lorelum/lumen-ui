@@ -1,36 +1,141 @@
-# 材质与交互
+# 材质配方
 
-## 先画清表面归属
+## 表面先分工，再选配方
 
-只在真实表面绘制材质；布局、标题、正文和子部件不层层加玻璃。轨道、选中块、弹层是不同表面，各自选配方，不混成一个背景。原生 input 的表面可在外层，输入行为仍在内层；不要把这套双层结构套到所有组件。
+| 表面                       | 默认选择                                       | 阴影与交互                          | 实现入口                  |
+| -------------------------- | ---------------------------------------------- | ----------------------------------- | ------------------------- |
+| Glass 输入/选择触发器      | `controlMaterial("glass")`，中性控件填充       | sm，启用跟随光，真实错误/焦点       | Input、Select.Trigger     |
+| Flat 控件                  | `controlMaterial("flat")`                      | none，无模糊/边缘反光，保留对应焦点 | Input、Button             |
+| 强调操作                   | `controlMaterial("solid", color, theme, mode)` | 按组件契约；Button 有按住反馈       | Button                    |
+| 大面积数据表面             | 中性 Panel；显式 color 用 subtle 淡染          | sm/md，关闭跟随光                   | Table、Card               |
+| 菜单/提示等浮层            | `floatingMaterial` 与 `floatingSurfaceOptions` | 共享 md/control，关闭容器光         | Popup、Tooltip            |
+| 轨道与选中块               | 各自独立选配方，不叠父层暗底兜底               | 按组件预设分别决定                  | Tabs 的 presets/indicator |
+| Label、Header、Description | 无独立材质                                     | 无新增阴影与跟随光                  | Field、Card 子部件        |
 
-## 颜色与材质的有效规则
+不同组件可以有不同完整预设，不能把所有东西变成一种玻璃。差异应来自上述表面用途与共享配方，不来自页面背景特判。
 
-- 主题是来源，组件不能复制品牌 hex、预设参数、混色公式或按主题名分支。品牌通过共享变量配置；普通表面默认中性，只有明确强调状态使用品牌或语义色。
-- 输入与数据展示默认亮色染白，暗色采用相应中性表面：控件 `--surface-control`，面板 `--card`，弹层 `--popover`。此类表面复用 `surface: "control"` 去掉发灰暗色渐变；保留透射与边缘，不补一块实白底。
-- 默认填充只在未显式选择 material 时应用。显式 material 替换默认配方，仍可与 color 组合；实例 tint 优先，foreground 独立。`color="default"` 不强制覆盖用户材质。
-- color 支持共享机制接受的 CSS 颜色与变量，不只改文字。大面积染色走 `colorTone: "subtle"` 与主题明度/色度上限，不直接铺原色，不按每个颜色临时试百分比。
-- 全透明材质仍可通过公共 edgeTint/edgeTintStrength 染边缘。不能为了“染色可见”偷偷增加模糊或填充。
-- 默认值、light、dark、实例覆盖走同一解析路径；`variables.default` 同时作用于亮暗，专属模式仅覆盖需要不同的字段。
-- 白/黑/彩色预览只是底图。切换底图不能改 mode、属性、材质或组件 CSS，不读预览背景做“自动感知”。
+## 材质名不等于组件 variant
 
-接入后从语义色到配方、解析结果再到 DOM 实际绘制检查一次；只看到 `useMaterial` 调用不算遵守规范。
+六个内置预设由 `materials/presets.ts` 维护：clear 通透、balanced 标准雾面、tinted 品牌强调、danger 危险强调、panel 较厚的信息面板、smoked 深色烟感。不要在组件里复制它们的数值，也不要为新组件创建一份“几乎相同”的私有预设。
 
-## 阴影与边缘
+例如 Button 的 glass 映射 balanced，solid 映射强调材质，flat 则是共享控件配方去掉模糊与反光后的表面；flat 不是第七个材质名。面板使用 panel 也不代表默认接受 panel 预设的灰色填充，默认语义染色仍由表面用途决定。
 
-外部阴影用 `useMaterial(..., { shadow: "sm" | "md" | "lg" | "none" })`，跟随公共变量。不要另叠 Tailwind shadow 覆盖材质边缘。Button/Input Flat 无外部阴影；不能把别的完整预设中某一层的 flat 扩大成所有层无材质。
+只维护具名主题 Linen，亮暗是同一主题的模式。组件使用 `useLumenTheme`/`useMaterial`，不在内部创建 Provider、读取预览模式或判断主题名称。自定义主题的公共覆盖与 light/dark 覆盖按同一机制解析；后续增加主题不应修改组件代码。
 
-亮暗阴影几何保持一致，由主题切换颜色，亮黑暗白且克制发散。不要为某组件另调阴影百分比。边缘是沿轮廓变化、宽度与强弱有变化的反光，上缘强于下缘，柔化与背景 blur 分开；不是一圈等宽实色 border。轮廓问题修共享绘制，关注缩放下接缝。
+## 控件配方的两条分支
 
-## 跟随光、焦点与动态反馈
+```tsx
+const { theme, mode } = useLumenTheme();
+const selectedMaterial = material ?? controlMaterial(variant, color, theme, mode);
+const surface = useMaterial(selectedMaterial, {
+  color: material ? color : undefined,
+  surface: "control",
+  shadow: variant === "flat" ? "none" : "sm",
+  interactive: !state.disabled,
+});
+```
 
-- 交互光按用途选择，不按材质名统一开关。输入、按钮、Select 触发器通常保留；Card、Dialog、菜单弹层等大容器关闭，避免暗色灰脏。静态边缘与焦点仍保留。
-- 跟随光用共享实现：固定像素半径的宽圆形柔光、低峰值、没有明显亮核；不会因组件拉宽变椭圆，位置对应真实指针。开启的嵌套表面各自响应，不能进入子按钮后父层突然熄灭。
-- 触摸接触和移动沿用同一光效，不通过滚动事件关闭，不阻止正常页面滚动；减少动态效果仍受支持。
-- 普通材质不自动增加点击后的整面亮光；Button 的按住整面高亮是组件特例，松开恢复。
-- 焦点沿用 MaterialFocus，增强已有玻璃轮廓，不叠第二圈粗内框。错误只改变相应颜色，不突然扩大边框。Flat 保持对应焦点反馈，不冒出玻璃外光。
-- 位移、尺寸与材质变化同步开始；松手立即恢复，不加等待计时器。快速切换应接续当前状态，不先归零。指针跟踪不逐帧 setState。
+这里 `variant` 必须是 controlMaterial 支持的表面类型，不能把其他组件任意命名的预设传入。
 
-## 既有特殊约定的查法
+- **未传 material**：controlMaterial 已负责表面、文字和边缘的配色；不要再塞入另一套默认 tint。
+- **传入 material**：跳过默认控件配方，交给共享解析器组合 color；用户对象中的 tint、foreground 等优先。材质明确替换后，不残留旧 variant 的背景滤镜。
+- disabled 来自 Primitive 的实际 state，不能只看外层 props，否则 Group/Field 禁用下仍可能发光。
 
-Button 的 solid/glass/clear/flat、Tabs 的轨道/Indicator、Pagination 的拖动、Progress 的线形/圆形、Checkbox 的笔画正反动画等，读当前 AGENTS.md 对应段落和实际实现，不把它们复制成所有组件的默认行为。尤其不要恢复已废弃的 Tabs 放大模式属性或 ghost 变体。
+完整可检查的代码在 `assets/control-surface.tsx`。该范例演示接线，使用基础 focus-visible 轮廓；输入类的 MaterialFocus 接法见下面，不要同时保留两圈焦点。
+
+## 为什么面板染色容易失效
+
+以下写法看起来正确，但 `color="primary"` 会被阻挡：
+
+```tsx
+useMaterial({ preset: "panel", tint: "var(--card)" }, { color });
+```
+
+因为对象里的 tint 被解析器视作显式覆盖。默认填充必须与用户覆盖分清：
+
+```tsx
+const selectedMaterial =
+  material ?? (variant === "plain" ? undefined : color === "default" ? neutralPanel : "panel");
+const surface = useMaterial(selectedMaterial, {
+  color,
+  colorTone: "subtle",
+  surface: "control",
+  shadow: selectedMaterial ? "sm" : "none",
+  interactive: false,
+});
+```
+
+`neutralPanel` 才带默认 `var(--card)`；显式 color 时传预设名，让共享解析器派生接近白/黑的低色度填充。实例传来的 material.tint 仍然赢。plain 不因传 color 凭空增加表面；显式 material 可以覆盖 plain。完整例子在 `assets/data-surface.tsx`。
+
+## 参数的优先级与最终效果
+
+解析入口为 `packages/theme/src/materials/resolve.ts`，公共类型在 `types.ts`，不是每个组件自行解析颜色：
+
+1. 预设基础参数与其暗色值。
+2. 主题材质的公共覆盖与对应 light/dark 覆盖。
+3. 实例 material 对象参数。
+4. color 经共享解析器选择染色来源；实例 tint 仍优先。foreground 单独控制，不等同于 tint。
+
+`color="default"` 表示不额外指定染色；不是强制将用户选的材质重新改白。`colorTone="subtle"` 使用主题 `--surface-tint-lightness` / `--surface-tint-chroma`；不能在组件里为每个颜色写一套透明度。
+
+材质对象中的数值 shadow 与 Hook 的阴影档位是不同入口：省略档位时沿用材质数值；明确 `sm/md/lg/none` 时遵循共享阴影样式。Flat 控件选择 none；别把数值参数再次转成局部 box-shadow。
+
+对同一组件至少能解释以下结果，涉及本次改动时实际观察：
+
+| 输入                                 | 应得到什么                                                   |
+| ------------------------------------ | ------------------------------------------------------------ |
+| 无 material，默认 color              | 默认表面：亮色染白、暗色对应中性色，不偷偷品牌染色           |
+| color 为 CSS 变量                    | 与语义色共用染色机制，不能仅文字变化                         |
+| material 为预设名                    | 使用该预设，不再被默认控件 tint 盖住                         |
+| material 对象显式 tint，同时传 color | tint 保留，不能被默认值或 color 抹掉                         |
+| color 为 default，material 为 tinted | 保留 tinted 的材质配色                                       |
+| transmission 为 100                  | 不靠添加填充/blur 染色；边缘可用 edgeTint / edgeTintStrength |
+
+透明度完全透出时，视觉上的颜色只能来自仍在绘制的边缘等部分；不要承诺“全透明填充仍有整面实色”。
+
+## 染白为何不只是写一个白色
+
+控件使用 `--surface-control`，面板使用 `--card`，浮层使用 `--popover`；这些变量在亮色来自共享白色表面，暗色由主题映射。`surface: "control"` 去掉让白色发灰的暗渐变，同时保留玻璃透射、边缘与阴影。
+
+不允许：硬编码白/黑、增加不透明背景覆盖材质、读取 Preview 的彩色底图切换参数、在暗色随手改 opacity。白、黑、彩色底图只改变透出的内容，theme mode 由用户主题决定。
+
+品牌来源、色阶和亮暗语义在 `presets/palette.css`、`presets/linen.css`；组件不复制蓝色 hex、不恢复旧绿色默认。`variables.default` 同时用于亮暗，light/dark 只覆盖差异。
+
+## 材质真正挂到哪里
+
+- 必须把 `useMaterial` 返回的 data 属性、className、style 和事件都交给真实表面。
+- 函数形式 className/style 在 Primitive state 上求值，再与材质合并；事件使用 mergeProps，ref/render 不丢。
+- input 等原生输入用外层表面，输入仍覆盖可点击区域，内部透明；禁用透明度只应用一次。
+- 表面需要正确圆角、定位和层叠。不要让祖先 overflow-hidden 裁掉焦点、阴影或弹层；需要裁图时只裁内容层。
+- Tailwind 负责普通布局和状态；复杂光学效果由 theme 共享 CSS 负责。局部复杂 CSS 优先 Module；不要为了“没写 class”把简单样式移到 Module。
+
+## 阴影、边缘和分隔
+
+外部阴影走 `--shadow-sm/md/lg`，不在材质元素叠 Tailwind shadow 盖住边缘；亮暗几何与透明度统一，由主题切换亮黑暗白，克制且发散。
+
+玻璃边缘沿轮廓改变强度与宽度，上缘较强，下缘较弱；柔化使用 edgeSoftness，背景模糊使用 blur。不能用固定宽度纯色 border 模仿，更不能每个组件各画一圈。箭头和弹层共用闭合轮廓。
+
+结构分隔使用 Separator/共享 `--separator` 与 `--separator-opacity`，不拿一条实心 border-border 切开玻璃。普通菜单项高亮用 `--accent` 的低强度前景叠加、文字继承面板前景，避免悬停项突然比亮色面板更白或在暗色发灰。
+
+## 焦点与跟随光不是一回事
+
+**跟随光**表达指针接触。复用 `use-material-interaction.ts`：固定像素半径、圆形、宽范围、低峰值，没有明显亮核；坐标与指针对齐，不随组件宽度拉伸。嵌套的两个启用表面都响应，进入子按钮不能熄灭父层。
+
+Button/Input/Select 触发器保留；大面板、菜单容器通常关闭。关闭的是 `interactive`，不是材质所有反光。触摸移动保持反馈，不用滚动事件清空，也不阻止正常页面滚动。
+
+**焦点**表示键盘或输入的操作位置。MaterialFocus 放在真实表面内，由实际焦点状态驱动：
+
+```tsx
+<span
+  data-material-focus=""
+  data-invalid={invalid ? "" : undefined}
+  className="relative rounded-lg data-invalid:[--focus-color:var(--destructive)]"
+>
+  <MaterialFocus active={focused && !disabled} glow={variant !== "flat"} />
+  {control}
+</span>
+```
+
+这是焦点层示意；表面本身还需合并完整 surface props。焦点直接增强已有轮廓，不另叠第二圈 ring；保留强制颜色模式与 focusEffect 关闭时的基础可见焦点。错误只换颜色，不改变轮廓粗细。Select 用 open/键盘焦点合适地控制反馈，不能强行 blur。
+
+Button 按住的整面高亮是独立组件行为，不推广成所有材质点击后发亮。动画不采用停顿后再变化；减少动态效果下仍保留能辨别状态的静态反馈。

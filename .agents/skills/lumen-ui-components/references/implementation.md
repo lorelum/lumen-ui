@@ -1,43 +1,126 @@
-# 实现与交付入口
+# 实现设计
 
-路径均相对 LumenUI 仓库根目录。路径迁移时按职责寻找替代，不依赖开发机器的绝对地址。
+## 从公开用法推导 API
 
-## 先查哪里
+先问“调用方要控制哪个东西”，不要问“上游还有哪些 props 可以抄”。
 
-| 任务             | 优先入口                                                                              | 要确认什么                                        |
-| ---------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| 基础组件         | `packages/ui/src/components/`                                                         | 最近组件的结构、Primitive、公共类型               |
-| 点式 API         | `packages/ui/src/components/dropdown.tsx`                                             | `Object.assign(Root, { ...parts })`；根组件可调用 |
-| 控件材质         | `packages/theme/src/materials/control.ts`、`packages/theme/src/react/use-material.ts` | 配方、真实状态、属性合并                          |
-| 染色与参数优先级 | `packages/theme/src/materials/resolve.ts`、`packages/theme/src/materials/types.ts`    | 自定义颜色、实例参数、亮暗覆盖                    |
-| 公共浮层         | `packages/ui/src/components/shared/floating-material.ts`、`popup-surface.tsx`         | 复用完整材质轮廓与箭头，不再画第二套              |
-| 包交付           | `packages/ui/src/index.ts`、`packages/ui/package.json`、`packages/ui/vite.config.ts`  | 根导出、子路径、构建入口及声明                    |
-| shadcn           | `scripts/registry/items/components.ts`、`scripts/registry/build.ts`                   | 文件闭包、依赖与导入重写                          |
-| 组件示例         | `apps/site/src/examples/`                                                             | 当前示例发现机制、真实源码                        |
-| 参数             | `apps/site/src/features/documentation/model/props.ts`                                 | 名称、类型、默认值、部件独立参数                  |
-| 文档导航         | `apps/site/content/docs/components/meta.json`、`apps/site/src/lib/source.ts`          | A–Z、图标、真实页面                               |
+| 能力                 | 放在哪里                        | 不应该变成什么                     |
+| -------------------- | ------------------------------- | ---------------------------------- |
+| 完整外观组合         | 根的 variant 预设               | 每种材质、颜色、边距的排列组合     |
+| 语义色或自定义颜色   | 表面拥有者的 color              | primary/danger 这种颜色型 variant  |
+| 材质参数             | 对应表面的 material             | 组件内部复制 blur/tint/shadow 算法 |
+| 值、展开、选中       | 实际行为 Primitive              | 第二套 useState + effect 同步      |
+| 自定义内容或渲染     | children、点式部件、render/slot | 一大串彼此依赖的布尔开关           |
+| 上传、保存、模型请求 | 调用方提供数据与回调            | 在组件里硬编码业务 URL             |
+| 尺寸、圆角           | 确有多种密度或形态需求的部件    | 所有组件强制提供同一组属性         |
 
-## API 与行为归属
+例如 Tabs 的 variant 选整套轨道与指示器组合；List 管轨道，Indicator 管选中与运动表面。不是把“文字、图标、带图标”做成 variant，也不是仅把 Flat 当指示器选项。公开高自由度部件时用 `Tabs.Indicator` slot，根预设仍提供可直接使用的默认组合。
 
-参考最近组件时先识别与目标行为冲突的结构，不能直接复制模板。例如 Input 的固定高度外层与绝对定位内层不适合自适应 Textarea。依赖类型从所属 workspace 的实际解析入口查找，不假设根 node_modules 一定有同名包。
+不要为装饰性细节增加 boolean；能通过已有 material、color 或 children 清楚表达就复用。确实不同的用途保留独立组件：Select 表达表单值，Dropdown 表达操作菜单，不能因为都弹列表就合并。
 
-- 沿用 Base UI 的受控/非受控、禁用、只读、键盘、焦点和表单能力；不复制 open/value/checked 状态。共享行为有内核时不重写状态机。
-- `size`、圆角、颜色只在有实际用途时开放。Checkbox 不因其他组件都有 size 就添加 size。
-- 根组件提供合理默认组合，复杂场景通过点式部件或 slot 替换。不能传入自定义部件后仍追加一份默认内容。
-- 视觉 size 与原生 input size 冲突时明确区分，例如 `htmlSize`。泛型 Select 等不能在包装后丢失值类型。
-- Material 返回的事件和 data 属性也要接上。使用 `mergeProps` 等组合事件，不用最后一次 spread 悄悄覆盖行为。
-- 函数形式 className/style 按 Primitive state 求值后合并；ref/render 指向实际行为元素。新增包裹层时明确 className/style 的归属。
-- 表单错误使用 Field/Form 的实际状态。Label 指向真实输入；不用浏览器错误气泡替代文档中的内联错误展示。
-- 独立 Hook 和 Props 类型不强塞到组件命名空间；旧平铺组件值不保留兼容。更名同时搜索包入口、子路径、registry、示例和消费端。
+## 目录与点式导出
 
-## 原子与 Pro
+单部件可以保留 `components/textarea.tsx`。出现多个独立职责时：
 
-Pro 的职责与依赖以 roadmap 和本次授权为准。`packages/ui/src/pro/`、`@lorelum/lumen-ui/pro/...` 是规划的交付路径，实施时核对并补齐入口，不能假定已存在。单组件内部出现独立职责才建立子目录。
+```text
+packages/ui/src/components/
+  example.tsx                 # 公共根与点式导出
+  example/
+    appearance.ts             # 预设选择，只引用共享配方
+    surface.tsx               # 行为 DOM 与材质接线
+    context.ts                # 确实需要跨部件共享的配置
+    use-indicator.ts          # 独立几何/交互职责
+```
 
-AI Pro 通过数据和回调接入：宿主管消息持久化、模型请求、上传、授权、计费与工具执行；组件组织草稿、展开和滚动。核心不强制依赖某个 AI SDK、Router 或 Next.js。成熟 Markdown、编辑器、虚拟化等能力到实际需要时选内核，不提前搭平台。
+按实际职责选文件，不必全部创建；`index.ts` 只做 barrel。通用逻辑只有第二个真实使用者或明确共享语义时才上移，不预建“万能组件引擎”。
 
-流式更新保留消息标识、已展开内容和用户滚动位置；运行、取消、错误与成功依据真实事件。Reasoning 展示服务端提供的过程说明或公开摘要，不编造思考过程。确认 UI 的回调不等于服务端授权或执行完成。
+```tsx
+function ExampleRoot(props: Primitive.Root.Props) {
+  return <Primitive.Root {...props} />;
+}
+export const Example = Object.assign(ExampleRoot, {
+  Trigger: ExampleTrigger,
+  Content: ExampleContent,
+  Item: ExampleItem,
+});
+export type { ExampleProps, ExampleContentProps, ExampleItemProps };
+```
 
-## 两种安装方式必须一致
+`Primitive` 在这里代表所选内核，不是一个真实可导入模块。实现时用安装版本的具体类型。公开值仅 `Example`，不再导出 `ExampleItem` 兼容别名；Props 和独立 Hook 保持普通命名。包根入口与组件子路径都要相同。可泛型根函数应保留泛型，不用宽泛 `any` 或 `ComponentType` 抹掉 Select 的单/多选推导。
 
-包导入与 shadcn 单组件安装交付同一套实现和主题。新增依赖记录真实 runtime/registry 依赖，避免 workspace alias 泄漏；不要手抄材质或把 React 打进包。改交付结构时检查实际产物，常规文案修改不必重新打包安装。
+## 状态、事件与 DOM
+
+按三层分清状态：
+
+- **Primitive 状态**：value、checked、open、disabled、valid、键盘焦点，由内核维护。需要派生材质时从 render 回调的真实 state 读取，尤其是 Group/Field 传下来的禁用与错误。
+- **外观状态**：是否展示焦点效果、拖动位置等；只在 Primitive 没提供所需信息时补充。坐标存在 ref/CSS 变量，不逐帧触发 React 渲染。
+- **业务状态**：保存结果、服务器错误、消息历史，由调用方维护。
+
+`useMaterial` 返回的不仅是 style/className，还有指针事件与 data 属性。展开后必须合并事件，不能用一次 `{...props}` 抹掉共享交互。函数形式 className/style 必须用实际 state 求值；ref/render 留在真正可聚焦、可输入或触发的元素。具体写法见 `assets/control-surface.tsx`：在独立 React 组件内调用 Hook，经 `useRender` 回到 Primitive 的同一个 DOM，不新增包裹层。
+
+`render` 是扩展真实元素，不是往外再套一个任意 div。若替换成链接，沿用 Primitive 的 nativeButton 等契约；示例不能因此真的离开页面。
+
+## 输入与表单
+
+Input 的现有外层是因为原生输入不能承载共享伪元素边缘。新输入类组件先确认 DOM 能力，再决定结构：
+
+| 内容                                                | 归属                          |
+| --------------------------------------------------- | ----------------------------- |
+| `name/id/value/defaultValue/required/readOnly`、ref | 原生输入/Primitive 的行为元素 |
+| 材质、阴影、轮廓、disabled/invalid 的外观标记       | 真实表面                      |
+| Label、描述、内联错误的关联                         | Field/Form 与 Primitive       |
+| 保存、跨字段业务校验、服务端 errors                 | 调用方和 Form 公开入口        |
+
+用现有 `Field`、`Form`，不引入新表单框架。现有 Input/Checkbox/Select 不重复包 Field.Control；没有 Field 集成的原生或自定义输入才通过它接入，并核对实际类型。不要只加 `aria-invalid` 就宣称支持 Form 的提交与校验。
+
+错误反馈从真实 valid/aria-invalid 派生，外层同步错误色；正常与错误焦点保持同一轮廓宽度。默认提交校验显示 Field.Error，不能弹浏览器气泡。Label 点击应聚焦真实输入；提交应包含它的值。
+
+### Textarea 的工作示范
+
+这是一份实施推导示例，不要求本任务创建 Textarea：
+
+1. 最小用法是一个带标签的多行输入；发送、模型选择和附件是 PromptInput 的职责，Textarea 不处理 Enter 发送。
+2. 继承输入本身的 rows、value、onChange、disabled、readOnly 等，增加自适应能力前先决定是否限制行数及超过后由谁滚动，不顺手增加 size/color 全家桶。
+3. 复用 Input 的 Glass/Flat 配方、默认染白与错误焦点；不能复制其固定高度外层和绝对定位内层，否则内容无法撑高。
+4. 查已安装 Primitive 是否支持 textarea/Field 接入；复用官方支持路径，不假定把 Input 的 type 改掉就行。
+5. 若采用测量，输入、受控 value 更新和可用宽度变化都应刷新高度，删除内容必须收缩；先复用浏览器或现有能力，不新建全局尺寸服务。
+6. 文档最小例不带聊天业务；分别展示自适应、禁用、只读、受控和表单错误。校验例操作后应看到内联错误，修正后可提交。
+
+## 浮层
+
+Popup/Tooltip 是浮层外观与 portal 的参考，Select/Dropdown 提供各自的选择和菜单行为，不能用一个内核替代所有语义。
+
+- Root 由 Primitive 控制，Content 组合 Portal/Positioner/Popup；传 `portalContainer ?? 最近主题容器`，不要默认挂 body 丢掉局部 theme。
+- Portal 不参与父布局。Dialog/Popup 的容器用 `contents` 等现有办法，避免打开时把 Preview 中按钮挤上去。
+- 定位使用内核的 side/align/offset/collision 能力。需要视口坐标时用 fixed，不在关闭后 scrollTo 把页面跳动掩盖掉。
+- 浮层表面复用 `shared/floating-material.ts` 的配方和选项；不从组件抄一份 tint/shadow 常量。
+- 有箭头时复用 `shared/popup-surface.tsx` 完整轮廓。独立三角形加矩形会留下接缝和双高光。Tooltip 默认有箭头，Popup 默认没有，这是用途决定的默认值。
+- 用内核的起止状态控制进入与退出。选完关闭不能又闪回；不要给已结束动画的元素保留能重新显示的样式。
+- 焦点和事件继续由 Primitive 管。Select 打开时用 open 状态保持触发器反馈；鼠标关闭与键盘可见焦点要区分，不能强行 blur 破坏焦点返回。
+- Dialog 正文滚动与整窗滚动分清；嵌套层分别有遮罩，长内容例必须真的超过可用高度。
+
+## 运动与滚动
+
+这里适用于 Tabs、分页、共享提示等实际有移动效果的部件，不给所有组件新增动画。
+
+- 让唯一指示器持续挂载，变位置与尺寸，不在新旧 item 间重新创建材质。文字不跟着缩放。
+- 普通切换同步启动位置、尺寸和材质变化；按住保持交互态，松手立即恢复并提交状态，不等一次动画结束再开始下一段。
+- 拖动只改变临时位置，松手才提交选择；取消回到真实选中项。快速连续操作从当前绘制状态接续。
+- 宽度根据实际选项测量。Tabs 不恢复 uniform/stretch 枚举；按当前 allowOverflow 与 Indicator 约定处理固定扩展量。
+- 滚动视口、轨道和外侧按钮是不同层级。按钮不跟内容滚，不通过反向 transform 补偿错误结构；只在真实溢出端做渐隐蒙版。
+- 横纵分开确认几何：纵向不是把横向所有 full 尺寸原样旋转；线形指示器对应线形轨道，不是卡片轨道配一条线。
+- `prefers-reduced-motion` 关闭形变与过渡，状态切换仍然可用。
+
+## AI 与 Pro
+
+基础组件解决通用能力，Pro 组合完整交互；具体依赖看 roadmap，不在实现时另建同功能原子组件。核心通过数据、回调和 slot 接入，不强制 AI SDK、Next.js 或厂商协议。
+
+| 部件                      | 拥有                                     | 不拥有                         |
+| ------------------------- | ---------------------------------------- | ------------------------------ |
+| Message                   | 单条消息内容、操作入口、展示状态         | 会话数据库、请求重试策略       |
+| Conversation              | 列表、锚点、跟随底部、历史加载位置       | 模型连接、消息持久化           |
+| PromptInput               | 草稿、发送/停止入口、附件与工具栏组合    | 上传服务、模型执行             |
+| ToolCall/ToolConfirmation | 输入输出、待处理/处理中/结果的展示和回调 | 服务端授权、工具执行与幂等裁决 |
+| Reasoning                 | 服务端提供的过程说明或公开摘要           | 编造模型内部思考               |
+
+只更新变化的消息内容，不因 token 到达重挂载整条消息或抢走用户滚动。取消请求不等于服务器确认取消；UI 不能用超时猜成功。Markdown 使用成熟流式渲染并保持适当内容隔离，不默认执行原始 HTML；运行生成代码需要宿主提供隔离边界，不能借组件开发顺手搭执行平台。

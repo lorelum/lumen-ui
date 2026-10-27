@@ -65,3 +65,59 @@
 每页有准确 title、中文 description 和合适图标；必要时在 `source.ts` 注册图标。组件按公开英文名 A–Z 排序，Pro 独立分区。无明显关联的组件不合成“xxx 与 xxx”。规划页不生成空组件文档。
 
 API 改动同时改示例和参数数据，逐个确认公开部件的标题、默认值及示例行为。不要只检查四个标题齐全就认为文档合格。
+
+## 从一个能力写到可运行文档
+
+以给组件增加“受控值”为例，落地顺序如下：
+
+1. 在 `apps/site/src/examples/example/controlled.tsx` 默认导出完整 React 组件，文件内包含所有 import、演示数据和必要状态。不要依赖另一个示例的私有函数，否则展开源码无法直接用。
+2. 让控件的值与 onValueChange 等真实回调连接，并提供可观察的变化。不能只把页面下方的文字改了，而组件仍用 defaultValue。
+3. MDX 的 `### 受控` 中使用 `<ComponentPreview name="example/controlled" />`，名称是 examples 下去掉 `.tsx` 的路径。无需手动注册 Preview。
+4. 在 `componentProps` 中补相应部件的参数类型、默认值与行为，MDX 用匹配键的 PropsTable。
+5. 构建后读取这一页 `.md`：应该能看到完整 TSX，不是只有标签。查看真实预览，操作控件确认回调能改变值。
+
+参数数据的形状位于 `apps/site/src/features/documentation/model/props.ts`：
+
+```ts
+"example-content": [
+  {
+    name: "material",
+    type: "MaterialInput",
+    defaultValue: "Panel（中性表面）",
+    description: "替换内容表面的材质；实例 tint 优先于 color。",
+  },
+],
+```
+
+这只是字段格式。defaultValue 必须根据组件代码填写，不能把上面的 Panel 默认值机械复制给别的组件。继承大量原生属性时列出重要能力和额外规则，不重新抄整本 DOM 手册；公开自定义属性不能漏掉。
+
+## 如何取舍示例
+
+| 能力       | 好的示例                                         | 无效或误导的示例                          |
+| ---------- | ------------------------------------------------ | ----------------------------------------- |
+| 外观       | 同一条件并排展示公开 variant                     | 每个 variant 换背景、尺寸和颜色，无法比较 |
+| 颜色       | 默认、语义色、自定义变量；保持同种 variant       | 把颜色全放进 Flat 章节或只修改 label      |
+| 位置       | 几个方向直接可见，或真正绑定 side/align 的选择器 | 选择器只更新文字，弹层永远向左下          |
+| 禁用/只读  | 真实属性阻止对应操作，并保持可读                 | 只降低 opacity，事件仍触发                |
+| 表单       | 提交后内联错误，改正后可提交                     | 每个事件弹 alert，或用浏览器错误气泡      |
+| 长内容     | 内容确实超过允许高度，滚动目标明确               | 只有两行内容却命名“长内容滚动”            |
+| 自定义渲染 | 使用真实可操作元素，本地状态发生变化             | 点击跳走或只 console.log 掩盖交互缺失     |
+| 复杂组合   | 基础能力已各自展示后，增加一个有用途的组合       | 只有一个大业务页面，读者找不到属性怎么用  |
+
+优先简单但完整的示例。不是每个属性都单独开章节：属于同一用途的可放一起比较；没有明显关联的内容不能为了省事合并“xxx 与 xxx”。不要擅自新增用户没要求的演示业务或营销文案。
+
+## 页面、导航与图标的具体登记
+
+页面写在 `apps/site/content/docs/components/example.mdx`，frontmatter 使用真实公开名、中文描述和图标键：
+
+```yaml
+title: Example 示例
+description: 简要说明组件用途。
+icon: PanelsTopLeft
+```
+
+在 `apps/site/content/docs/components/meta.json` 的 `pages` 数组插入 `example`，按组件英文名排序。它是文档文件名，不是完整 URL。不要改坏同文件的 title/icon。
+
+`apps/site/src/lib/source.ts` 的 `documentIcons` 将图标键映射到 lucide-react 组件。键已存在就直接使用；没有时同时增加对应 import 和映射项。只写 frontmatter 字符串而不登记会导致图标缺失。
+
+根导航由 `apps/site/content/docs/meta.json` 的 pages 管理。新增基础组件不需要每次改根导航；新增真实 Pro 分区时再登记 `pro`，在 `content/docs/pro/meta.json` 管理该区的 A–Z 页面，不创建空占位页。
