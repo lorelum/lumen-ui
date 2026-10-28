@@ -85,6 +85,8 @@ const styles = [
 
 export const registrySources = [
   new URL("image/loading.ts", componentRoot),
+  new URL("image/preview.tsx", componentRoot),
+  new URL("image/preview.module.css", componentRoot),
   ...[
     "shared/feedback-material.ts",
     "toast/types.ts",
@@ -150,6 +152,7 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
       "cn@0.5.0",
       "tw-animate-css@1.4.0",
       ...(name === "chart" ? ["recharts@3.8.0"] : []),
+      ...(name === "image" || name === "attachment" ? ["yet-another-react-lightbox@3.32.2"] : []),
       ...(name === "code-block" || name === "markdown" ? ["shiki@4.5.0"] : []),
       ...(name === "markdown" ? ["streamdown@2.7.1"] : []),
       ...(name === "toast" ||
@@ -175,15 +178,23 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
     files: [
       ...(name === "image"
         ? [
+            ...createComponentRegistry("button").files.filter(
+              (file) => file.type === "registry:ui",
+            ),
             ...createComponentRegistry("skeleton").files.filter(
               (file) => file.type === "registry:ui",
             ),
-            {
-              path: "components/ui/image/loading.ts",
-              type: "registry:ui" as const,
-              target: "@ui/image/loading.ts",
-              content: readFileSync(new URL("image/loading.ts", componentRoot), "utf8"),
-            },
+            ...["image/loading.ts", "image/preview.tsx", "image/preview.module.css"].map(
+              (path): RegistryFile => ({
+                path: `components/ui/${path}`,
+                type: "registry:ui",
+                target: `@ui/${path}`,
+                content: readFileSync(new URL(path, componentRoot), "utf8").replaceAll(
+                  'from "../../themes"',
+                  'from "@/lib/lumen"',
+                ),
+              }),
+            ),
           ]
         : []),
       ...(name === "attachment"

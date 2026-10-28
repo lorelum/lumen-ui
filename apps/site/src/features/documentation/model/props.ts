@@ -391,8 +391,7 @@ export const componentProps = {
       name: "title / id / aria-* / 原生事件",
       type: "原生 img 属性",
       defaultValue: "—",
-      description:
-        "传给真实 img。点击查看时组合可聚焦的 Dialog.Trigger，Image 不自行添加按钮语义。",
+      description: "传给真实 img。点击放大时组合 Image.Preview，普通 Image 不自行添加按钮语义。",
     },
     {
       name: "className / style",
@@ -405,6 +404,75 @@ export const componentProps = {
       type: "Ref<HTMLImageElement>",
       defaultValue: "—",
       description: "指向真实图片节点。",
+    },
+  ],
+  "image-preview": [
+    {
+      name: "src",
+      type: "string",
+      defaultValue: "必填",
+      description: "原图地址，可独立于缩略图；空地址时不打开预览。",
+    },
+    {
+      name: "alt",
+      type: "string",
+      defaultValue: "必填",
+      description: "原图描述，同时用于预览与触发器的可访问名称。",
+    },
+    {
+      name: "width",
+      type: "number",
+      defaultValue: "—",
+      description: "原图像素宽度，用于计算图片布局与缩放。",
+    },
+    {
+      name: "height",
+      type: "number",
+      defaultValue: "—",
+      description: "原图像素高度，与 width 配合使用。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "非交互缩略图，内部生成可聚焦的放大按钮。省略时只渲染受控预览层。",
+    },
+    {
+      name: "open",
+      type: "boolean",
+      defaultValue: "—",
+      description: "控制打开状态；与 onOpenChange 配合，也可用于 Attachment 的 onOpen。",
+    },
+    {
+      name: "defaultOpen",
+      type: "boolean",
+      defaultValue: "false",
+      description: "非受控模式的初始打开状态。",
+    },
+    {
+      name: "onOpenChange",
+      type: "(open: boolean) => void",
+      defaultValue: "—",
+      description: "打开或完成关闭过渡时通知调用方；受控模式由调用方更新 open。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用内置缩略图触发器，不改变外部受控状态。",
+    },
+    {
+      name: "portalContainer",
+      type: "HTMLElement",
+      defaultValue: "最近主题容器",
+      description: "显式指定预览挂载位置；默认继承最近 LumenProvider。",
+    },
+    {
+      name: "triggerProps",
+      type: 'Omit<ButtonPrimitive.Props, "children">',
+      defaultValue: "—",
+      description:
+        "内置透明触发器的 ref、事件、无障碍、render、className 与 style；阻止默认点击可取消打开。",
     },
   ],
   combobox: [

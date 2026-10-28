@@ -12,7 +12,9 @@ import { cn } from "cn";
 import { useMaterial, type MaterialInput } from "../themes";
 import { Skeleton } from "./skeleton";
 import { imageRequest, imageResult, type ImageLoadState, type ImageStatus } from "./image/loading";
+import { ImagePreview } from "./image/preview";
 export type { ImageStatus } from "./image/loading";
+export type { ImagePreviewProps } from "./image/preview";
 
 export type ImageProps = Omit<ComponentProps<"img">, "alt" | "children"> & {
   alt: string;
@@ -37,7 +39,7 @@ const radiusClasses = {
   full: "rounded-full",
 };
 
-export function Image({
+function ImageRoot({
   src,
   srcSet,
   sizes,
@@ -194,3 +196,4 @@ export function Image({
     </div>
   );
 }
+export const Image = Object.assign(ImageRoot, { Preview: ImagePreview });

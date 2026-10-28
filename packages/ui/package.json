@@ -42,7 +42,8 @@
     "lucide-react": "1.59.0",
     "recharts": "3.8.0",
     "shiki": "4.5.0",
-    "streamdown": "2.7.1"
+    "streamdown": "2.7.1",
+    "yet-another-react-lightbox": "3.32.2"
   },
   "devDependencies": {
     "@lorelum/lumen-ui-theme": "workspace:*",

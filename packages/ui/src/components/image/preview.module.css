@@ -1,0 +1,10 @@
+.preview {
+  --yarl__color_backdrop: color-mix(in srgb, var(--background) 94%, transparent);
+  --yarl__color_button: var(--foreground);
+  --yarl__slide_icon_error_color: var(--muted-foreground);
+}
+
+.preview :global(.yarl__toolbar) {
+  gap: 0.5rem;
+  padding: 1rem;
+}

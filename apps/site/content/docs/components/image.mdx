@@ -58,11 +58,19 @@ icon: Image
 
 <ComponentPreview name="image/materials" />
 
-### 查看完整图片
+### 放大图片
 
-Image 本身不绑定点击操作。需要大图查看时，用 Dialog 管理打开、关闭和焦点返回，Image 继续负责实际图片展示。普通文件的详情或下载由应用提供，不通过 Image 处理。
+用 `Image.Preview` 包裹非交互的缩略图即可点击或用键盘放大，不需要额外 Provider。预览先适配视口，可双击、使用缩放按钮或滚轮放大，放大后拖动查看；点击背景、关闭按钮或按 Escape 返回缩略图。缩放、拖动与开关过渡由专用图片预览组件承担。
 
 <ComponentPreview name="image/viewer" />
+
+`Image.Preview.src` 是预览原图，和内部 `Image.src` 的缩略图地址独立；`width`、`height` 可提供原图像素尺寸。普通 Image 保持静态，不自动绑定预览。
+
+### 自定义预览入口
+
+已有按钮或附件打开操作时，通过 `open`、`onOpenChange` 控制同一个预览，省略 `children`，避免嵌套按钮。普通文件继续由应用提供自己的打开方式。
+
+<ComponentPreview name="image/controlled-preview" />
 
 ## 参数
 
@@ -73,3 +81,9 @@ Image 本身不绑定点击操作。需要大图查看时，用 Dialog 管理打
 保留原生 `loading`、`decoding`、`srcSet`、`sizes`、`crossOrigin`、`referrerPolicy` 和事件。长列表可显式设置 `loading="lazy"`，同时提供尺寸以预留位置；首屏主要图片按需要使用 `fetchPriority`。组件不添加重试请求、图片优化服务或上传行为。
 
 <PropsTable name="image" />
+
+### Image.Preview
+
+预览只承载一张图片，沿用最近主题的 portal；显式 `portalContainer` 优先。缩略图触发器保留键盘操作，关闭后返回打开时的焦点。`children` 用于非交互的缩略图，已有交互元素时使用受控方式。
+
+<PropsTable name="image-preview" />

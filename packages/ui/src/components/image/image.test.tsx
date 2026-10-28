@@ -25,3 +25,25 @@ test("loading without visible placeholder content still hides the image and name
   expect(html).toContain('aria-label="Cover：图片加载中"');
   expect(html).not.toContain('data-slot="skeleton"');
 });
+
+test("preview provides a keyboard accessible trigger without changing the plain image", () => {
+  const plain = renderToStaticMarkup(<Image src="cover.png" alt="Cover" />);
+  expect(plain).not.toContain("<button");
+  const preview = renderToStaticMarkup(
+    <Image.Preview src="original.png" alt="Cover" disabled>
+      <Image src="cover.png" alt="Cover thumbnail" />
+    </Image.Preview>,
+  );
+  expect(preview).toContain('aria-label="放大：Cover"');
+  expect(preview).toContain('aria-haspopup="dialog"');
+  expect(preview).toContain('aria-expanded="false"');
+  expect(preview).toContain('disabled=""');
+  expect(preview.match(/<button\b/g)).toHaveLength(1);
+});
+
+test("controlled preview does not add another button around an existing attachment trigger", () => {
+  const preview = renderToStaticMarkup(
+    <Image.Preview src="original.png" alt="Cover" open={false} onOpenChange={() => {}} />,
+  );
+  expect(preview).not.toContain("<button");
+});

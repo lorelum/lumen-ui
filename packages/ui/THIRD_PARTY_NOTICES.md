@@ -33,3 +33,7 @@ Markdown 使用 Streamdown 作为外部运行依赖，遵循其 Apache-2.0 许�
 ## Shiki — MIT
 
 CodeBlock 使用 Shiki 作为外部运行依赖，遵循其 MIT 许可。许可证随 shiki 包分发。
+
+## Yet Another React Lightbox — MIT
+
+Image.Preview 使用 Yet Another React Lightbox 及其 Zoom 插件作为外部运行依赖，遵循其 MIT 许可。许可证随 yet-another-react-lightbox 包分发，版权所有者为 Igor Danchenko。

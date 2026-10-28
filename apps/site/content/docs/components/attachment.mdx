@@ -44,7 +44,7 @@ icon: Paperclip
 
 ### 图片预览
 
-`previewUrl` 提供缩略图，由 [Image](/docs/components/image) 负责加载和失败回退。图片加载失败与 `status="error"` 的上传错误相互独立。默认内容通过 `onOpen` 打开整个附件主体；显式组合部件时，独立的 `Attachment.Preview` 只让预览区域可聚焦、打开。此例在对话框中查看图片，不会跳离页面。
+`previewUrl` 提供缩略图，由 [Image](/docs/components/image) 负责加载和失败回退。图片加载失败与 `status="error"` 的上传错误相互独立。默认内容通过 `onOpen` 打开整个附件主体；显式组合部件时，独立的 `Attachment.Preview` 只让预览区域可聚焦、打开。此例用 `Image.Preview` 查看和缩放原图，不会跳离页面；预览 `src` 可以使用与缩略图不同的高清地址。
 
 <ComponentPreview name="attachment/preview" />
 

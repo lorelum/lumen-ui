@@ -6,7 +6,6 @@ import {
   type AttachmentProps,
 } from "@lorelum/lumen-ui/components/attachment";
 import { Button } from "@lorelum/lumen-ui/components/button";
-import { Dialog } from "@lorelum/lumen-ui/components/dialog";
 import { Image } from "@lorelum/lumen-ui/components/image";
 
 const initialFiles: { id: string; data: AttachmentData; variant: AttachmentProps["variant"] }[] = [
@@ -58,22 +57,12 @@ export default function AttachmentContexts() {
         ))}
       </div>
       {files.length === 0 && <p className="text-sm text-muted-foreground">附件已移除。</p>}
-      <Dialog open={preview} onOpenChange={setPreview}>
-        <Dialog.Content>
-          <Dialog.Header>
-            <Dialog.Title>封面插画</Dialog.Title>
-            <Dialog.Description>由应用提供的图片查看方式</Dialog.Description>
-          </Dialog.Header>
-          <Dialog.Body>
-            <Image
-              src={landscape}
-              alt="蓝绿色湖面与山脊插画"
-              fit="contain"
-              containerProps={{ className: "aspect-video w-full" }}
-            />
-          </Dialog.Body>
-        </Dialog.Content>
-      </Dialog>
+      <Image.Preview
+        src={landscape}
+        alt="蓝绿色湖面与山脊插画"
+        open={preview}
+        onOpenChange={setPreview}
+      />
     </div>
   );
 }
