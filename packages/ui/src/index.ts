@@ -28,4 +28,8 @@ export * from "./components/textarea";
 export * from "./components/status";
 export * from "./components/code-block";
 export * from "./components/markdown";
+export * from "./components/attachment";
+export * from "./components/dropzone";
+export * from "./components/combobox";
+export * from "./components/image";
 export * from "./themes";

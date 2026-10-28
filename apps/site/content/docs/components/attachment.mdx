@@ -1,0 +1,103 @@
+---
+title: Attachment 附件
+description: 展示文件信息、缩略图与上传状态，组合预览和移除操作。
+icon: Paperclip
+---
+
+## 安装
+
+<ComponentInstallation name="attachment" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+通过 shadcn 安装时，从 `@/components/ui/attachment` 导入。
+
+## 用法
+
+<ComponentPreview name="attachment/basic" />
+
+## 示例
+
+### 附件形态
+
+`variant` 按展示用途选择：`thumbnail` 是独立的方形图片缩略图，`card` 保留文件名、类型与大小，`chip` 将普通文件收成紧凑标签。形态不根据文件类型自动切换，排列与分组由应用决定。
+
+<ComponentPreview name="attachment/variants" />
+
+### 输入区与消息
+
+同一份数据在输入区可以移除，在消息中可以只读展示。此例只切换展示方式，不发送消息或上传文件。图片显式连接 `onOpen` 查看；PDF 和邮件文件保持静态，应用需要时再提供自己的打开操作。
+
+<ComponentPreview name="attachment/contexts" />
+
+### 移除附件
+
+`onRemove` 只通知调用方，由应用更新文件列表。同一份 `data` 可以用于输入区和消息，消息中的附件省略回调即可。文件选择与拖放交给 [Dropzone](/docs/components/dropzone)。
+
+<ComponentPreview name="attachment/removable" />
+
+### 紧凑尺寸
+
+`size="sm"` 适合放入输入区；默认尺寸适合消息或文件列表。文件名过长时省略显示，悬停可查看完整名称。
+
+<ComponentPreview name="attachment/sizes" />
+
+### 图片预览
+
+`previewUrl` 提供缩略图，由 [Image](/docs/components/image) 负责加载和失败回退。图片加载失败与 `status="error"` 的上传错误相互独立。`onOpen` 让附件主体成为可聚焦按钮；此例在对话框中查看图片，不会跳离页面。
+
+<ComponentPreview name="attachment/preview" />
+
+原生 `File` 可以直接作为 `data`。本地图片可由应用通过 `URL.createObjectURL(file)` 创建预览 URL，并在不再使用时调用 `URL.revokeObjectURL`；组件不创建或持有文件 URL。
+
+### 上传状态
+
+状态与进度完全受控，组件不发起请求。下方按钮用于查看状态，不执行上传。未提供 `progress` 时显示不确定进度；`complete` 只应在上传服务确认后设置。
+
+<ComponentPreview name="attachment/states" />
+
+### 内容组合
+
+传入 `children` 后替换默认内容。点式部件从根组件读取同一份数据，可组合标签与应用操作；文件内容和业务状态留在调用方。
+
+<ComponentPreview name="attachment/composition" />
+
+### 表面与颜色
+
+默认 Glass 适合独立附件，Clear 适合已有背景的输入区。`color` 调整共享染色；显式 `material` 替换表面，材质对象中的 `tint` 优先。
+
+<ComponentPreview name="attachment/materials" />
+
+## 参数
+
+### Attachment
+
+<PropsTable name="attachment" />
+
+### Attachment.Preview
+
+<PropsTable name="attachment-preview" />
+
+### Attachment.Open
+
+<PropsTable name="attachment-open" />
+
+### Attachment.Details
+
+<PropsTable name="attachment-details" />
+
+### Attachment.Name
+
+<PropsTable name="attachment-name" />
+
+### Attachment.Meta
+
+<PropsTable name="attachment-meta" />
+
+### Attachment.Status
+
+<PropsTable name="attachment-status" />
+
+### Attachment.Remove
+
+<PropsTable name="attachment-remove" />

@@ -5,6 +5,869 @@ export interface PropDefinition {
   description: string;
 }
 export const componentProps = {
+  attachment: [
+    {
+      name: "data",
+      type: "AttachmentData",
+      description:
+        "文件数据：name 必填，type（MIME）、size（字节）、previewUrl 可选；原生 File 结构兼容。",
+      defaultValue: "必填",
+    },
+    {
+      name: "variant",
+      type: '"card" | "chip" | "thumbnail"',
+      defaultValue: '"card"',
+      description:
+        "Card 展示文件信息；Chip 为紧凑文件标签；Thumbnail 为独立方形图片。由应用选择形态与排列。",
+    },
+    {
+      name: "status",
+      type: '"ready" | "uploading" | "complete" | "error"',
+      description: "受控上传状态；ready 不显示状态，组件不发起请求。",
+      defaultValue: '"ready"',
+    },
+    {
+      name: "progress",
+      type: "number",
+      description: "上传百分比，显示范围 0–100；省略时显示不确定进度。",
+      defaultValue: "—",
+    },
+    {
+      name: "error",
+      type: "string",
+      description: "error 状态下的可读错误消息。",
+      defaultValue: '"上传失败"',
+    },
+    {
+      name: "size",
+      type: '"sm" | "default"',
+      description: "调整缩略图、间距和内边距。",
+      defaultValue: '"default"',
+    },
+    {
+      name: "color",
+      type: "MaterialColor",
+      description: "共享表面染色，支持语义色与 CSS 颜色。",
+      defaultValue: '"default"',
+    },
+    {
+      name: "material",
+      type: "MaterialInput",
+      description: "替换默认 Glass 表面；显式 tint 优先于 color。",
+      defaultValue: "中性 Glass",
+    },
+    {
+      name: "onRemove",
+      type: "() => void",
+      description: "提供后默认显示移除按钮；调用方负责更新附件列表。",
+      defaultValue: "—",
+    },
+    {
+      name: "onOpen",
+      type: "() => void",
+      description:
+        "显式提供后附件主体变为可聚焦按钮；图片查看或文件打开由应用处理，普通文件默认无动作。",
+      defaultValue: "—",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "替换完整默认内容，使用点式部件自定义布局。",
+      defaultValue: "—",
+    },
+    {
+      name: "ref / className / style / aria-*",
+      type: "原生 div 属性",
+      description: "传给部件真实容器；布局和无障碍描述由调用方配置。",
+      defaultValue: "—",
+    },
+  ],
+  "attachment-preview": [
+    {
+      name: "children",
+      type: "ReactNode",
+      description:
+        "替换缩略图或文件类型图标；图片加载与失败回退由 Image 处理。嵌在 Open 中不产生嵌套按钮。",
+      defaultValue: "—",
+    },
+    {
+      name: "ref / className / style / aria-*",
+      type: "原生 div 属性",
+      description: "传给部件真实容器；布局和无障碍描述由调用方配置。",
+      defaultValue: "—",
+    },
+  ],
+  "attachment-details": [
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "文件信息布局区域，通常放入 Name、Meta、Status。",
+      defaultValue: "—",
+    },
+    {
+      name: "ref / className / style / aria-*",
+      type: "原生 div 属性",
+      description: "传给部件真实容器；布局和无障碍描述由调用方配置。",
+      defaultValue: "—",
+    },
+  ],
+  "attachment-name": [
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "覆盖文件名；默认 title 保留完整文件名。",
+      defaultValue: "—",
+    },
+    {
+      name: "title",
+      type: "string",
+      description: "覆盖悬停时显示的完整名称。",
+      defaultValue: "—",
+    },
+    {
+      name: "ref / className / style / aria-*",
+      type: "原生 div 属性",
+      description: "传给部件真实容器；布局和无障碍描述由调用方配置。",
+      defaultValue: "—",
+    },
+  ],
+  "attachment-meta": [
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "覆盖默认类型与大小；默认优先显示扩展名，其次 MIME。",
+      defaultValue: "—",
+    },
+    {
+      name: "ref / className / style / aria-*",
+      type: "原生 div 属性",
+      description: "传给部件真实容器；布局和无障碍描述由调用方配置。",
+      defaultValue: "—",
+    },
+  ],
+  "attachment-status": [
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "覆盖状态内容；默认 ready 时不渲染，其他状态带 role=status。",
+      defaultValue: "—",
+    },
+    {
+      name: "ref / className / style / aria-*",
+      type: "原生 div 属性",
+      description: "传给部件真实容器；布局和无障碍描述由调用方配置。",
+      defaultValue: "—",
+    },
+  ],
+  "attachment-remove": [
+    {
+      name: "onClick",
+      type: 'ButtonProps["onClick"]',
+      description: "先执行按钮回调，未 preventDefault 时调用根 onRemove。",
+      defaultValue: "—",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      description: "禁用移除操作。",
+      defaultValue: "false",
+    },
+    {
+      name: "aria-label",
+      type: "string",
+      description: "可覆盖默认“移除 文件名”。",
+      defaultValue: "—",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "覆盖默认移除图标。",
+      defaultValue: "—",
+    },
+    {
+      name: "variant / color / size / material",
+      type: "ButtonProps",
+      description:
+        "沿用 Button 外观能力；缩略图默认 Glass，其余形态默认 Flat，颜色 default、尺寸 icon-xs。",
+      defaultValue: "—",
+    },
+    {
+      name: "ref / render / className / style",
+      type: "ButtonProps",
+      description: "传给真实 Button，保留 Base UI 的原生按钮与自定义渲染能力。",
+      defaultValue: "—",
+    },
+  ],
+  "attachment-open": [
+    {
+      name: "onClick",
+      type: 'ButtonPrimitive.Props["onClick"]',
+      description: "先执行部件回调，未 preventDefault 时调用根 onOpen。",
+      defaultValue: "—",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用打开操作。",
+    },
+    {
+      name: "aria-label",
+      type: "string",
+      description: "默认“打开 文件名”，可显式替换。",
+      defaultValue: "—",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "将 Preview 与 Details 放在同一打开区域内；Remove 作为兄弟部件放置。",
+      defaultValue: "—",
+    },
+    {
+      name: "ref / render / className / style",
+      type: "ButtonPrimitive.Props",
+      description: "保留 Base UI 按钮与函数样式属性；外观沿用根附件表面。",
+      defaultValue: "—",
+    },
+  ],
+  image: [
+    {
+      name: "src",
+      type: "string",
+      defaultValue: "—",
+      description: "原生图片地址；省略且无 srcSet 时显示失败占位。",
+    },
+    {
+      name: "alt",
+      type: "string",
+      defaultValue: "必填",
+      description: "图片描述；装饰图片使用空字符串。失败时仍提供描述。",
+    },
+    {
+      name: "width",
+      type: "number | string",
+      defaultValue: "—",
+      description: "原生图片宽度，并作为外框宽度；不超过可用容器宽度。",
+    },
+    {
+      name: "height",
+      type: "number | string",
+      defaultValue: "—",
+      description: "原生图片高度；与 width 一起预留比例。",
+    },
+    {
+      name: "aspectRatio",
+      type: 'CSSProperties["aspectRatio"]',
+      defaultValue: "—",
+      description: "覆盖外框预留比例，例如 16 / 9。",
+    },
+    {
+      name: "fit",
+      type: '"cover" | "contain" | "fill" | "none" | "scale-down"',
+      defaultValue: '"cover"',
+      description: "映射原生 object-fit，控制图片如何填充预留区域。",
+    },
+    {
+      name: "fallback",
+      type: "ReactNode",
+      defaultValue: "ImageOff 图标",
+      description: "图片加载失败或地址缺失时显示的内容。",
+    },
+    {
+      name: "loadingFallback",
+      type: "ReactNode",
+      defaultValue: "Skeleton",
+      description: "图片加载过程中的占位内容。",
+    },
+    {
+      name: "containerProps",
+      type: 'ComponentProps<"div">',
+      defaultValue: "—",
+      description: "外框的 className、style、ref、事件和无障碍属性。",
+    },
+    {
+      name: "loading",
+      type: '"eager" | "lazy"',
+      defaultValue: "浏览器默认",
+      description: "沿用原生加载策略；lazy 适合非首屏图片。",
+    },
+    {
+      name: "decoding",
+      type: '"sync" | "async" | "auto"',
+      defaultValue: "浏览器默认",
+      description: "原生图片解码提示。",
+    },
+    {
+      name: "srcSet",
+      type: "string",
+      defaultValue: "—",
+      description: "原生响应式图片候选地址。",
+    },
+    {
+      name: "sizes",
+      type: "string",
+      defaultValue: "—",
+      description: "配合 srcSet 指定显示宽度条件。",
+    },
+    {
+      name: "fetchPriority",
+      type: '"high" | "low" | "auto"',
+      defaultValue: "浏览器默认",
+      description: "原生资源获取优先级提示。",
+    },
+    {
+      name: "crossOrigin",
+      type: '"anonymous" | "use-credentials"',
+      defaultValue: "—",
+      description: "原生跨源图片请求模式。",
+    },
+    {
+      name: "referrerPolicy",
+      type: "HTMLAttributeReferrerPolicy",
+      defaultValue: "浏览器默认",
+      description: "原生图片请求的 referrer 策略。",
+    },
+    {
+      name: "onLoad",
+      type: "ReactEventHandler<HTMLImageElement>",
+      defaultValue: "—",
+      description: "实际图片加载成功后调用，内部同步结束占位。",
+    },
+    {
+      name: "onError",
+      type: "ReactEventHandler<HTMLImageElement>",
+      defaultValue: "—",
+      description: "实际图片加载失败时调用，内部同步显示 fallback。",
+    },
+    {
+      name: "className / style",
+      type: "string / CSSProperties",
+      defaultValue: "—",
+      description: "应用于真实 img；外框布局使用 containerProps。",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLImageElement>",
+      defaultValue: "—",
+      description: "指向真实图片节点。",
+    },
+  ],
+  combobox: [
+    {
+      name: "items",
+      type: "readonly Item[] | 分组数组",
+      description: "用于过滤与生成集合；搭配 List 的函数 children。",
+      defaultValue: "—",
+    },
+    {
+      name: "multiple",
+      type: "boolean",
+      description: "启用多选，值与回调使用数组。",
+      defaultValue: "false",
+    },
+    {
+      name: "value / defaultValue",
+      type: "Value | null | readonly Value[]",
+      description: "受控值 / 初始选中值；单选清空为 null。",
+      defaultValue: "—",
+    },
+    {
+      name: "onValueChange",
+      type: "(value, details) => void",
+      description: "选择或清空时回调，details 保留触发原因。",
+      defaultValue: "—",
+    },
+    {
+      name: "inputValue / defaultInputValue",
+      type: "string",
+      description: "受控 / 初始搜索文字，与选择值独立。",
+      defaultValue: "—",
+    },
+    {
+      name: "onInputValueChange",
+      type: "(text, details) => void",
+      description: "搜索文字发生变化时回调。",
+      defaultValue: "—",
+    },
+    {
+      name: "filter",
+      type: "((item, query, itemToString) => boolean) | null",
+      description: "自定义匹配规则；null 保留外部返回结果。",
+      defaultValue: "内置文本匹配",
+    },
+    {
+      name: "open / defaultOpen",
+      type: "boolean",
+      description: "受控 / 初始弹层展开状态。",
+      defaultValue: "false",
+    },
+    {
+      name: "onOpenChange",
+      type: "(open, details) => void",
+      description: "弹层状态变化。",
+      defaultValue: "—",
+    },
+    {
+      name: "disabled / readOnly",
+      type: "boolean",
+      description: "禁用所有交互 / 禁止更改选择与查询。",
+      defaultValue: "false",
+    },
+    {
+      name: "name / form",
+      type: "string",
+      description: "隐藏表单字段的名称 / 关联表单 id。",
+      defaultValue: "—",
+    },
+    {
+      name: "required",
+      type: "boolean",
+      description: "由 Field/Form 处理必填校验。",
+      defaultValue: "false",
+    },
+    {
+      name: "autoComplete",
+      type: "string",
+      description: "浏览器自动填充提示。",
+      defaultValue: "—",
+    },
+    {
+      name: "autoHighlight",
+      type: "boolean",
+      description: "过滤时自动高亮第一个匹配项。",
+      defaultValue: "false",
+    },
+    {
+      name: "itemToStringLabel",
+      type: "(value) => string",
+      description: "对象值显示文本；{ value, label } 自动使用 label。",
+      defaultValue: "—",
+    },
+    {
+      name: "itemToStringValue",
+      type: "(value) => string",
+      description: "对象值提交文本；{ value, label } 自动使用 value。",
+      defaultValue: "—",
+    },
+    {
+      name: "isItemEqualToValue",
+      type: "(item, value) => boolean",
+      description: "按稳定标识比较重新创建的对象。",
+      defaultValue: "Object.is",
+    },
+  ],
+  "combobox-control": [
+    {
+      name: "variant",
+      type: '"glass" | "flat"',
+      description: "共同表面的控件样式，Flat 无外部阴影。",
+      defaultValue: '"glass"',
+    },
+    {
+      name: "size",
+      type: '"sm" | "default" | "lg"',
+      description: "共同表面最小高度，多选换行时自然增长。",
+      defaultValue: '"default"',
+    },
+    {
+      name: "material",
+      type: "MaterialInput",
+      description: "替换默认控件材质。",
+      defaultValue: "controlMaterial(variant)",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "组合 Input、Trigger、Clear 或 Chips。",
+      defaultValue: "—",
+    },
+    {
+      name: "className / style / render / ref",
+      type: "Base UI InputGroup 属性",
+      description: "作用于真实表面 div；状态函数可读 disabled、readOnly、open 等。",
+      defaultValue: "—",
+    },
+  ],
+  "combobox-input": [
+    {
+      name: "placeholder",
+      type: "string",
+      description: "未输入时的提示文字。",
+      defaultValue: "—",
+    },
+    {
+      name: "id / aria-label / aria-labelledby",
+      type: "string",
+      description: "输入的标签关联；也可组合 Field.Label。",
+      defaultValue: "—",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      description: "禁用输入；整个控件禁用请放在根组件。",
+      defaultValue: "false",
+    },
+    {
+      name: "size",
+      type: "number",
+      description: "原生输入显示字符宽度；视觉尺寸配置在 Control。",
+      defaultValue: "—",
+    },
+    {
+      name: "autoFocus",
+      type: "boolean",
+      description: "挂载时聚焦输入。",
+      defaultValue: "false",
+    },
+    {
+      name: "maxLength",
+      type: "number",
+      description: "限制搜索文字长度。",
+      defaultValue: "—",
+    },
+    {
+      name: "className / style / render / ref",
+      type: "Base UI Input 属性",
+      description: "作用于原生 input，保留原生输入事件。",
+      defaultValue: "—",
+    },
+  ],
+  "combobox-trigger": [
+    {
+      name: "aria-label",
+      type: "string",
+      description: "展开按钮的可访问名称。",
+      defaultValue: "显示选项",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "替换默认向下图标。",
+      defaultValue: "ChevronDown",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      description: "禁止该按钮交互。",
+      defaultValue: "继承根状态",
+    },
+  ],
+  "combobox-clear": [
+    {
+      name: "aria-label",
+      type: "string",
+      description: "清空按钮的可访问名称。",
+      defaultValue: "清空选择",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "替换清空图标。",
+      defaultValue: "X",
+    },
+    {
+      name: "keepMounted",
+      type: "boolean",
+      description: "没有可清空内容时仍保持挂载。",
+      defaultValue: "false",
+    },
+  ],
+  "combobox-content": [
+    {
+      name: "material",
+      type: "MaterialInput",
+      description: "独立浮层表面，关闭容器跟随光。",
+      defaultValue: "Panel / 中性弹层填充",
+    },
+    {
+      name: "side",
+      type: '"top" | "bottom" | "left" | "right" | "inline-start" | "inline-end"',
+      description: "弹出方向，空间不足自动避让。",
+      defaultValue: '"bottom"',
+    },
+    {
+      name: "align",
+      type: '"start" | "center" | "end"',
+      description: "沿锚点对齐。",
+      defaultValue: '"start"',
+    },
+    {
+      name: "sideOffset",
+      type: "number",
+      description: "与锚点距离，px。",
+      defaultValue: "6",
+    },
+    {
+      name: "alignOffset",
+      type: "number",
+      description: "沿对齐轴偏移，px。",
+      defaultValue: "0",
+    },
+    {
+      name: "anchor",
+      type: 'Positioner.Props["anchor"]',
+      description: "替换定位锚点。",
+      defaultValue: "Control 或 Input",
+    },
+    {
+      name: "portalContainer",
+      type: "HTMLElement | ShadowRoot | ref",
+      description: "覆盖挂载容器。",
+      defaultValue: "最近主题 portal",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "组合 Empty、Status、List。",
+      defaultValue: "—",
+    },
+  ],
+  "combobox-list": [
+    {
+      name: "children",
+      type: "ReactNode | (item, index) => ReactNode",
+      description: "函数读取过滤后的选项或分组。",
+      defaultValue: "—",
+    },
+    {
+      name: "className / style",
+      type: "Base UI List 属性",
+      description: "控制列表布局与滚动区域。",
+      defaultValue: "—",
+    },
+  ],
+  "combobox-item": [
+    {
+      name: "value",
+      type: "Value",
+      description: "该项对应的值。",
+      defaultValue: "必填",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "选项内容，可组合图标、标题、说明。",
+      defaultValue: "—",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      description: "跳过键盘导航并禁止选择。",
+      defaultValue: "false",
+    },
+  ],
+  "combobox-group": [
+    {
+      name: "items",
+      type: "readonly Item[]",
+      description: "提供本组过滤后的集合，供 Collection 渲染。",
+      defaultValue: "—",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "组合 GroupLabel 与 Collection。",
+      defaultValue: "—",
+    },
+  ],
+  "combobox-group-label": [
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "分组的可访问名称与标题。",
+      defaultValue: "—",
+    },
+  ],
+  "combobox-empty": [
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "列表为空时显示，依赖根组件 items；保持部件挂载。",
+      defaultValue: "没有匹配的选项",
+    },
+  ],
+  "combobox-status": [
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "读屏会宣布变化，适合加载状态。",
+      defaultValue: "—",
+    },
+  ],
+  "combobox-chips": [
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "按选择顺序组合 Chip 和 Input，支持键盘导航。",
+      defaultValue: "—",
+    },
+  ],
+  "combobox-chip": [
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "当前值的显示内容。",
+      defaultValue: "—",
+    },
+    {
+      name: "removeLabel",
+      type: "string",
+      description: "内置移除按钮的可访问名称；推荐包含选项名。",
+      defaultValue: "移除此项",
+    },
+  ],
+  "combobox-value": [
+    {
+      name: "children",
+      type: "ReactNode | (selectedValue) => ReactNode",
+      description: "格式化所选值，多选时返回数组；不得修改传入值。",
+      defaultValue: "—",
+    },
+    {
+      name: "placeholder",
+      type: "ReactNode",
+      description: "没有选择值时的显示内容；不替代 Input.placeholder。",
+      defaultValue: "—",
+    },
+  ],
+  "combobox-collection": [
+    {
+      name: "children",
+      type: "(item, index) => ReactNode",
+      description: "在 Group 内渲染该组过滤后的选项。",
+      defaultValue: "必填",
+    },
+  ],
+
+  dropzone: [
+    {
+      name: "accept",
+      type: "string",
+      defaultValue: "—",
+      description:
+        "原生 accept 语法：MIME 类型、image/* 或 .pdf 等扩展名，逗号分隔；选择和拖入共用校验。",
+    },
+    {
+      name: "multiple",
+      type: "boolean",
+      defaultValue: "false",
+      description: "允许本次接收多个文件。",
+    },
+    {
+      name: "maxSize",
+      type: "number",
+      defaultValue: "—",
+      description: "每个文件的最大字节数；等于限制可接受。",
+    },
+    {
+      name: "maxFiles",
+      type: "number",
+      defaultValue: "—",
+      description:
+        "multiple 开启时，每次最多接受的文件数，按输入顺序保留符合条件的文件；不限制应用已有列表。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁止点击、键盘选择与拖入。",
+    },
+    {
+      name: "onFilesSelect",
+      type: "(files: File[]) => void",
+      defaultValue: "—",
+      description: "返回本次接受的真实 File；不包含已有文件。取消或全部拒绝时不调用。",
+    },
+    {
+      name: "onReject",
+      type: "(rejections: DropzoneRejection[]) => void",
+      defaultValue: "—",
+      description:
+        "有拒绝时返回 file、code、message；code 为 file-invalid-type、file-too-large 或 too-many-files。",
+    },
+    {
+      name: "material",
+      type: "MaterialInput",
+      defaultValue: "中性 Glass",
+      description: "替换选择按钮的共享表面材质。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "选择提示",
+      description: "自定义图标与说明；不可嵌套交互元素。",
+    },
+    {
+      name: "id",
+      type: "string",
+      defaultValue: "—",
+      description: "选择按钮的原生 id。",
+    },
+    {
+      name: "aria-label",
+      type: "string",
+      defaultValue: "—",
+      description: "覆盖选择按钮的可访问名称，默认使用可见文字。",
+    },
+    {
+      name: "aria-describedby",
+      type: "string",
+      defaultValue: "—",
+      description: "关联额外说明；与内部错误列表自动合并。",
+    },
+    {
+      name: "className / style",
+      type: "string / CSSProperties",
+      defaultValue: "—",
+      description: "作用于选择按钮；外层布局容器保持全宽。",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLButtonElement>",
+      defaultValue: "—",
+      description: "指向可聚焦的原生选择按钮。",
+    },
+  ],
+  "dropzone-title": [
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "显示说明文字。",
+      defaultValue: "—",
+    },
+    {
+      name: "className / style",
+      type: "string / CSSProperties",
+      description: "原生 span 的样式。",
+      defaultValue: "—",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLSpanElement>",
+      description: "指向真实文字元素。",
+      defaultValue: "—",
+    },
+  ],
+  "dropzone-description": [
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "显示说明文字。",
+      defaultValue: "—",
+    },
+    {
+      name: "className / style",
+      type: "string / CSSProperties",
+      description: "原生 span 的样式。",
+      defaultValue: "—",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLSpanElement>",
+      description: "指向真实文字元素。",
+      defaultValue: "—",
+    },
+  ],
   "code-block": [
     {
       name: "code",

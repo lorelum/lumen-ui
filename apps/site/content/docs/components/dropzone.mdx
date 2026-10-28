@@ -1,0 +1,63 @@
+---
+title: Dropzone 文件选择
+description: 通过点击或拖放选择本地文件，检查类型、大小和数量。
+icon: Upload
+---
+
+## 安装
+
+<ComponentInstallation name="dropzone" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+通过 shadcn 安装时，从 `@/components/ui/dropzone` 导入。
+
+## 用法
+
+<ComponentPreview name="dropzone/basic" />
+
+## 示例
+
+### 文件限制
+
+`accept` 使用原生文件选择器的 MIME 类型、通配类型或扩展名语法，例如 `image/*,.pdf`。点击选择和拖入均按同一规则校验。`maxSize` 以字节计，`maxFiles` 只限制本次选择的数量；只有 `multiple` 开启时才允许一次接收多个文件。
+
+不符合要求的文件以内联消息显示，`onReject` 同时返回文件、错误代码与消息。本批符合要求的文件仍通过 `onFilesSelect` 返回；超过数量的文件按传入顺序拒绝。再次选择会更新错误，全部拒绝或取消选择不会清空调用方已有的文件。
+
+<ComponentPreview name="dropzone/validation" />
+
+### 附件列表
+
+`onFilesSelect` 返回本次接受的真实 `File[]`。应用决定替换还是追加，并持有文件列表。直接把 File 传给 Attachment，可以显示名称、大小和移除入口。选择同一个文件会再次触发回调，是否去重由应用决定。
+
+<ComponentPreview name="dropzone/attachments" />
+
+### 禁用
+
+`disabled` 同时阻止系统文件选择器和拖放接收，启用后保留应用持有的文件。
+
+<ComponentPreview name="dropzone/disabled" />
+
+### 表面材质
+
+默认使用中性 Glass 表面。`material` 替换整个表面：Balanced 适合独立选择区，Clear 适合已有背景的容器。拖入文件时轮廓提示释放位置，不改变文件列表。
+
+<ComponentPreview name="dropzone/materials" />
+
+## 参数
+
+Dropzone 负责文件选择，不请求上传服务。类型与大小校验用于本地交互提示；实际接收服务仍应执行自己的校验。文件通过回调交给应用，不作为原生表单字段自动提交；提交时可把保存的 File 加入 FormData。
+
+### Dropzone
+
+根组件接受原生按钮的 `id`、`aria-label`、`aria-describedby`、事件和 `ref`；`className`、`style` 与 `ref` 指向选择按钮，错误列表位于按钮外。Enter、Space 和点击打开系统选择器。自定义 `children` 用于图标与说明，不在按钮内嵌套链接、按钮或其他交互元素。
+
+<PropsTable name="dropzone" />
+
+### Dropzone.Title
+
+<PropsTable name="dropzone-title" />
+
+### Dropzone.Description
+
+<PropsTable name="dropzone-description" />

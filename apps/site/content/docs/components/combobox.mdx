@@ -1,0 +1,145 @@
+---
+title: Combobox 搜索选择器
+description: 搜索并选择单个或多个选项，支持分组、自定义内容和外部异步结果。
+icon: ListFilter
+---
+
+## 安装
+
+<ComponentInstallation name="combobox" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+通过 shadcn 安装时，从 `@/components/ui/combobox` 导入。
+
+## 用法
+
+<ComponentPreview name="combobox/basic" />
+
+## 示例
+
+### 控件样式
+
+Control 承载输入、清空与展开按钮的共同表面。Input 保留原生输入属性，尺寸与材质在 Control 配置。
+
+<ComponentPreview name="combobox/appearance" />
+
+### 尺寸
+
+<ComponentPreview name="combobox/sizes" />
+
+### 禁用与只读
+
+根组件的 `disabled` 禁止交互，`readOnly` 保留内容但不允许修改。禁用单个选项则在 Item 设置 `disabled`。
+
+<ComponentPreview name="combobox/states" />
+
+### 多选与移除
+
+`multiple` 使选择值变成数组。Chips 内的 Chip 顺序与所选值保持一致，支持点击移除、键盘导航及删除；输入为空时可用方向键进入已选项。
+
+<ComponentPreview name="combobox/multiple" />
+
+### 分组与自定义内容
+
+传入 `{ label, items }` 分组数据，List 渲染过滤后的分组，Collection 渲染该组过滤后的选项。选项描述不会自动成为搜索关键词；通过根组件的 `filter` 定义自己的匹配规则。
+
+<ComponentPreview name="combobox/groups" />
+
+### 受控值与清空
+
+`value` 表示选择结果，`inputValue` 表示搜索文字，二者独立控制。单选清空返回 `null`，多选清空返回空数组。Clear 仅在有内容可清除时出现。
+
+<ComponentPreview name="combobox/controlled" />
+
+### 异步结果
+
+请求、加载状态和结果排序由调用方管理。`filter={null}` 保留服务端返回结果；示例用本地延迟模拟服务，并忽略过期响应。Status 用于宣布加载状态，Empty 只展示过滤结果为空时的内容。
+
+<ComponentPreview name="combobox/async" />
+
+### 表单字段
+
+根组件的 `name`、`required` 和 `form` 接入表单。对象采用 `{ value, label }` 时自动使用 label 显示、value 提交；其他结构可分别传 `itemToStringLabel` 与 `itemToStringValue`。重新创建的对象可通过 `isItemEqualToValue` 比较稳定标识。
+
+<ComponentPreview name="combobox/form" />
+
+### 弹层位置
+
+选择方向后重新打开，Content 使用对应的 `side`。`align` 控制对齐，`sideOffset` 与 `alignOffset` 调整距离；空间不足时自动避让。弹层固定定位在最近主题容器中，默认至少与 Control 等宽。
+
+<ComponentPreview name="combobox/positioning" />
+
+### 材质
+
+Control 默认 Glass，Flat 不加外部阴影；Content 使用独立 Panel 浮层。下面用 Clear 减轻输入表面填充，降低 Panel 的透射率以保持选项较多时的阅读稳定。显式 material 替换对应表面，互不传递。
+
+<ComponentPreview name="combobox/materials" />
+
+## 参数
+
+部件继承相应 Base UI 的 `render`、ref、函数形式 `className` / `style` 及适用的原生属性。Control 的布局属性作用于共同表面，Input 的属性作用于原生输入。Empty 保持挂载，用其 children 调整提示文字，便于读屏宣布结果。
+
+### Combobox
+
+<PropsTable name="combobox" />
+
+### Combobox.Control
+
+<PropsTable name="combobox-control" />
+
+### Combobox.Input
+
+<PropsTable name="combobox-input" />
+
+### Combobox.Trigger
+
+<PropsTable name="combobox-trigger" />
+
+### Combobox.Clear
+
+<PropsTable name="combobox-clear" />
+
+### Combobox.Content
+
+<PropsTable name="combobox-content" />
+
+### Combobox.List
+
+<PropsTable name="combobox-list" />
+
+### Combobox.Item
+
+<PropsTable name="combobox-item" />
+
+### Combobox.Group
+
+<PropsTable name="combobox-group" />
+
+### Combobox.GroupLabel
+
+<PropsTable name="combobox-group-label" />
+
+### Combobox.Empty
+
+<PropsTable name="combobox-empty" />
+
+### Combobox.Status
+
+<PropsTable name="combobox-status" />
+
+### Combobox.Chips
+
+<PropsTable name="combobox-chips" />
+
+### Combobox.Chip
+
+<PropsTable name="combobox-chip" />
+
+### Combobox.Value
+
+<PropsTable name="combobox-value" />
+
+### Combobox.Collection
+
+<PropsTable name="combobox-collection" />

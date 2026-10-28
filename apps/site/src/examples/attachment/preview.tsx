@@ -1,0 +1,34 @@
+import { useState } from "react";
+import { Attachment } from "@lorelum/lumen-ui/components/attachment";
+import { Image } from "@lorelum/lumen-ui/components/image";
+import { Dialog } from "@lorelum/lumen-ui/components/dialog";
+
+export default function AttachmentPreview() {
+  const [open, setOpen] = useState(false);
+  const data = {
+    name: "头像插画.svg",
+    type: "image/svg+xml",
+    previewUrl: "/images/avatar-demo.svg",
+  };
+  return (
+    <>
+      <Attachment className="w-full max-w-sm" data={data} onOpen={() => setOpen(true)} />
+      <Dialog open={open} onOpenChange={setOpen}>
+        <Dialog.Content>
+          <Dialog.Header>
+            <Dialog.Title>{data.name}</Dialog.Title>
+            <Dialog.Description>附件原图预览</Dialog.Description>
+          </Dialog.Header>
+          <Dialog.Body>
+            <Image
+              src={data.previewUrl}
+              alt="头像插画"
+              fit="contain"
+              containerProps={{ className: "mx-auto size-64" }}
+            />
+          </Dialog.Body>
+        </Dialog.Content>
+      </Dialog>
+    </>
+  );
+}

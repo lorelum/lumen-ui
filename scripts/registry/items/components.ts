@@ -21,6 +21,10 @@ export interface RegistryItem {
 const themeRoot = new URL("../../../packages/theme/src/", import.meta.url);
 export const registryComponents = {
   accordion: "LumenUI Accordion",
+  attachment: "LumenUI Attachment",
+  combobox: "LumenUI Combobox",
+  dropzone: "LumenUI Dropzone",
+  image: "LumenUI Image",
   status: "LumenUI Status",
   "code-block": "LumenUI CodeBlock",
   markdown: "LumenUI Markdown",
@@ -106,6 +110,7 @@ export const registrySources = [
     "feedback.tsx",
   ].map((path) => new URL(`table/${path}`, componentRoot)),
   new URL("shared/popup-surface.tsx", componentRoot),
+  new URL("dropzone/validate-files.ts", componentRoot),
   ...[
     "chart/context.tsx",
     "chart/tooltip.tsx",
@@ -151,6 +156,10 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
       name === "input" ||
       name === "dropdown" ||
       name === "select" ||
+      name === "combobox" ||
+      name === "attachment" ||
+      name === "dropzone" ||
+      name === "image" ||
       name === "badge" ||
       name === "dialog" ||
       name === "table" ||
@@ -162,6 +171,22 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
         : []),
     ],
     files: [
+      ...(name === "image"
+        ? createComponentRegistry("skeleton").files.filter((file) => file.type === "registry:ui")
+        : []),
+      ...(name === "attachment"
+        ? (["button", "progress", "image"] as const).flatMap((dependency) =>
+            createComponentRegistry(dependency).files.filter((file) => file.type === "registry:ui"),
+          )
+        : []),
+      ...(name === "dropzone"
+        ? ["dropzone/validate-files.ts"].map((path): RegistryFile => ({
+            path: `components/ui/${path}`,
+            type: "registry:ui",
+            target: `@ui/${path}`,
+            content: readFileSync(new URL(path, componentRoot), "utf8"),
+          }))
+        : []),
       ...(name === "status"
         ? ["badge.tsx", "spinner.tsx", "progress/appearance.ts"]
         : name === "markdown"
@@ -219,7 +244,7 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
             "chart/legend.tsx",
             "shared/floating-material.ts",
           ]
-        : name === "tooltip" || name === "popup"
+        : name === "tooltip" || name === "popup" || name === "combobox"
           ? ["shared/floating-material.ts"]
           : []
       ).map((path): RegistryFile => ({
