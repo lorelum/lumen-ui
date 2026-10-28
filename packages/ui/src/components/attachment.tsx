@@ -182,16 +182,16 @@ function AttachmentPreview({ className, children, ...props }: AttachmentPreviewP
       className={cn("shrink-0", variant === "thumbnail" && "w-full rounded-[inherit]", className)}
     >
       {onOpen && !insideOpen ? (
-        <Button
-          variant="flat"
-          color="default"
-          size="icon"
-          className={previewClass}
+        <ButtonPrimitive
+          className={cn(
+            previewClass,
+            "cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          )}
           aria-label={`打开 ${data.name}`}
           onClick={onOpen}
         >
           {content}
-        </Button>
+        </ButtonPrimitive>
       ) : (
         <div className={previewClass}>{content}</div>
       )}

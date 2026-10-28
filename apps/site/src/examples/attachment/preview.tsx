@@ -13,7 +13,13 @@ export default function AttachmentPreview() {
   };
   return (
     <>
-      <Attachment className="w-full max-w-sm" data={data} onOpen={() => setOpen(true)} />
+      <Attachment className="w-full max-w-sm" data={data} onOpen={() => setOpen(true)}>
+        <Attachment.Preview />
+        <Attachment.Details>
+          <Attachment.Name />
+          <Attachment.Meta />
+        </Attachment.Details>
+      </Attachment>
       <Dialog open={open} onOpenChange={setOpen}>
         <Dialog.Content>
           <Dialog.Header>
