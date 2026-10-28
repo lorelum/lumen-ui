@@ -174,7 +174,10 @@ function ComboboxContent({
     ...surfaceProps
   } = useMaterial(material, floatingSurfaceOptions);
   return (
-    <Primitive.Portal container={portalContainer ?? theme.portalContainer ?? undefined}>
+    <Primitive.Portal
+      className="contents"
+      container={portalContainer ?? theme.portalContainer ?? undefined}
+    >
       <Primitive.Positioner
         positionMethod="fixed"
         side={side}
@@ -190,7 +193,7 @@ function ComboboxContent({
           className={classes(
             cn(
               surfaceClass,
-              "relative isolate flex max-h-(--available-height) min-w-[min(var(--available-width),max(12rem,var(--anchor-width)))] max-w-(--available-width) flex-col overflow-hidden rounded-xl p-1 origin-(--transform-origin) transition-[opacity,transform] duration-150 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0 motion-reduce:transition-none",
+              "relative isolate flex max-h-(--available-height) min-w-[min(var(--available-width),max(12rem,var(--anchor-width)))] max-w-(--available-width) flex-col overflow-hidden rounded-xl p-1 origin-(--transform-origin) transition-opacity duration-150 data-starting-style:opacity-0 data-ending-style:opacity-0 motion-reduce:transition-none",
             ),
             className,
           )}

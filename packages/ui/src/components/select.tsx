@@ -210,7 +210,10 @@ function SelectContent({
       ? (state) => ({ ...surfaceBaseStyle, ...style(state) })
       : { ...surfaceBaseStyle, ...style };
   return (
-    <SelectPrimitive.Portal container={portalContainer ?? theme.portalContainer ?? undefined}>
+    <SelectPrimitive.Portal
+      className="contents"
+      container={portalContainer ?? theme.portalContainer ?? undefined}
+    >
       <SelectPrimitive.Positioner
         positionMethod="fixed"
         side={side}

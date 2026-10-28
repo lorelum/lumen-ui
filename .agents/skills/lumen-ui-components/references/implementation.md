@@ -91,7 +91,7 @@ Input 的现有外层是因为原生输入不能承载共享伪元素边缘。�
 Popup/Tooltip 是浮层外观与 portal 的参考，Select/Dropdown 提供各自的选择和菜单行为，不能用一个内核替代所有语义。
 
 - Root 由 Primitive 控制，Content 组合 Portal/Positioner/Popup；传 `portalContainer ?? 最近主题容器`，不要默认挂 body 丢掉局部 theme。
-- Portal 不参与父布局。Dialog/Popup 的容器用 `contents` 等现有办法，避免打开时把 Preview 中按钮挤上去。
+- Portal 自身的包装 div 默认用 `contents`，不参与父布局；只给 Provider 的 `theme-portals` 宿主加 `display: contents` 不够。宿主透明后，Portal 包装仍会成为父级 flex/grid 的布局项；即使高度为 0，也会触发 gap，使居中内容移动半个间距。沿用 Dialog/Popup 的包装方式，公开 Portal 与 Content 内部路径共用实现；不要在示例补 padding 或改对齐来掩盖。
 - 定位使用内核的 side/align/offset/collision 能力。需要视口坐标时用 fixed，不在关闭后 scrollTo 把页面跳动掩盖掉。
 - 浮层表面复用 `shared/floating-material.ts` 的配方和选项；不从组件抄一份 tint/shadow 常量。
 - 有箭头时复用 `shared/popup-surface.tsx` 完整轮廓。独立三角形加矩形会留下接缝和双高光。Tooltip 默认有箭头，Popup 默认没有，这是用途决定的默认值。

@@ -23,11 +23,12 @@ function DropdownRoot({ ...props }: MenuPrimitive.Root.Props) {
   return <MenuPrimitive.Root data-slot="dropdown" {...props} />;
 }
 
-function DropdownPortal({ container, ...props }: MenuPrimitive.Portal.Props) {
+function DropdownPortal({ container, className, ...props }: MenuPrimitive.Portal.Props) {
   const { portalContainer } = useLumenTheme();
   return (
     <MenuPrimitive.Portal
       data-slot="dropdown-portal"
+      className={mergeClassName("contents", className)}
       container={container ?? portalContainer ?? undefined}
       {...props}
     />
@@ -57,7 +58,6 @@ function DropdownContent({
   material?: MaterialInput;
   portalContainer?: MenuPrimitive.Portal.Props["container"];
 } & Pick<MenuPrimitive.Positioner.Props, "align" | "alignOffset" | "side" | "sideOffset">) {
-  const theme = useLumenTheme();
   const {
     className: materialClassName,
     style: materialStyle,
@@ -72,7 +72,7 @@ function DropdownContent({
       ? (state) => ({ ...materialStyle, ...style(state) })
       : { ...materialStyle, ...style };
   return (
-    <MenuPrimitive.Portal container={portalContainer ?? theme.portalContainer ?? undefined}>
+    <DropdownPortal container={portalContainer}>
       <MenuPrimitive.Positioner
         className="isolate z-50 outline-none"
         align={align}
@@ -87,7 +87,7 @@ function DropdownContent({
           {...mergeProps<"div">(surfaceProps, props)}
         />
       </MenuPrimitive.Positioner>
-    </MenuPrimitive.Portal>
+    </DropdownPortal>
   );
 }
 
