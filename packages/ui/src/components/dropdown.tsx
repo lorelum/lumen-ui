@@ -38,10 +38,10 @@ function DropdownTrigger({ ...props }: MenuPrimitive.Trigger.Props) {
 }
 
 function DropdownContent({
-  align,
-  alignOffset,
-  side,
-  sideOffset,
+  align = "start",
+  alignOffset = 0,
+  side = "bottom",
+  sideOffset = 8,
   portalContainer,
   material,
   ...props
@@ -62,7 +62,7 @@ function DropdownContent({
         />
       }
       popup={<MenuPrimitive.Popup data-slot="dropdown-content" {...props} />}
-      contentClassName="w-max min-w-[min(14rem,var(--available-width))] overflow-x-hidden overflow-y-auto p-1.5 data-closed:overflow-hidden"
+      appearance="dropdown"
     />
   );
 }

@@ -20,6 +20,41 @@ type PopupProps<State> = Omit<React.ComponentPropsWithRef<"div">, "className" | 
   style?: React.CSSProperties | ((state: State) => React.CSSProperties | undefined);
 };
 
+// zoom 的 scale3d 与方向位移都在 transform 关键帧内，避免独立 scale 瞬时切换。
+const floatingAnimation =
+  "max-h-(--available-height) max-w-(--available-width) origin-(--transform-origin) duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-closed:fill-mode-forwards motion-reduce:animate-none";
+const directionalAnimation = {
+  select:
+    "data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+  menu: "data-[side=bottom]:slide-in-from-top-1 data-[side=inline-end]:slide-in-from-left-1 data-[side=inline-start]:slide-in-from-right-1 data-[side=left]:slide-in-from-right-1 data-[side=right]:slide-in-from-left-1 data-[side=top]:slide-in-from-bottom-1",
+};
+const contentAppearance = {
+  select: {
+    className:
+      "relative isolate z-50 flex flex-col w-max min-w-[min(var(--available-width),max(9rem,var(--anchor-width)))] overflow-hidden rounded-lg ease-out",
+    animation: directionalAnimation.select,
+    positionMethod: "fixed",
+    positionerClassName: "isolate z-50",
+    surfaceOptions: { shadow: "lg", interactive: false },
+  },
+  dropdown: {
+    className:
+      "w-max min-w-[min(14rem,var(--available-width))] overflow-x-hidden overflow-y-auto rounded-xl p-1.5 outline-none data-closed:overflow-hidden data-instant:animate-none",
+    animation: directionalAnimation.menu,
+    positionMethod: "absolute",
+    positionerClassName: "isolate z-50 outline-none",
+    surfaceOptions: { shadow: "lg", interactive: false },
+  },
+  combobox: {
+    className:
+      "relative isolate flex min-w-[min(var(--available-width),max(12rem,var(--anchor-width)))] flex-col overflow-hidden rounded-xl p-1",
+    animation: directionalAnimation.menu,
+    positionMethod: "fixed",
+    positionerClassName: "isolate z-50",
+    surfaceOptions: floatingSurfaceOptions,
+  },
+} as const;
+
 function classes<State>(base: string, value: PopupProps<State>["className"]) {
   return typeof value === "function" ? (state: State) => cn(base, value(state)) : cn(base, value);
 }
@@ -44,42 +79,34 @@ export function FloatingContent<State>({
   positioner,
   popup,
   material = floatingMaterial,
-  contentClassName,
+  appearance = "dropdown",
 }: {
   portal: React.ReactElement<PortalProps>;
   positioner: React.ReactElement<PositionerProps>;
   popup: React.ReactElement<PopupProps<State>>;
   material?: MaterialInput;
-  contentClassName: string;
+  appearance?: keyof typeof contentAppearance;
 }) {
+  const preset = contentAppearance[appearance];
   const { className, style, ...popupProps } = popup.props;
   const {
     className: surfaceClassName,
     style: surfaceStyle,
     ...surfaceProps
-  } = useMaterial(material, floatingSurfaceOptions);
-  const { side = "bottom", sideOffset = 6, align = "start", alignOffset = 0 } = positioner.props;
+  } = useMaterial(material, preset.surfaceOptions);
 
   return (
     <FloatingPortal portal={portal}>
       {React.cloneElement(
         positioner,
         {
-          positionMethod: "fixed",
-          side,
-          sideOffset,
-          align,
-          alignOffset,
-          className: cn("isolate z-50 outline-none", positioner.props.className),
+          positionMethod: preset.positionMethod,
+          className: cn(preset.positionerClassName, positioner.props.className),
         },
         React.cloneElement(popup, {
           ...mergeProps<"div">(surfaceProps, popupProps),
           className: classes(
-            cn(
-              surfaceClassName,
-              "relative isolate max-h-(--available-height) max-w-(--available-width) origin-(--transform-origin) rounded-xl outline-none transition-opacity duration-150 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 data-instant:transition-none motion-reduce:transition-none",
-              contentClassName,
-            ),
+            cn(surfaceClassName, floatingAnimation, preset.animation, preset.className),
             className,
           ),
           style:

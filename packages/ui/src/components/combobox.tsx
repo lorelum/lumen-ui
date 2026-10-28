@@ -153,10 +153,10 @@ export type ComboboxContentProps = Primitive.Popup.Props &
 function ComboboxContent({
   material,
   portalContainer,
-  side,
-  sideOffset,
-  align,
-  alignOffset,
+  side = "bottom",
+  sideOffset = 6,
+  align = "start",
+  alignOffset = 0,
   anchor,
   ...props
 }: ComboboxContentProps) {
@@ -174,7 +174,7 @@ function ComboboxContent({
         />
       }
       popup={<Primitive.Popup data-slot="combobox-content" {...props} />}
-      contentClassName="flex min-w-[min(var(--available-width),max(12rem,var(--anchor-width)))] flex-col overflow-hidden p-1"
+      appearance="combobox"
     />
   );
 }

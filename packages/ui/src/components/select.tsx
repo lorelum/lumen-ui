@@ -167,10 +167,10 @@ function SelectTrigger({
 function SelectContent({
   material,
   children,
-  side,
-  sideOffset,
-  align,
-  alignOffset,
+  side = "bottom",
+  sideOffset = 4,
+  align = "center",
+  alignOffset = 0,
   alignItemWithTrigger = false,
   portalContainer,
   ...props
@@ -201,7 +201,7 @@ function SelectContent({
           <SelectScrollDownButton />
         </SelectPrimitive.Popup>
       }
-      contentClassName="flex w-max min-w-[min(var(--available-width),max(9rem,var(--anchor-width)))] flex-col overflow-hidden"
+      appearance="select"
     />
   );
 }

@@ -92,11 +92,11 @@ Popup/Tooltip 是浮层外观与 portal 的参考，Select/Dropdown 提供各自
 
 - Root 由 Primitive 控制，Content 组合 Portal/Positioner/Popup；传 `portalContainer ?? 最近主题容器`，不要默认挂 body 丢掉局部 theme。
 - Portal 自身的包装 div 默认用 `contents`，不参与父布局；只给 Provider 的 `theme-portals` 宿主加 `display: contents` 不够。宿主透明后，Portal 包装仍会成为父级 flex/grid 的布局项；即使高度为 0，也会触发 gap，使居中内容移动半个间距。沿用 Dialog/Popup 的包装方式，公开 Portal 与 Content 内部路径共用实现；不要在示例补 padding 或改对齐来掩盖。
-- Select/Dropdown/Combobox 的 Content 使用 `shared/floating-content.tsx`，传入各自的 Portal、Positioner、Popup 元素；该组件集中主题回退、contents、fixed、bottom/start/6px 默认定位、材质与函数 className/style 合并、150ms 透明度动画。Dropdown.Portal 同样复用其中的 FloatingPortal。组件适配器只保留列表结构、宽度、padding、Select 覆盖模式及 Combobox anchor 等差异，不另建 open/焦点/选择状态。
+- Select/Dropdown/Combobox 的 Content 使用 `shared/floating-content.tsx`，传入各自的 Portal、Positioner、Popup 元素；该组件集中主题回退、contents、材质与函数 className/style 合并，以及既有完整动画。共同动画保留 150ms、fade/zoom-in-95、fade/zoom-out-95、按方向进入、transform-origin 与退出 forwards；外观配置保留原 Select/Dropdown 的尺寸、圆角、定位、表面、方向幅度、overflow 和 instant 差异，不能以共享为由简化效果或改写默认值。Dropdown.Portal 同样复用其中的 FloatingPortal，不另建 open/焦点/选择状态。
 - 定位使用内核的 side/align/offset/collision 能力。需要视口坐标时用 fixed，不在关闭后 scrollTo 把页面跳动掩盖掉。
 - 浮层表面复用 `shared/floating-material.ts` 的配方和选项；不从组件抄一份 tint/shadow 常量。
 - 有箭头时复用 `shared/popup-surface.tsx` 完整轮廓。独立三角形加矩形会留下接缝和双高光。Tooltip 默认有箭头，Popup 默认没有，这是用途决定的默认值。
-- 用内核的 starting/ending 状态控制进入与退出，三类列表浮层共用纯淡入淡出，不在关闭时突然缩放或在过渡结束后闪回。菜单 instant 和减少动态效果关闭过渡。定位演示将选中值与本次 placement 分开，在下次打开时才使用新方向，不在同一次选择关闭时更换 side。
+- 动画使用内核的起止状态，完整保留已有进入与退出效果，退出结束后不能闪回。Combobox 与 Select/Dropdown 复用同一组 transform 关键帧，让位移和 scale3d 连续参与动画；Tailwind 的 scale-* 使用独立 scale 属性，仅写 transition-[opacity,transform] 不会过渡它，不能通过删除缩放解决。菜单 instant 和减少动态效果遵循原行为。定位演示将选中值与本次 placement 分开，在下次打开时才使用新方向。
 - 焦点和事件继续由 Primitive 管。Select 打开时用 open 状态保持触发器反馈；鼠标关闭与键盘可见焦点要区分，不能强行 blur 破坏焦点返回。
 - Dialog 正文滚动与整窗滚动分清；嵌套层分别有遮罩，长内容例必须真的超过可用高度。
 
