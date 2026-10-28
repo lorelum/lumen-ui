@@ -1,0 +1,89 @@
+/* 同一次交互同步过渡位置、形变和材质；几何仍由具体控件拥有。 */
+[data-motion-surface] {
+  --control-current-ink: var(--control-rest-ink);
+}
+[data-motion-surface][data-motion-phase],
+[data-slot="switch"][data-motion-phase] > [data-slot="switch-thumb"] {
+  --control-current-ink: var(--control-motion-ink);
+}
+[data-motion-surface] > [data-motion-highlight] {
+  scale: 1;
+  transition: scale var(--control-motion-duration) var(--control-motion-easing);
+}
+[data-motion-layer] {
+  transition: opacity var(--control-motion-duration) var(--control-motion-easing);
+}
+[data-motion-layer="rest"] {
+  opacity: 1;
+}
+[data-motion-layer="selected"],
+[data-motion-layer="active"] {
+  opacity: 0;
+}
+[data-motion-selected] > [data-motion-highlight] > [data-motion-layer="rest"] {
+  opacity: 0;
+}
+[data-motion-selected] > [data-motion-highlight] > [data-motion-layer="selected"] {
+  opacity: 1;
+}
+
+[data-motion-surface][data-motion-phase] > [data-motion-highlight],
+[data-slot="switch"][data-motion-phase] > [data-slot="switch-thumb"] > [data-motion-highlight] {
+  scale: var(--control-expand-x, 1) var(--control-expand-y, 1);
+}
+[data-motion-surface][data-motion-phase] > [data-motion-highlight] > [data-motion-layer],
+[data-slot="switch"][data-motion-phase]
+  > [data-slot="switch-thumb"]
+  > [data-motion-highlight]
+  > [data-motion-layer] {
+  opacity: 0;
+}
+[data-motion-surface][data-motion-phase] > [data-motion-highlight] > [data-motion-layer="active"],
+[data-slot="switch"][data-motion-phase]
+  > [data-slot="switch-thumb"]
+  > [data-motion-highlight]
+  > [data-motion-layer="active"] {
+  opacity: 1;
+}
+
+[data-slot="radio"] {
+  --control-expand-x: var(--control-press-scale);
+  --control-expand-y: var(--control-press-scale);
+}
+[data-slot="radio-indicator"] {
+  transition:
+    opacity var(--control-motion-duration) var(--control-motion-easing),
+    scale var(--control-motion-duration) var(--control-motion-easing);
+}
+[data-slot="switch-thumb"] {
+  --control-expand-x: var(--control-thumb-scale);
+  --control-expand-y: var(--control-thumb-scale);
+  translate: var(--switch-drag-position, 0px) 0;
+  transition: translate var(--control-motion-duration) var(--control-motion-easing);
+}
+[data-slot="switch-thumb"][data-checked] {
+  translate: var(--switch-drag-position, var(--switch-travel)) 0;
+}
+[dir="rtl"] [data-slot="switch-thumb"][data-checked] {
+  translate: var(--switch-drag-position, calc(-1 * var(--switch-travel))) 0;
+}
+[data-slot="switch"][data-motion-phase="dragging"] > [data-slot="switch-thumb"] {
+  transition: none;
+}
+[data-slot="slider-thumb"] {
+  --control-expand-x: var(--control-thumb-scale);
+  --control-expand-y: var(--control-thumb-scale);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-motion-surface] > [data-motion-highlight],
+  [data-motion-layer],
+  [data-slot="switch-thumb"],
+  [data-slot="radio-indicator"] {
+    transition: none;
+  }
+  [data-motion-surface][data-motion-phase] > [data-motion-highlight],
+  [data-slot="switch"][data-motion-phase] > [data-slot="switch-thumb"] > [data-motion-highlight] {
+    scale: 1;
+  }
+}

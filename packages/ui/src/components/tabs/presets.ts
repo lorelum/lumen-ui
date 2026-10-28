@@ -1,5 +1,6 @@
 import {
   controlMaterial,
+  controlMotionMaterial,
   type ControlSurface,
   type MaterialInput,
   type ThemeDefinition,
@@ -29,7 +30,7 @@ export type TabsPreset = {
   motion: SurfacePreset;
 };
 const transparentMotion: SurfacePreset = {
-  material: { preset: "clear", transmission: 100, blur: 0 },
+  material: controlMotionMaterial,
   shadow: "sm",
 };
 export const tabsPresets = {

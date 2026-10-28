@@ -66,6 +66,12 @@ Clear 轨道适合强调通透感，Panel 滑块提供更厚的独立表面。�
 
 <ComponentPreview name="slider/materials" />
 
+### 按住材质
+
+按住或拖动时，当前滑块的材质同步放大并变为清晰玻璃；松手立即恢复，轨道和选中段保持原有分工。`Slider.Thumb.motionMaterial` 完整替换活动材质，`motionColor` 默认跟随该滑块的 `color`；本例显式改为 Balanced。
+
+<ComponentPreview name="slider/motion" />
+
 ### 表单
 
 Field 的名称、标签、说明与校验直接关联 Slider。独立使用时通过 `name` 参与表单提交，通过 `form` 关联外部表单。

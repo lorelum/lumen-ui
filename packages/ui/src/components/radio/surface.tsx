@@ -5,14 +5,14 @@ import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
 import {
   controlMaterial,
-  resolveMaterial,
   MaterialFocus,
   useLumenTheme,
-  useMaterial,
   type MaterialColor,
   type MaterialInput,
 } from "../../themes";
 import type { RadioVariant } from "../radio";
+import { MotionMaterialLayers, useMotionMaterialInk } from "../shared/motion-material";
+import { usePressMotion } from "../shared/use-press-motion";
 
 type RadioRender = Exclude<NonNullable<RadioPrimitive.Root.Props<unknown>["render"]>, ReactElement>;
 type RadioSurfaceProps = {
@@ -22,6 +22,8 @@ type RadioSurfaceProps = {
   variant: RadioVariant;
   color: MaterialColor;
   material?: MaterialInput;
+  motionMaterial?: MaterialInput;
+  motionColor?: MaterialColor;
 };
 
 export function RadioSurface({
@@ -31,10 +33,13 @@ export function RadioSurface({
   variant,
   color,
   material,
+  motionMaterial,
+  motionColor,
 }: RadioSurfaceProps) {
   const { className, style, children, ref, ...props } = nativeProps;
   const { theme, mode } = useLumenTheme();
   const [focusVisible, setFocusVisible] = useState(false);
+  const pressMotion = usePressMotion(state.disabled || state.readOnly);
   const invalid =
     state.valid === false ||
     (props["aria-invalid"] !== undefined &&
@@ -49,20 +54,12 @@ export function RadioSurface({
     (selectedVariant === "solid" && activeColor !== "default"
       ? { ...selectedRecipe, foreground: "var(--control-checked-foreground)" }
       : selectedRecipe);
-  const surfaceMaterial = emphasized
-    ? selectedMaterial
-    : (material ?? controlMaterial(variant === "flat" ? "flat" : "glass", "default", theme, mode));
-  const markColor = resolveMaterial(selectedMaterial, theme, mode, activeColor).foreground;
-  const {
-    className: materialClassName,
-    style: materialStyle,
-    ...surfaceProps
-  } = useMaterial(surfaceMaterial, {
-    color: emphasized ? activeColor : "default",
-    interactive: !state.disabled && !state.readOnly,
-    shadow: variant === "flat" ? "none" : "sm",
-    surface: "control",
-  });
+  const restMaterial =
+    material ?? controlMaterial(variant === "flat" ? "flat" : "glass", "default", theme, mode);
+  const ink = useMotionMaterialInk(
+    { material: selectedMaterial, color: activeColor },
+    { material: motionMaterial, color: motionColor ?? activeColor },
+  );
   return useRender({
     defaultTagName: "span",
     render,
@@ -70,22 +67,30 @@ export function RadioSurface({
     state: { ...state },
     stateAttributesMapping: { checked: () => null },
     props: {
-      ...mergeProps<"span">(surfaceProps, props, {
+      ...mergeProps<"span">(pressMotion, props, {
         onFocus: (event) => setFocusVisible(event.currentTarget.matches(":focus-visible")),
         onBlur: () => setFocusVisible(false),
         onPointerDown: () => setFocusVisible(false),
         onKeyDown: () => setFocusVisible(true),
       }),
       "data-material-focus": state.disabled ? undefined : "",
+      "data-motion-surface": "",
+      "data-motion-selected": emphasized ? "" : undefined,
       "data-invalid": invalid ? "" : undefined,
       className: cn(
-        materialClassName,
-        "peer relative inline-flex size-5 shrink-0 items-center justify-center rounded-full align-middle select-none outline-none transition-colors duration-150 motion-reduce:transition-none data-disabled:cursor-not-allowed data-disabled:opacity-50 data-readonly:cursor-default not-data-disabled:not-data-readonly:cursor-pointer data-invalid:[--focus-color:var(--destructive)]",
+        "peer relative inline-flex size-5 shrink-0 items-center justify-center rounded-full align-middle select-none outline-none data-disabled:cursor-not-allowed data-disabled:opacity-50 data-readonly:cursor-default not-data-disabled:not-data-readonly:cursor-pointer data-invalid:[--focus-color:var(--destructive)]",
         className,
       ),
-      style: { ...materialStyle, ...style },
+      style: { ...ink, ...style },
       children: (
         <>
+          <MotionMaterialLayers
+            rest={{ material: restMaterial, color: "default" }}
+            selected={{ material: selectedMaterial, color: activeColor }}
+            motionMaterial={motionMaterial}
+            motionColor={motionColor ?? activeColor}
+            shadow={variant === "flat" ? "none" : "sm"}
+          />
           <MaterialFocus
             active={!state.disabled && focusVisible}
             glow={variant !== "flat" && focusVisible}
@@ -93,8 +98,7 @@ export function RadioSurface({
           <RadioPrimitive.Indicator
             keepMounted
             data-slot="radio-indicator"
-            className="pointer-events-none relative z-1 flex items-center justify-center opacity-0 scale-50 transition-[opacity,scale] duration-150 data-checked:scale-100 data-checked:opacity-100 motion-reduce:transition-none"
-            style={{ color: markColor }}
+            className="pointer-events-none relative z-1 flex items-center justify-center opacity-0 scale-50 data-checked:scale-100 data-checked:opacity-100 motion-reduce:scale-100"
           >
             {children === undefined ? (
               <span className="size-2 rounded-full bg-current" />

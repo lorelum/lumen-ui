@@ -14,21 +14,27 @@
 }
 
 /* 错误状态由材质边缘呈现；真实聚焦时使用更强的同一焦点色。 */
-.lumen-material:has(> .lumen-material-focus)[data-invalid] {
+.lumen-material:has(> .lumen-material-focus)[data-invalid],
+[data-material-focus][data-invalid] > [data-motion-highlight] > .lumen-material {
   --lumen-edge-contour-color: color-mix(in srgb, var(--focus-color) 55%, transparent);
   --lumen-edge-side-color: color-mix(in srgb, var(--focus-color) 55%, transparent);
   --lumen-edge-reflection-color: color-mix(in oklab, var(--focus-color) 45%, white);
   --lumen-edge-emphasis: 1.5;
 }
 
-.lumen-material:has(> .lumen-material-focus[data-active]) {
+/* 材质分层控件仍增强原表面轮廓；焦点层留在行为元素，不随形变缩放。 */
+.lumen-material:has(> .lumen-material-focus[data-active]),
+[data-material-focus]:has(> .lumen-material-focus[data-active])
+  > [data-motion-highlight]
+  > .lumen-material {
   --lumen-edge-contour-color: var(--focus-color);
   --lumen-edge-side-color: color-mix(in srgb, var(--focus-color) 80%, transparent);
   --lumen-edge-reflection-color: color-mix(in oklab, var(--focus-color) 45%, white);
   --lumen-edge-emphasis: 2;
 }
 
-.lumen-material:has(> .lumen-material-focus)::before {
+.lumen-material:has(> .lumen-material-focus)::before,
+[data-material-focus] > [data-motion-highlight] > .lumen-material::before {
   transition:
     box-shadow var(--focus-duration) ease-out,
     opacity var(--focus-duration) ease-out;
@@ -67,7 +73,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .lumen-material-focus,
-  .lumen-material:has(> .lumen-material-focus)::before {
+  .lumen-material:has(> .lumen-material-focus)::before,
+  [data-material-focus] > [data-motion-highlight] > .lumen-material::before {
     transition: none;
   }
 }
@@ -76,7 +83,8 @@
   .lumen-material-focus {
     display: none;
   }
-  .lumen-material:has(> .lumen-material-focus[data-active]) {
+  .lumen-material:has(> .lumen-material-focus[data-active]),
+  [data-material-focus]:has(> .lumen-material-focus[data-active]) {
     outline: 2px solid Highlight;
     outline-offset: 2px;
   }

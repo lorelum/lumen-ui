@@ -11,6 +11,8 @@
 
 ## 组件开发
 
+- 有独立移动表面或按住反馈的控件遵循 [控件运动规范](docs/development/控件运动规范.md)：时序使用主题 `--control-motion-duration/easing`，默认活动材质复用 `controlMotionMaterial`（Clear、transmission=100、blur=0），位置、形变、材质同时启动，按住保持、松手立即恢复，不加 delay。静止/选中/按住材质切换组合 `shared/motion-material.tsx`，按住标记用 `shared/use-press-motion.ts`，已有 Primitive 拖动状态直接复用。轨道与移动块独立，文字不缩放；Radio 只做局部按压，Switch/Slider 仅滑块进入活动态；不复制 Tabs 几何到其他语义控件。显式 motionMaterial 优先，motionColor 省略时跟随部件 color，实例 tint 优先。减少动态效果关闭过渡与形变，保留状态和焦点。
+
 - 开发、扩展或修复组件及其文档时，使用仓库内 [lumen-ui-components Skill](.agents/skills/lumen-ui-components/SKILL.md)。它提供执行步骤和按需参考；具体组件约定继续以本文件与组件开发规范为准。
 
 - 新增或调整组件前阅读 [组件开发规范](docs/development/组件开发规范.md)。先确定真实表面、行为元素、默认材质与阴影，再实现；调用共享 Hook 不等于完成主题与材质接入，必须检查颜色来源、属性合并和实际绘制。

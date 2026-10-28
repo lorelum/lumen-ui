@@ -52,6 +52,12 @@ Switch 可直接放入 Field，无需再包 Field.Control。`required` 要求开
 
 <ComponentPreview name="switch/materials" />
 
+### 按住与拖动
+
+按住时滑块同步放大并进入清晰玻璃；拖动直接跟手，松手切换到目标端并立即恢复静止材质，取消则回到原状态。轨道继续表达开关状态。`Switch.Thumb.motionMaterial` 完整替换活动材质，`motionColor` 默认跟随滑块的 `color`。下面对照默认透明效果与显式 Balanced。
+
+<ComponentPreview name="switch/motion" />
+
 ## 参数
 
 使用 Field.Label 关联标签，或给开关提供 `aria-label`。Tab 聚焦、Space 切换；只读开关保持值不变。根组件与滑块均支持 ref、render，以及接收实际状态的函数形式 className 和 style。

@@ -46,6 +46,10 @@
   --control-ink-lightness: 0.45;
   --control-ink-chroma: 0.14;
   --control-press-light: 0.12;
+  --control-motion-duration: 260ms;
+  --control-motion-easing: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --control-press-scale: 1.1;
+  --control-thumb-scale: 1.2;
   --control-checked-foreground: var(--neutral-50);
   --muted: var(--neutral-100);
   --muted-foreground: var(--neutral-500);

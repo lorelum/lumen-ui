@@ -7,6 +7,18 @@ export interface PropDefinition {
 export const componentProps = {
   radio: [
     {
+      name: "motionMaterial",
+      type: "MaterialInput",
+      defaultValue: "透明 Clear",
+      description: "完整替换按住材质；默认 transmission=100、blur=0，松手立即恢复。",
+    },
+    {
+      name: "motionColor",
+      type: "MaterialColor",
+      defaultValue: "跟随 color",
+      description: "按住材质的染色；显式 motionMaterial.tint 优先。",
+    },
+    {
       name: "value",
       type: "Value",
       defaultValue: "必填",
@@ -335,6 +347,18 @@ export const componentProps = {
   ],
   "switch-thumb": [
     {
+      name: "motionMaterial",
+      type: "MaterialInput",
+      defaultValue: "透明 Clear",
+      description: "完整替换按住和拖动时的滑块材质，轨道不受影响。",
+    },
+    {
+      name: "motionColor",
+      type: "MaterialColor",
+      defaultValue: "跟随 Thumb.color",
+      description: "活动滑块染色；显式 motionMaterial.tint 优先。",
+    },
+    {
       name: "material",
       type: "MaterialInput",
       defaultValue: "中性 Solid",
@@ -507,6 +531,18 @@ export const componentProps = {
     },
   ],
   "slider-thumb": [
+    {
+      name: "motionMaterial",
+      type: "MaterialInput",
+      defaultValue: "透明 Clear",
+      description: "完整替换按住和拖动时的滑块材质，不改变数值行为。",
+    },
+    {
+      name: "motionColor",
+      type: "MaterialColor",
+      defaultValue: "跟随 Thumb.color",
+      description: "活动滑块染色；显式 motionMaterial.tint 优先。",
+    },
     {
       name: "material",
       type: "MaterialInput",

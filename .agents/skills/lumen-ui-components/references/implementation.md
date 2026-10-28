@@ -108,6 +108,8 @@ Popup/Tooltip 是浮层外观与 portal 的参考，Select/Dropdown 提供各自
 
 这里适用于 Tabs、分页、共享提示等实际有移动效果的部件，不给所有组件新增动画。
 
+移动表面与按住反馈先查 [控件运动规范](../../../../docs/development/控件运动规范.md)。主题 `--control-motion-duration/easing` 统一时序，默认活动配方用 `controlMotionMaterial`；需要静止/选中/活动层时组合 `shared/motion-material.tsx` 的 `MotionMaterialLayers`，按住标记用 `shared/use-press-motion.ts`。不要在各控件复制 Clear 参数、曲线或另建一套定时阶段。已有 Primitive dragging 直接驱动活动态，坐标继续归原内核。Radio 只有局部放大反馈，Switch/Slider 只放大滑块材质而不带动轨道和内容；几何大小与提交语义按用途保留差异。
+
 - 让唯一指示器持续挂载，变位置与尺寸，不在新旧 item 间重新创建材质。文字不跟着缩放。
 - 普通切换同步启动位置、尺寸和材质变化；按住保持交互态，松手立即恢复并提交状态，不等一次动画结束再开始下一段。
 - 拖动只改变临时位置，松手才提交选择；取消回到真实选中项。快速连续操作从当前绘制状态接续。

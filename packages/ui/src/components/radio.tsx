@@ -9,6 +9,8 @@ export type RadioProps<Value = unknown> = Omit<RadioPrimitive.Root.Props<Value>,
   variant?: RadioVariant;
   color?: MaterialColor;
   material?: MaterialInput;
+  motionMaterial?: MaterialInput;
+  motionColor?: MaterialColor;
 };
 export type RadioGroupProps<Value = unknown> = RadioGroupPrimitive.Props<Value>;
 
@@ -16,6 +18,8 @@ function RadioRoot<Value>({
   variant = "solid",
   color = "primary",
   material,
+  motionMaterial,
+  motionColor,
   render,
   ...props
 }: RadioProps<Value>) {
@@ -33,6 +37,8 @@ function RadioRoot<Value>({
           variant={variant}
           color={color}
           material={material}
+          motionMaterial={motionMaterial}
+          motionColor={motionColor}
         />
       )}
     />

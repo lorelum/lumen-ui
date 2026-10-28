@@ -82,6 +82,7 @@ const styles = [
   "presets/linen.css",
   "materials/lumen.css",
   "materials/focus.css",
+  "materials/motion.css",
   "materials/avatar-artwork.css",
   "materials/tabs.css",
   "materials/pagination.css",
@@ -90,6 +91,9 @@ const styles = [
 ];
 
 export const registrySources = [
+  new URL("shared/motion-material.tsx", componentRoot),
+  new URL("shared/use-press-motion.ts", componentRoot),
+  new URL("switch/use-switch-drag.ts", componentRoot),
   new URL("radio/surface.tsx", componentRoot),
   new URL("drawer/drawer.module.css", componentRoot),
   new URL("image/loading.ts", componentRoot),
@@ -186,6 +190,21 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
         : []),
     ],
     files: [
+      ...(["radio", "switch", "slider"].includes(name)
+        ? [
+            "shared/motion-material.tsx",
+            "shared/use-press-motion.ts",
+            ...(name === "switch" ? ["switch/use-switch-drag.ts"] : []),
+          ].map((path): RegistryFile => ({
+            path: `components/ui/${path}`,
+            type: "registry:ui",
+            target: `@ui/${path}`,
+            content: readFileSync(new URL(path, componentRoot), "utf8").replaceAll(
+              'from "../../themes"',
+              'from "@/lib/lumen"',
+            ),
+          }))
+        : []),
       ...(name === "breadcrumb" || name === "drawer"
         ? createComponentRegistry("button").files.filter((file) => file.type === "registry:ui")
         : []),
@@ -457,7 +476,7 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
         type: "registry:lib",
         target: "@lib/lumen/index.ts",
         content:
-          'export * from "./materials/types";\nexport { resolveMaterial, resolveMaterialColor } from "./materials/resolve";\nexport { controlMaterial } from "./materials/control";\nexport type { ControlSurface } from "./materials/control";\nexport * from "./react";\n',
+          'export * from "./materials/types";\nexport { resolveMaterial, resolveMaterialColor } from "./materials/resolve";\nexport { controlMaterial, controlMotionMaterial } from "./materials/control";\nexport type { ControlSurface } from "./materials/control";\nexport * from "./react";\n',
       },
       ...sharedFiles.map((path): RegistryFile => ({
         path: `lib/lumen/${path}`,

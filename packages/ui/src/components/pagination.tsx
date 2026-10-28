@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, Ellipsis } from "lucide-react";
 import { cn } from "cn";
 import {
   controlMaterial,
+  controlMotionMaterial,
   useLumenTheme,
   useMaterial,
   type MaterialColor,
@@ -73,10 +74,7 @@ export function Pagination({
     className: motionClass,
     style: motionStyle,
     ...motionProps
-  } = useMaterial(
-    { preset: "clear", transmission: 100, blur: 0 },
-    { color, interactive: false, shadow: "sm" },
-  );
+  } = useMaterial(controlMotionMaterial, { color, interactive: false, shadow: "sm" });
   const interactionKey = `${current}:${layoutKey}`;
   const [hoverLayout, setHoverLayout] = useState<string | null>(null);
   const pointerPosition = useRef<{ x: number; y: number } | null>(null);

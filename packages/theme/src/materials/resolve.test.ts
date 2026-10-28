@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { defineTheme } from "./types";
 import { resolveMaterial, materialStyle } from "./resolve";
+import { controlMotionMaterial } from "./control";
 
 describe("材质参数解析", () => {
   test("低色度表面派生色阶，显式 tint 仍优先且不改变其他材质", () => {
@@ -21,12 +22,7 @@ describe("材质参数解析", () => {
     expect(resolveMaterial("tinted", {}, "light", "primary").tint).toBe("var(--primary)");
   });
   test("染色与透明度独立，纯透明玻璃仍保留有色边缘", () => {
-    const resolved = resolveMaterial(
-      { preset: "clear", transmission: 100, blur: 0 },
-      {},
-      "light",
-      "primary",
-    );
+    const resolved = resolveMaterial(controlMotionMaterial, {}, "light", "primary");
     expect(resolved.tint).toBe("var(--primary)");
     expect(materialStyle(resolved)).toMatchObject({
       "--lumen-fill": 0,
@@ -58,7 +54,7 @@ describe("材质参数解析", () => {
     expect(resolveMaterial("clear").edgeTintStrength).toBe(0);
   });
   test("纯透明且无模糊的材质不保留背景滤镜或暗色渐变", () => {
-    const style = materialStyle(resolveMaterial({ preset: "clear", transmission: 100, blur: 0 }));
+    const style = materialStyle(resolveMaterial(controlMotionMaterial));
     expect(style).toMatchObject({
       "--lumen-fill": 0,
       "--lumen-backdrop-filter": "none",

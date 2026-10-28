@@ -3,6 +3,13 @@ import type { MaterialInput, ThemeDefinition } from "./types";
 
 export type ControlSurface = "solid" | "glass" | "clear" | "flat";
 
+/** 按住和拖动时的清晰玻璃；主题预设和实例覆盖仍由公共解析器处理。 */
+export const controlMotionMaterial = {
+  preset: "clear",
+  transmission: 100,
+  blur: 0,
+} satisfies MaterialInput;
+
 /** 默认表面统一读取主题；语义色与自定义颜色使用同一套染色配方。 */
 export function controlMaterial(
   surface: ControlSurface,

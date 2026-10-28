@@ -36,6 +36,12 @@ Balanced 适合柔和的选择表面，Clear 适合更通透的背景。`materia
 
 <ComponentPreview name="radio/materials" />
 
+### 按住反馈
+
+按住时表面同步放大并进入清晰玻璃，松手立即恢复；不会跨选项拖动。`motionMaterial` 完整替换按住材质，`motionColor` 默认跟随 `color`；键盘焦点独立显示。下面对照默认透明效果与显式 Balanced。
+
+<ComponentPreview name="radio/motion" />
+
 ### 受控值
 
 由 `Radio.Group` 的 `value` 和 `onValueChange` 管理选择；只需初始值时使用 `defaultValue`。Tab 进入组，方向键移动并选择可用项，空格选择当前项。横排仅调整布局，不改变键盘行为。

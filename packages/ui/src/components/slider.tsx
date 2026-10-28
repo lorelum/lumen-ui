@@ -11,6 +11,8 @@ import {
   type MaterialColor,
   type MaterialInput,
 } from "../themes";
+import { MotionMaterialLayers, useMotionMaterialInk } from "./shared/motion-material";
+import { usePressMotion } from "./shared/use-press-motion";
 
 export type SliderProps<Value extends number | readonly number[] = number | readonly number[]> =
   Omit<SliderPrimitive.Root.Props<Value>, "color"> & { color?: MaterialColor };
@@ -26,6 +28,8 @@ export type SliderIndicatorProps = Omit<SliderPrimitive.Indicator.Props, "color"
 export type SliderThumbProps = Omit<SliderPrimitive.Thumb.Props, "color"> & {
   material?: MaterialInput;
   color?: MaterialColor;
+  motionMaterial?: MaterialInput;
+  motionColor?: MaterialColor;
 };
 export type SliderValueProps = SliderPrimitive.Value.Props;
 export type SliderMarkProps = React.ComponentPropsWithRef<"span"> & { value: number };
@@ -103,6 +107,9 @@ function Surface({
   kind,
   material,
   color,
+  motionMaterial,
+  motionColor,
+  thumbDisabled,
 }: {
   nativeProps: React.ComponentPropsWithRef<"div">;
   state: SliderPrimitive.Root.State;
@@ -110,30 +117,48 @@ function Surface({
   kind: "track" | "indicator" | "thumb";
   material?: MaterialInput;
   color?: MaterialColor;
+  motionMaterial?: MaterialInput;
+  motionColor?: MaterialColor;
+  thumbDisabled?: boolean;
 }) {
   const appearance = React.useContext(Appearance);
   const { theme, mode } = useLumenTheme();
   const [focused, setFocused] = React.useState(false);
+  const disabled = state.disabled || thumbDisabled === true;
+  const pressMotion = usePressMotion(disabled || kind !== "thumb", [
+    "ArrowLeft",
+    "ArrowRight",
+    "ArrowUp",
+    "ArrowDown",
+    "Home",
+    "End",
+    "PageUp",
+    "PageDown",
+  ]);
   const { className, style, ref, children, ...props } = nativeProps;
   const resolvedColor = color ?? (kind === "indicator" ? appearance.color : "default");
-  const surface = useMaterial(
+  const restMaterial =
     material ??
-      controlMaterial(kind === "indicator" ? "solid" : "glass", resolvedColor, theme, mode),
-    {
-      color: material ? resolvedColor : undefined,
-      interactive: false,
-      surface: "control",
-      shadow: kind === "thumb" ? "sm" : "none",
-    },
+    controlMaterial(kind === "indicator" ? "solid" : "glass", resolvedColor, theme, mode);
+  const ink = useMotionMaterialInk(
+    { material: restMaterial, color: resolvedColor },
+    { material: motionMaterial, color: motionColor ?? resolvedColor },
   );
+  const surface = useMaterial(kind === "thumb" ? undefined : restMaterial, {
+    color: material ? resolvedColor : undefined,
+    interactive: false,
+    surface: "control",
+    shadow: kind === "thumb" ? "sm" : "none",
+  });
   return useRender({
     defaultTagName: "div",
     render,
     ref,
-    state: { ...state },
+    state: { ...state, disabled },
     props: {
       ...mergeProps<"div">(
         surface,
+        pressMotion,
         props,
         kind === "thumb"
           ? {
@@ -147,6 +172,14 @@ function Surface({
           : {},
       ),
       "data-material-focus": kind === "thumb" ? "" : undefined,
+      "data-motion-surface": kind === "thumb" ? "" : undefined,
+      "data-motion-phase":
+        kind === "thumb" &&
+        !disabled &&
+        state.dragging &&
+        state.activeThumbIndex === Number((nativeProps as Record<string, unknown>)["data-index"])
+          ? "dragging"
+          : undefined,
       className: cn(
         surface.className,
         kind === "track" &&
@@ -156,10 +189,17 @@ function Surface({
           "size-5 rounded-full outline-none data-disabled:cursor-not-allowed not-data-disabled:cursor-grab data-dragging:cursor-grabbing data-invalid:[--focus-color:var(--destructive)]",
         className,
       ),
-      style: { ...surface.style, ...style },
+      style: { ...surface.style, ...(kind === "thumb" ? ink : {}), ...style },
       children: (
         <>
-          {kind === "thumb" && <MaterialFocus active={focused && !state.disabled} />}
+          {kind === "thumb" && (
+            <MotionMaterialLayers
+              rest={{ material: restMaterial, color: material ? resolvedColor : undefined }}
+              motionMaterial={motionMaterial}
+              motionColor={motionColor ?? resolvedColor}
+            />
+          )}
+          {kind === "thumb" && <MaterialFocus active={focused && !disabled} />}
           {children}
         </>
       ),
@@ -204,7 +244,14 @@ function SliderIndicator({ material, color, render, ...props }: SliderIndicatorP
     />
   );
 }
-function SliderThumb({ material, color, render, ...props }: SliderThumbProps) {
+function SliderThumb({
+  material,
+  color,
+  motionMaterial,
+  motionColor,
+  render,
+  ...props
+}: SliderThumbProps) {
   return (
     <SliderPrimitive.Thumb
       {...props}
@@ -215,6 +262,9 @@ function SliderThumb({ material, color, render, ...props }: SliderThumbProps) {
           state={state}
           render={render}
           kind="thumb"
+          thumbDisabled={props.disabled}
+          motionMaterial={motionMaterial}
+          motionColor={motionColor}
           material={material}
           color={color}
         />

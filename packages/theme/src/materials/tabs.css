@@ -1,8 +1,8 @@
 [data-slot="tabs-list"] {
-  --tabs-motion-duration: 260ms;
+  --tabs-motion-duration: var(--control-motion-duration);
   --tabs-overflow-offset: 6px;
   --tabs-line-size: 4px;
-  --tabs-motion-easing: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --tabs-motion-easing: var(--control-motion-easing);
 }
 
 [data-slot="tabs-list"][data-orientation="horizontal"] {

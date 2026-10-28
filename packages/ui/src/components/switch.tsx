@@ -7,10 +7,12 @@ import {
   controlMaterial,
   MaterialFocus,
   useLumenTheme,
-  useMaterial,
   type MaterialColor,
   type MaterialInput,
 } from "../themes";
+import { MotionMaterialLayers, useMotionMaterialInk } from "./shared/motion-material";
+import { usePressMotion } from "./shared/use-press-motion";
+import { useSwitchDrag } from "./switch/use-switch-drag";
 
 export type SwitchProps = Omit<SwitchPrimitive.Root.Props, "color"> & {
   size?: "sm" | "default" | "lg";
@@ -20,6 +22,8 @@ export type SwitchProps = Omit<SwitchPrimitive.Root.Props, "color"> & {
 export type SwitchThumbProps = Omit<SwitchPrimitive.Thumb.Props, "color"> & {
   color?: MaterialColor;
   material?: MaterialInput;
+  motionMaterial?: MaterialInput;
+  motionColor?: MaterialColor;
 };
 type RootRender = Exclude<NonNullable<SwitchPrimitive.Root.Props["render"]>, ReactElement>;
 type ThumbRender = Exclude<NonNullable<SwitchPrimitive.Thumb.Props["render"]>, ReactElement>;
@@ -42,25 +46,14 @@ function SwitchSurface({
   const { className, style, children, ref, ...props } = nativeProps;
   const { theme, mode } = useLumenTheme();
   const [focusVisible, setFocusVisible] = useState(false);
+  const pressMotion = usePressMotion(state.disabled || state.readOnly);
+  const drag = useSwitchDrag(state.disabled || state.readOnly);
   const invalid =
     state.valid === false ||
     (props["aria-invalid"] !== undefined &&
       props["aria-invalid"] !== false &&
       props["aria-invalid"] !== "false");
   const activeColor = invalid ? "danger" : state.checked ? color : "default";
-  const {
-    className: surfaceClass,
-    style: surfaceStyle,
-    ...surfaceProps
-  } = useMaterial(
-    material ?? controlMaterial(state.checked ? "solid" : "glass", activeColor, theme, mode),
-    {
-      color: material ? activeColor : undefined,
-      surface: "control",
-      shadow: "sm",
-      interactive: !state.disabled && !state.readOnly,
-    },
-  );
   return useRender({
     defaultTagName: "span",
     render,
@@ -68,17 +61,17 @@ function SwitchSurface({
     state: { ...state },
     stateAttributesMapping: { checked: () => null },
     props: {
-      ...mergeProps<"span">(surfaceProps, props, {
+      ...mergeProps<"span">(pressMotion, drag, props, {
         onFocus: (event) => setFocusVisible(event.currentTarget.matches(":focus-visible")),
         onBlur: () => setFocusVisible(false),
         onPointerDown: () => setFocusVisible(false),
         onKeyDown: () => setFocusVisible(true),
       }),
       "data-material-focus": state.disabled ? undefined : "",
+      "data-motion-selected": state.checked ? "" : undefined,
       "data-invalid": invalid ? "" : undefined,
       className: cn(
-        surfaceClass,
-        "group/switch relative inline-flex shrink-0 items-center rounded-full p-[3px] align-middle select-none outline-none transition-colors duration-200 motion-reduce:transition-none data-disabled:cursor-not-allowed data-disabled:opacity-50 data-readonly:cursor-default not-data-disabled:not-data-readonly:cursor-pointer data-invalid:[--focus-color:var(--destructive)]",
+        "group/switch relative inline-flex shrink-0 touch-pan-y items-center rounded-full p-[3px] align-middle select-none outline-none data-disabled:cursor-not-allowed data-disabled:opacity-50 data-readonly:cursor-default not-data-disabled:not-data-readonly:cursor-pointer data-invalid:[--focus-color:var(--destructive)]",
         size === "sm"
           ? "h-5 w-9 [--switch-thumb:14px] [--switch-travel:16px]"
           : size === "lg"
@@ -86,9 +79,21 @@ function SwitchSurface({
             : "h-6 w-11 [--switch-thumb:18px] [--switch-travel:20px]",
         className,
       ),
-      style: { ...surfaceStyle, ...style },
+      style,
       children: (
         <>
+          <MotionMaterialLayers
+            rest={{
+              material:
+                material ?? controlMaterial("glass", invalid ? "danger" : "default", theme, mode),
+              color: material ? activeColor : undefined,
+            }}
+            selected={{
+              material:
+                material ?? controlMaterial("solid", invalid ? "danger" : color, theme, mode),
+              color: material ? activeColor : undefined,
+            }}
+          />
           <MaterialFocus active={!state.disabled && focusVisible} />
           {children}
         </>
@@ -103,25 +108,25 @@ function ThumbSurface({
   render,
   material,
   color,
+  motionMaterial,
+  motionColor,
 }: {
   nativeProps: Parameters<ThumbRender>[0];
   state: SwitchPrimitive.Thumb.State;
   render: SwitchThumbProps["render"];
   material?: MaterialInput;
   color: MaterialColor;
+  motionMaterial?: MaterialInput;
+  motionColor?: MaterialColor;
 }) {
   const { className, style, ref, ...props } = nativeProps;
   const { theme, mode } = useLumenTheme();
-  const {
-    className: surfaceClass,
-    style: surfaceStyle,
-    ...surfaceProps
-  } = useMaterial(material ?? controlMaterial("solid", color, theme, mode), {
-    color: material ? color : undefined,
-    surface: "control",
-    shadow: "sm",
-    interactive: false,
-  });
+  const { children, ...elementProps } = props;
+  const restMaterial = material ?? controlMaterial("solid", color, theme, mode);
+  const ink = useMotionMaterialInk(
+    { material: restMaterial, color },
+    { material: motionMaterial, color: motionColor ?? color },
+  );
   return useRender({
     defaultTagName: "span",
     render,
@@ -129,18 +134,40 @@ function ThumbSurface({
     state: { ...state },
     stateAttributesMapping: { checked: () => null },
     props: {
-      ...mergeProps<"span">(surfaceProps, props),
+      ...elementProps,
+      "data-motion-surface": "",
       className: cn(
-        surfaceClass,
-        "pointer-events-none relative z-1 inline-flex size-[var(--switch-thumb)] shrink-0 items-center justify-center rounded-full text-[0.625rem] transition-[translate,scale,background-color] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] data-checked:translate-x-[var(--switch-travel)] rtl:data-checked:-translate-x-[var(--switch-travel)] group-not-data-disabled/switch:group-not-data-readonly/switch:group-active/switch:scale-x-110 motion-reduce:transition-none motion-reduce:scale-100 [&>svg]:size-3",
+        "pointer-events-none relative z-1 inline-flex size-[var(--switch-thumb)] shrink-0 items-center justify-center rounded-full text-[0.625rem] [&>svg]:size-3",
         className,
       ),
-      style: { ...surfaceStyle, ...style },
+      style: { ...ink, ...style },
+      children: (
+        <>
+          <MotionMaterialLayers
+            rest={{
+              material: restMaterial,
+              color: material ? color : undefined,
+            }}
+            motionMaterial={motionMaterial}
+            motionColor={motionColor ?? color}
+          />
+          <span className="relative z-1 inline-flex items-center justify-center [&>svg]:size-3">
+            {children}
+          </span>
+        </>
+      ),
     },
   });
 }
 
-function SwitchThumb({ color = "default", material, render, ...props }: SwitchThumbProps) {
+function SwitchThumb({
+  color = "default",
+  material,
+  motionMaterial,
+  motionColor,
+  render,
+  ...props
+}: SwitchThumbProps) {
   return (
     <SwitchPrimitive.Thumb
       {...props}
@@ -152,6 +179,8 @@ function SwitchThumb({ color = "default", material, render, ...props }: SwitchTh
           render={render}
           color={color}
           material={material}
+          motionMaterial={motionMaterial}
+          motionColor={motionColor}
         />
       )}
     />
