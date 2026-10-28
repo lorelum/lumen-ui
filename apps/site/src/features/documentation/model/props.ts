@@ -53,7 +53,8 @@ export const componentProps = {
     {
       name: "material",
       type: "MaterialInput",
-      description: "替换默认 Glass 表面；显式 tint 优先于 color。",
+      description:
+        "替换默认 Glass 表面；显式 tint 优先于 color。Thumbnail 图片只在加载或失败占位时绘制表面，成功后保留原图。",
       defaultValue: "中性 Glass",
     },
     {
@@ -278,7 +279,13 @@ export const componentProps = {
       name: "loadingFallback",
       type: "ReactNode",
       defaultValue: "Skeleton",
-      description: "图片加载过程中的占位内容。",
+      description: "图片加载过程中的占位内容，与失败内容共用占位材质壳。",
+    },
+    {
+      name: "material",
+      type: "MaterialInput",
+      defaultValue: "中性 Panel",
+      description: "替换加载和失败占位的共享表面；图片加载成功后移除材质，不遮盖图片内容。",
     },
     {
       name: "containerProps",

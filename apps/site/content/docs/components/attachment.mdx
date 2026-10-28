@@ -66,6 +66,8 @@ icon: Paperclip
 
 默认 Glass 适合独立附件，Clear 适合已有背景的输入区。`color` 调整共享染色；显式 `material` 替换表面，材质对象中的 `tint` 优先。
 
+Thumbnail 图片由 Image 绘制加载与失败占位，沿用附件的材质和颜色；成功后移除占位表面，不给原图叠加玻璃。
+
 <ComponentPreview name="attachment/materials" />
 
 ## 参数

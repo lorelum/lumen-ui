@@ -9,6 +9,7 @@ import {
 } from "react";
 import { ImageOff } from "lucide-react";
 import { cn } from "cn";
+import { useMaterial, type MaterialInput } from "../themes";
 import { Skeleton } from "./skeleton";
 
 export type ImageProps = Omit<ComponentProps<"img">, "alt" | "children"> & {
@@ -17,6 +18,7 @@ export type ImageProps = Omit<ComponentProps<"img">, "alt" | "children"> & {
   aspectRatio?: CSSProperties["aspectRatio"];
   fallback?: ReactNode;
   loadingFallback?: ReactNode;
+  material?: MaterialInput;
   containerProps?: ComponentProps<"div">;
 };
 type ImageState = { source: string; status: "loading" | "loaded" | "error" };
@@ -32,6 +34,7 @@ export function Image({
   aspectRatio,
   fallback,
   loadingFallback,
+  material,
   containerProps = {},
   className,
   style,
@@ -45,6 +48,17 @@ export function Image({
   const source = JSON.stringify([src, srcSet, sizes]);
   const [state, setState] = useState<ImageState>({ source, status: "loading" });
   const status = !src && !srcSet ? "error" : state.source === source ? state.status : "loading";
+  const surface = useMaterial(
+    status === "loaded"
+      ? undefined
+      : (material ?? {
+          preset: "panel",
+          tint: "var(--card)",
+          foreground: "var(--card-foreground)",
+          edgeTintStrength: 0,
+        }),
+    { surface: "control", shadow: "sm", interactive: false },
+  );
   const ratio =
     aspectRatio ?? (Number(width) > 0 && Number(height) > 0 ? `${width} / ${height}` : undefined);
   const { className: containerClassName, style: containerStyle, ...outerProps } = containerProps;
@@ -59,16 +73,24 @@ export function Image({
 
   return (
     <div
+      {...surface}
       {...outerProps}
       data-slot="image"
       data-status={status}
       aria-busy={status === "loading" || undefined}
       className={cn(
+        surface.className,
         "relative inline-block max-w-full overflow-hidden rounded-xl align-middle",
         status !== "loaded" && !ratio && !height && "min-h-24 min-w-24",
         containerClassName,
       )}
-      style={{ width, height: ratio ? undefined : height, aspectRatio: ratio, ...containerStyle }}
+      style={{
+        ...surface.style,
+        width,
+        height: ratio ? undefined : height,
+        aspectRatio: ratio,
+        ...containerStyle,
+      }}
     >
       <img
         {...props}
@@ -99,7 +121,7 @@ export function Image({
       )}
       {status === "error" && (
         <div
-          className="absolute inset-0 flex items-center justify-center bg-muted text-muted-foreground"
+          className="absolute inset-0 flex items-center justify-center"
           role={alt ? "img" : undefined}
           aria-label={alt ? `${alt}：图片加载失败` : undefined}
           aria-hidden={alt ? undefined : true}

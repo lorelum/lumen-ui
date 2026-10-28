@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import {
   controlMaterial,
+  resolveMaterial,
   useLumenTheme,
   useMaterial,
   type MaterialInput,
@@ -49,6 +50,7 @@ type AttachmentContextValue = Pick<
   status: AttachmentState;
   variant: NonNullable<AttachmentProps["variant"]>;
   size: NonNullable<AttachmentProps["size"]>;
+  previewMaterial?: MaterialInput;
 };
 const AttachmentOpenContext = React.createContext(false);
 const AttachmentContext = React.createContext<AttachmentContextValue | null>(null);
@@ -74,14 +76,34 @@ function AttachmentRoot({
   ...props
 }: AttachmentProps) {
   const { theme, mode } = useLumenTheme();
-  const surface = useMaterial(material ?? controlMaterial("glass", color, theme, mode), {
+  const selectedMaterial = material ?? controlMaterial("glass", color, theme, mode);
+  const imageOwnsSurface = variant === "thumbnail" && Boolean(data.previewUrl);
+  const surface = useMaterial(imageOwnsSurface ? undefined : selectedMaterial, {
     color: material ? color : undefined,
     surface: "control",
     shadow: "sm",
     interactive: false,
   });
   return (
-    <AttachmentContext value={{ data, status, progress, error, onRemove, onOpen, variant, size }}>
+    <AttachmentContext
+      value={{
+        data,
+        status,
+        progress,
+        error,
+        onRemove,
+        onOpen,
+        variant,
+        size,
+        previewMaterial: imageOwnsSurface
+          ? {
+              preset:
+                typeof selectedMaterial === "string" ? selectedMaterial : selectedMaterial.preset,
+              ...resolveMaterial(selectedMaterial, theme, mode, material ? color : undefined),
+            }
+          : undefined,
+      }}
+    >
       <div
         {...mergeProps<"div">(surface, props)}
         data-slot="attachment"
@@ -134,7 +156,7 @@ function AttachmentRoot({
 }
 export type AttachmentPreviewProps = React.ComponentProps<"div">;
 function AttachmentPreview({ className, children, ...props }: AttachmentPreviewProps) {
-  const { data, onOpen, variant, size } = useAttachment();
+  const { data, onOpen, variant, size, previewMaterial } = useAttachment();
   const insideOpen = React.useContext(AttachmentOpenContext);
   const type = data.type ?? "";
   const Icon = type.startsWith("image/")
@@ -154,26 +176,26 @@ function AttachmentPreview({ className, children, ...props }: AttachmentPreviewP
         alt={variant === "thumbnail" && !onOpen ? data.name : ""}
         fit="cover"
         aspectRatio={1}
+        material={previewMaterial}
         fallback={<Icon aria-hidden="true" className="size-5" />}
         containerProps={{
-          className:
-            variant === "thumbnail"
-              ? "size-full overflow-visible rounded-none"
-              : "size-full rounded-[inherit]",
+          className: "size-full rounded-[inherit]",
         }}
       />
     ) : (
       <Icon aria-hidden="true" className="size-5" />
     ));
   const previewClass = cn(
-    "flex shrink-0 items-center justify-center overflow-hidden text-current",
+    "flex shrink-0 items-center justify-center text-current",
+    !data.previewUrl && "overflow-hidden",
     variant === "thumbnail"
-      ? "aspect-square w-full rounded-[inherit] bg-accent/50"
+      ? "aspect-square w-full rounded-[inherit]"
       : variant === "chip"
         ? "size-5 rounded bg-transparent [&_svg]:size-4"
         : size === "sm"
-          ? "size-9 rounded-sm bg-accent/50"
-          : "size-12 rounded-sm bg-accent/50",
+          ? "size-9 rounded-sm"
+          : "size-12 rounded-sm",
+    !data.previewUrl && variant !== "chip" && "bg-accent/50",
   );
   return (
     <div

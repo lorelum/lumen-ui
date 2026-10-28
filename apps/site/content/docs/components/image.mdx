@@ -26,11 +26,17 @@ icon: Image
 
 ### 失败占位
 
-图片加载失败后显示默认图标，可用 `fallback` 替换内容。下面使用无效图片数据触发真实失败，切换按钮会更换 `src`，重新加载可用图片；不会使用定时器假装图片加载完毕。
+图片加载失败后显示默认图标，可用 `fallback` 替换内容。加载与失败占位共用中性 Panel 表面，使用主题染色、共享小阴影并关闭跟随光；自定义内容也保留这层表面。下面使用无效图片数据触发真实失败，切换按钮会更换 `src`，重新加载可用图片。
 
 <ComponentPreview name="image/fallback" />
 
 加载过程中显示 Skeleton，`loadingFallback` 可替换这段占位。省略地址时直接显示失败占位。图片失败只表示资源无法展示，不代表附件上传失败。
+
+### 占位材质
+
+`material` 只替换加载和失败时的占位表面，可按所在页面选择更通透的 Clear。图片加载成功后移除占位材质，不给图片叠加玻璃、阴影或反光。
+
+<ComponentPreview name="image/materials" />
 
 ### 查看完整图片
 
@@ -42,7 +48,7 @@ Image 本身不绑定点击操作。需要大图查看时，用 Dialog 管理打
 
 ### Image
 
-`alt` 为必填：内容图片提供准确描述，已有相邻说明的装饰图片使用空字符串。`ref` 指向真实 `HTMLImageElement`；`className` 与 `style` 作用于图片，`containerProps` 管理外框的布局、圆角与样式。图片不绘制玻璃表面或遮盖内容的高光；可在外部组合 Card 等容器。
+`alt` 为必填：内容图片提供准确描述，已有相邻说明的装饰图片使用空字符串。`ref` 指向真实 `HTMLImageElement`；`className` 与 `style` 作用于图片，`containerProps` 管理外框的布局、圆角与样式。加载与失败占位使用共享材质；成功显示的图片不绘制玻璃表面或遮盖内容的高光。
 
 保留原生 `loading`、`decoding`、`srcSet`、`sizes`、`crossOrigin`、`referrerPolicy` 和事件。长列表可显式设置 `loading="lazy"`，同时提供尺寸以预留位置；首屏主要图片按需要使用 `fetchPriority`。组件不添加重试请求、图片优化服务或上传行为。
 
