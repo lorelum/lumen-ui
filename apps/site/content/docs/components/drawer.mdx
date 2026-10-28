@@ -1,0 +1,93 @@
+---
+title: Drawer 抽屉
+description: 从视口边缘展开详情与辅助侧栏，支持焦点返回和长内容滚动。
+icon: PanelLeft
+---
+
+## 安装
+
+<ComponentInstallation name="drawer" />
+
+首次使用请先完成 [安装配置](/docs/installation)。通过 shadcn 安装时，从 `@/components/ui/drawer` 导入。
+
+## 用法
+
+<ComponentPreview name="drawer/basic" />
+
+## 示例
+
+### 展开方向
+
+根组件的 `side` 同时决定位置、进入退出动画和 Primitive 的滑动关闭方向。左右默认宽 28rem，上下按内容决定高度；使用 Content 的 `className` 或 `style` 调整宽高。
+
+<ComponentPreview name="drawer/sides" />
+
+### 受控与关闭定制
+
+`open/onOpenChange` 接入应用状态；`disablePointerDismissal` 只禁止外部点击关闭，Escape 仍有效。隐藏默认关闭按钮后用 `Drawer.Close` 组合自己的操作。`initialFocus` 可指定初始焦点，默认关闭后返回触发器，`finalFocus` 可改为指定元素。提交与保存由应用处理。
+
+<ComponentPreview name="drawer/controlled" />
+
+### 长内容滚动
+
+默认 `scrollBehavior="inside"`，将长正文放进 `Drawer.Body`，标题与操作区保留在视口内。`outside` 让整个面板随视口滚动。Body 使用 Primitive.Content，允许鼠标选择正文，不与关闭拖动争用。
+
+<ComponentPreview name="drawer/scroll" />
+
+### 嵌套详情
+
+嵌套根组件维护独立的关闭和焦点范围。每层保留自己的遮罩，先关闭内层再返回外层触发器。
+
+<ComponentPreview name="drawer/nested" />
+
+### 非模态侧栏
+
+`modal={false}` 允许继续使用页面，不绘制遮罩；配合 `disablePointerDismissal`，侧栏不会因为页面操作自动关闭。它覆盖在页面边缘，不替应用预留布局宽度。`modal="trap-focus"` 只限制焦点，不锁页面滚动。
+
+<ComponentPreview name="drawer/non-modal" />
+
+### 阅读材质
+
+默认中性 Panel 与 lg 阴影适合详情。Solid 示例通过 Panel 配方设定 `transmission: 0`、`blur: 0`，用于复杂背景下的密集阅读；不推荐用高透光材质承载长篇正文。显式 `material` 替换默认配方；`color` 支持语义色和 CSS 颜色，材质内的 `tint` 优先。
+
+<ComponentPreview name="drawer/materials" />
+
+## 参数
+
+Root 沿用 Base UI 的展开与关闭事件。Trigger、Content、Title、Description、Body、Close 保留 `ref`、`render` 和函数形式 `className/style`；Header/Footer 保留原生 div 属性。`onOpenChange` 的事件详情可读取关闭原因并取消变化。Content 自动组合最近主题 Portal、遮罩和视口，无需手动建立浮层。滑动关闭沿用 Primitive，不提供吸附点或页面缩进 API。
+
+### Drawer
+
+<PropsTable name="drawer" />
+
+### Drawer.Trigger
+
+<PropsTable name="drawer-trigger" />
+
+### Drawer.Content
+
+<PropsTable name="drawer-content" />
+
+### Drawer.Header
+
+<PropsTable name="drawer-header" />
+
+### Drawer.Title
+
+<PropsTable name="drawer-title" />
+
+### Drawer.Description
+
+<PropsTable name="drawer-description" />
+
+### Drawer.Body
+
+<PropsTable name="drawer-body" />
+
+### Drawer.Footer
+
+<PropsTable name="drawer-footer" />
+
+### Drawer.Close
+
+<PropsTable name="drawer-close" />

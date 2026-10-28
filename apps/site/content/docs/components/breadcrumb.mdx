@@ -1,0 +1,83 @@
+---
+title: Breadcrumb 面包屑
+description: 表达页面层级，返回上级路径，并用菜单收纳较长的路径。
+icon: ChevronRight
+---
+
+## 安装
+
+<ComponentInstallation name="breadcrumb" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+通过 shadcn 安装时，从 `@/components/ui/breadcrumb` 导入。
+
+## 用法
+
+<ComponentPreview name="breadcrumb/basic" />
+
+## 示例
+
+### 目录导航
+
+`Link` 默认是链接，保留 `href`、`target`、`rel`、事件与 ref。通过 `render` 可使用应用的 Router Link，也可以使用按钮完成本地导航。路径和页面内容由调用方管理；当前项使用 `Page`，带有 `aria-current="page"`。
+
+此例用本地状态模拟文件目录。点击祖先返回上级，再点击文件夹逐层进入，不改变文档站路由。
+
+<ComponentPreview name="breadcrumb/navigation" />
+
+### 长路径省略
+
+保留起点、邻近上级与当前项，将中间祖先放进 Dropdown。`Ellipsis` 是按钮，不会自行推测隐藏项或打开菜单；菜单继续使用 Dropdown 的键盘、Escape 和焦点返回行为。点击隐藏祖先后，路径会缩短到对应目录。
+
+<ComponentPreview name="breadcrumb/collapsed" />
+
+### 图标与分隔符
+
+`Separator` 默认显示方向箭头，也可以通过 children 替换。它不进入辅助技术的朗读路径；只承担装饰的图标同样使用 `aria-hidden`。
+
+<ComponentPreview name="breadcrumb/separator" />
+
+### 长名称
+
+列表默认换行，长名称可用文本容器换行保留完整信息。需要更紧凑的路径时，使用省略菜单收纳祖先；组件不会自动截去当前页名称。
+
+<ComponentPreview name="breadcrumb/long-label" />
+
+### 省略按钮材质
+
+路径文字与分隔符是结构内容，不添加独立玻璃。`Ellipsis` 复用 Button，默认中性 Clear；需要更明显的操作入口时可改为 Balanced。`material` 只替换省略按钮表面，菜单表面在 `Dropdown.Content` 配置。
+
+<ComponentPreview name="breadcrumb/materials" />
+
+## 参数
+
+所有部件保留对应原生元素的属性、事件、`className`、`style` 与 ref。`Link` 额外支持 `render`，`Ellipsis` 沿用 Button 的完整属性。
+
+### Breadcrumb
+
+<PropsTable name="breadcrumb" />
+
+### Breadcrumb.List
+
+<PropsTable name="breadcrumb-list" />
+
+### Breadcrumb.Item
+
+<PropsTable name="breadcrumb-item" />
+
+### Breadcrumb.Link
+
+<PropsTable name="breadcrumb-link" />
+
+### Breadcrumb.Page
+
+<PropsTable name="breadcrumb-page" />
+
+### Breadcrumb.Separator
+
+<PropsTable name="breadcrumb-separator" />
+
+### Breadcrumb.Ellipsis
+
+<PropsTable name="breadcrumb-ellipsis" />

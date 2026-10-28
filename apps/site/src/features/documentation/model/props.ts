@@ -5,6 +5,516 @@ export interface PropDefinition {
   description: string;
 }
 export const componentProps = {
+  breadcrumb: [
+    {
+      name: "aria-label",
+      type: "string",
+      defaultValue: '"面包屑导航"',
+      description: "导航区域名称；页面存在多个面包屑时用不同名称区分。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "通常放置 Breadcrumb.List。",
+    },
+  ],
+  "breadcrumb-list": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "有序列表中的 Item 与 Separator；默认允许换行。",
+    },
+  ],
+  "breadcrumb-item": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "一个层级，可放 Link、Page 或省略菜单。",
+    },
+  ],
+  "breadcrumb-link": [
+    {
+      name: "href",
+      type: "string",
+      defaultValue: "—",
+      description: "默认锚点的目标地址，由应用提供。",
+    },
+    {
+      name: "target",
+      type: "string",
+      defaultValue: "—",
+      description: "原生链接的打开位置。",
+    },
+    {
+      name: "rel",
+      type: "string",
+      defaultValue: "—",
+      description: "原生链接关系与安全属性。",
+    },
+    {
+      name: "onClick",
+      type: "MouseEventHandler<HTMLAnchorElement>",
+      defaultValue: "—",
+      description: "保留点击事件；演示中阻止默认跳转后更新本地路径。",
+    },
+    {
+      name: "render",
+      type: "ReactElement | render function",
+      defaultValue: "—",
+      description: "替换锚点为 Router Link 或其他真实元素；组件合并属性、事件与 ref。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "链接文字及可选图标。",
+    },
+  ],
+  "breadcrumb-page": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: '当前项名称及可选图标，固定 aria-current="page"。',
+    },
+  ],
+  "breadcrumb-separator": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "方向箭头",
+      description: "自定义装饰分隔内容；部件固定 aria-hidden，不参与路径朗读。",
+    },
+  ],
+  "breadcrumb-ellipsis": [
+    {
+      name: "aria-label",
+      type: "string",
+      defaultValue: '"显示更多层级"',
+      description: "为省略按钮提供可访问名称。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "省略号图标",
+      description: "替换按钮内容；仍需提供可读名称。",
+    },
+    {
+      name: "material",
+      type: "MaterialInput",
+      defaultValue: "Clear",
+      description: "替换省略按钮材质，不影响路径或菜单。",
+    },
+    {
+      name: "variant",
+      type: '"solid" | "glass" | "clear" | "flat"',
+      defaultValue: '"clear"',
+      description: "沿用 Button 的表面样式。",
+    },
+    {
+      name: "color",
+      type: "ButtonColor",
+      defaultValue: '"default"',
+      description: "共享语义或 CSS 染色，实例 tint 优先。",
+    },
+    {
+      name: "size",
+      type: 'ButtonProps["size"]',
+      defaultValue: '"icon-xs"',
+      description: "沿用 Button 的尺寸。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用省略按钮。",
+    },
+    {
+      name: "onClick",
+      type: 'ButtonProps["onClick"]',
+      defaultValue: "—",
+      description: "原生按钮点击；组合 Dropdown.Trigger 时由 Primitive 处理展开。",
+    },
+    {
+      name: "render",
+      type: 'ButtonProps["render"]',
+      defaultValue: "—",
+      description: "沿用 Button 的真实元素替换能力。",
+    },
+  ],
+
+  drawer: [
+    {
+      name: "side",
+      type: '"top" | "right" | "bottom" | "left"',
+      defaultValue: '"right"',
+      description: "位置、进入退出与滑动关闭方向。",
+    },
+    {
+      name: "open / defaultOpen",
+      type: "boolean",
+      defaultValue: "false",
+      description: "受控或初始展开状态。",
+    },
+    {
+      name: "onOpenChange",
+      type: "(open, details) => void",
+      defaultValue: "—",
+      description: "展开变化；details.reason 标识原因，details.cancel() 可取消。",
+    },
+    {
+      name: "onOpenChangeComplete",
+      type: "(open: boolean) => void",
+      defaultValue: "—",
+      description: "开关动画完成后回调。",
+    },
+    {
+      name: "modal",
+      type: 'boolean | "trap-focus"',
+      defaultValue: "true",
+      description: "true 锁定焦点、页面滚动并显示遮罩；false 允许页面交互。",
+    },
+    {
+      name: "disablePointerDismissal",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁止外部点击关闭；Escape 不受此属性影响。",
+    },
+  ],
+  "drawer-trigger": [
+    {
+      name: "render",
+      type: "ReactElement | render function",
+      defaultValue: "button",
+      description: "组合 Button 或自定义触发器。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁止打开。",
+    },
+  ],
+  "drawer-content": [
+    {
+      name: "material",
+      type: "MaterialInput",
+      defaultValue: "中性 Panel",
+      description: "替换面板材质，保留 lg 阴影；显式 tint 优先。",
+    },
+    {
+      name: "color",
+      type: "MaterialColor",
+      defaultValue: '"default"',
+      description: "语义色或 CSS 颜色的共享染色。",
+    },
+    {
+      name: "scrollBehavior",
+      type: '"inside" | "outside"',
+      defaultValue: '"inside"',
+      description: "正文独立滚动或整面板滚动。",
+    },
+    {
+      name: "showCloseButton",
+      type: "boolean",
+      defaultValue: "true",
+      description: "是否显示右上角默认关闭按钮。",
+    },
+    {
+      name: "initialFocus / finalFocus",
+      type: "boolean | RefObject | function",
+      defaultValue: "Primitive 默认行为",
+      description: "打开聚焦首个可操作元素；关闭返回触发器，可指定目标。",
+    },
+    {
+      name: "portalContainer",
+      type: "HTMLElement | RefObject | null",
+      defaultValue: "最近主题容器",
+      description: "指定浮层挂载位置。",
+    },
+    {
+      name: "className / style",
+      type: "value | (state) => value",
+      defaultValue: "—",
+      description: "调整面板宽高等；保留 Primitive 状态回调。",
+    },
+  ],
+  "drawer-header": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "标题和描述；自动为默认关闭按钮留出空间。",
+    },
+  ],
+  "drawer-title": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "为面板提供可访问名称。",
+    },
+  ],
+  "drawer-description": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "与面板关联的辅助说明。",
+    },
+  ],
+  "drawer-body": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "正文与长内容，inside 时独立滚动；允许鼠标选择文本。",
+    },
+  ],
+  "drawer-footer": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "底部操作。",
+    },
+    {
+      name: "showCloseButton",
+      type: "boolean",
+      defaultValue: "false",
+      description: "追加通用关闭按钮。",
+    },
+  ],
+  "drawer-close": [
+    {
+      name: "render",
+      type: "ReactElement | render function",
+      defaultValue: "button",
+      description: "组合自定义关闭按钮。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用该关闭入口。",
+    },
+  ],
+  citation: [
+    {
+      name: "open / defaultOpen",
+      type: "boolean",
+      defaultValue: "— / false",
+      description: "受控展开状态或初始展开状态。默认非模态，不会锁定页面交互。",
+    },
+    {
+      name: "onOpenChange",
+      type: "(open: boolean, eventDetails) => void",
+      defaultValue: "—",
+      description: "面板请求展开或关闭时调用；受控状态由调用方更新。",
+    },
+    {
+      name: "modal",
+      type: 'boolean | "trap-focus"',
+      defaultValue: "false",
+      description: 'false 保持非模态；true 或 "trap-focus" 按对应模式限制外部交互或焦点。',
+    },
+    {
+      name: "其余 Base UI Root 属性",
+      type: "CitationProps<Payload>",
+      defaultValue: "沿用 Base UI 默认值",
+      description: "继续支持 Base UI Popover.Root 的其他属性。",
+    },
+    {
+      name: "children",
+      type: 'CitationProps<Payload>["children"]',
+      defaultValue: "—",
+      description:
+        "组合 Citation.Trigger 和 Citation.Content；支持普通内容或读取 payload 的渲染函数。",
+    },
+  ],
+  "citation-trigger": [
+    {
+      name: "index",
+      type: "string | number",
+      defaultValue: "必填",
+      description: "调用方提供的来源编号或短标签；默认显示为 [编号]，不自动编号。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "[index]",
+      description: "替换可见编号或短标签。",
+    },
+    {
+      name: "aria-label",
+      type: "string",
+      defaultValue: "引用 {index}",
+      description: "覆盖可访问名称，可补充具体来源标题。",
+    },
+    {
+      name: "render",
+      type: "ReactElement | render function",
+      defaultValue: "button",
+      description: "替换触发器元素，常用于组合 Button。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁止此触发器打开面板。",
+    },
+    {
+      name: "className / style / ref / 原生属性",
+      type: "CitationTriggerProps<Payload>",
+      defaultValue: "—",
+      description: "沿用 Base UI Trigger 属性并作用于真实触发元素。",
+    },
+  ],
+  "citation-content": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "面板内容；可组合 Citation.Title、Citation.Description 和 Citation.Close。",
+    },
+    {
+      name: "side / align",
+      type: '"top" | "bottom" | "left" | "right" | "inline-start" | "inline-end" / "start" | "center" | "end"',
+      defaultValue: '"bottom" / "center"',
+      description: "设置面板相对触发器的方向和对齐方式；空间不足时自动避让。",
+    },
+    {
+      name: "sideOffset / alignOffset",
+      type: 'CitationContentProps["sideOffset"] / CitationContentProps["alignOffset"]',
+      defaultValue: "8 / 0",
+      description: "可用固定像素值或定位函数调整面板与触发器的距离、以及沿对齐方向的偏移。",
+    },
+    {
+      name: "showArrow",
+      type: "boolean",
+      defaultValue: "false",
+      description: "显示指向触发器的材质箭头。",
+    },
+    {
+      name: "material",
+      type: "MaterialInput",
+      defaultValue: "中性 Panel",
+      description: "替换面板材质，沿用主题的中等阴影。",
+    },
+    {
+      name: "portalContainer",
+      type: 'CitationContentProps["portalContainer"]',
+      defaultValue: "最近的 LumenProvider portal 容器；否则 body",
+      description: "指定浮层的挂载位置。",
+    },
+    {
+      name: "collisionBoundary / collisionPadding",
+      type: 'CitationContentProps["collisionBoundary"] / CitationContentProps["collisionPadding"]',
+      defaultValue: "clipping ancestors / 8",
+      description: "设置碰撞边界及边界内保留的间距。",
+    },
+    {
+      name: "initialFocus / finalFocus",
+      type: 'CitationContentProps["initialFocus"] / CitationContentProps["finalFocus"]',
+      defaultValue: "—",
+      description: "控制面板打开时的初始焦点和关闭后的焦点恢复目标。",
+    },
+    {
+      name: "render / className / style / ref",
+      type: "CitationContentProps",
+      defaultValue: "div / —",
+      description: "替换面板元素或设置状态样式，ref 访问实际 Citation 元素。",
+    },
+  ],
+  "citation-title": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "面板标题；同时为辅助技术提供弹出内容的名称。",
+    },
+    {
+      name: "className / style / ref / 原生属性",
+      type: "CitationTitleProps",
+      defaultValue: "—",
+      description: "沿用 Base UI Title 属性并设置标题样式。",
+    },
+  ],
+  "citation-description": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "为弹出面板提供补充说明。",
+    },
+    {
+      name: "className / style / ref / 原生属性",
+      type: "CitationDescriptionProps",
+      defaultValue: "—",
+      description: "沿用 Base UI Description 属性并设置说明样式。",
+    },
+  ],
+  "citation-close": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "关闭操作的可见内容。",
+    },
+    {
+      name: "render",
+      type: "ReactElement | render function",
+      defaultValue: "button",
+      description: "组合关闭操作与 Button；Citation 不会自动添加关闭按钮。",
+    },
+    {
+      name: "className / style / ref / 原生属性",
+      type: "CitationCloseProps",
+      defaultValue: "—",
+      description: "沿用 Base UI Close 属性并作用于关闭控件。",
+    },
+  ],
+  "citation-link": [
+    {
+      name: "index",
+      type: "string | number",
+      defaultValue: "必填",
+      description: "调用方提供的来源编号或短标签；默认显示为 [编号]，不自动编号。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "[index]",
+      description: "替换可见编号或短标签。",
+    },
+    {
+      name: "aria-label",
+      type: "string",
+      defaultValue: "引用 {index}",
+      description: "覆盖可访问名称，可补充具体来源标题。",
+    },
+    {
+      name: "href / target / rel",
+      type: "原生 anchor 属性",
+      defaultValue: "—",
+      description: "指定目标地址、打开方式与链接关系；href 可指向页内 id。",
+    },
+    {
+      name: "onClick",
+      type: "MouseEventHandler<HTMLAnchorElement>",
+      defaultValue: "—",
+      description: "可由调用方阻止默认跳转并定位或展示对应依据。",
+    },
+    {
+      name: "className / style / ref / 原生属性",
+      type: "CitationLinkProps",
+      defaultValue: "—",
+      description: "传递给真实 a 元素；不要求 Citation 根组件，不提供 render。",
+    },
+  ],
   attachment: [
     {
       name: "data",

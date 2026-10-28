@@ -33,3 +33,6 @@ export * from "./components/dropzone";
 export * from "./components/combobox";
 export * from "./components/image";
 export * from "./themes";
+export * from "./components/breadcrumb";
+export * from "./components/citation";
+export * from "./components/drawer";

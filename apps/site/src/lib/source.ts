@@ -5,6 +5,9 @@ import type { TOCItemType } from "fumadocs-core/toc";
 import { notFound } from "@tanstack/react-router";
 import { createElement } from "react";
 import {
+  ChevronRight,
+  Quote,
+  PanelLeft,
   AlignLeft,
   AppWindow,
   Badge,
@@ -43,6 +46,9 @@ import {
 } from "lucide-react";
 
 const documentIcons = {
+  ChevronRight,
+  Quote,
+  PanelLeft,
   AlignLeft,
   AppWindow,
   Badge,

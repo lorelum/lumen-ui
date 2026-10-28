@@ -20,6 +20,9 @@ export interface RegistryItem {
 
 const themeRoot = new URL("../../../packages/theme/src/", import.meta.url);
 export const registryComponents = {
+  breadcrumb: "LumenUI Breadcrumb",
+  citation: "LumenUI Citation",
+  drawer: "LumenUI Drawer",
   accordion: "LumenUI Accordion",
   attachment: "LumenUI Attachment",
   combobox: "LumenUI Combobox",
@@ -84,6 +87,7 @@ const styles = [
 ];
 
 export const registrySources = [
+  new URL("drawer/drawer.module.css", componentRoot),
   new URL("image/loading.ts", componentRoot),
   new URL("image/preview.tsx", componentRoot),
   new URL("image/preview.module.css", componentRoot),
@@ -155,7 +159,9 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
       ...(name === "image" || name === "attachment" ? ["yet-another-react-lightbox@3.32.2"] : []),
       ...(name === "code-block" || name === "markdown" ? ["shiki@4.5.0"] : []),
       ...(name === "markdown" ? ["streamdown@2.7.1"] : []),
-      ...(name === "toast" ||
+      ...(name === "breadcrumb" ||
+      name === "drawer" ||
+      name === "toast" ||
       name === "alert" ||
       name === "accordion" ||
       name === "input" ||
@@ -176,6 +182,23 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
         : []),
     ],
     files: [
+      ...(name === "breadcrumb" || name === "drawer"
+        ? createComponentRegistry("button").files.filter((file) => file.type === "registry:ui")
+        : []),
+      ...(name === "citation"
+        ? createComponentRegistry("popup").files.filter((file) => file.type === "registry:ui")
+        : []),
+      ...(name === "drawer"
+        ? ["drawer/drawer.module.css", "shared/floating-material.ts"].map((path): RegistryFile => ({
+            path: `components/ui/${path}`,
+            type: "registry:ui",
+            target: `@ui/${path}`,
+            content: readFileSync(new URL(path, componentRoot), "utf8").replaceAll(
+              'from "../../themes"',
+              'from "@/lib/lumen"',
+            ),
+          }))
+        : []),
       ...(name === "image"
         ? [
             ...createComponentRegistry("button").files.filter(
