@@ -20,6 +20,9 @@ export interface RegistryItem {
 
 const themeRoot = new URL("../../../packages/theme/src/", import.meta.url);
 export const registryComponents = {
+  radio: "LumenUI Radio",
+  slider: "LumenUI Slider",
+  switch: "LumenUI Switch",
   breadcrumb: "LumenUI Breadcrumb",
   citation: "LumenUI Citation",
   drawer: "LumenUI Drawer",
@@ -87,6 +90,7 @@ const styles = [
 ];
 
 export const registrySources = [
+  new URL("radio/surface.tsx", componentRoot),
   new URL("drawer/drawer.module.css", componentRoot),
   new URL("image/loading.ts", componentRoot),
   new URL("image/preview.tsx", componentRoot),
@@ -362,6 +366,17 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
                 'from "../themes"',
                 'from "@/lib/lumen"',
               ),
+          }))
+        : []),
+      ...(name === "radio"
+        ? ["radio/surface.tsx"].map((path): RegistryFile => ({
+            path: `components/ui/${path}`,
+            type: "registry:ui",
+            target: `@ui/${path}`,
+            content: readFileSync(new URL(path, componentRoot), "utf8").replaceAll(
+              'from "../../themes"',
+              'from "@/lib/lumen"',
+            ),
           }))
         : []),
       ...(name === "checkbox"

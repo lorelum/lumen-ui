@@ -1,0 +1,79 @@
+---
+title: Radio 单选框
+description: 在一组选项中选择一个值，支持表单校验与键盘操作。
+icon: CircleDot
+---
+
+## 安装
+
+<ComponentInstallation name="radio" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+通过 shadcn 安装时，从 `@/components/ui/radio` 导入。
+
+## 用法
+
+<ComponentPreview name="radio/basic" />
+
+## 示例
+
+### 样式
+
+Solid 强调选中项；Glass 保留透光表面；Flat 适合不需要外部阴影的紧凑表单。未选中项保持中性，选中圆点与表面同时变化。
+
+<ComponentPreview name="radio/variants" />
+
+### 颜色
+
+`color` 控制选中表面，支持语义色和 CSS 颜色或变量，不改变旁边的标签文字。
+
+<ComponentPreview name="radio/colors" />
+
+### 指定材质
+
+Balanced 适合柔和的选择表面，Clear 适合更通透的背景。`material` 替换默认表面，并继续与 `color` 组合；对象中的 `tint` 优先。
+
+<ComponentPreview name="radio/materials" />
+
+### 受控值
+
+由 `Radio.Group` 的 `value` 和 `onValueChange` 管理选择；只需初始值时使用 `defaultValue`。Tab 进入组，方向键移动并选择可用项，空格选择当前项。横排仅调整布局，不改变键盘行为。
+
+<ComponentPreview name="radio/controlled" />
+
+### 选项描述
+
+用 `aria-describedby` 将每项补充说明关联到对应 Radio；点击标签也可以选择。
+
+<ComponentPreview name="radio/descriptions" />
+
+### 禁用
+
+单项或整组的 `disabled` 都会禁止选择。禁用输入不参与原生表单提交。
+
+<ComponentPreview name="radio/disabled" />
+
+### 只读
+
+`readOnly` 保留当前选择与表单值，允许聚焦，但不能更改选择。
+
+<ComponentPreview name="radio/readonly" />
+
+### 表单校验
+
+`Field.Label` 命名整组，普通 `Label` 命名单项；不要给每项再包一层 Field。`Radio.Group` 自动接入 Field，不需要 `Field.Control`。`name` 可由 Field 提供，也可直接设在 Group；选中值进入表单，`required` 在提交时显示内联错误。
+
+<ComponentPreview name="radio/form" />
+
+## 参数
+
+`Radio` 作为选项放在 `Radio.Group` 内。组维护唯一选中值，不在单项上设置 `checked`。两者保留对应 Base UI 的原生事件、无障碍属性及函数形式 `className`、`style`；`render` 和 `ref` 作用于真实行为元素。
+
+### Radio
+
+<PropsTable name="radio" />
+
+### Radio.Group
+
+<PropsTable name="radio-group" />

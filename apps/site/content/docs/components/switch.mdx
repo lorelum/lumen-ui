@@ -1,0 +1,65 @@
+---
+title: Switch 开关
+description: 即时启用或关闭一项设置。
+icon: ToggleRight
+---
+
+## 安装
+
+<ComponentInstallation name="switch" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+通过 shadcn 安装时，从 `@/components/ui/switch` 导入。
+
+## 用法
+
+<ComponentPreview name="switch/basic" />
+
+## 示例
+
+### 尺寸
+
+<ComponentPreview name="switch/sizes" />
+
+### 颜色
+
+`color` 用于开启时的轨道；关闭时保持中性表面。滑块的位置同时表达状态。
+
+<ComponentPreview name="switch/colors" />
+
+### 状态
+
+`disabled` 禁止交互且不参与表单提交；`readOnly` 保留焦点与提交值，但不能切换。`Field.disabled` 会传递给内部开关。
+
+<ComponentPreview name="switch/states" />
+
+### 受控设置
+
+通过 `checked` 和 `onCheckedChange` 控制值；`defaultChecked` 只设置初始状态。关闭通知会禁用提示音开关，重新开启时保留原设置。
+
+<ComponentPreview name="switch/controlled" />
+
+### 表单
+
+Switch 可直接放入 Field，无需再包 Field.Control。`required` 要求开启后才能提交；错误通过 Field.Error 显示。`name` 指定字段名，开启提交 `value`（默认 `"on"`），关闭默认不提交，可用 `uncheckedValue` 指定关闭值。
+
+<ComponentPreview name="switch/form" />
+
+### 指定材质
+
+根组件的 `material` 替换轨道在开启和关闭时的默认材质，开启时仍由 `color` 染色；显式 `tint` 优先。`Switch.Thumb.material` 单独替换滑块表面。省略子元素时自动显示默认滑块，显式组合时放入一个 Switch.Thumb。
+
+<ComponentPreview name="switch/materials" />
+
+## 参数
+
+使用 Field.Label 关联标签，或给开关提供 `aria-label`。Tab 聚焦、Space 切换；只读开关保持值不变。根组件与滑块均支持 ref、render，以及接收实际状态的函数形式 className 和 style。
+
+### Switch
+
+<PropsTable name="switch" />
+
+### Switch.Thumb
+
+<PropsTable name="switch-thumb" />

@@ -36,3 +36,6 @@ export * from "./themes";
 export * from "./components/breadcrumb";
 export * from "./components/citation";
 export * from "./components/drawer";
+export * from "./components/radio";
+export * from "./components/slider";
+export * from "./components/switch";

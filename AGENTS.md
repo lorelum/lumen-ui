@@ -126,3 +126,7 @@
 
 - Drawer 基于 Base UI Drawer，根 side 同时定义四向位置、动画与关闭手势；Content 自动组合 contents Portal、遮罩和视口，沿用最近主题，默认中性 Panel、control 表面与 lg 阴影。Body 使用 Primitive.Content 支持正文选择，inside 固定标题与操作区、outside 由 Popup 整面板滚动，Body 在 outside 下不收缩；Viewport 只裁切滑入/拖动溢出，不能成为滚动容器，以免动画产生临时滚动条占位与贴边位移；受控状态、焦点返回和嵌套沿用 Primitive。结构部件不重复铺材质，不另造 Sheet 或手势内核。
 - Citation 复用 Popup 管理预览与焦点；Trigger 的 index 由调用方提供，Link 保留原生 anchor 定位，只有 Content 使用中性 Panel。来源数据、列表和请求留给调用方。Breadcrumb 使用原生 nav/ol/li 和可组合 Link，当前页语义独立，长路径省略通过 Dropdown 组合；不绑定 Router，不给结构层加玻璃。
+
+- Radio.Group 沿用 Base UI 的泛型选择、表单、禁用与只读行为；Radio 的 solid/glass/flat、color/material 与 Checkbox 共享配方，默认选中 Solid + Primary、未选中中性 Glass。材质挂在行为元素上，Field.Label 命名整组，Label 关联单项。
+- Switch 沿用 Base UI 的 checked、事件和 Field 表单行为；轨道关闭时用中性 Glass，开启时用 Solid 与 color，Thumb 默认中性 Solid。根与 Thumb 的 material 分别覆盖各自表面；支持 sm/default/lg，默认内置 Thumb，显式 children 替换。位移与按压过渡尊重减少动态效果。
+- Slider 沿用 Base UI 的单值/范围、步长、方向、键盘、碰撞和表单行为，不复制值或逐帧拖动状态。公开 Control/Track/Indicator/Thumb/Value/Mark；默认按值数量生成滑块，命名范围端点时显式组合 Thumb。轨道为中性 Glass、选中段为 Solid 强调色、滑块为独立 Glass 与 sm 阴影，各部件 material/color 可覆盖；Mark 只显示刻度，不改变 step。

@@ -1,0 +1,105 @@
+---
+title: Slider 滑动输入
+description: 通过拖动或键盘调整单值与范围，支持步长、刻度和表单。
+icon: SlidersHorizontal
+---
+
+## 安装
+
+<ComponentInstallation name="slider" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+通过 shadcn 安装时，从 `@/components/ui/slider` 导入。
+
+## 用法
+
+<ComponentPreview name="slider/basic" />
+
+## 示例
+
+### 范围
+
+数组中的每个值对应一个滑块。为范围的起止滑块分别设置名称和 `index`。`minStepsBetweenValues` 以步长为单位限制间距；本例使用 `thumbCollisionBehavior="none"`，两个滑块不会互相推动。默认行为是 `push`，也可选择 `swap`。
+
+<ComponentPreview name="slider/range" />
+
+### 步长与刻度
+
+`min` 是步长的起点；刻度用于说明位置，不改变取值步长。方向键按 `step` 调整，Page Up / Page Down 或 Shift + 方向键按 `largeStep` 调整，Home / End 移到边界。
+
+<ComponentPreview name="slider/steps" />
+
+### 受控值
+
+`onValueChange` 提供连续变化，`onValueCommitted` 用于完成一次调整后的确认操作。
+
+<ComponentPreview name="slider/controlled" />
+
+### 纵向
+
+纵向默认高 12rem，可通过 `className` 或 `style` 设置所需高度。数值由下向上增加。
+
+<ComponentPreview name="slider/vertical" />
+
+### 禁用
+
+根组件的 `disabled` 或外层 Field 的禁用状态会禁用整组；也可单独禁用一个 `Slider.Thumb`。
+
+<ComponentPreview name="slider/disabled" />
+
+### 格式化数值
+
+`format` 和 `locale` 同时用于数值显示与辅助技术。`Slider.Value` 可用函数子元素组合多个格式化值；特殊单位使用 Thumb 的 `getAriaValueText` 提供完整读法。
+
+<ComponentPreview name="slider/format" />
+
+### 颜色
+
+`color` 设置选中段的颜色，接受语义色、CSS 颜色或变量。Track、Indicator、Thumb 可以分别覆盖颜色和材质。
+
+<ComponentPreview name="slider/colors" />
+
+### 指定材质
+
+Clear 轨道适合强调通透感，Panel 滑块提供更厚的独立表面。材质在各部件配置，文字与布局不额外铺表面。
+
+<ComponentPreview name="slider/materials" />
+
+### 表单
+
+Field 的名称、标签、说明与校验直接关联 Slider。独立使用时通过 `name` 参与表单提交，通过 `form` 关联外部表单。
+
+<ComponentPreview name="slider/form" />
+
+## 参数
+
+所有 Primitive 部件保留对应的原生属性、`ref`、`render`，以及接收实际状态的 `className` / `style`。Mark 是普通 span，接受原生 span 属性。Slider 不提供只读状态；仅展示数值时使用普通文字或 Progress。
+
+### Slider
+
+<PropsTable name="slider" />
+
+### Slider.Control
+
+<PropsTable name="slider-control" />
+
+### Slider.Track
+
+<PropsTable name="slider-track" />
+
+### Slider.Indicator
+
+<PropsTable name="slider-indicator" />
+
+### Slider.Thumb
+
+<PropsTable name="slider-thumb" />
+
+### Slider.Value
+
+<PropsTable name="slider-value" />
+
+### Slider.Mark
+
+<PropsTable name="slider-mark" />
