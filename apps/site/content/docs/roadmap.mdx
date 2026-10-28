@@ -17,12 +17,12 @@ icon: Route
 | 优先级 | 待开发基础组件 | 待开发 Pro 组件 | 主要结果                          |
 | ------ | -------------: | --------------: | --------------------------------- |
 | P0     |              0 |              12 | 完成 AI 对话与应用导航            |
-| P1     |             13 |              14 | 管理 Agent 任务、上下文和业务数据 |
+| P1     |             10 |              14 | 管理 Agent 任务、上下文和业务数据 |
 | P2     |             12 |              14 | 构建 AI 工作台与专业工具          |
 
-### 已实现基础组件（40）
+### 已实现基础组件（43）
 
-[Accordion](/docs/components/accordion)、[Alert](/docs/components/alert)、[Attachment](/docs/components/attachment)、[Avatar](/docs/components/avatar)、[Badge](/docs/components/badge)、[Breadcrumb](/docs/components/breadcrumb)、[Button](/docs/components/button)、[Card](/docs/components/card)、[Chart](/docs/components/chart)、[Checkbox](/docs/components/checkbox)、[Citation](/docs/components/citation)、[CodeBlock](/docs/components/code-block)、[Combobox](/docs/components/combobox)、[Dialog](/docs/components/dialog)、[Drawer](/docs/components/drawer)、[Dropdown](/docs/components/dropdown)、[Dropzone](/docs/components/dropzone)、[Empty](/docs/components/empty)、[Field](/docs/components/field)、[Form](/docs/components/form)、[Image](/docs/components/image)、[Input](/docs/components/input)、[Label](/docs/components/label)、[Markdown](/docs/components/markdown)、[Pagination](/docs/components/pagination)、[Popup](/docs/components/popup)、[Progress](/docs/components/progress)、[Radio](/docs/components/radio)、[Select](/docs/components/select)、[Separator](/docs/components/separator)、[Skeleton](/docs/components/skeleton)、[Slider](/docs/components/slider)、[Spinner](/docs/components/spinner)、[Status](/docs/components/status)、[Switch](/docs/components/switch)、[Table](/docs/components/table)、[Tabs](/docs/components/tabs)、[Textarea](/docs/components/textarea)、[Toast](/docs/components/toast)、[Tooltip](/docs/components/tooltip)。
+[Accordion](/docs/components/accordion)、[Alert](/docs/components/alert)、[Attachment](/docs/components/attachment)、[Avatar](/docs/components/avatar)、[Badge](/docs/components/badge)、[Breadcrumb](/docs/components/breadcrumb)、[Button](/docs/components/button)、[Card](/docs/components/card)、[Chart](/docs/components/chart)、[Checkbox](/docs/components/checkbox)、[Citation](/docs/components/citation)、[CodeBlock](/docs/components/code-block)、[Combobox](/docs/components/combobox)、[Dialog](/docs/components/dialog)、[Drawer](/docs/components/drawer)、[Dropdown](/docs/components/dropdown)、[Dropzone](/docs/components/dropzone)、[Empty](/docs/components/empty)、[Field](/docs/components/field)、[Form](/docs/components/form)、[HoverCard](/docs/components/hover-card)、[Image](/docs/components/image)、[Input](/docs/components/input)、[Label](/docs/components/label)、[Markdown](/docs/components/markdown)、[NumberInput](/docs/components/number-input)、[Pagination](/docs/components/pagination)、[Popup](/docs/components/popup)、[Progress](/docs/components/progress)、[Radio](/docs/components/radio)、[Select](/docs/components/select)、[Separator](/docs/components/separator)、[Skeleton](/docs/components/skeleton)、[Slider](/docs/components/slider)、[Spinner](/docs/components/spinner)、[Status](/docs/components/status)、[Switch](/docs/components/switch)、[Table](/docs/components/table)、[Tabs](/docs/components/tabs)、[Textarea](/docs/components/textarea)、[Toast](/docs/components/toast)、[Toggle](/docs/components/toggle)、[Tooltip](/docs/components/tooltip)。
 
 Pro 表格列出直接使用的基础组件及其他 Pro 组件。没有阶段标记的基础组件来自上面这份清单；待开发依赖标注 P0、P1 或 P2。依赖另一个 Pro 时，也需要满足该 Pro 自己的依赖；标为“可选”的部件可通过插槽按需组合，不阻塞最小用法。
 
@@ -54,11 +54,8 @@ Pro 表格列出直接使用的基础组件及其他 Pro 组件。没有阶段�
 | **ColorPicker**  | 颜色面板、透明度与文本输入；统一解析和输出颜色值。           | Popup、Input、Slider、NumberInput；颜色算法复用成熟实现。                      |
 | **Command**      | 搜索输入、分组结果、键盘选择和快捷动作列表。                 | 采用成熟命令列表交互；跨资源搜索属于 GlobalSearch。                            |
 | **DatePicker**   | 输入日期、打开日历、单日或区间选择、清空与错误状态。         | Calendar、Input、Popup、Field；日期限制与显示格式由调用方指定。                |
-| **HoverCard**    | 悬停或键盘访问时显示较丰富的预览内容，支持移入面板继续查看。 | Base UI PreviewCard；简短说明继续使用 Tooltip。                                |
-| **NumberInput**  | 步进、范围、精度、格式化与空值，支持表单校验。               | Base UI NumberField；不把合法中间输入立即改回数值。                            |
 | **ScrollArea**   | 保留原生滚动的可定制滚动区域，处理横向、纵向和滚动条。       | Base UI ScrollArea；不在滚动时移动外部操作按钮。                               |
 | **Shimmer**      | 用于等待或处理中短文本的光感效果，可暂停并尊重减少动态效果。 | 共享光感与主题；不把等待动画伪装成实际生成进度。                               |
-| **Toggle**       | 可按下的按钮状态及单选、多选组合。                           | Base UI Toggle/ToggleGroup，公开为 Toggle 与 Toggle.Group。                    |
 | **TokenCounter** | 已用量、上限、剩余量和接近上限的提示；能区分估算值和实际值。 | Progress、Tooltip；token 数由调用方或 tokenizer 提供，不按字符数冒充精确结果。 |
 | **Tree**         | 节点展开、选择、禁用、键盘导航与按需加载入口。               | 优先复用成熟树形交互；虚拟化作为 VirtualList 接入后的增强。                    |
 
@@ -149,7 +146,7 @@ Pro 表格列出直接使用的基础组件及其他 Pro 组件。没有阶段�
 | 5：任务与管理 | 先完成 Calendar 再做 DatePicker；按需补 Command、Tree、ScrollArea、TokenCounter | 先做 Plan、FilterBar，再做 AgentRun、DataTable；其余 P1 按真实页面接入                  | Agent 状态、追问、上下文和管理数据形成可用页面；公开 UI 不绑定具体业务服务。 |
 | 6：专业工作台 | Resizable、Timeline、VirtualList；语音能力先有 AudioPlayer、Waveform            | 先 RunTrace、CodeEditor、Inspector，再 AgentWorkspace、EvaluationPanel、WorkflowBuilder | 各工作台能分别使用，也能通过插槽组合。                                       |
 
-P1 的基础层还有明确的同层顺序：NumberInput 先于 ColorPicker；ColorPicker 可复用 Slider。P2 的 Pro 层也要先完成 UploadQueue、DataTable 等依赖，才能交付 FileManager 和 ImportWizard。标为可选的部件可以后补，但不能把缺失的必需依赖藏在示例里。
+P1 的基础层还有明确的同层顺序：ColorPicker 可复用 NumberInput 与 Slider。P2 的 Pro 层也要先完成 UploadQueue、DataTable 等依赖，才能交付 FileManager 和 ImportWizard。标为可选的部件可以后补，但不能把缺失的必需依赖藏在示例里。
 
 ## 代码与接入边界
 

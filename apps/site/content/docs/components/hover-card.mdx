@@ -1,0 +1,71 @@
+---
+title: HoverCard 悬停卡片
+description: 悬停或键盘聚焦时展示丰富的补充内容，指针可移入面板继续阅读。
+icon: PanelsTopLeft
+---
+
+## 安装
+
+<ComponentInstallation name="hover-card" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+通过 shadcn 安装时，从 `@/components/ui/hover-card` 导入。
+
+## 用法
+
+悬停或使用 Tab 聚焦触发器可查看预览，指针可移入面板阅读或选择文字。简短文字说明使用 Tooltip；需要点击打开并完成操作时使用 Popup。重要内容应在页面中同样可获取，不只放在悬停预览里。
+
+<ComponentPreview name="hover-card/basic" />
+
+## 示例
+
+### 弹出方向
+
+`side` 指定优先方向，空间不足时自动避让。
+
+<ComponentPreview name="hover-card/positions" />
+
+### 对齐与间距
+
+`align` 控制对齐；`sideOffset` 控制与触发器的距离，`alignOffset` 沿对齐轴微调位置。
+
+<ComponentPreview name="hover-card/alignments" />
+
+### 箭头
+
+`showArrow` 默认关闭，需要强调内容与触发器的关联时开启。
+
+<ComponentPreview name="hover-card/arrow" />
+
+### 悬停延迟
+
+`delay` 与 `closeDelay` 配置在 Trigger 上，单位为毫秒。键盘聚焦沿用内核的即时反馈；Escape 可关闭预览。
+
+<ComponentPreview name="hover-card/delay" />
+
+### 受控状态
+
+`open` 与 `onOpenChange` 管理展开状态。示例链接只演示预览，不跳转离开页面。
+
+<ComponentPreview name="hover-card/controlled" />
+
+### 阅读材质
+
+Panel 适合较密集的信息，Balanced 更轻透，Smoked 适合深色阅读表面。只替换 Content 的材质，触发器仍保留自身外观。
+
+<ComponentPreview name="hover-card/materials" />
+
+## 参数
+
+### HoverCard
+
+<PropsTable name="hover-card" />
+
+### HoverCard.Trigger
+
+<PropsTable name="hover-card-trigger" />
+
+### HoverCard.Content
+
+<PropsTable name="hover-card-content" />

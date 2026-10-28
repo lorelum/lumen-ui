@@ -21,10 +21,12 @@
     "empty",
     "field",
     "form",
+    "hover-card",
     "image",
     "input",
     "label",
     "markdown",
+    "number-input",
     "pagination",
     "popup",
     "progress",
@@ -40,6 +42,7 @@
     "tabs",
     "textarea",
     "toast",
+    "toggle",
     "tooltip"
   ],
   "icon": "Blocks"

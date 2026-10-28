@@ -1,0 +1,99 @@
+---
+title: NumberInput 数字输入框
+description: 输入数值，支持步进、范围、格式化、空值与表单校验。
+icon: Hash
+---
+
+## 安装
+
+<ComponentInstallation name="number-input" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+通过 shadcn 安装时，从 `@/components/ui/number-input` 导入。
+
+## 用法
+
+<ComponentPreview name="number-input/basic" />
+
+## 示例
+
+### 样式
+
+<ComponentPreview name="number-input/variants" />
+
+### 尺寸
+
+尺寸在 `NumberInput.Group` 配置，统一控制输入框和两侧按钮的布局。
+
+<ComponentPreview name="number-input/sizes" />
+
+### 步长与范围
+
+`step` 控制按钮与方向键的步长；按住 Alt 使用 `smallStep`，按住 Shift 使用 `largeStep`。上、下方向键增减数值，Home 和 End 分别移至设置的最小值与最大值。默认输入可以暂时超出范围，失焦时收回范围；按钮与键盘步进始终遵守边界。
+
+`format.maximumFractionDigits` 控制格式化的小数位数，`minimumFractionDigits` 可补齐末尾零。编辑中的负号和小数点由输入内核保留，不需要在 `onChange` 中转成数字再写回。`snapOnStep` 可让步进吸附到步长倍数，`step="any"` 关闭步长校验。
+
+<ComponentPreview name="number-input/steps" />
+
+### 数字格式
+
+`format` 接受 `Intl.NumberFormatOptions`，`locale` 决定数字分隔符和本地化格式。货币符号、分组分隔符和百分号属于显示文本，`value`、`onValueChange` 与表单数据使用实际数值。例如 15% 对应 `0.15`。
+
+<ComponentPreview name="number-input/format" />
+
+### 受控与空值
+
+用 `value` 和 `onValueChange` 控制数值；清空后得到 `null`，不要把它转换为 `0`。`defaultValue` 只设置初始值。需要在一次调整完成后保存时使用 `onValueCommitted`，无需每次输入都请求保存。
+
+<ComponentPreview name="number-input/controlled" />
+
+### 禁用与只读
+
+`disabled` 阻止交互且不参与提交；`readOnly` 保留可聚焦、可复制和提交的值，禁止输入与步进。
+
+<ComponentPreview name="number-input/states" />
+
+### 调整输入布局
+
+不放置步进按钮即可得到纯输入框，仍可用键盘调整数值。按钮也可放在输入框同一侧；单位放普通文本即可，不需要改变实际数值。
+
+<ComponentPreview name="number-input/composition" />
+
+### 表面材质
+
+在 Group 设置 `material` 替换整个输入表面。Clear 适合轻量控件；轻染色可标识一组相关设置。输入与步进按钮共用外层表面，不重复包裹材质。
+
+<ComponentPreview name="number-input/materials" />
+
+### 表单校验
+
+NumberInput 直接接入 Field 与 Form，不需要额外包 `Field.Control`。`name`、`required`、`min`、`max` 和 `step` 配置在根组件；`placeholder`、原生输入事件和输入 ref 配置在 `NumberInput.Input`。
+
+`allowOutOfRange` 允许手动输入保留超出范围的数值，以便显示内联错误；它不会放开按钮或键盘步进的边界。要始终进行步长校验，同时指定 `min` 与 `step`。下面提交空值、超限值或小数会显示对应错误，修正后可提交。
+
+<ComponentPreview name="number-input/form" />
+
+## 参数
+
+根组件拥有实际数值与隐藏表单输入，`NumberInput.Input` 是可见的文本输入。格式化由 NumberInput 管理，不在 Input 上重复设置 `value`、`defaultValue` 或 `type="number"`；需要浏览器原生 number 行为时使用 `Input type="number"`。部件保留各自的 `render`、ref、函数形式 `className` / `style` 和适用的原生属性。
+
+### NumberInput
+
+<PropsTable name="number-input" />
+
+### NumberInput.Group
+
+<PropsTable name="number-input-group" />
+
+### NumberInput.Input
+
+<PropsTable name="number-input-input" />
+
+### NumberInput.Decrement
+
+<PropsTable name="number-input-decrement" />
+
+### NumberInput.Increment
+
+<PropsTable name="number-input-increment" />

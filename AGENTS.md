@@ -132,3 +132,7 @@
 - Radio.Group 沿用 Base UI 的泛型选择、表单、禁用与只读行为；Radio 的 solid/glass/flat、color/material 与 Checkbox 共享配方，默认选中 Solid + Primary、未选中中性 Glass。材质挂在行为元素上，Field.Label 命名整组，Label 关联单项。
 - Switch 沿用 Base UI 的 checked、事件和 Field 表单行为；轨道关闭时用中性 Glass，开启时用 Solid 与 color，Thumb 默认中性 Solid。根与 Thumb 的 material 分别覆盖各自表面；支持 sm/default/lg，默认内置 Thumb，显式 children 替换。位移与按压过渡尊重减少动态效果。
 - Slider 沿用 Base UI 的单值/范围、步长、方向、键盘、碰撞和表单行为，不复制值或逐帧拖动状态。公开 Control/Track/Indicator/Thumb/Value/Mark；默认按值数量生成滑块，命名范围端点时显式组合 Thumb。轨道为中性 Glass、选中段为 Solid 强调色、滑块为独立 Glass 与 sm 阴影，各部件 material/color 可覆盖；Mark 只显示刻度，不改变 step。
+
+- HoverCard 使用 Base UI PreviewCard 承担悬停、键盘焦点、移入面板与延迟行为；公开 Root/Trigger/Content，延迟放在 Trigger。Content 复用 FloatingContent 的完整透明度、缩放、方向、退出与 instant 动画以及最近主题 contents Portal，默认底部居中、8px、中性 Panel、md 阴影；可选箭头复用 PopupSurface。丰富预览用 HoverCard，简短说明用 Tooltip，点击操作用 Popup。
+- NumberInput 使用 Base UI NumberField 管理数值、格式、空值与中间输入；Root 拥有 name/value/format 与范围步长，Group 复用 controlMaterial 的 Glass/Flat、sm/none 阴影与统一焦点。Input 为可见文本，Increment/Decrement 沿用 Primitive 步进和禁用状态；表单使用 Field/Form。
+- Toggle 使用 Base UI Toggle/ToggleGroup 管理按下、单选、多选和键盘状态，公开 Toggle 与 Toggle.Group。Glass/Flat 复用共享控件配方，按住反馈复用 MotionMaterialLayers/usePressMotion，松手立即恢复，文字不缩放；Group 仅组织布局，无独立材质。

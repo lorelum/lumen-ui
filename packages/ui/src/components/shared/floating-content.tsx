@@ -29,6 +29,14 @@ const directionalAnimation = {
   menu: "data-[side=bottom]:slide-in-from-top-1 data-[side=inline-end]:slide-in-from-left-1 data-[side=inline-start]:slide-in-from-right-1 data-[side=left]:slide-in-from-right-1 data-[side=right]:slide-in-from-left-1 data-[side=top]:slide-in-from-bottom-1",
 };
 const contentAppearance = {
+  hovercard: {
+    className:
+      "relative isolate flex w-72 flex-col gap-3 rounded-xl p-4 text-sm outline-none data-instant:animate-none",
+    animation: directionalAnimation.menu,
+    positionMethod: "fixed",
+    positionerClassName: "isolate z-50",
+    surfaceOptions: floatingSurfaceOptions,
+  },
   select: {
     className:
       "relative isolate z-50 flex flex-col w-max min-w-[min(var(--available-width),max(9rem,var(--anchor-width)))] overflow-hidden rounded-lg ease-out",

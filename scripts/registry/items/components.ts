@@ -20,6 +20,9 @@ export interface RegistryItem {
 
 const themeRoot = new URL("../../../packages/theme/src/", import.meta.url);
 export const registryComponents = {
+  "hover-card": "LumenUI HoverCard",
+  "number-input": "LumenUI NumberInput",
+  toggle: "LumenUI Toggle",
   radio: "LumenUI Radio",
   slider: "LumenUI Slider",
   switch: "LumenUI Switch",
@@ -173,6 +176,7 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
       name === "alert" ||
       name === "accordion" ||
       name === "input" ||
+      name === "number-input" ||
       name === "dropdown" ||
       name === "select" ||
       name === "combobox" ||
@@ -190,7 +194,7 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
         : []),
     ],
     files: [
-      ...(["radio", "switch", "slider"].includes(name)
+      ...(["radio", "switch", "slider", "toggle"].includes(name)
         ? [
             "shared/motion-material.tsx",
             "shared/use-press-motion.ts",
@@ -205,7 +209,7 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
             ),
           }))
         : []),
-      ...(name === "breadcrumb" || name === "drawer"
+      ...(name === "breadcrumb" || name === "drawer" || name === "toggle"
         ? createComponentRegistry("button").files.filter((file) => file.type === "registry:ui")
         : []),
       ...(name === "citation"
@@ -313,7 +317,7 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
             "chart/legend.tsx",
             "shared/floating-material.ts",
           ]
-        : name === "select" || name === "dropdown" || name === "combobox"
+        : name === "select" || name === "dropdown" || name === "combobox" || name === "hover-card"
           ? ["shared/floating-material.ts", "shared/floating-content.tsx"]
           : name === "tooltip" || name === "popup"
             ? ["shared/floating-material.ts"]
@@ -327,7 +331,7 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
           'from "@/lib/lumen"',
         ),
       })),
-      ...(name === "tooltip" || name === "popup"
+      ...(name === "tooltip" || name === "popup" || name === "hover-card"
         ? [
             {
               path: "components/ui/shared/popup-surface.tsx",

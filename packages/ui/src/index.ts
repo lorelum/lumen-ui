@@ -39,3 +39,7 @@ export * from "./components/drawer";
 export * from "./components/radio";
 export * from "./components/slider";
 export * from "./components/switch";
+
+export * from "./components/hover-card";
+export * from "./components/number-input";
+export * from "./components/toggle";

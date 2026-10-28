@@ -1,0 +1,95 @@
+---
+title: Toggle 切换按钮
+description: 切换按钮的按下状态，组合单选或多选操作。
+icon: MousePointer2
+---
+
+## 安装
+
+<ComponentInstallation name="toggle" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+通过 shadcn 安装时，从 `@/components/ui/toggle` 导入。
+
+## 用法
+
+<ComponentPreview name="toggle/basic" />
+
+## 示例
+
+### 单选组合
+
+`Toggle.Group` 默认最多选中一项，每个按钮通过 `value` 标识。再次点击选中项可以取消，值始终是数组，未选择时为 `[]`。图标按钮使用 `aria-label` 说明用途。
+
+<ComponentPreview name="toggle/single" />
+
+### 多选组合
+
+设置 `multiple` 后，每个按钮可以独立开关。组合适合文字格式或筛选条件；内容页面导航使用 Tabs。
+
+<ComponentPreview name="toggle/multiple" />
+
+### 受控
+
+单按钮使用 `pressed` 和 `onPressedChange`，组合使用 `value` 和 `onValueChange`。组内选择由 Group 管理，无需再给每个按钮设置 `pressed`。
+
+<ComponentPreview name="toggle/controlled" />
+
+### 样式
+
+<ComponentPreview name="toggle/variants" />
+
+### 颜色
+
+`color` 控制选中表面的染色，也接受 CSS 颜色或变量；未选中时保持中性表面。
+
+<ComponentPreview name="toggle/colors" />
+
+### 尺寸
+
+文字按钮沿用 Button 的尺寸；纯图标使用 `icon`、`icon-xs`、`icon-sm` 或 `icon-lg`。
+
+<ComponentPreview name="toggle/sizes" />
+
+### 禁用
+
+`disabled` 可作用于单个按钮或整个组。禁用状态保留当前选择，不响应点击或按住反馈。
+
+<ComponentPreview name="toggle/disabled" />
+
+### 纵向排列
+
+横向组合使用左右方向键移动焦点，纵向使用上下方向键；Space 或 Enter 切换聚焦按钮。默认循环聚焦，设置 `loopFocus={false}` 后到达边界停止。
+
+<ComponentPreview name="toggle/vertical" />
+
+### 指定材质
+
+`material` 替换静止表面，选中态继续按 `color` 染色。显式 `tint` 优先于 `color`；需要固定染色时应自行保留可辨认的选中提示。
+
+<ComponentPreview name="toggle/materials" />
+
+### 按住反馈
+
+持续按住时，材质层进入透明玻璃并局部展开，文字和图标保持尺寸；松手立即恢复。`motionMaterial` 替换按住材质，`motionColor` 省略时跟随 `color`。
+
+<ComponentPreview name="toggle/motion" />
+
+### 自定义渲染
+
+`render` 保留 Primitive 的属性、事件和 ref。自定义按钮需展开传入属性，才能继续接收键盘与选择行为。
+
+<ComponentPreview name="toggle/render" />
+
+## 参数
+
+Toggle 是按钮状态，不自动创建表单字段。需要提交选择值时，由应用将受控值写入表单；不提供只读状态。
+
+### Toggle
+
+<PropsTable name="toggle" />
+
+### Toggle.Group
+
+<PropsTable name="toggle-group" />
