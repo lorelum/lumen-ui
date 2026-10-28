@@ -1,3 +1,5 @@
+/* The viewport clips motion; only the panel or body scrolls. Translated overflow
+   must not create temporary scrollbar gutters around an edge-aligned panel. */
 .viewport[data-side="right"] {
   justify-content: flex-end;
 }

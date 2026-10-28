@@ -109,7 +109,10 @@ function DrawerContent({
   const baseClassName = cn(
     styles.panel,
     "group/drawer pointer-events-auto relative z-50 flex min-h-0 shrink-0 flex-col gap-5 p-6 text-sm outline-none",
-    scrollBehavior === "inside" && "max-h-dvh overflow-hidden",
+    "max-h-dvh",
+    scrollBehavior === "inside"
+      ? "overflow-hidden"
+      : "overflow-x-hidden overflow-y-auto overscroll-contain",
   );
   const surfaceClassName: DrawerPrimitive.Popup.Props["className"] =
     typeof className === "function"
@@ -127,7 +130,7 @@ function DrawerContent({
         data-side={side}
         className={cn(
           styles.viewport,
-          "fixed inset-0 z-50 flex overflow-y-auto overscroll-contain",
+          "fixed inset-0 z-50 flex overflow-clip",
           modal !== true && "pointer-events-none",
         )}
       >
@@ -178,7 +181,7 @@ function DrawerHeader({ className, ...props }: React.ComponentProps<"div">) {
 
 function DrawerBody({ className, ...props }: DrawerPrimitive.Content.Props) {
   const classes =
-    "-mx-6 -my-1 min-h-0 px-6 py-1 leading-relaxed group-data-[scroll=inside]/drawer:overflow-y-auto group-data-[scroll=inside]/drawer:overscroll-contain";
+    "-mx-6 -my-1 min-h-0 px-6 py-1 leading-relaxed group-data-[scroll=inside]/drawer:overflow-y-auto group-data-[scroll=inside]/drawer:overscroll-contain group-data-[scroll=outside]/drawer:shrink-0";
   return (
     <DrawerPrimitive.Content
       data-slot="drawer-body"

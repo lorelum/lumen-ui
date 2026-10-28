@@ -124,5 +124,5 @@
 - 打包配置改变时安装真实 tgz 检查。提交前检查暂存列表与完整 diff，扫描秘密与私有运行数据，排除 node_modules、产物、缓存、日志、截图、环境文件和机器配置。
 - 不丢弃工作区中已有修改，不把历史改动冒充本次新增。用户要求提交此前迭代时一并审查后纳入；commit 与 push 分开报告，核对远端分支后才声称推送成功。
 
-- Drawer 基于 Base UI Drawer，根 side 同时定义四向位置、动画与关闭手势；Content 自动组合 contents Portal、遮罩和视口，沿用最近主题，默认中性 Panel、control 表面与 lg 阴影。Body 使用 Primitive.Content 支持正文选择，inside 固定标题与操作区、outside 整面板滚动；受控状态、焦点返回和嵌套沿用 Primitive。结构部件不重复铺材质，不另造 Sheet 或手势内核。
+- Drawer 基于 Base UI Drawer，根 side 同时定义四向位置、动画与关闭手势；Content 自动组合 contents Portal、遮罩和视口，沿用最近主题，默认中性 Panel、control 表面与 lg 阴影。Body 使用 Primitive.Content 支持正文选择，inside 固定标题与操作区、outside 由 Popup 整面板滚动，Body 在 outside 下不收缩；Viewport 只裁切滑入/拖动溢出，不能成为滚动容器，以免动画产生临时滚动条占位与贴边位移；受控状态、焦点返回和嵌套沿用 Primitive。结构部件不重复铺材质，不另造 Sheet 或手势内核。
 - Citation 复用 Popup 管理预览与焦点；Trigger 的 index 由调用方提供，Link 保留原生 anchor 定位，只有 Content 使用中性 Panel。来源数据、列表和请求留给调用方。Breadcrumb 使用原生 nav/ol/li 和可组合 Link，当前页语义独立，长路径省略通过 Dropdown 组合；不绑定 Router，不给结构层加玻璃。
