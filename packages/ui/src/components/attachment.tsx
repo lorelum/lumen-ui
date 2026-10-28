@@ -98,7 +98,11 @@ function AttachmentRoot({
               "w-fit max-w-full gap-2 rounded-full",
               size === "sm" ? "px-2.5 py-1.5 text-xs" : "px-3 py-2",
             ),
-          variant !== "thumbnail" && "has-data-[attachment-remove]:pr-9",
+          variant === "chip" && "has-data-[attachment-remove]:pr-9",
+          variant === "card" &&
+            (size === "sm"
+              ? "has-data-[attachment-remove]:pr-10"
+              : "has-data-[attachment-remove]:pr-12"),
           variant === "thumbnail" &&
             (size === "sm" ? "w-20 flex-col gap-2 rounded-xl" : "w-32 flex-col gap-2 rounded-xl"),
           className,
@@ -334,10 +338,12 @@ function AttachmentStatus({ className, children, ...props }: AttachmentStatusPro
 }
 export type AttachmentRemoveProps = ButtonProps;
 function AttachmentRemove({ onClick, children, className, ...props }: AttachmentRemoveProps) {
-  const { data, onRemove, variant } = useAttachment();
+  const { data, onRemove, variant, size } = useAttachment();
   const base = cn(
     "pointer-events-none absolute z-10 opacity-0 transition-opacity group-hover/attachment:pointer-events-auto group-hover/attachment:opacity-100 group-focus-within/attachment:pointer-events-auto group-focus-within/attachment:opacity-100 motion-reduce:transition-none",
-    variant === "chip" ? "right-1 top-1/2 -translate-y-1/2" : "right-1 top-1",
+    variant === "chip" && "right-1 top-1/2 -translate-y-1/2",
+    variant === "card" && cn("top-1/2 -translate-y-1/2", size === "sm" ? "right-2" : "right-3"),
+    variant === "thumbnail" && (size === "sm" ? "right-1.5 top-1.5" : "right-2 top-2"),
   );
   return (
     <Button
