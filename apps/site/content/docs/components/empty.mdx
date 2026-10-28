@@ -14,35 +14,70 @@ icon: Inbox
 
 ## 用法
 
+组合 `Empty.Header`、`Empty.Media`、`Empty.Title` 和 `Empty.Description` 说明空的原因；媒体和操作均可选，操作或表单放在 `Empty.Content` 中。
+
+标题和说明会在容器内自然换行，连续的项目名或标识符也不会撑开内容区域。
+
+独立放置时，为根传入 `material={{ preset: "panel", transmission: 0 }}` 承载文字；已有 Card 或其他容器表面时，不必重复设置根材质。这里使用不透明 Panel，让白、黑和彩色预览背景下的文字都有稳定底色。
+
 <ComponentPreview name="empty/basic" />
 
 ## 示例
 
+### 首次创建
+
+创建、取消与移除由示例管理本地状态；Card 同时承载空状态和创建后的项目列表，移除最后一个项目后恢复空状态。
+
+<ComponentPreview name="empty/onboarding" />
+
 ### 搜索无结果
+
+搜索框保留在空状态之外，清除关键词后显示全部结果并将焦点返回搜索框。
 
 <ComponentPreview name="empty/search" />
 
 ### 卡片中的紧凑空状态
 
-`size="sm"` 减少空状态的间距和内边距；外层 `Card` 提供卡片表面。
+`size="sm"` 同时缩小内边距、组间距、图标媒体和标题字号。外层 `Card` 提供表面，`Empty` 不再传入根材质；收藏与移除可往返体验。
 
 <ComponentPreview name="empty/card" />
 
 ### 自定义媒体
 
+默认媒体不自动添加表面，适合放置自带外观的头像或图片，避免重复包裹。
+
 <ComponentPreview name="empty/avatar" />
 
 ### 媒体颜色
 
-`Empty.Media.color` 为媒体表面选择语义色。`variant="icon"` 默认使用 Glass 材质，因此无需显式传入 `material`。
+`Empty.Media.color` 只调整媒体材质的颜色，不代表成功、错误或搜索等业务状态。`variant="icon"` 默认使用 Glass，无需显式传入 `material`；下面同时展示默认颜色作为基准。
 
 <ComponentPreview name="empty/colors" />
 
 ### 媒体材质
 
-`Empty.Media.material` 替换 icon variant 的默认 Glass 表面。下面的示例保持默认颜色，只比较适合图标媒体的材质。
+`Empty.Media.material` 只替换媒体表面，不改变根区域。图标默认使用 Glass；Clear 更轻，Balanced 提供标准雾面。下面保持默认颜色，比较六种内置材质：`clear`、`balanced`、`tinted`、`danger`、`panel`、`smoked`。颜色和材质对照共用外层 Card 承载文字，各 Empty 根不再叠加表面。
 
 <ComponentPreview name="empty/materials" />
+
+### 独立区域表面
+
+没有外层表面、又需要形成独立区域时，可为根 `Empty` 显式设置 `material="panel"`。根材质与媒体材质分别控制各自表面；嵌入 `Card` 或表格时，通常保留根的默认无表面布局。
+
+彩色图片等复杂背景上，不应直接叠放无表面的文字。下面将 Panel 的 `transmission` 设为 `0`，关闭背景透出；它只影响根区域，媒体材质仍可独立选择。
+
+<ComponentPreview name="empty/surface" />
+
+### 加载与错误
+
+请求未完成时使用 `Spinner` 或 `Skeleton`，不要提前显示空状态。成功后无数据、筛选无结果、请求失败及权限不足由宿主应用区分；若用 Empty 表达错误，应说明具体原因和可执行的恢复操作，而不是统一显示“暂无内容”。
+
+### 可访问性
+
+- `Empty.Title` 渲染为 `div`，不是默认标题元素；确有章节语义时，通过原生 `role="heading"` 和适当的 `aria-level` 指定层级。
+- `Empty.Description` 渲染为 `p`，只放段落内容；表单、列表等块级内容放入 `Empty.Content`。
+- 在装饰性图标节点上设置 `aria-hidden`，有信息的图片提供文本替代，不要统一隐藏整个媒体容器。
+- Empty 不自动设置 landmark、`status` 或 `alert`。宿主负责内容替换后的焦点管理；需要播报动态结果时，在条件分支外保留简短的 `role="status"` 文本，不要把输入框、按钮和整个结果区域一起设为 live region。
 
 ## 参数
 

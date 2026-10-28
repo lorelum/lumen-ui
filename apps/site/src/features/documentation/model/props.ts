@@ -1649,19 +1649,28 @@ export const componentProps = {
       name: "size",
       type: '"default" | "sm"',
       defaultValue: '"default"',
-      description: "调整空状态的间距与内边距，不改变表面材质。",
+      description:
+        "联动调整根内边距、组间距、icon 媒体及其图标尺寸、标题字号；不改变材质或说明字号。",
     },
     {
       name: "material",
       type: "MaterialInput",
       defaultValue: "undefined（无表面）",
-      description: "显式传入时为整个 Empty 区域添加材质；默认不绘制表面，适合嵌入卡片或其他容器。",
+      description:
+        "为根区域添加材质，与 Empty.Media.material 独立；默认无表面，适合嵌入 Card 或表格。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "组合 Header、Media、Title、Description 和 Content。",
     },
     {
       name: "className / style / ref",
       type: 'ComponentProps<"div">',
       defaultValue: "—",
-      description: "设置根容器的原生属性。",
+      description:
+        "沿用 div 原生属性，包括样式、ref、事件和 aria-*；焦点管理及动态结果播报由宿主负责。",
     },
   ],
   "empty-media": [
@@ -1669,20 +1678,32 @@ export const componentProps = {
       name: "variant",
       type: '"default" | "icon"',
       defaultValue: '"default"',
-      description: "icon 提供图标布局，并默认使用 Glass 材质和 sm 阴影；媒体表面不跟随光。",
+      description: "default 不自动添加表面；icon 提供固定图标布局，默认使用 Glass 材质。",
     },
     {
       name: "material",
       type: "MaterialInput",
       defaultValue: 'variant="icon" 时为 Glass；否则无表面',
-      description: "设置 Empty.Media 自身的材质，不影响 Empty 根区域。",
+      description: "仅设置媒体自身的材质，不影响根区域；可传入材质名或 { preset, ...参数 }。",
     },
     {
       name: "color",
       type: "MaterialColor",
       defaultValue: '"default"',
       description:
-        "设置媒体材质的颜色，支持 default、primary、success、warning、danger 或 CSS 颜色。",
+        "设置媒体材质的颜色，支持 default、primary、success、warning、danger 或 CSS 颜色，不代表业务状态。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "放置图标、头像或图片；装饰图标隐藏朗读，有信息的图片需提供文本替代。",
+    },
+    {
+      name: "className / style / ref",
+      type: 'Omit<ComponentProps<"div">, "color">',
+      defaultValue: "—",
+      description: "沿用 div 原生属性；color 使用上述材质颜色类型。",
     },
   ],
   badge: [
@@ -3477,7 +3498,7 @@ export const componentProps = {
       name: "className / style / ref",
       type: 'ComponentProps<"div">',
       defaultValue: "—",
-      description: "沿用对应原生元素属性。",
+      description: "沿用 div 原生属性，包括样式、ref、事件和 aria-*。",
     },
   ],
   "empty-title": [
@@ -3485,13 +3506,13 @@ export const componentProps = {
       name: "children",
       type: "ReactNode",
       defaultValue: "—",
-      description: "空状态标题。",
+      description: "空状态标题内容；默认渲染为 div，不自动提供标题语义。",
     },
     {
       name: "className / style / ref",
       type: 'ComponentProps<"div">',
       defaultValue: "—",
-      description: "沿用对应原生元素属性。",
+      description: '沿用 div 原生属性；需要章节标题时设置 role="heading" 和适当的 aria-level。',
     },
   ],
   "empty-description": [
@@ -3499,13 +3520,13 @@ export const componentProps = {
       name: "children",
       type: "ReactNode",
       defaultValue: "—",
-      description: "空状态说明。",
+      description: "渲染在 p 中的说明文字或行内内容；表单、列表等块级内容放入 Empty.Content。",
     },
     {
       name: "className / style / ref",
       type: 'ComponentProps<"p">',
       defaultValue: "—",
-      description: "沿用对应原生元素属性。",
+      description: "沿用 p 原生属性，包括样式、ref、事件和 aria-*。",
     },
   ],
   "empty-content": [
@@ -3513,13 +3534,13 @@ export const componentProps = {
       name: "children",
       type: "ReactNode",
       defaultValue: "—",
-      description: "放置操作或补充内容。",
+      description: "放置操作、表单、列表或其他块级补充内容；多个操作可通过子容器组织并换行。",
     },
     {
       name: "className / style / ref",
       type: 'ComponentProps<"div">',
       defaultValue: "—",
-      description: "沿用对应原生元素属性。",
+      description: "沿用 div 原生属性，包括样式、ref、事件和 aria-*。",
     },
   ],
   "field-group": [

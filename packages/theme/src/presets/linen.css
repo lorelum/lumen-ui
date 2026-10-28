@@ -28,7 +28,7 @@
   --brand: #007aff;
   --brand-ink: var(--brand-700);
   --primary: var(--brand);
-  --primary-foreground: var(--neutral-50);
+  --primary-foreground: var(--neutral-950);
   --material-clear-tint: var(--neutral-50);
   --material-balanced-tint: var(--neutral-100);
   --material-panel-tint: var(--neutral-50);
@@ -106,7 +106,7 @@
   --brand: #0a84ff;
   --brand-ink: var(--brand-300);
   --primary: var(--brand);
-  --primary-foreground: var(--neutral-50);
+  --primary-foreground: var(--neutral-950);
   --material-clear-tint: var(--neutral-800);
   --material-balanced-tint: var(--neutral-500);
   --material-panel-tint: var(--neutral-800);

@@ -55,6 +55,8 @@ const appTheme = defineTheme({
 
 `--brand-50` 到 `--brand-950` 从品牌色派生；`--neutral-50` 到 `--neutral-950` 是独立的灰阶。数字越大，明度越低。品牌色阶保留色相并限制色度，中性色阶的色度为零。亮暗模式选用不同层级，更换品牌色不会给普通表面染色。
 
+Linen 的品牌蓝强调表面使用深色 `--primary-foreground`，亮暗模式保持相同的文字颜色，以保证小字号操作文字的对比度。更换品牌色时应同时检查前景色，必要时一并覆盖 `--primary-foreground`，并核对悬停与按下状态。
+
 下面可以更换品牌色，同时查看色阶与亮暗两种模式。Danger 等语义色独立保留，Solid Default 仍为白底。
 
 <ComponentPreview name="theme-colors" />

@@ -3,7 +3,7 @@ import { Empty } from "@lorelum/lumen-ui/components/empty";
 
 export default function EmptyAvatar() {
   return (
-    <Empty>
+    <Empty material={{ preset: "panel", transmission: 0 }}>
       <Empty.Header>
         <Empty.Media>
           <Avatar size="lg">

@@ -3,13 +3,13 @@ import { Empty } from "@lorelum/lumen-ui/components/empty";
 
 export default function EmptyBasic() {
   return (
-    <Empty>
+    <Empty material={{ preset: "panel", transmission: 0 }}>
       <Empty.Header>
         <Empty.Media variant="icon">
-          <Inbox />
+          <Inbox aria-hidden="true" />
         </Empty.Media>
-        <Empty.Title>没有找到匹配项</Empty.Title>
-        <Empty.Description>调整筛选条件后再试一次。</Empty.Description>
+        <Empty.Title>暂无内容</Empty.Title>
+        <Empty.Description>添加内容后会显示在这里。</Empty.Description>
       </Empty.Header>
     </Empty>
   );
