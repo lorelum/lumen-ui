@@ -270,16 +270,36 @@ export const componentProps = {
       description: "映射原生 object-fit，控制图片如何填充预留区域。",
     },
     {
+      name: "objectPosition",
+      type: 'CSSProperties["objectPosition"]',
+      defaultValue: "浏览器默认（50% 50%）",
+      description:
+        "Cover 裁切位置，接受 center、top、百分比等 CSS 位置语法；style.objectPosition 可覆盖。",
+    },
+    {
+      name: "radius",
+      type: '"none" | "sm" | "md" | "lg" | "xl" | "full"',
+      defaultValue: '"xl"',
+      description: "图片与占位表面共用的圆角；containerProps 可进一步定制外框。",
+    },
+    {
+      name: "fallbackSrc",
+      type: "string",
+      defaultValue: "—",
+      description:
+        "主资源失败后尝试一次的备用地址；备用请求不沿用 srcSet/sizes，失败后显示 fallback。无主地址时直接使用。",
+    },
+    {
       name: "fallback",
       type: "ReactNode",
       defaultValue: "ImageOff 图标",
-      description: "图片加载失败或地址缺失时显示的内容。",
+      description: "图片及备用资源都无法显示时的内容；null 只保留占位材质壳。",
     },
     {
       name: "loadingFallback",
       type: "ReactNode",
       defaultValue: "Skeleton",
-      description: "图片加载过程中的占位内容，与失败内容共用占位材质壳。",
+      description: "加载过程的占位内容，与失败内容共用材质壳；null 关闭默认 Skeleton。",
     },
     {
       name: "material",
@@ -288,10 +308,24 @@ export const componentProps = {
       description: "替换加载和失败占位的共享表面；图片加载成功后移除材质，不遮盖图片内容。",
     },
     {
+      name: "disableAnimation",
+      type: "boolean",
+      defaultValue: "false",
+      description: "关闭图片淡入和默认 Skeleton 脉冲；系统减少动态效果时也不播放。",
+    },
+    {
+      name: "onStatusChange",
+      type: '(status: "loading" | "loaded" | "error") => void',
+      defaultValue: "—",
+      description:
+        "报告初始、资源变化和缓存完成后的真实展示状态；回调身份变化不会重复报告同一状态。",
+    },
+    {
       name: "containerProps",
       type: 'ComponentProps<"div">',
       defaultValue: "—",
-      description: "外框的 className、style、ref、事件和无障碍属性。",
+      description:
+        "外框的 className、style、ref、事件和无障碍属性；容器布局、响应式宽度在这里配置，不转发给 img。",
     },
     {
       name: "loading",
@@ -345,7 +379,20 @@ export const componentProps = {
       name: "onError",
       type: "ReactEventHandler<HTMLImageElement>",
       defaultValue: "—",
-      description: "实际图片加载失败时调用，内部同步显示 fallback。",
+      description: "每次真实图片请求失败时调用；包括主资源失败后使用备用图片，不会被内部恢复吞掉。",
+    },
+    {
+      name: "draggable",
+      type: "boolean",
+      defaultValue: "浏览器默认",
+      description: "原生图片拖动能力；false 可阻止浏览器拖出图片。",
+    },
+    {
+      name: "title / id / aria-* / 原生事件",
+      type: "原生 img 属性",
+      defaultValue: "—",
+      description:
+        "传给真实 img。点击查看时组合可聚焦的 Dialog.Trigger，Image 不自行添加按钮语义。",
     },
     {
       name: "className / style",

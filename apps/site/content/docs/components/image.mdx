@@ -24,17 +24,37 @@ icon: Image
 
 <ComponentPreview name="image/fit" />
 
+### 圆角与裁切位置
+
+`radius` 同时控制图片裁切和占位轮廓，默认 `xl`。`objectPosition` 沿用 CSS 的位置语法，在 Cover 裁切时选择保留的区域；`aspectRatio` 可独立覆盖原生尺寸推导出的比例。`style.objectFit` 和 `style.objectPosition` 仍可显式覆盖。
+
+<ComponentPreview name="image/appearance" />
+
+### 响应式资源
+
+`srcSet` 和 `sizes` 交给浏览器选择图片，不由组件下载或判断屏幕尺寸。此例用可缩放 SVG 作为单个候选；栅格图片可在同一 `srcSet` 提供多个宽度候选。`loading="lazy"` 适合非首屏内容，首屏重要图片可改用 `loading="eager"`、`fetchPriority="high"`。`decoding`、`crossOrigin`、`referrerPolicy` 保留原生含义。
+
+<ComponentPreview name="image/responsive" />
+
 ### 失败占位
 
-图片加载失败后显示默认图标，可用 `fallback` 替换内容。加载与失败占位共用中性 Panel 表面，使用主题染色、共享小阴影并关闭跟随光；自定义内容也保留这层表面。下面使用无效图片数据触发真实失败，切换按钮会更换 `src`，重新加载可用图片。
+图片加载失败后显示默认图标，可用 `fallback` 替换内容。显式提供 `fallbackSrc` 时，主资源失败后尝试这张备用图片，移除主资源的 `srcSet` 与 `sizes`；备用图片也失败才显示占位，不循环重试。省略主地址时可直接使用备用图片。下面依次展示默认占位、自定义内容和备用图片，切换按钮可恢复主资源。
 
 <ComponentPreview name="image/fallback" />
 
-加载过程中显示 Skeleton，`loadingFallback` 可替换这段占位。省略地址时直接显示失败占位。图片失败只表示资源无法展示，不代表附件上传失败。
+加载过程中显示 Skeleton，`loadingFallback` 可替换内容，传 `null` 只保留占位材质；`fallback={null}` 同样关闭失败内容。没有任何图片地址时显示失败占位。图片失败只表示资源无法展示，不代表附件上传失败。
+
+### 加载状态与原生节点
+
+`onStatusChange` 报告 `loading`、`loaded`、`error`，包含缓存图片完成与资源变化；切换 `src`、`srcSet`、`sizes` 或 `fallbackSrc` 会重新解析状态。状态来自浏览器，不提供强制显示成功的受控属性。`onLoad`、`onError` 保留真实原生事件，主资源失败、备用资源成功仍分别触发对应事件，不为缓存补造事件。`ref` 指向当前真实图片，支持对象、回调及回调清理。
+
+<ComponentPreview name="image/events" />
+
+图片成功后默认淡入，系统减少动态效果时不播放。`disableAnimation` 同时关闭淡入与默认 Skeleton 的脉冲；自定义加载内容的动画由调用方控制。
 
 ### 占位材质
 
-`material` 只替换加载和失败时的占位表面，可按所在页面选择更通透的 Clear。图片加载成功后移除占位材质，不给图片叠加玻璃、阴影或反光。
+加载与失败占位共用中性 Panel 表面、共享小阴影并关闭跟随光，自定义内容保留同一材质壳。`material` 只替换这层表面，可按所在页面选择更通透的 Clear。图片加载成功后移除占位材质，不给图片叠加玻璃、阴影或反光。
 
 <ComponentPreview name="image/materials" />
 

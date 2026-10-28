@@ -1,6 +1,6 @@
 import {
   useEffect,
-  useImperativeHandle,
+  useCallback,
   useRef,
   useState,
   type ComponentProps,
@@ -11,17 +11,31 @@ import { ImageOff } from "lucide-react";
 import { cn } from "cn";
 import { useMaterial, type MaterialInput } from "../themes";
 import { Skeleton } from "./skeleton";
+import { imageRequest, imageResult, type ImageLoadState, type ImageStatus } from "./image/loading";
+export type { ImageStatus } from "./image/loading";
 
 export type ImageProps = Omit<ComponentProps<"img">, "alt" | "children"> & {
   alt: string;
   fit?: "cover" | "contain" | "fill" | "none" | "scale-down";
+  objectPosition?: CSSProperties["objectPosition"];
   aspectRatio?: CSSProperties["aspectRatio"];
+  radius?: "none" | "sm" | "md" | "lg" | "xl" | "full";
+  fallbackSrc?: string;
   fallback?: ReactNode;
   loadingFallback?: ReactNode;
   material?: MaterialInput;
+  disableAnimation?: boolean;
+  onStatusChange?: (status: ImageStatus) => void;
   containerProps?: ComponentProps<"div">;
 };
-type ImageState = { source: string; status: "loading" | "loaded" | "error" };
+const radiusClasses = {
+  none: "rounded-none",
+  sm: "rounded-sm",
+  md: "rounded-md",
+  lg: "rounded-lg",
+  xl: "rounded-xl",
+  full: "rounded-full",
+};
 
 export function Image({
   src,
@@ -31,10 +45,15 @@ export function Image({
   width,
   height,
   fit = "cover",
+  objectPosition,
   aspectRatio,
+  radius = "xl",
+  fallbackSrc,
   fallback,
   loadingFallback,
   material,
+  disableAnimation = false,
+  onStatusChange,
   containerProps = {},
   className,
   style,
@@ -44,10 +63,30 @@ export function Image({
   ...props
 }: ImageProps) {
   const imageRef = useRef<HTMLImageElement>(null);
-  useImperativeHandle(ref, () => imageRef.current!, []);
-  const source = JSON.stringify([src, srcSet, sizes]);
-  const [state, setState] = useState<ImageState>({ source, status: "loading" });
-  const status = !src && !srcSet ? "error" : state.source === source ? state.status : "loading";
+  const mergedRef = useCallback(
+    (image: HTMLImageElement | null) => {
+      imageRef.current = image;
+      const cleanup = typeof ref === "function" ? ref(image) : undefined;
+      if (ref && typeof ref !== "function") ref.current = image;
+      return () => {
+        imageRef.current = null;
+        if (typeof cleanup === "function") cleanup();
+        else if (typeof ref === "function") ref(null);
+        else if (ref) ref.current = null;
+      };
+    },
+    [ref],
+  );
+  const [state, setState] = useState<ImageLoadState>();
+  const request = imageRequest({ src, srcSet, sizes, fallbackSrc }, state);
+  const { source, usingFallback, displayedSrc, canFallback, status } = request;
+  const lastNotification = useRef("");
+  useEffect(() => {
+    const notification = `${source}:${status}`;
+    if (lastNotification.current === notification) return;
+    lastNotification.current = notification;
+    onStatusChange?.(status);
+  }, [source, status, onStatusChange]);
   const surface = useMaterial(
     status === "loaded"
       ? undefined
@@ -66,10 +105,10 @@ export function Image({
   useEffect(() => {
     const image = imageRef.current;
     // Cached images may finish before React attaches the load listener.
-    if (image?.complete && (src || srcSet)) {
-      setState({ source, status: image.naturalWidth > 0 ? "loaded" : "error" });
+    if (image?.complete && (displayedSrc || srcSet)) {
+      setState(imageResult(request, image.naturalWidth > 0));
     }
-  }, [source, src, srcSet]);
+  }, [source, displayedSrc, srcSet, usingFallback, canFallback]);
 
   return (
     <div
@@ -80,7 +119,8 @@ export function Image({
       aria-busy={status === "loading" || undefined}
       className={cn(
         surface.className,
-        "relative inline-block max-w-full overflow-hidden rounded-xl align-middle",
+        "relative inline-block max-w-full overflow-hidden align-middle",
+        radiusClasses[radius],
         status !== "loaded" && !ratio && !height && "min-h-24 min-w-24",
         containerClassName,
       )}
@@ -94,29 +134,38 @@ export function Image({
     >
       <img
         {...props}
-        ref={imageRef}
-        src={src || undefined}
-        srcSet={srcSet}
-        sizes={sizes}
+        ref={mergedRef}
+        src={displayedSrc || undefined}
+        srcSet={request.srcSet}
+        sizes={request.sizes}
         alt={alt}
         width={width}
         height={height}
         aria-hidden={status === "error" ? true : props["aria-hidden"]}
         data-slot="image-content"
-        className={cn("block size-full", status !== "loaded" && "opacity-0", className)}
-        style={{ objectFit: fit, ...style }}
+        className={cn(
+          "block size-full",
+          !disableAnimation && "motion-safe:transition-opacity motion-safe:duration-200",
+          status !== "loaded" && "opacity-0",
+          className,
+        )}
+        style={{ objectFit: fit, objectPosition, ...style }}
         onLoad={(event) => {
-          setState({ source, status: "loaded" });
+          setState(imageResult(request, true));
           onLoad?.(event);
         }}
         onError={(event) => {
-          setState({ source, status: "error" });
+          setState(imageResult(request, false));
           onError?.(event);
         }}
       />
       {status === "loading" && (
         <div className="absolute inset-0" aria-hidden="true">
-          {loadingFallback ?? <Skeleton className="size-full rounded-[inherit]" />}
+          {loadingFallback === undefined ? (
+            <Skeleton animate={!disableAnimation} className="size-full rounded-[inherit]" />
+          ) : (
+            loadingFallback
+          )}
         </div>
       )}
       {status === "error" && (

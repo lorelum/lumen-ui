@@ -84,6 +84,7 @@ const styles = [
 ];
 
 export const registrySources = [
+  new URL("image/loading.ts", componentRoot),
   ...[
     "shared/feedback-material.ts",
     "toast/types.ts",
@@ -173,7 +174,17 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
     ],
     files: [
       ...(name === "image"
-        ? createComponentRegistry("skeleton").files.filter((file) => file.type === "registry:ui")
+        ? [
+            ...createComponentRegistry("skeleton").files.filter(
+              (file) => file.type === "registry:ui",
+            ),
+            {
+              path: "components/ui/image/loading.ts",
+              type: "registry:ui" as const,
+              target: "@ui/image/loading.ts",
+              content: readFileSync(new URL("image/loading.ts", componentRoot), "utf8"),
+            },
+          ]
         : []),
       ...(name === "attachment"
         ? (["button", "progress", "image"] as const).flatMap((dependency) =>
