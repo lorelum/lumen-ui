@@ -20,7 +20,7 @@ icon: Paperclip
 
 ### 附件形态
 
-`variant` 按展示用途选择：`thumbnail` 是独立的方形图片缩略图，`card` 保留文件名、类型与大小，`chip` 将普通文件收成紧凑标签。形态不根据文件类型自动切换，排列与分组由应用决定。
+`variant` 按展示用途选择：`thumbnail` 将图片铺满圆角方形缩略图，`card` 保留文件名、类型与大小，`chip` 将普通文件收成紧凑标签。形态不根据文件类型自动切换，排列与分组由应用决定。
 
 <ComponentPreview name="attachment/variants" />
 
@@ -32,7 +32,7 @@ icon: Paperclip
 
 ### 移除附件
 
-`onRemove` 只通知调用方，由应用更新文件列表。同一份 `data` 可以用于输入区和消息，消息中的附件省略回调即可。文件选择与拖放交给 [Dropzone](/docs/components/dropzone)。
+`onRemove` 只通知调用方，由应用更新文件列表。删除按钮在悬停或附件内部获得键盘焦点时显示。图片中的按钮悬浮在右上角；信息卡和标签为按钮预留固定横向空间，避免遮住文件名或在出现时挤动内容。同一份 `data` 可以用于输入区和消息，消息中的附件省略回调即可。文件选择与拖放交给 [Dropzone](/docs/components/dropzone)。
 
 <ComponentPreview name="attachment/removable" />
 

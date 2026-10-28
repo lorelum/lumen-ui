@@ -1,3 +1,4 @@
+import landscape from "../../features/lumen/assets/tahoe-flow.svg";
 import { useState } from "react";
 import { Attachment } from "@lorelum/lumen-ui/components/attachment";
 import { Image } from "@lorelum/lumen-ui/components/image";
@@ -6,9 +7,9 @@ import { Dialog } from "@lorelum/lumen-ui/components/dialog";
 export default function AttachmentPreview() {
   const [open, setOpen] = useState(false);
   const data = {
-    name: "头像插画.svg",
+    name: "湖面插画.svg",
     type: "image/svg+xml",
-    previewUrl: "/images/avatar-demo.svg",
+    previewUrl: landscape,
   };
   return (
     <>
@@ -22,9 +23,9 @@ export default function AttachmentPreview() {
           <Dialog.Body>
             <Image
               src={data.previewUrl}
-              alt="头像插画"
+              alt="湖面插画"
               fit="contain"
-              containerProps={{ className: "mx-auto size-64" }}
+              containerProps={{ className: "aspect-video w-full" }}
             />
           </Dialog.Body>
         </Dialog.Content>

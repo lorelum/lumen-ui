@@ -59,7 +59,8 @@ export const componentProps = {
     {
       name: "onRemove",
       type: "() => void",
-      description: "提供后默认显示移除按钮；调用方负责更新附件列表。",
+      description:
+        "提供后可在悬停或附件内部获得焦点时显示悬浮移除按钮；信息卡与标签稳定预留空间，不遮挡文件名、不改变布局。调用方负责更新附件列表。",
       defaultValue: "—",
     },
     {

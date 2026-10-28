@@ -1,10 +1,11 @@
+import landscape from "../../features/lumen/assets/tahoe-flow.svg";
 import { useState } from "react";
 import { Image } from "@lorelum/lumen-ui/components/image";
 import { Button } from "@lorelum/lumen-ui/components/button";
 
 export default function ImageFallback() {
   const [broken, setBroken] = useState(true);
-  const src = broken ? "data:image/png;base64,broken" : "/images/avatar-demo.svg";
+  const src = broken ? "data:image/png;base64,broken" : landscape;
   return (
     <div className="w-full max-w-xl space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">

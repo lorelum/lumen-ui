@@ -1,3 +1,4 @@
+import landscape from "../../features/lumen/assets/tahoe-flow.svg";
 import { useState } from "react";
 import {
   Attachment,
@@ -12,7 +13,7 @@ const initialFiles: { id: string; data: AttachmentData; variant: AttachmentProps
   {
     id: "cover",
     variant: "thumbnail",
-    data: { name: "封面插画.svg", type: "image/svg+xml", previewUrl: "/images/avatar-demo.svg" },
+    data: { name: "封面插画.svg", type: "image/svg+xml", previewUrl: landscape },
   },
   {
     id: "brief",
@@ -65,10 +66,10 @@ export default function AttachmentContexts() {
           </Dialog.Header>
           <Dialog.Body>
             <Image
-              src="/images/avatar-demo.svg"
-              alt="蓝色抽象插画"
+              src={landscape}
+              alt="蓝绿色湖面与山脊插画"
               fit="contain"
-              containerProps={{ className: "aspect-square w-full" }}
+              containerProps={{ className: "aspect-video w-full" }}
             />
           </Dialog.Body>
         </Dialog.Content>

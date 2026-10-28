@@ -1,3 +1,4 @@
+import landscape from "../../features/lumen/assets/tahoe-flow.svg";
 import { Attachment } from "@lorelum/lumen-ui/components/attachment";
 
 export default function AttachmentVariants() {
@@ -10,7 +11,7 @@ export default function AttachmentVariants() {
           data={{
             name: "封面插画.svg",
             type: "image/svg+xml",
-            previewUrl: "/images/avatar-demo.svg",
+            previewUrl: landscape,
           }}
         />
       </div>

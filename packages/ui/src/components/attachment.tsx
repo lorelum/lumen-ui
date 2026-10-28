@@ -98,10 +98,9 @@ function AttachmentRoot({
               "w-fit max-w-full gap-2 rounded-full",
               size === "sm" ? "px-2.5 py-1.5 text-xs" : "px-3 py-2",
             ),
+          variant !== "thumbnail" && "has-data-[attachment-remove]:pr-9",
           variant === "thumbnail" &&
-            (size === "sm"
-              ? "w-20 flex-col gap-2 rounded-xl p-1"
-              : "w-32 flex-col gap-2 rounded-xl p-1"),
+            (size === "sm" ? "w-20 flex-col gap-2 rounded-xl" : "w-32 flex-col gap-2 rounded-xl"),
           className,
         )}
         style={{ ...surface.style, ...style }}
@@ -151,7 +150,12 @@ function AttachmentPreview({ className, children, ...props }: AttachmentPreviewP
         fit="cover"
         aspectRatio={1}
         fallback={<Icon aria-hidden="true" className="size-5" />}
-        containerProps={{ className: "size-full rounded-[inherit]" }}
+        containerProps={{
+          className:
+            variant === "thumbnail"
+              ? "size-full overflow-visible rounded-none"
+              : "size-full rounded-[inherit]",
+        }}
       />
     ) : (
       <Icon aria-hidden="true" className="size-5" />
@@ -159,7 +163,7 @@ function AttachmentPreview({ className, children, ...props }: AttachmentPreviewP
   const previewClass = cn(
     "flex shrink-0 items-center justify-center overflow-hidden text-current",
     variant === "thumbnail"
-      ? "aspect-square w-full rounded-lg bg-accent/50"
+      ? "aspect-square w-full rounded-[inherit] bg-accent/50"
       : variant === "chip"
         ? "size-5 rounded bg-transparent [&_svg]:size-4"
         : size === "sm"
@@ -170,7 +174,7 @@ function AttachmentPreview({ className, children, ...props }: AttachmentPreviewP
     <div
       {...props}
       data-slot="attachment-preview"
-      className={cn("shrink-0", variant === "thumbnail" && "w-full", className)}
+      className={cn("shrink-0", variant === "thumbnail" && "w-full rounded-[inherit]", className)}
     >
       {onOpen && !insideOpen ? (
         <Button
@@ -197,7 +201,7 @@ function AttachmentMain({ children }: { children: React.ReactNode }) {
     <div
       className={cn(
         "flex min-w-0 flex-1 items-center gap-3",
-        variant === "thumbnail" && "w-full",
+        variant === "thumbnail" && "w-full rounded-[inherit]",
         (variant === "chip" || size === "sm") && "gap-2",
       )}
     >
@@ -210,7 +214,7 @@ function AttachmentOpen({ className, onClick, children, ...props }: AttachmentOp
   const { data, onOpen, variant, size } = useAttachment();
   const base = cn(
     "flex min-w-0 items-center gap-3 text-left text-inherit",
-    variant === "thumbnail" ? "w-full rounded-lg" : "flex-1 rounded-md",
+    variant === "thumbnail" ? "w-full rounded-[inherit]" : "flex-1 rounded-md",
     (variant === "chip" || size === "sm") && "gap-2",
   );
   return (
@@ -331,6 +335,10 @@ function AttachmentStatus({ className, children, ...props }: AttachmentStatusPro
 export type AttachmentRemoveProps = ButtonProps;
 function AttachmentRemove({ onClick, children, className, ...props }: AttachmentRemoveProps) {
   const { data, onRemove, variant } = useAttachment();
+  const base = cn(
+    "pointer-events-none absolute z-10 opacity-0 transition-opacity group-hover/attachment:pointer-events-auto group-hover/attachment:opacity-100 group-focus-within/attachment:pointer-events-auto group-focus-within/attachment:opacity-100 motion-reduce:transition-none",
+    variant === "chip" ? "right-1 top-1/2 -translate-y-1/2" : "right-1 top-1",
+  );
   return (
     <Button
       variant={variant === "thumbnail" ? "glass" : "flat"}
@@ -338,10 +346,11 @@ function AttachmentRemove({ onClick, children, className, ...props }: Attachment
       size="icon-xs"
       className={
         typeof className === "function"
-          ? (state) => cn(variant === "thumbnail" && "absolute right-1.5 top-1.5", className(state))
-          : cn(variant === "thumbnail" && "absolute right-1.5 top-1.5", className)
+          ? (state) => cn(base, className(state))
+          : cn(base, className)
       }
       aria-label={`移除 ${data.name}`}
+      data-attachment-remove=""
       {...props}
       onClick={(event) => {
         onClick?.(event);
