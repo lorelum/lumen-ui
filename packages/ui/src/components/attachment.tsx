@@ -93,7 +93,7 @@ function AttachmentRoot({
           surface.className,
           "group/attachment relative flex min-w-0 items-center text-sm",
           variant === "card" &&
-            (size === "sm" ? "gap-1.5 rounded-md p-1.5" : "gap-2 rounded-lg p-2"),
+            (size === "sm" ? "gap-1.5 rounded-md p-1.5 pr-3" : "gap-2 rounded-lg p-2 pr-4"),
           variant === "chip" &&
             cn(
               "w-fit max-w-full gap-2 rounded-full",
