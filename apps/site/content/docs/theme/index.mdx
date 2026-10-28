@@ -106,20 +106,21 @@ const appTheme = defineTheme({
 
 ## 滚动条
 
-`LumenProvider` 作用域内的滚动条静止时隐藏，实际滚动时显示细滑块；停止后短暂停留，再淡出。鼠标只移入内容区不会显示或加粗滑块，移到滑块本身时才显示较粗的拖动入口。横纵方向共用一套参数，轨道占位保持不变，不因显示、淡出或加粗挤动内容。
+`LumenProvider` 作用域内的滚动条静止时隐藏，实际滚动时显示细滑块；停止 1 秒后淡出。鼠标只移入内容区不会显示或加粗滑块，移到滑块本身时才淡入并平滑加粗，移开后平滑变细并按滚动状态淡出。横纵方向共用一套参数，轨道占位保持不变，不因显示、淡出或加粗挤动内容。
 
 键盘、滚轮、触摸及程序产生的实际滚动共用这套反馈；不接管滚动位置，不拦截 wheel，也不自动滚动。应用继续决定容器的高度、`overflow` 和滚动策略。局部 Provider 与默认 portal 继承相应主题，无需额外的滚动条 Provider。
 
-| token                       | 默认值                    | 用途                                                     |
-| --------------------------- | ------------------------- | -------------------------------------------------------- |
-| `--scrollbar-size`          | `8px`                     | 固定轨道厚度，同时用于纵向宽度与横向高度。               |
-| `--scrollbar-thin-size`     | `4px`                     | 滚动时的细滑块厚度，不大于轨道厚度。                     |
-| `--scrollbar-hover-size`    | `8px`                     | 指针落在滑块本身时的厚度，不大于轨道厚度。               |
-| `--scrollbar-hide-delay`    | `450ms`                   | 最后一次滚动后，开始淡出前的停留时间，接受 `ms` 或 `s`。 |
-| `--scrollbar-fade-duration` | `180ms`                   | 淡出时长，接受 `ms` 或 `s`；减少动态效果时直接隐藏。     |
-| `--scrollbar-width`         | `thin`                    | 标准属性路径的粗细，用于不支持滚动条伪元素的浏览器。     |
-| `--scrollbar-thumb`         | `var(--muted-foreground)` | 滑块颜色，随亮暗模式使用共享中性色。                     |
-| `--scrollbar-track`         | `transparent`             | 轨道颜色，与滑块一起淡出。                               |
+| token                        | 默认值                    | 用途                                                     |
+| ---------------------------- | ------------------------- | -------------------------------------------------------- |
+| `--scrollbar-size`           | `8px`                     | 固定轨道厚度，同时用于纵向宽度与横向高度。               |
+| `--scrollbar-thin-size`      | `4px`                     | 滚动时的细滑块厚度，不大于轨道厚度。                     |
+| `--scrollbar-hover-size`     | `8px`                     | 指针落在滑块本身时的厚度，不大于轨道厚度。               |
+| `--scrollbar-hide-delay`     | `1000ms`                  | 最后一次滚动后，开始淡出前的停留时间，接受 `ms` 或 `s`。 |
+| `--scrollbar-hover-duration` | `180ms`                   | 悬停淡入与粗细往返过渡的时长。                           |
+| `--scrollbar-fade-duration`  | `180ms`                   | 淡出时长，接受 `ms` 或 `s`；减少动态效果时直接隐藏。     |
+| `--scrollbar-width`          | `thin`                    | 标准属性路径的粗细，用于不支持滚动条伪元素的浏览器。     |
+| `--scrollbar-thumb`          | `var(--muted-foreground)` | 滑块颜色，随亮暗模式使用共享中性色。                     |
+| `--scrollbar-track`          | `transparent`             | 轨道颜色，与滑块一起淡出。                               |
 
 在已有主题的 `variables.default` 中配置；亮暗需要不同值时使用 `variables.light` / `variables.dark`。例如延长滑块保留和淡出的时间：
 
@@ -127,7 +128,7 @@ const appTheme = defineTheme({
 const appTheme = defineTheme({
   variables: {
     default: {
-      "--scrollbar-hide-delay": "600ms",
+      "--scrollbar-hide-delay": "1500ms",
       "--scrollbar-fade-duration": "300ms",
     },
   },
@@ -138,9 +139,9 @@ const appTheme = defineTheme({
 
 <ComponentPreview name="theme-scrollbars" />
 
-Chromium / WebKit 使用原生滚动条伪元素，只有 `thumb:hover` 改变滑块内部厚度。标准 CSS 属性不提供独立的滑块 hover 选择，因此其他浏览器沿用系统的 hover 外观，并保留滚动显示与淡出。Provider 只观察原生滚动事件；不增加独立滚动引擎。
+Chromium / WebKit 在固定轨道中绘制原生滑块，最小滑块长度为 24px，不显示轨道按钮。Provider 被动观察指针是否落在滑块范围内，通过主题变量逐帧调整透明度和内部厚度，保持进入、移开和中途反向都连续；不依赖原生滚动条伪元素的 CSS transition。其他浏览器沿用标准属性与系统 hover 外观，并保留滚动显示与淡出。滚动和拖动始终由浏览器处理。
 
-`forced-colors` 模式保留常显的系统滚动条，尊重系统高对比度；减少动态效果时取消淡出动画。仅加载 CSS、不使用 Provider 时保留可见滑块。样式限于 `.lumen-ui` 及后代，作用域之外的文档滚动条不受影响；显式挂到外部容器的 portal 需要由该容器提供主题作用域。
+`forced-colors` 模式保留常显的系统滚动条，尊重系统高对比度；减少动态效果时取消淡出和悬停动画。仅加载 CSS、不使用 Provider 时保留可见滑块。样式限于 `.lumen-ui` 及后代，作用域之外的文档滚动条不受影响；显式挂到外部容器的 portal 需要由该容器提供主题作用域。
 
 ## 默认表面颜色
 

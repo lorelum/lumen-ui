@@ -2,8 +2,25 @@ import { useEffect, useState } from "react";
 import { Button } from "@lorelum/lumen-ui/components/button";
 import { Markdown } from "@lorelum/lumen-ui/components/markdown";
 
-const answer =
-  "### 增量回复\n\n这一段包含 **尚未闭合的强调**，文本到达时会保持可读。\n\n```typescript\nconst message = 'Hello';\nconsole.log(message);\n```\n\n回复完成。";
+const answer = `### 发布前检查
+
+核心流程已通过，下面是 **检查结果**：
+
+| 项目 | 结果 |
+| --- | --- |
+| 类型检查 | 通过 |
+| 组件构建 | 通过 |
+| 页面交互 | 待复核 |
+
+- 在预览页检查明暗主题
+- 复制配置到应用，确认实际效果
+
+\`\`\`typescript
+const release = { ready: true, theme: "linen" };
+console.log(release);
+\`\`\`
+
+> 确认页面交互后，再发布更新。`;
 
 export default function MarkdownStreaming() {
   const [length, setLength] = useState(0);

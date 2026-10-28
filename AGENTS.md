@@ -59,8 +59,8 @@
 
 ### 公共滚动条
 
-- 公共滚动条由 theme foundation 与 LumenProvider 的被动 scroll 监听共同提供。静止隐藏，实际滚动显示细滑块，停止后按主题 hide-delay/fade-duration 淡出；不拦截 wheel、不修改 scrollTop/scrollLeft，不通过 React 逐帧渲染。
-- Chromium/WebKit 的轨道 width/height 共用固定 --scrollbar-size；细/粗滑块通过透明边框在轨道内部绘制，只有 thumb:hover 加粗，不能用内容区 hover 加粗。--scrollbar-thin-size、--scrollbar-hover-size、颜色和时间由主题配置。其他浏览器沿用标准 width/color 与系统 hover 外观。
+- 公共滚动条由 theme foundation 与 LumenProvider 的被动 scroll 监听共同提供。静止隐藏，实际滚动显示细滑块，停止 1 秒后按主题 hide-delay/fade-duration 淡出；不拦截 wheel、不修改 scrollTop/scrollLeft，不通过 React 逐帧渲染。
+- Chromium/WebKit 的轨道 width/height 共用固定 --scrollbar-size；细/粗滑块通过透明边框在轨道内部绘制，滑块最小长度固定 24px、无轨道按钮；Provider 按实际滑块范围观察指针，以 rAF 插值淡入和粗细，移开同样平滑，不能用内容区 hover 加粗。--scrollbar-thin-size、--scrollbar-hover-size、--scrollbar-hover-duration、颜色和时间由主题配置。其他浏览器沿用标准 width/color 与系统 hover 外观。
 - 最近的 Provider 只处理自己的滚动目标，局部主题与内部 portal 继承相应变量。纯 CSS 用法保持可见滑块；forced-colors 保留系统常显滚动条，减少动态效果时直接隐藏。ScrollArea 的专门交互仍按路线图独立交付。
 
 ### 通用规则

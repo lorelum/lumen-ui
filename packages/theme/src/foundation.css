@@ -91,6 +91,8 @@
   /* 每个元素独立记录可见度，父容器滚动不会点亮子容器的滚动条。 */
   :where(.lumen-ui[data-lumen-scrollbars], .lumen-ui[data-lumen-scrollbars] *) {
     --lumen-scrollbar-opacity: 0;
+    --lumen-scrollbar-hover-x: 0;
+    --lumen-scrollbar-hover-y: 0;
   }
 
   /* 轨道占位固定，只有滑块自身 hover 时改变内部绘制宽度。 */
@@ -105,18 +107,40 @@
       height: var(--scrollbar-size);
     }
 
+    :where(.lumen-ui, .lumen-ui *)::-webkit-scrollbar-button {
+      display: none;
+    }
+
     :where(.lumen-ui, .lumen-ui *)::-webkit-scrollbar-thumb {
+      --lumen-scrollbar-hover: var(--lumen-scrollbar-hover-y, 0);
+      min-width: 24px;
+      min-height: 24px;
       background: color-mix(
         in srgb,
-        var(--scrollbar-thumb) calc(var(--lumen-scrollbar-opacity, 1) * 100%),
+        var(--scrollbar-thumb)
+          calc(max(var(--lumen-scrollbar-opacity, 1), var(--lumen-scrollbar-hover)) * 100%),
         transparent
       );
       background-clip: padding-box;
-      border: calc((var(--scrollbar-size) - var(--scrollbar-thin-size)) / 2) solid transparent;
+      border: calc(
+          (
+              var(--scrollbar-size) - var(--scrollbar-thin-size) -
+                (var(--scrollbar-hover-size) - var(--scrollbar-thin-size)) *
+                var(--lumen-scrollbar-hover)
+            ) /
+            2
+        )
+        solid transparent;
       border-radius: var(--radius);
     }
 
-    :where(.lumen-ui, .lumen-ui *)::-webkit-scrollbar-thumb:hover {
+    :where(.lumen-ui, .lumen-ui *)::-webkit-scrollbar-thumb:horizontal {
+      --lumen-scrollbar-hover: var(--lumen-scrollbar-hover-x, 0);
+    }
+
+    :where(.lumen-ui, .lumen-ui *):where(
+        :not([data-lumen-scrollbars], [data-lumen-scrollbars] *)
+      )::-webkit-scrollbar-thumb:hover {
       background-color: var(--scrollbar-thumb);
       border-width: calc((var(--scrollbar-size) - var(--scrollbar-hover-size)) / 2);
     }
@@ -142,10 +166,14 @@
       height: revert;
     }
 
+    :where(.lumen-ui, .lumen-ui *)::-webkit-scrollbar-button,
     :where(.lumen-ui, .lumen-ui *)::-webkit-scrollbar-thumb,
     :where(.lumen-ui, .lumen-ui *)::-webkit-scrollbar-thumb:hover,
     :where(.lumen-ui, .lumen-ui *)::-webkit-scrollbar-track,
     :where(.lumen-ui, .lumen-ui *)::-webkit-scrollbar-corner {
+      display: revert;
+      min-width: revert;
+      min-height: revert;
       background: revert;
       background-clip: revert;
       border: revert;

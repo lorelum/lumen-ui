@@ -6,7 +6,8 @@
   --scrollbar-size: 8px;
   --scrollbar-thin-size: 4px;
   --scrollbar-hover-size: 8px;
-  --scrollbar-hide-delay: 450ms;
+  --scrollbar-hide-delay: 1000ms;
+  --scrollbar-hover-duration: 180ms;
   --scrollbar-fade-duration: 180ms;
   --scrollbar-thumb: var(--muted-foreground);
   --scrollbar-track: transparent;
