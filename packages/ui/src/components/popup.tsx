@@ -1,11 +1,9 @@
 "use client";
 
 import { Popover as PopupPrimitive } from "@base-ui/react/popover";
-import { useDirection } from "@base-ui/react/direction-provider";
-import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
-import { floatingMaterial, floatingSurfaceOptions } from "./shared/floating-material";
-import { useLumenTheme, useMaterial, type MaterialInput } from "../themes";
+import { FloatingContent, useFloatingSide } from "./shared/floating-content";
+import type { MaterialInput } from "../themes";
 import { PopupSurface, popupArrowClassName } from "./shared/popup-surface";
 
 export type PopupProps<Payload = unknown> = PopupPrimitive.Root.Props<Payload>;
@@ -40,61 +38,30 @@ function PopupContent({
   collisionBoundary,
   collisionPadding = 8,
   portalContainer,
-  material = floatingMaterial,
-  className,
-  style,
+  material,
   ...props
 }: PopupContentProps) {
-  const { portalContainer: themeContainer } = useLumenTheme();
-  const direction = useDirection();
-  const physicalSide =
-    side === "inline-start"
-      ? direction === "rtl"
-        ? "right"
-        : "left"
-      : side === "inline-end"
-        ? direction === "rtl"
-          ? "left"
-          : "right"
-        : side;
-  const {
-    className: materialClass,
-    style: materialStyle,
-    ...surface
-  } = useMaterial(material, floatingSurfaceOptions);
-  const classes = cn(
-    materialClass,
-    "flex w-72 max-w-(--available-width) origin-(--transform-origin) flex-col gap-3 rounded-xl p-4 text-sm outline-none transition-[opacity,scale] duration-150 ease-out data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0 data-instant:transition-none motion-reduce:transition-none",
-  );
+  const physicalSide = useFloatingSide(side);
   return (
-    <PopupPrimitive.Portal
-      className="contents"
-      container={portalContainer ?? themeContainer ?? undefined}
-    >
-      <PopupPrimitive.Positioner
-        side={physicalSide}
-        align={align}
-        sideOffset={sideOffset}
-        alignOffset={alignOffset}
-        collisionBoundary={collisionBoundary}
-        collisionPadding={collisionPadding}
-        positionMethod="fixed"
-        className="isolate z-50"
-      >
+    <FloatingContent<PopupPrimitive.Popup.State>
+      appearance="popup"
+      material={material}
+      portal={<PopupPrimitive.Portal container={portalContainer} />}
+      positioner={
+        <PopupPrimitive.Positioner
+          side={physicalSide}
+          align={align}
+          sideOffset={sideOffset}
+          alignOffset={alignOffset}
+          collisionBoundary={collisionBoundary}
+          collisionPadding={collisionPadding}
+        />
+      }
+      popup={
         <PopupPrimitive.Popup
-          {...mergeProps<"div">(surface, props)}
+          {...props}
           data-slot="popup-content"
           data-material-shape={showArrow ? "host" : undefined}
-          className={
-            typeof className === "function"
-              ? (state) => cn(classes, className(state))
-              : cn(classes, className)
-          }
-          style={
-            typeof style === "function"
-              ? (state) => ({ ...materialStyle, ...style(state) })
-              : { ...materialStyle, ...style }
-          }
         >
           {showArrow && <PopupSurface />}
           {children}
@@ -106,8 +73,8 @@ function PopupContent({
             />
           )}
         </PopupPrimitive.Popup>
-      </PopupPrimitive.Positioner>
-    </PopupPrimitive.Portal>
+      }
+    />
   );
 }
 

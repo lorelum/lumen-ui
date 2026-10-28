@@ -317,11 +317,14 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
             "chart/legend.tsx",
             "shared/floating-material.ts",
           ]
-        : name === "select" || name === "dropdown" || name === "combobox" || name === "hover-card"
+        : name === "select" ||
+            name === "dropdown" ||
+            name === "combobox" ||
+            name === "hover-card" ||
+            name === "tooltip" ||
+            name === "popup"
           ? ["shared/floating-material.ts", "shared/floating-content.tsx"]
-          : name === "tooltip" || name === "popup"
-            ? ["shared/floating-material.ts"]
-            : []
+          : []
       ).map((path): RegistryFile => ({
         path: `components/ui/${path}`,
         type: "registry:ui",

@@ -1,8 +1,7 @@
 "use client";
 
 import { PreviewCard as HoverCardPrimitive } from "@base-ui/react/preview-card";
-import { useDirection } from "@base-ui/react/direction-provider";
-import { FloatingContent } from "./shared/floating-content";
+import { FloatingContent, useFloatingSide } from "./shared/floating-content";
 import { PopupSurface, popupArrowClassName } from "./shared/popup-surface";
 import type { MaterialInput } from "../themes";
 
@@ -36,17 +35,7 @@ function HoverCardContent({
   children,
   ...props
 }: HoverCardContentProps) {
-  const direction = useDirection();
-  const physicalSide =
-    side === "inline-start"
-      ? direction === "rtl"
-        ? "right"
-        : "left"
-      : side === "inline-end"
-        ? direction === "rtl"
-          ? "left"
-          : "right"
-        : side;
+  const physicalSide = useFloatingSide(side);
   return (
     <FloatingContent<HoverCardPrimitive.Popup.State>
       appearance="hovercard"

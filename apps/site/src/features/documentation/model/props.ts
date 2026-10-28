@@ -6488,16 +6488,28 @@ export const componentProps = {
   ],
   popup: [
     {
-      name: "open / defaultOpen",
+      name: "open",
       type: "boolean",
-      defaultValue: "— / false",
-      description: "受控展开状态或初始展开状态。默认非模态，不会锁定页面交互。",
+      defaultValue: "—",
+      description: "受控展开状态，与 onOpenChange 配合。",
+    },
+    {
+      name: "defaultOpen",
+      type: "boolean",
+      defaultValue: "false",
+      description: "非受控初始展开状态。",
     },
     {
       name: "onOpenChange",
       type: "(open: boolean, eventDetails) => void",
       defaultValue: "—",
       description: "面板请求展开或关闭时调用；受控状态由调用方更新。",
+    },
+    {
+      name: "onOpenChangeComplete",
+      type: "(open: boolean) => void",
+      defaultValue: "—",
+      description: "进入或退出动画结束后调用。",
     },
     {
       name: "modal",
@@ -6524,6 +6536,12 @@ export const componentProps = {
       type: "ReactNode",
       defaultValue: "—",
       description: "触发面板的可见内容。",
+    },
+    {
+      name: "payload",
+      type: "Payload",
+      defaultValue: "—",
+      description: "向 Root 的 children 渲染函数提供当前触发器的数据。",
     },
     {
       name: "render",
@@ -6656,10 +6674,16 @@ export const componentProps = {
       description: "普通内容，或读取当前触发器 payload 的渲染函数；多个触发器可共享同一浮层。",
     },
     {
-      name: "open / defaultOpen",
+      name: "open",
       type: "boolean",
-      defaultValue: "— / false",
-      description: "受控展开状态或初始展开状态。",
+      defaultValue: "—",
+      description: "受控展开状态，与 onOpenChange 配合。",
+    },
+    {
+      name: "defaultOpen",
+      type: "boolean",
+      defaultValue: "false",
+      description: "非受控初始展开状态。",
     },
     {
       name: "onOpenChange",
@@ -6693,6 +6717,12 @@ export const componentProps = {
     },
   ],
   "tooltip-trigger": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "已有操作的可见内容；触发器本身应有清楚的可访问名称。",
+    },
     {
       name: "payload",
       type: "Payload",
@@ -6737,6 +6767,12 @@ export const componentProps = {
     },
   ],
   "tooltip-content": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "简短补充说明，不放按钮、链接或输入框。",
+    },
     {
       name: "showArrow",
       type: "boolean",

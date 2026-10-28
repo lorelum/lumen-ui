@@ -2,12 +2,9 @@
 
 import { createContext, useContext, useId } from "react";
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip";
-import { useDirection } from "@base-ui/react/direction-provider";
-import { mergeProps } from "@base-ui/react/merge-props";
-import { cn } from "cn";
-import { floatingMaterial, floatingSurfaceOptions } from "./shared/floating-material";
+import { FloatingContent, useFloatingSide } from "./shared/floating-content";
 import { PopupSurface, popupArrowClassName } from "./shared/popup-surface";
-import { useLumenTheme, useMaterial, type MaterialInput } from "../themes";
+import type { MaterialInput } from "../themes";
 
 export type TooltipProps<Payload = unknown> = TooltipPrimitive.Root.Props<Payload>;
 export type TooltipTriggerProps<Payload = unknown> = TooltipPrimitive.Trigger.Props<Payload>;
@@ -56,64 +53,33 @@ function TooltipContent({
   collisionBoundary,
   collisionPadding = 8,
   portalContainer,
-  material = floatingMaterial,
-  className,
-  style,
+  material,
   ...props
 }: TooltipContentProps) {
   const descriptionId = useContext(TooltipDescriptionContext);
-  const { portalContainer: themeContainer } = useLumenTheme();
-  const direction = useDirection();
-  const physicalSide =
-    side === "inline-start"
-      ? direction === "rtl"
-        ? "right"
-        : "left"
-      : side === "inline-end"
-        ? direction === "rtl"
-          ? "left"
-          : "right"
-        : side;
-  const {
-    className: materialClass,
-    style: materialStyle,
-    ...surface
-  } = useMaterial(material, floatingSurfaceOptions);
-  const classes = cn(
-    materialClass,
-    "w-max max-w-[min(18rem,var(--available-width))] origin-(--transform-origin) rounded-lg px-3 py-2 text-xs leading-relaxed text-pretty break-words outline-none transition-[opacity,scale] duration-150 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0 data-instant:transition-none motion-reduce:transition-none",
-  );
+  const physicalSide = useFloatingSide(side);
   return (
-    <TooltipPrimitive.Portal
-      className="contents"
-      container={portalContainer ?? themeContainer ?? undefined}
-    >
-      <TooltipPrimitive.Positioner
-        side={physicalSide}
-        align={align}
-        sideOffset={sideOffset}
-        alignOffset={alignOffset}
-        collisionBoundary={collisionBoundary}
-        collisionPadding={collisionPadding}
-        positionMethod="fixed"
-        className="isolate z-50 transition-[top,left,right,bottom,transform] duration-250 ease-out data-instant:transition-none motion-reduce:transition-none"
-      >
+    <FloatingContent<TooltipPrimitive.Popup.State>
+      appearance="tooltip"
+      material={material}
+      portal={<TooltipPrimitive.Portal container={portalContainer} />}
+      positioner={
+        <TooltipPrimitive.Positioner
+          side={physicalSide}
+          align={align}
+          sideOffset={sideOffset}
+          alignOffset={alignOffset}
+          collisionBoundary={collisionBoundary}
+          collisionPadding={collisionPadding}
+        />
+      }
+      popup={
         <TooltipPrimitive.Popup
-          {...mergeProps<"div">(surface, props)}
+          {...props}
           data-slot="tooltip-content"
           data-material-shape={showArrow ? "host" : undefined}
           id={descriptionId}
           role="tooltip"
-          className={
-            typeof className === "function"
-              ? (state) => cn(classes, className(state))
-              : cn(classes, className)
-          }
-          style={
-            typeof style === "function"
-              ? (state) => ({ ...materialStyle, ...style(state) })
-              : { ...materialStyle, ...style }
-          }
         >
           {showArrow && <PopupSurface />}
           {children}
@@ -125,8 +91,8 @@ function TooltipContent({
             />
           )}
         </TooltipPrimitive.Popup>
-      </TooltipPrimitive.Positioner>
-    </TooltipPrimitive.Portal>
+      }
+    />
   );
 }
 

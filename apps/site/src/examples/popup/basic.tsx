@@ -8,6 +8,9 @@ export default function PopupBasic() {
       <Popup.Content>
         <Popup.Title>项目详情</Popup.Title>
         <Popup.Description>由设计系统小组维护，用于统一组件与文档规范。</Popup.Description>
+        <Popup.Close render={<Button variant="glass" color="default" size="sm" />}>
+          知道了
+        </Popup.Close>
       </Popup.Content>
     </Popup>
   );

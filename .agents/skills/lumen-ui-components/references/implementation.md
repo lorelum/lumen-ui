@@ -92,11 +92,11 @@ Input 的现有外层是因为原生输入不能承载共享伪元素边缘。�
 
 ## 浮层
 
-Popup/Tooltip 是浮层外观与 portal 的参考，Select/Dropdown 提供各自的选择和菜单行为，不能用一个内核替代所有语义。
+HoverCard、Popup、Tooltip 分别使用 PreviewCard、Popover、Tooltip 内核，Select/Dropdown 提供各自的选择和菜单行为，不能用一个内核替代所有语义。丰富链接预览、点击交互面板、简短操作说明分别设计示例，不把 Popup 的 hover 模式当作另两种组件。
 
 - Root 由 Primitive 控制，Content 组合 Portal/Positioner/Popup；传 `portalContainer ?? 最近主题容器`，不要默认挂 body 丢掉局部 theme。
 - Portal 自身的包装 div 默认用 `contents`，不参与父布局；只给 Provider 的 `theme-portals` 宿主加 `display: contents` 不够。宿主透明后，Portal 包装仍会成为父级 flex/grid 的布局项；即使高度为 0，也会触发 gap，使居中内容移动半个间距。沿用 Dialog/Popup 的包装方式，公开 Portal 与 Content 内部路径共用实现；不要在示例补 padding 或改对齐来掩盖。
-- Select/Dropdown/Combobox 的 Content 使用 `shared/floating-content.tsx`，传入各自的 Portal、Positioner、Popup 元素；该组件集中主题回退、contents、材质与函数 className/style 合并，以及既有完整动画。共同动画保留 150ms、fade/zoom-in-95、fade/zoom-out-95、按方向进入、transform-origin 与退出 forwards；外观配置保留原 Select/Dropdown 的尺寸、圆角、定位、表面、方向幅度、overflow 和 instant 差异，不能以共享为由简化效果或改写默认值。Dropdown.Portal 同样复用其中的 FloatingPortal，不另建 open/焦点/选择状态。
+- Select/Dropdown/Combobox/HoverCard/Popup/Tooltip 的 Content 使用 `shared/floating-content.tsx`，传入各自的 Portal、Positioner、Popup 元素；该组件集中主题回退、contents、材质与函数 className/style 合并，以及既有完整动画。Select/Dropdown/Combobox/HoverCard 保留 150ms、fade/zoom-in-95、fade/zoom-out-95、按方向进入、transform-origin 与退出 forwards；Popup/Tooltip 保留 starting/ending 的 opacity/scale transition，Tooltip 独有的 Positioner 平移也由其外观配置持有。外观配置保留尺寸、圆角、定位、阴影、方向幅度、overflow 和 instant 差异，不能以共享为由简化效果或改写默认值。HoverCard/Popup/Tooltip 通过 useFloatingSide 共用逻辑方向转换，公开 Props 仍从各自 Primitive 派生。Dropdown.Portal 同样复用 FloatingPortal，不另建 open/焦点/选择状态。
 - 定位使用内核的 side/align/offset/collision 能力。需要视口坐标时用 fixed，不在关闭后 scrollTo 把页面跳动掩盖掉。
 - 浮层表面复用 `shared/floating-material.ts` 的配方和选项；不从组件抄一份 tint/shadow 常量。
 - 有箭头时复用 `shared/popup-surface.tsx` 完整轮廓。独立三角形加矩形会留下接缝和双高光。Tooltip 默认有箭头，Popup 默认没有，这是用途决定的默认值。
