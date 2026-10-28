@@ -23,7 +23,7 @@ export default function CitationTargets() {
         id={targetId}
         ref={targetRef}
         tabIndex={-1}
-        className="rounded-md p-2 outline-none focus:ring-2 focus:ring-ring/40"
+        className="rounded-sm px-3 py-2 outline-none transition-colors focus:bg-accent focus:text-accent-foreground motion-reduce:transition-none forced-colors:focus:outline forced-colors:focus:outline-1"
       >
         <strong>[2] 研究摘录：</strong>让引用紧邻结论，有助于读者核对证据与论述的对应关系。
       </p>
