@@ -89,6 +89,8 @@ declare module "@lorelum/lumen-ui/themes" {
 
 Card 提供 `default`（白色边界与轻阴影）、`soft`（浅灰底）、`plain`（无外框）三种呈现，用来表达内容层次。Button、Input、Select 与 Badge 使用胶囊形，Dialog 使用更宽松的间距与柔和阴影。优先使用这些 variant，不在消费页覆写组件外观。
 
+`Chart` 默认不绘制背景、模糊、边缘反光或阴影，可直接嵌入 Card，不需要 `variant`。按需通过 `material` 添加独立材质表面；`Chart.Tooltip` 的浮层材质独立保留。系列的 `config.icon` 同时用于图例与提示，可表达实线、虚线等标记；坐标文字和参考线沿用所在主题或材质的语义色。
+
 主题字体栈优先 Inter Variable / Inter，中文使用系统字体。字体文件由消费应用选择提供；example 通过 `@fontsource-variable/inter/wght.css` 自托管。
 
 ## 维护
