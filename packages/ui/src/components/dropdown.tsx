@@ -2,10 +2,14 @@
 
 import * as React from "react";
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
-import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
-import { useLumenTheme, useMaterial, type MaterialInput } from "../themes";
+import type { MaterialInput } from "../themes";
 import { ChevronRightIcon, CheckIcon } from "lucide-react";
+import {
+  FloatingContent,
+  FloatingPortal,
+  type FloatingPositionProps,
+} from "./shared/floating-content";
 
 const menuItemClassName =
   "group/menu-item relative flex min-h-9 min-w-0 cursor-default items-center gap-2.5 rounded-md px-2.5 py-2 text-sm leading-5 font-medium tracking-[-0.01em] outline-none select-none transition-colors duration-100 data-highlighted:bg-accent data-inset:ps-9 data-disabled:pointer-events-none data-disabled:opacity-40 motion-reduce:transition-none forced-colors:data-highlighted:outline forced-colors:data-highlighted:outline-1 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
@@ -23,15 +27,9 @@ function DropdownRoot({ ...props }: MenuPrimitive.Root.Props) {
   return <MenuPrimitive.Root data-slot="dropdown" {...props} />;
 }
 
-function DropdownPortal({ container, className, ...props }: MenuPrimitive.Portal.Props) {
-  const { portalContainer } = useLumenTheme();
+function DropdownPortal(props: MenuPrimitive.Portal.Props) {
   return (
-    <MenuPrimitive.Portal
-      data-slot="dropdown-portal"
-      className={mergeClassName("contents", className)}
-      container={container ?? portalContainer ?? undefined}
-      {...props}
-    />
+    <FloatingPortal portal={<MenuPrimitive.Portal data-slot="dropdown-portal" {...props} />} />
   );
 }
 
@@ -40,54 +38,32 @@ function DropdownTrigger({ ...props }: MenuPrimitive.Trigger.Props) {
 }
 
 function DropdownContent({
-  align = "start",
-  alignOffset = 0,
-  side = "bottom",
-  sideOffset = 8,
+  align,
+  alignOffset,
+  side,
+  sideOffset,
   portalContainer,
-  className,
-  material = {
-    preset: "panel",
-    tint: "var(--popover)",
-    edgeTintStrength: 0,
-    foreground: "var(--popover-foreground)",
-  },
-  style,
+  material,
   ...props
 }: MenuPrimitive.Popup.Props & {
   material?: MaterialInput;
   portalContainer?: MenuPrimitive.Portal.Props["container"];
-} & Pick<MenuPrimitive.Positioner.Props, "align" | "alignOffset" | "side" | "sideOffset">) {
-  const {
-    className: materialClassName,
-    style: materialStyle,
-    ...surfaceProps
-  } = useMaterial(material, { shadow: "lg", interactive: false });
-  // 淡出后保持透明，避免等待材质过渡结束时闪回。
-  const baseClassName =
-    "max-h-(--available-height) w-max min-w-[min(14rem,var(--available-width))] max-w-(--available-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-xl p-1.5 duration-150 outline-none data-[side=bottom]:slide-in-from-top-1 data-[side=inline-end]:slide-in-from-left-1 data-[side=inline-start]:slide-in-from-right-1 data-[side=left]:slide-in-from-right-1 data-[side=right]:slide-in-from-left-1 data-[side=top]:slide-in-from-bottom-1 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:overflow-hidden data-closed:fade-out-0 data-closed:zoom-out-95 data-closed:fill-mode-forwards data-instant:animate-none motion-reduce:animate-none";
-  const surfaceClassName = mergeClassName(cn(materialClassName, baseClassName), className);
-  const surfaceStyle: MenuPrimitive.Popup.Props["style"] =
-    typeof style === "function"
-      ? (state) => ({ ...materialStyle, ...style(state) })
-      : { ...materialStyle, ...style };
+} & FloatingPositionProps) {
   return (
-    <DropdownPortal container={portalContainer}>
-      <MenuPrimitive.Positioner
-        className="isolate z-50 outline-none"
-        align={align}
-        alignOffset={alignOffset}
-        side={side}
-        sideOffset={sideOffset}
-      >
-        <MenuPrimitive.Popup
-          data-slot="dropdown-content"
-          className={surfaceClassName}
-          style={surfaceStyle}
-          {...mergeProps<"div">(surfaceProps, props)}
+    <FloatingContent<MenuPrimitive.Popup.State>
+      material={material}
+      portal={<MenuPrimitive.Portal data-slot="dropdown-portal" container={portalContainer} />}
+      positioner={
+        <MenuPrimitive.Positioner
+          align={align}
+          alignOffset={alignOffset}
+          side={side}
+          sideOffset={sideOffset}
         />
-      </MenuPrimitive.Positioner>
-    </DropdownPortal>
+      }
+      popup={<MenuPrimitive.Popup data-slot="dropdown-content" {...props} />}
+      contentClassName="w-max min-w-[min(14rem,var(--available-width))] overflow-x-hidden overflow-y-auto p-1.5 data-closed:overflow-hidden"
+    />
   );
 }
 

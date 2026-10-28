@@ -6,14 +6,9 @@ import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { cva } from "class-variance-authority";
 import { cn } from "cn";
-import {
-  controlMaterial,
-  MaterialFocus,
-  useLumenTheme,
-  useMaterial,
-  type MaterialInput,
-} from "../themes";
+import { controlMaterial, MaterialFocus, useMaterial, type MaterialInput } from "../themes";
 import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "lucide-react";
+import { FloatingContent, type FloatingPositionProps } from "./shared/floating-content";
 
 function SelectRoot<Value, Multiple extends boolean | undefined = false>(
   props: SelectPrimitive.Root.Props<Value, Multiple>,
@@ -170,73 +165,44 @@ function SelectTrigger({
 }
 
 function SelectContent({
-  className,
-  material = {
-    preset: "panel",
-    tint: "var(--popover)",
-    edgeTintStrength: 0,
-    foreground: "var(--popover-foreground)",
-  },
-  style,
+  material,
   children,
-  side = "bottom",
-  sideOffset = 4,
-  align = "center",
-  alignOffset = 0,
+  side,
+  sideOffset,
+  align,
+  alignOffset,
   alignItemWithTrigger = false,
   portalContainer,
   ...props
 }: SelectPrimitive.Popup.Props & {
   material?: MaterialInput;
   portalContainer?: SelectPrimitive.Portal.Props["container"];
-} & Pick<
-    SelectPrimitive.Positioner.Props,
-    "align" | "alignOffset" | "side" | "sideOffset" | "alignItemWithTrigger"
-  >) {
-  const theme = useLumenTheme();
-  const {
-    className: surfaceBaseClassName,
-    style: surfaceBaseStyle,
-    ...surfaceProps
-  } = useMaterial(material, { shadow: "lg", interactive: false });
-  const baseClassName =
-    "relative isolate z-50 flex max-h-(--available-height) flex-col w-max min-w-[min(var(--available-width),max(9rem,var(--anchor-width)))] max-w-(--available-width) origin-(--transform-origin) overflow-hidden rounded-lg duration-150 ease-out data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-closed:fill-mode-forwards motion-reduce:animate-none";
-  const surfaceClassName: SelectPrimitive.Popup.Props["className"] =
-    typeof className === "function"
-      ? (state) => cn(surfaceBaseClassName, baseClassName, className(state))
-      : cn(surfaceBaseClassName, baseClassName, className);
-  const surfaceStyle: SelectPrimitive.Popup.Props["style"] =
-    typeof style === "function"
-      ? (state) => ({ ...surfaceBaseStyle, ...style(state) })
-      : { ...surfaceBaseStyle, ...style };
+} & FloatingPositionProps &
+  Pick<SelectPrimitive.Positioner.Props, "alignItemWithTrigger">) {
   return (
-    <SelectPrimitive.Portal
-      className="contents"
-      container={portalContainer ?? theme.portalContainer ?? undefined}
-    >
-      <SelectPrimitive.Positioner
-        positionMethod="fixed"
-        side={side}
-        sideOffset={sideOffset}
-        align={align}
-        alignOffset={alignOffset}
-        alignItemWithTrigger={alignItemWithTrigger}
-        className="isolate z-50"
-      >
-        <SelectPrimitive.Popup
-          data-slot="select-content"
-          className={surfaceClassName}
-          style={surfaceStyle}
-          {...mergeProps<"div">(surfaceProps, props)}
-        >
+    <FloatingContent<SelectPrimitive.Popup.State>
+      material={material}
+      portal={<SelectPrimitive.Portal container={portalContainer} />}
+      positioner={
+        <SelectPrimitive.Positioner
+          side={side}
+          sideOffset={sideOffset}
+          align={align}
+          alignOffset={alignOffset}
+          alignItemWithTrigger={alignItemWithTrigger}
+        />
+      }
+      popup={
+        <SelectPrimitive.Popup data-slot="select-content" {...props}>
           <SelectScrollUpButton />
           <SelectPrimitive.List className="min-h-0 max-h-(--available-height) overflow-x-hidden overflow-y-auto">
             {children}
           </SelectPrimitive.List>
           <SelectScrollDownButton />
         </SelectPrimitive.Popup>
-      </SelectPrimitive.Positioner>
-    </SelectPrimitive.Portal>
+      }
+      contentClassName="flex w-max min-w-[min(var(--available-width),max(9rem,var(--anchor-width)))] flex-col overflow-hidden"
+    />
   );
 }
 

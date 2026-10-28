@@ -2265,13 +2265,13 @@ export const componentProps = {
     {
       name: "side / align",
       type: '"top" | "bottom" | "left" | "right" | "inline-start" | "inline-end" / "start" | "center" | "end"',
-      defaultValue: '"bottom" / "center"',
+      defaultValue: '"bottom" / "start"',
       description: "控制弹层相对触发器的方向和对齐方式；空间不足时会自动调整。",
     },
     {
       name: "sideOffset / alignOffset",
       type: "number",
-      defaultValue: "4 / 0",
+      defaultValue: "6 / 0",
       description: "分别调整弹层与触发器的距离、以及对齐偏移。",
     },
     {
@@ -3103,7 +3103,7 @@ export const componentProps = {
     {
       name: "sideOffset / alignOffset",
       type: "number",
-      defaultValue: "8 / 0",
+      defaultValue: "6 / 0",
       description: "分别调整弹层与触发器的距离、以及对齐偏移。",
     },
     {

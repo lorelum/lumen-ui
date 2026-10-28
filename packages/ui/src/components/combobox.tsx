@@ -6,14 +6,8 @@ import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { CheckIcon, ChevronDownIcon, XIcon } from "lucide-react";
 import { cn } from "cn";
-import {
-  controlMaterial,
-  MaterialFocus,
-  useLumenTheme,
-  useMaterial,
-  type MaterialInput,
-} from "../themes";
-import { floatingMaterial, floatingSurfaceOptions } from "./shared/floating-material";
+import { controlMaterial, MaterialFocus, useMaterial, type MaterialInput } from "../themes";
+import { FloatingContent, type FloatingPositionProps } from "./shared/floating-content";
 
 function ComboboxRoot<Value, Multiple extends boolean | undefined = false, Item = Value>(
   props: Primitive.Root.Props<Value, Multiple, Item>,
@@ -151,60 +145,37 @@ function ComboboxClear({ className, children, ...props }: Primitive.Clear.Props)
 }
 
 export type ComboboxContentProps = Primitive.Popup.Props &
-  Pick<Primitive.Positioner.Props, "side" | "sideOffset" | "align" | "alignOffset" | "anchor"> & {
+  FloatingPositionProps &
+  Pick<Primitive.Positioner.Props, "anchor"> & {
     material?: MaterialInput;
     portalContainer?: Primitive.Portal.Props["container"];
   };
 function ComboboxContent({
-  material = floatingMaterial,
+  material,
   portalContainer,
-  side = "bottom",
-  sideOffset = 6,
-  align = "start",
-  alignOffset = 0,
+  side,
+  sideOffset,
+  align,
+  alignOffset,
   anchor,
-  className,
-  style,
   ...props
 }: ComboboxContentProps) {
-  const theme = useLumenTheme();
-  const {
-    className: surfaceClass,
-    style: surfaceStyle,
-    ...surfaceProps
-  } = useMaterial(material, floatingSurfaceOptions);
   return (
-    <Primitive.Portal
-      className="contents"
-      container={portalContainer ?? theme.portalContainer ?? undefined}
-    >
-      <Primitive.Positioner
-        positionMethod="fixed"
-        side={side}
-        sideOffset={sideOffset}
-        align={align}
-        alignOffset={alignOffset}
-        anchor={anchor}
-        className="isolate z-50"
-      >
-        <Primitive.Popup
-          {...mergeProps<"div">(surfaceProps, props)}
-          data-slot="combobox-content"
-          className={classes(
-            cn(
-              surfaceClass,
-              "relative isolate flex max-h-(--available-height) min-w-[min(var(--available-width),max(12rem,var(--anchor-width)))] max-w-(--available-width) flex-col overflow-hidden rounded-xl p-1 origin-(--transform-origin) transition-opacity duration-150 data-starting-style:opacity-0 data-ending-style:opacity-0 motion-reduce:transition-none",
-            ),
-            className,
-          )}
-          style={
-            typeof style === "function"
-              ? (state) => ({ ...surfaceStyle, ...style(state) })
-              : { ...surfaceStyle, ...style }
-          }
+    <FloatingContent<Primitive.Popup.State>
+      material={material}
+      portal={<Primitive.Portal container={portalContainer} />}
+      positioner={
+        <Primitive.Positioner
+          side={side}
+          sideOffset={sideOffset}
+          align={align}
+          alignOffset={alignOffset}
+          anchor={anchor}
         />
-      </Primitive.Positioner>
-    </Primitive.Portal>
+      }
+      popup={<Primitive.Popup data-slot="combobox-content" {...props} />}
+      contentClassName="flex min-w-[min(var(--available-width),max(12rem,var(--anchor-width)))] flex-col overflow-hidden p-1"
+    />
   );
 }
 function ComboboxList({ className, ...props }: Primitive.List.Props) {
