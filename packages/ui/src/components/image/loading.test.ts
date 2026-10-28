@@ -60,4 +60,16 @@ describe("Image resource lifecycle", () => {
     expect(imageRequest(input, imageResult(request, true)).status).toBe("loaded");
     expect(imageRequest(input, imageResult(request, false)).status).toBe("error");
   });
+  test("a loaded image is not reused as loaded while switching to a broken source and back", () => {
+    const good = { src: "cover.png" };
+    const broken = { src: "broken.png" };
+    const loaded = imageResult(imageRequest(good), true);
+    const switching = imageRequest(broken, loaded);
+    expect(switching.status).toBe("loading");
+    const error = imageResult(switching, false);
+    expect(imageRequest(broken, error).status).toBe("error");
+    const recovering = imageRequest(good, error);
+    expect(recovering.status).toBe("loading");
+    expect(imageRequest(good, imageResult(recovering, true)).status).toBe("loaded");
+  });
 });

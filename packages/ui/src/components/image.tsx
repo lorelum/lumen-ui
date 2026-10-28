@@ -141,15 +141,23 @@ export function Image({
         alt={alt}
         width={width}
         height={height}
-        aria-hidden={status === "error" ? true : props["aria-hidden"]}
+        aria-hidden={status !== "loaded" ? true : props["aria-hidden"]}
         data-slot="image-content"
         className={cn(
           "block size-full",
-          !disableAnimation && "motion-safe:transition-opacity motion-safe:duration-200",
+          status === "loaded" &&
+            !disableAnimation &&
+            "motion-safe:transition-opacity motion-safe:duration-200",
           status !== "loaded" && "opacity-0",
           className,
         )}
-        style={{ objectFit: fit, objectPosition, ...style }}
+        style={{
+          objectFit: fit,
+          objectPosition,
+          ...style,
+          // Opacity alone can fade out the browser's broken-image icon and alt text.
+          visibility: status === "loaded" ? style?.visibility : "hidden",
+        }}
         onLoad={(event) => {
           setState(imageResult(request, true));
           onLoad?.(event);
@@ -160,7 +168,12 @@ export function Image({
         }}
       />
       {status === "loading" && (
-        <div className="absolute inset-0" aria-hidden="true">
+        <div
+          className="absolute inset-0"
+          role={alt ? "img" : undefined}
+          aria-label={alt ? `${alt}：图片加载中` : undefined}
+          aria-hidden={alt ? undefined : true}
+        >
           {loadingFallback === undefined ? (
             <Skeleton animate={!disableAnimation} className="size-full rounded-[inherit]" />
           ) : (
