@@ -1,0 +1,202 @@
+.calendar {
+  --calendar-motion-distance: 1.5rem;
+}
+
+.calendar:dir(rtl),
+.calendar:has([dir="rtl"]) {
+  --calendar-motion-distance: -1.5rem;
+}
+
+.dayButton {
+  --control-expand-x: var(--control-press-scale);
+  --control-expand-y: var(--control-press-scale);
+  color: inherit;
+  transition: color var(--control-motion-duration) var(--control-motion-easing);
+}
+
+.dayButton::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--accent);
+  opacity: 0;
+  content: "";
+  transition:
+    opacity var(--control-motion-duration) var(--control-motion-easing),
+    scale var(--control-motion-duration) var(--control-motion-easing);
+}
+
+.dayButton:not([data-calendar-endpoint]):hover::before,
+.dayButton:not([data-calendar-endpoint])[data-motion-phase]::before {
+  opacity: 1;
+}
+
+.dayButton:not([data-calendar-endpoint])[data-motion-phase]::before {
+  scale: 0.92;
+}
+
+.dayButton:not([data-calendar-endpoint]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+.dayButton[data-calendar-endpoint] {
+  color: var(--control-current-ink);
+  font-weight: 600;
+}
+
+.dayButton[data-calendar-today]::after {
+  position: absolute;
+  z-index: 1;
+  bottom: 0.25rem;
+  width: 0.1875rem;
+  height: 0.1875rem;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.rangeStart::before,
+.rangeEnd::before,
+.rangeMiddle::before {
+  position: absolute;
+  inset-block: 1px;
+  background: var(--calendar-range-fill);
+  content: "";
+}
+
+.rangeStart::before {
+  inset-inline: 50% 0;
+}
+.rangeEnd::before {
+  inset-inline: 0 50%;
+}
+.rangeStart.rangeEnd::before {
+  display: none;
+}
+.rangeMiddle::before {
+  inset-inline: 0;
+}
+.rangeMiddle {
+  color: var(--calendar-range-ink);
+}
+.rangeMiddle:first-of-type::before {
+  inset-inline-start: 1px;
+  border-start-start-radius: 0.75rem;
+  border-end-start-radius: 0.75rem;
+}
+.rangeMiddle:last-of-type::before {
+  inset-inline-end: 1px;
+  border-start-end-radius: 0.75rem;
+  border-end-end-radius: 0.75rem;
+}
+
+.forwardEnter,
+.forwardExit,
+.backwardEnter,
+.backwardExit,
+.captionEnter,
+.captionExit {
+  animation-duration: var(--control-motion-duration);
+  animation-timing-function: var(--control-motion-easing);
+  animation-fill-mode: both;
+}
+
+.forwardEnter {
+  animation-name: forward-in;
+}
+.forwardExit {
+  animation-name: backward-out;
+}
+.backwardEnter {
+  animation-name: backward-in;
+}
+.backwardExit {
+  animation-name: forward-out;
+}
+.captionEnter {
+  animation-name: fade-in;
+}
+.captionExit {
+  animation-name: fade-out;
+}
+
+@keyframes forward-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--calendar-motion-distance));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes backward-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--calendar-motion-distance)));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes forward-out {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(var(--calendar-motion-distance));
+  }
+}
+@keyframes backward-out {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--calendar-motion-distance)));
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calendar,
+  .calendar:dir(rtl),
+  .calendar:has([dir="rtl"]) {
+    --calendar-motion-distance: 0px;
+  }
+  .dayButton,
+  .dayButton::before {
+    transition: none;
+  }
+  .dayButton:not([data-calendar-endpoint])[data-motion-phase]::before {
+    scale: 1;
+  }
+  .forwardEnter,
+  .forwardExit,
+  .backwardEnter,
+  .backwardExit,
+  .captionEnter,
+  .captionExit {
+    animation-duration: 1ms;
+  }
+}

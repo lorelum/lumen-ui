@@ -102,6 +102,7 @@ export const registrySources = [
   ),
   new URL("shared/motion-material.tsx", componentRoot),
   new URL("shared/use-press-motion.ts", componentRoot),
+  new URL("calendar/calendar.module.css", componentRoot),
   new URL("switch/use-switch-drag.ts", componentRoot),
   new URL("radio/surface.tsx", componentRoot),
   new URL("drawer/drawer.module.css", componentRoot),
@@ -211,7 +212,19 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
         ? createComponentRegistry("dialog").files.filter((file) => file.type === "registry:ui")
         : []),
       ...(name === "calendar"
-        ? createComponentRegistry("button").files.filter((file) => file.type === "registry:ui")
+        ? [
+            ...(["button", "select"] as const).flatMap((dependency) =>
+              createComponentRegistry(dependency).files.filter(
+                (file) => file.type === "registry:ui",
+              ),
+            ),
+            {
+              path: "components/ui/calendar/calendar.module.css",
+              type: "registry:ui" as const,
+              target: "@ui/calendar/calendar.module.css",
+              content: readFileSync(new URL("calendar/calendar.module.css", componentRoot), "utf8"),
+            },
+          ]
         : []),
       ...(name === "color-picker"
         ? [
@@ -235,7 +248,7 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
             })),
           ]
         : []),
-      ...(["radio", "switch", "slider", "toggle"].includes(name)
+      ...(["radio", "switch", "slider", "toggle", "calendar"].includes(name)
         ? [
             "shared/motion-material.tsx",
             "shared/use-press-motion.ts",

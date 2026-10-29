@@ -40,7 +40,9 @@ icon: CalendarDays
 
 ### 月份和年份导航
 
-`captionLayout="dropdown"` 显示月份与年份选择器。用 `startMonth` 和 `endMonth` 明确可浏览的范围。`defaultMonth` 设置初始月份；需要由外部控制时，使用 `month` 和 `onMonthChange`。
+`captionLayout="dropdown"` 显示月份与年份选择器，键盘可展开并按文字定位月份或年份。用 `startMonth` 和 `endMonth` 明确可浏览的范围。`defaultMonth` 设置初始月份；需要由外部控制时，使用 `month` 和 `onMonthChange`。
+
+默认固定六周，翻月时保持面板高度，并按导航方向过渡。`fixedWeeks={false}` 可让高度跟随月份；`animate={false}` 关闭翻月过渡。方向键跨月始终优先保持日期焦点，减少动态效果偏好会关闭位移。
 
 <ComponentPreview name="calendar/navigation" />
 

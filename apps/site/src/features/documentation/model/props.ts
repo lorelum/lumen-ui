@@ -113,8 +113,15 @@ export const componentProps = {
     {
       name: "fixedWeeks",
       type: "boolean",
-      defaultValue: "false",
+      defaultValue: "true",
       description: "固定显示六周，避免月份切换改变高度。",
+    },
+    {
+      name: "animate",
+      type: "boolean",
+      defaultValue: "true",
+      description:
+        "按月份方向过渡日期网格；键盘跨月保持焦点，减少动态效果时关闭位移。设为 false 完全关闭。",
     },
     {
       name: "locale",

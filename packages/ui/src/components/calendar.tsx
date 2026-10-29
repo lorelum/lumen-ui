@@ -1,10 +1,13 @@
 "use client";
 
-import type { ComponentProps, Ref } from "react";
+import { useRef, useState, type ComponentProps, type CSSProperties, type Ref } from "react";
+import { mergeProps } from "@base-ui/react/merge-props";
 import {
   DayPicker,
   DayButton,
   Chevron,
+  useDayPicker,
+  type DropdownProps,
   type ClassNames,
   type PropsBase,
   type PropsSingle,
@@ -13,10 +16,20 @@ import {
   type PropsRangeRequired,
 } from "@daypicker/react";
 import { cn } from "cn";
-import { controlMaterial, useLumenTheme, useMaterial, type MaterialInput } from "../themes";
+import {
+  controlMaterial,
+  MaterialFocus,
+  useLumenTheme,
+  useMaterial,
+  type MaterialInput,
+} from "../themes";
 import { Button } from "./button";
+import { Select } from "./select";
+import { MotionMaterialLayers, useMotionMaterialInk } from "./shared/motion-material";
+import { usePressMotion } from "./shared/use-press-motion";
+import styles from "./calendar/calendar.module.css";
 
-export type CalendarProps = Omit<PropsBase, "mode" | "required" | "animate"> &
+export type CalendarProps = Omit<PropsBase, "mode" | "required"> &
   (PropsSingle | PropsSingleRequired | PropsRange | PropsRangeRequired) & {
     material?: MaterialInput;
     ref?: Ref<HTMLDivElement>;
@@ -32,71 +45,166 @@ const calendarMaterial = {
 const calendarClasses = {
   root: "relative",
   months: "relative flex flex-wrap justify-center gap-6",
-  month: "relative w-63",
-  month_caption: "flex h-9 items-center pe-20 ps-1 text-sm font-medium",
+  month: "relative w-70",
+  month_caption: "flex h-9 items-center pe-20 ps-1 text-[0.9375rem] font-semibold tracking-tight",
   caption_label: "flex items-center gap-1 whitespace-nowrap",
   nav: "absolute end-0 top-0 flex h-9 items-center gap-1",
   button_previous: "size-8",
   button_next: "size-8",
   chevron: "size-3.5 fill-current",
-  dropdowns: "flex items-center gap-1",
-  dropdown_root:
-    "relative rounded-md px-1 py-1 outline-none hover:bg-accent has-focus-visible:ring-2 has-focus-visible:ring-ring data-[disabled=true]:opacity-40",
-  dropdown:
-    "absolute inset-0 z-1 m-0 w-full cursor-pointer opacity-0 disabled:cursor-default [&>option]:bg-popover [&>option]:text-popover-foreground",
-  month_grid: "mt-2 w-full table-fixed border-collapse",
+  dropdowns: "flex min-w-0 items-center gap-1",
+  month_grid: "mt-3 w-full table-fixed border-collapse",
   weekdays: "h-8",
-  weekday: "text-center text-xs font-normal text-muted-foreground",
+  weekday: "text-center text-[0.6875rem] font-medium text-muted-foreground",
   week: "h-10",
   day: "group/day relative h-10 p-0 text-center text-sm tabular-nums",
-  day_button:
-    "relative z-1 mx-auto flex size-9 cursor-pointer items-center justify-center rounded-lg text-inherit outline-none transition-colors duration-(--control-motion-duration) ease-(--control-motion-easing) hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 disabled:pointer-events-none aria-disabled:pointer-events-none motion-reduce:transition-none",
-  selected: "[&:not(.calendar-range-middle)>button]:font-medium",
-  today:
-    "[&>button]:after:absolute [&>button]:after:bottom-1 [&>button]:after:size-1 [&>button]:after:rounded-full [&>button]:after:bg-current",
+  day_button: cn(
+    styles.dayButton,
+    "relative z-1 mx-auto flex size-9.5 cursor-pointer items-center justify-center rounded-xl outline-none disabled:pointer-events-none aria-disabled:pointer-events-none",
+  ),
+  selected: "",
+  today: "",
   outside: "text-muted-foreground",
-  disabled: "opacity-30",
+  disabled: "opacity-35",
   hidden: "invisible",
   focused: "z-2",
-  range_start:
-    "before:absolute before:inset-y-0.5 before:start-1/2 before:end-0 before:bg-accent [&.calendar-range-end]:before:hidden",
-  range_end:
-    "calendar-range-end before:absolute before:inset-y-0.5 before:start-0 before:end-1/2 before:bg-accent",
-  range_middle:
-    "calendar-range-middle before:absolute before:inset-x-0 before:inset-y-0.5 before:bg-accent [&>button]:rounded-none",
+  range_start: styles.rangeStart,
+  range_end: styles.rangeEnd,
+  range_middle: styles.rangeMiddle,
   week_number: "text-center text-xs text-muted-foreground",
   week_number_header: "text-center text-xs text-muted-foreground",
   footer: "mt-3 w-0 min-w-full text-sm text-muted-foreground",
+  weeks_after_enter: styles.forwardEnter,
+  weeks_before_exit: styles.forwardExit,
+  weeks_before_enter: styles.backwardEnter,
+  weeks_after_exit: styles.backwardExit,
+  caption_after_enter: styles.captionEnter,
+  caption_before_enter: styles.captionEnter,
+  caption_after_exit: styles.captionExit,
+  caption_before_exit: styles.captionExit,
 } satisfies Partial<ClassNames>;
 
-function CalendarDayButton({ className, style, ...props }: ComponentProps<typeof DayButton>) {
+function CalendarDayButton({
+  className,
+  style,
+  children,
+  ...props
+}: ComponentProps<typeof DayButton>) {
   const { theme, mode } = useLumenTheme();
   const emphasized = props.modifiers.selected && !props.modifiers.range_middle;
-  const {
-    className: surfaceClassName,
-    style: surfaceStyle,
-    ...surfaceProps
-  } = useMaterial(emphasized ? controlMaterial("solid", "primary", theme, mode) : undefined, {
-    surface: "control",
-    shadow: "none",
-    interactive: false,
-  });
+  const selectedMaterial = controlMaterial("solid", "primary", theme, mode);
+  const ink = useMotionMaterialInk({ material: selectedMaterial }, { color: "primary" });
+  const press = usePressMotion(Boolean(props.disabled || props.modifiers.disabled));
+  const [focusVisible, setFocusVisible] = useState(false);
   return (
     <DayButton
-      {...surfaceProps}
-      {...props}
-      className={cn(surfaceClassName, className)}
-      style={{ ...surfaceStyle, ...style }}
-    />
+      day={props.day}
+      modifiers={props.modifiers}
+      {...mergeProps<"button">(press, props, {
+        onFocus: (event) => setFocusVisible(event.currentTarget.matches(":focus-visible")),
+        onBlur: () => setFocusVisible(false),
+        onPointerDown: () => setFocusVisible(false),
+        onKeyDown: () => setFocusVisible(true),
+      })}
+      data-calendar-endpoint={emphasized ? "" : undefined}
+      data-calendar-today={props.modifiers.today ? "" : undefined}
+      data-motion-surface={emphasized ? "" : undefined}
+      data-material-focus={emphasized ? "" : undefined}
+      className={className}
+      style={{ ...(emphasized ? ink : {}), ...style }}
+    >
+      {emphasized && (
+        <>
+          <MotionMaterialLayers
+            rest={{ material: selectedMaterial }}
+            motionColor="primary"
+            shadow="none"
+          />
+          <MaterialFocus active={focusVisible} glow={false} />
+        </>
+      )}
+      <span className="pointer-events-none relative z-1">{children}</span>
+    </DayButton>
+  );
+}
+
+function CalendarDropdown({
+  options = [],
+  value,
+  disabled,
+  className,
+  style,
+  ...props
+}: DropdownProps) {
+  const nativeRef = useRef<HTMLSelectElement>(null);
+  const { classNames, styles: dayPickerStyles } = useDayPicker();
+  const selected = options.find((option) => option.value === Number(value));
+  return (
+    <span className={classNames.dropdown_root} style={dayPickerStyles?.dropdown_root}>
+      <Select
+        value={selected?.value ?? null}
+        disabled={disabled}
+        items={options}
+        onValueChange={(next) => {
+          if (next === null || !nativeRef.current) return;
+          // 交回内核的原生 change 路径，不复制月份运算或构造不完整的 React 事件。
+          nativeRef.current.value = String(next);
+          nativeRef.current.dispatchEvent(new Event("change", { bubbles: true }));
+        }}
+      >
+        <select
+          {...props}
+          ref={nativeRef}
+          value={value}
+          disabled={disabled}
+          hidden
+          aria-hidden="true"
+          tabIndex={-1}
+        >
+          {options.map((option) => (
+            <option key={option.value} value={option.value} disabled={option.disabled}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+        <Select.Trigger
+          variant="flat"
+          size="sm"
+          aria-label={props["aria-label"]}
+          aria-labelledby={props["aria-labelledby"]}
+          className={cn(
+            "h-8 gap-1.5 rounded-lg px-2 text-sm font-medium [&_svg]:size-3",
+            classNames.dropdown,
+            className,
+          )}
+          style={style}
+        >
+          <Select.Value
+            className={classNames.caption_label}
+            style={dayPickerStyles?.caption_label}
+          />
+        </Select.Trigger>
+        <Select.Content align="start">
+          {options.map((option) => (
+            <Select.Item key={option.value} value={option.value} disabled={option.disabled}>
+              {option.label}
+            </Select.Item>
+          ))}
+        </Select.Content>
+      </Select>
+    </span>
   );
 }
 
 function CalendarChevron({ className, ...props }: ComponentProps<typeof Chevron>) {
+  const { dayPickerProps } = useDayPicker();
   return (
     <Chevron
       {...props}
       className={cn(
-        (props.orientation === "left" || props.orientation === "right") && "rtl:rotate-180",
+        dayPickerProps.navLayout !== "around" &&
+          (props.orientation === "left" || props.orientation === "right") &&
+          "rtl:rotate-180",
         className,
       )}
     />
@@ -128,9 +236,17 @@ export function Calendar({
   classNames,
   components,
   showOutsideDays = true,
+  fixedWeeks = true,
+  animate = true,
   navLayout = "after",
   ...props
 }: CalendarProps) {
+  const { theme, mode } = useLumenTheme();
+  const rangeMaterial = controlMaterial("flat", "primary", theme, mode);
+  const rangeStyle = {
+    "--calendar-range-fill": rangeMaterial.tint,
+    "--calendar-range-ink": rangeMaterial.foreground,
+  } as CSSProperties;
   const {
     className: surfaceClassName,
     style: surfaceStyle,
@@ -146,18 +262,26 @@ export function Calendar({
       {...surfaceProps}
       ref={ref}
       data-slot="calendar"
-      className={cn(surfaceClassName, "w-fit max-w-full rounded-2xl p-4", className)}
-      style={{ ...surfaceStyle, ...style }}
+      className={cn(
+        surfaceClassName,
+        styles.calendar,
+        "w-fit max-w-full rounded-2xl p-4",
+        className,
+      )}
+      style={{ ...surfaceStyle, ...rangeStyle, ...style }}
     >
       <DayPicker
         {...props}
         showOutsideDays={showOutsideDays}
+        fixedWeeks={fixedWeeks}
+        animate={animate}
         navLayout={navLayout}
         classNames={{
           ...calendarClasses,
-          ...(props.showWeekNumber && { month: "relative w-72" }),
+          ...(props.showWeekNumber && { month: "relative w-80" }),
           ...(navLayout === "around" && {
-            month_caption: "flex h-9 items-center justify-center px-9 text-sm font-medium",
+            month_caption:
+              "flex h-9 items-center justify-center px-9 text-[0.9375rem] font-semibold tracking-tight",
             button_previous: "absolute start-0 top-0 size-8",
             button_next: "absolute end-0 top-0 size-8",
           }),
@@ -165,6 +289,7 @@ export function Calendar({
         }}
         components={{
           DayButton: CalendarDayButton,
+          Dropdown: CalendarDropdown,
           Chevron: CalendarChevron,
           PreviousMonthButton: CalendarNavigationButton,
           NextMonthButton: CalendarNavigationButton,
