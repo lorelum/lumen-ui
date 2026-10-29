@@ -92,7 +92,12 @@ function CalendarDayButton({
 }: ComponentProps<typeof DayButton>) {
   const { theme, mode } = useLumenTheme();
   const emphasized = props.modifiers.selected && !props.modifiers.range_middle;
-  const selectedMaterial = controlMaterial("solid", "primary", theme, mode);
+  const selectedMaterial = controlMaterial(
+    props.modifiers.outside ? "flat" : "solid",
+    "primary",
+    theme,
+    mode,
+  );
   const ink = useMotionMaterialInk({ material: selectedMaterial }, { color: "primary" });
   const press = usePressMotion(Boolean(props.disabled || props.modifiers.disabled));
   const [focusVisible, setFocusVisible] = useState(false);

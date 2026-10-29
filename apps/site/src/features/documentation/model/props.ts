@@ -169,7 +169,8 @@ export const componentProps = {
       name: "material",
       type: "MaterialInput",
       defaultValue: "中性 Panel",
-      description: "覆盖整个日历面板的材质；选中日期沿用共享 Solid 强调配方。",
+      description:
+        "覆盖整个日历面板的材质；主月份已选格使用 Solid 强调，相邻月份已选格使用同色 Flat。",
     },
     {
       name: "id / aria-label / aria-labelledby",
