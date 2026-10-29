@@ -5,6 +5,8 @@ import type { TOCItemType } from "fumadocs-core/toc";
 import { notFound } from "@tanstack/react-router";
 import { createElement } from "react";
 import {
+  CalendarDays,
+  ShieldAlert,
   Hash,
   CircleDot,
   SlidersHorizontal,
@@ -50,6 +52,8 @@ import {
 } from "lucide-react";
 
 const documentIcons = {
+  CalendarDays,
+  ShieldAlert,
   Hash,
   CircleDot,
   SlidersHorizontal,

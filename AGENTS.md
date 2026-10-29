@@ -136,3 +136,7 @@
 - HoverCard 使用 Base UI PreviewCard 承担悬停、键盘焦点、移入面板与延迟行为；公开 Root/Trigger/Content，延迟放在 Trigger。Content 复用 FloatingContent 的完整透明度、缩放、方向、退出与 instant 动画以及最近主题 contents Portal，默认底部居中、8px、中性 Panel、md 阴影；可选箭头复用 PopupSurface。丰富预览用 HoverCard，简短说明用 Tooltip，点击操作用 Popup。
 - NumberInput 使用 Base UI NumberField 管理数值、格式、空值与中间输入；Root 拥有 name/value/format 与范围步长，Group 复用 controlMaterial 的 Glass/Flat、sm/none 阴影与统一焦点。Input 为可见文本，Increment/Decrement 沿用 Primitive 步进和禁用状态；表单使用 Field/Form。
 - Toggle 使用 Base UI Toggle/ToggleGroup 管理按下、单选、多选和键盘状态，公开 Toggle 与 Toggle.Group。Glass/Flat 复用共享控件配方，按住反馈复用 MotionMaterialLayers/usePressMotion，松手立即恢复，文字不缩放；Group 仅组织布局，无独立材质。
+
+- AlertDialog 使用 Base UI AlertDialog 承担确认语义，复用 Dialog 的表面、动画与结构，默认聚焦取消；确认由普通 Button 触发业务操作，成功后由调用方关闭，错误与提交状态不进入组件。
+- Calendar 使用 @daypicker/react 管理单日与区间选择、日期计算、禁选、导航与键盘；默认中性 Panel 外壳，选中日期与区间端点复用共享 Solid 材质，非选中格保持轻量，语言与时区由显式 props 配置。
+- ColorPicker 使用 React Aria/Stately 处理颜色解析、通道与二维交互，Hue/Alpha 组合 Slider，文本组合 Input。根拥有受控/非受控颜色与输出格式；输入草稿与有效颜色分离，非法草稿保留并显示错误，Escape 恢复有效值。颜色平面/轨道/色块显示真实色彩，不叠玻璃遮盖；外壳与独立滑块用共享材质，Area 按住/拖动复用 MotionMaterialLayers。Popup 由调用方组合，颜色状态可留在弹层外。

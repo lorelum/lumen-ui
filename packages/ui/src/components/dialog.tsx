@@ -13,7 +13,7 @@ import {
 } from "./dialog/appearance";
 import { XIcon } from "lucide-react";
 
-const DialogModalContext = React.createContext<DialogPrimitive.Root.Props["modal"]>(true);
+export const DialogModalContext = React.createContext<DialogPrimitive.Root.Props["modal"]>(true);
 
 function DialogRoot<Payload>({ modal = true, ...props }: DialogPrimitive.Root.Props<Payload>) {
   return (

@@ -7,7 +7,7 @@ export * from "./components/button";
 export * from "./components/card";
 export * from "./components/chart";
 export * from "./components/checkbox";
-export * from "./components/dialog";
+export { Dialog, type DialogSize, type DialogScrollBehavior } from "./components/dialog";
 export * from "./components/dropdown";
 export * from "./components/empty";
 export * from "./components/field";
@@ -43,3 +43,7 @@ export * from "./components/switch";
 export * from "./components/hover-card";
 export * from "./components/number-input";
 export * from "./components/toggle";
+
+export * from "./components/alert-dialog";
+export * from "./components/calendar";
+export * from "./components/color-picker";

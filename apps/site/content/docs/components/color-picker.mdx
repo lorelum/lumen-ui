@@ -1,0 +1,73 @@
+---
+title: ColorPicker 颜色选择
+description: 通过颜色平面、色相、透明度和文本输入选择颜色。
+icon: Palette
+---
+
+## 安装
+
+<ComponentInstallation name="color-picker" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+通过 shadcn 安装时，从 `@/components/ui/color-picker` 导入。
+
+## 用法
+
+<ComponentPreview name="color-picker/basic" />
+
+## 示例
+
+### 透明度
+
+`alpha` 同时开启透明度滑块和带透明度的输出。HEX、RGB、HSL 分别输出 HEXA、RGBA、HSLA；关闭时颜色保持不透明。
+
+<ComponentPreview name="color-picker/alpha" />
+
+### 受控值与输出格式
+
+`value` 与 `onValueChange` 管理颜色，`format` 决定下一次变化的输出格式。输入接受 `#RGB`、`#RGBA`、`#RRGGBB`、`#RRGGBBAA` 和数字通道的 `rgb()`、`rgba()`、`hsl()`、`hsla()`；不解析颜色名称、CSS 变量或 `oklch()`。代码传入的值必须是合法颜色。
+
+文本中的不完整输入会保留，完整合法颜色即时更新平面与输出。Enter 或失焦时校验；错误保留原文与最近有效颜色，按 Escape 恢复有效值。
+
+<ComponentPreview name="color-picker/formats" />
+
+### 禁用与只读
+
+只读仍可选择并复制颜色文本，颜色平面与滑块停止修改。
+
+<ComponentPreview name="color-picker/states" />
+
+### 弹层
+
+通过 Popup 组合点击展开、定位、Escape 关闭与焦点返回。颜色状态放在弹层外，关闭再打开保留所选颜色。
+
+<ComponentPreview name="color-picker/popup" />
+
+### 组合与材质
+
+根容器使用 Panel；指定 `children` 后按需组合部件。外壳和滑块使用共享材质，颜色平面与色块始终显示真实颜色。平面可用方向键调整两个通道，色相与透明度沿用 Slider 的键盘操作。
+
+<ComponentPreview name="color-picker/material" />
+
+## 参数
+
+### ColorPicker
+
+<PropsTable name="color-picker" />
+
+### ColorPicker.Area
+
+<PropsTable name="color-picker-area" />
+
+### ColorPicker.Sliders
+
+<PropsTable name="color-picker-sliders" />
+
+### ColorPicker.Input
+
+<PropsTable name="color-picker-input" />
+
+### ColorPicker.Swatch
+
+<PropsTable name="color-picker-swatch" />

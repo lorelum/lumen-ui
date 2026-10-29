@@ -1,0 +1,73 @@
+---
+title: Calendar 日历
+description: 选择单个日期或连续区间，支持禁选、月份导航与本地化。
+icon: CalendarDays
+---
+
+## 安装
+
+<ComponentInstallation name="calendar" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+通过 shadcn 安装时，从 `@/components/ui/calendar` 导入。
+
+## 用法
+
+<ComponentPreview name="calendar/basic" />
+
+## 示例
+
+### 受控日期
+
+`mode="single"` 选择单个日期。通过 `selected` 和 `onSelect` 接入应用状态；再次点击已选日期可以取消，设置 `required` 后必须保留选择。`footer` 是会播报更新的状态区域。
+
+<ComponentPreview name="calendar/controlled" />
+
+### 日期区间
+
+`mode="range"` 的值是 `DateRange`：`from` 为起点，`to` 在区间完成前可以为空。`min` 与 `max` 按起止日期相隔的晚数计算；`min={2}` 表示至少相隔两晚，并非只选择两个日期格。`numberOfMonths` 同时显示相邻月份。
+
+<ComponentPreview name="calendar/range" />
+
+### 禁选日期
+
+`disabled` 接受日期、日期数组、匹配条件或判断函数，也可组合多个条件。常见条件包括 `{ before: date }`、`{ after: date }` 和 `{ dayOfWeek: [0, 6] }`，星期日为 0。传入 `true` 会禁用所有日期。
+
+区间默认允许包含禁选日期；设置 `excludeDisabled` 后，遇到禁选日期会重新开始选择区间。月份的导航边界由 `startMonth` / `endMonth` 控制，不会自动将边界月中的其他日期禁用。
+
+<ComponentPreview name="calendar/disabled" />
+
+### 月份和年份导航
+
+`captionLayout="dropdown"` 显示月份与年份选择器。用 `startMonth` 和 `endMonth` 明确可浏览的范围。`defaultMonth` 设置初始月份；需要由外部控制时，使用 `month` 和 `onMonthChange`。
+
+<ComponentPreview name="calendar/navigation" />
+
+### 语言与周起点
+
+`locale` 控制月份、星期和内置辅助标签的语言；`weekStartsOn` 可以覆盖该语言的周起点。`showWeekNumber` 展示周数，`ISOWeek` 可采用 ISO 周编号及周一开头的规则。
+
+<ComponentPreview name="calendar/locale" />
+
+### 表面材质
+
+默认使用中性 Panel，适合独立呈现日期选择。`material="balanced"` 用较轻的雾面表面承载相同内容；它只改变日历面板，不改变日期的选择规则。
+
+<ComponentPreview name="calendar/material" />
+
+### 日期与时区
+
+默认按浏览器本地时区解释日期。构造日历日期时用 `new Date(2026, 9, 29)` 这类本地日期形式，月份从 0 开始；不要把仅有日期的字符串当作本地时间解析。
+
+需要固定时区时，设置 `timeZone`，并使用组件入口导出的 `TZDate` 构造同一时区的日期，例如 `new TZDate(2026, 9, 29, "Asia/Shanghai")`。展示、存储和提交时应明确保存的是日历日期还是具体时间点；Calendar 不负责时间选择、序列化或表单字段提交。
+
+## 参数
+
+### Calendar
+
+基于 DayPicker 的单日和区间模式，日期运算、键盘导航与焦点均由内核处理。方向键移动日期焦点，Enter 或 Space 选择日期。除下表常用属性外，还保留 `components`、`formatters`、`labels`、`modifiers`、`classNames`、`styles` 以及内核支持的无障碍属性。
+
+`className`、`style` 和 `ref` 作用于日历根表面。`required` 是日期选择规则，不会创建原生表单 input；若用于表单，由应用将选中日期转换成所需字段。
+
+<PropsTable name="calendar" />

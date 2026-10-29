@@ -37,3 +37,11 @@ CodeBlock 使用 Shiki 作为外部运行依赖，遵循其 MIT 许可。许可�
 ## Yet Another React Lightbox — MIT
 
 Image.Preview 使用 Yet Another React Lightbox 及其 Zoom 插件作为外部运行依赖，遵循其 MIT 许可。许可证随 yet-another-react-lightbox 包分发，版权所有者为 Igor Danchenko。
+
+## React Aria / React Stately — Apache-2.0
+
+ColorPicker 使用 Adobe 的 @react-aria/color 与 @react-stately/color 作为外部运行依赖，处理颜色解析、色彩通道、二维选择与无障碍交互。许可证随对应包分发。
+
+## React DayPicker — MIT
+
+Calendar 使用 @daypicker/react 作为外部运行依赖，处理日期计算、选择与键盘导航。许可证随该包分发。

@@ -20,6 +20,9 @@ export interface RegistryItem {
 
 const themeRoot = new URL("../../../packages/theme/src/", import.meta.url);
 export const registryComponents = {
+  "alert-dialog": "LumenUI AlertDialog",
+  calendar: "LumenUI Calendar",
+  "color-picker": "LumenUI ColorPicker",
   "hover-card": "LumenUI HoverCard",
   "number-input": "LumenUI NumberInput",
   toggle: "LumenUI Toggle",
@@ -94,6 +97,9 @@ const styles = [
 ];
 
 export const registrySources = [
+  ...["color-picker/context.ts", "color-picker/area.tsx", "color-picker/controls.tsx"].map(
+    (path) => new URL(path, componentRoot),
+  ),
   new URL("shared/motion-material.tsx", componentRoot),
   new URL("shared/use-press-motion.ts", componentRoot),
   new URL("switch/use-switch-drag.ts", componentRoot),
@@ -162,6 +168,10 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
     type: "registry:ui",
     title: registryComponents[name],
     dependencies: [
+      ...(name === "calendar" ? ["@daypicker/react@10.0.2"] : []),
+      ...(name === "color-picker"
+        ? ["@react-aria/color@3.2.1", "@react-stately/color@3.10.1"]
+        : []),
       "@base-ui/react@1.9.0",
       "class-variance-authority@0.7.1",
       "cn@0.5.0",
@@ -170,7 +180,10 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
       ...(name === "image" || name === "attachment" ? ["yet-another-react-lightbox@3.32.2"] : []),
       ...(name === "code-block" || name === "markdown" ? ["shiki@4.5.0"] : []),
       ...(name === "markdown" ? ["streamdown@2.7.1"] : []),
-      ...(name === "breadcrumb" ||
+      ...(name === "alert-dialog" ||
+      name === "calendar" ||
+      name === "color-picker" ||
+      name === "breadcrumb" ||
       name === "drawer" ||
       name === "toast" ||
       name === "alert" ||
@@ -194,6 +207,34 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
         : []),
     ],
     files: [
+      ...(name === "alert-dialog"
+        ? createComponentRegistry("dialog").files.filter((file) => file.type === "registry:ui")
+        : []),
+      ...(name === "calendar"
+        ? createComponentRegistry("button").files.filter((file) => file.type === "registry:ui")
+        : []),
+      ...(name === "color-picker"
+        ? [
+            ...(["slider", "input"] as const).flatMap((dependency) =>
+              createComponentRegistry(dependency).files.filter(
+                (file) => file.type === "registry:ui",
+              ),
+            ),
+            ...[
+              "color-picker/context.ts",
+              "color-picker/area.tsx",
+              "color-picker/controls.tsx",
+            ].map((path): RegistryFile => ({
+              path: `components/ui/${path}`,
+              type: "registry:ui",
+              target: `@ui/${path}`,
+              content: readFileSync(new URL(path, componentRoot), "utf8").replaceAll(
+                'from "../../themes"',
+                'from "@/lib/lumen"',
+              ),
+            })),
+          ]
+        : []),
       ...(["radio", "switch", "slider", "toggle"].includes(name)
         ? [
             "shared/motion-material.tsx",

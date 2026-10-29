@@ -1,0 +1,105 @@
+---
+title: AlertDialog 确认对话框
+description: 在危险或重要操作前明确确认与取消，保留安全焦点和受控关闭。
+icon: ShieldAlert
+---
+
+## 安装
+
+<ComponentInstallation name="alert-dialog" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+通过 shadcn 安装时，从 `@/components/ui/alert-dialog` 导入。
+
+## 用法
+
+<ComponentPreview name="alert-dialog/basic" />
+
+## 示例
+
+### 输入确认
+
+确认操作使用普通 `Button`，完成操作后再更新 `open`。`AlertDialog.Cancel` 专门取消并关闭；不要把提交按钮包装成 Cancel，否则校验失败也会触发关闭。
+
+此例通过 `Content.render` 组合原生表单，输入不匹配时保留弹窗并显示错误。只修改本页文件列表，不发起后端请求。
+
+<ComponentPreview name="alert-dialog/confirmation" />
+
+### 关闭规则
+
+点击背景不会关闭 AlertDialog，Escape 默认取消并返回触发器。本例通过 `onOpenChange` 的 `details.cancel()` 拦截 Escape，要求明确选择允许或拒绝。
+
+<ComponentPreview name="alert-dialog/dismissal" />
+
+异步提交时由业务持有提交状态：禁用确认与取消按钮，并在 `onOpenChange` 中拦截关闭；仅在请求成功后更新 `open`。失败时保留内容、显示错误并重新启用操作。AlertDialog 不执行请求，也不判断业务成功。
+
+### 焦点
+
+打开时默认聚焦第一个可用的 `AlertDialog.Cancel`；没有可用取消按钮时聚焦面板，避免默认聚焦危险操作。输入确认示例中，打开后仍先聚焦“保留文件”，按 Tab 可在弹窗内移动。
+
+`Content.initialFocus` 可指定元素 ref 或根据交互方式返回目标元素。关闭时由 Base UI 返回触发器；若操作会删除或禁用触发器，使用 `finalFocus` 指向仍然存在的合理目标。`Title` 与 `Description` 分别提供弹窗名称和风险说明。
+
+### 尺寸
+
+<ComponentPreview name="alert-dialog/sizes" />
+
+### 长内容滚动
+
+`scrollBehavior="inside"` 让 Body 滚动并保留标题与底部操作；`outside` 让整个弹窗滚动。此例列出完整受影响文档，可归档并再次恢复。
+
+<ComponentPreview name="alert-dialog/scroll" />
+
+### 材质
+
+面板与 Dialog 共用表面配方。Panel 适合说明与确认，Balanced 更通透，Smoked 提供深色表面；`material` 替换表面，不改变焦点和关闭规则。
+
+<ComponentPreview name="alert-dialog/materials" />
+
+### 颜色
+
+`color` 对面板进行语义染色；危险操作按钮仍需独立设置 `color="danger"`，不能只靠整块面板颜色传达风险。
+
+<ComponentPreview name="alert-dialog/colors" />
+
+## 参数
+
+Root 与 Trigger 沿用 Base UI AlertDialog；其他行为部件继承其对应 Primitive 的属性。支持 `ref`、`render`，以及 Primitive 部件的函数形式 `className` 和 `style`。结构部件使用原生 div 属性。
+
+### AlertDialog
+
+<PropsTable name="alert-dialog" />
+
+### AlertDialog.Trigger
+
+<PropsTable name="alert-dialog-trigger" />
+
+### AlertDialog.Content
+
+自动组合最近主题的 Portal、遮罩和视口，不显示普通 Dialog 的右上关闭按钮。确认按钮使用 Button 自行提交；不提供自动执行或自动关闭的 Action 部件。
+
+<PropsTable name="alert-dialog-content" />
+
+### AlertDialog.Header
+
+<PropsTable name="alert-dialog-header" />
+
+### AlertDialog.Title
+
+<PropsTable name="alert-dialog-title" />
+
+### AlertDialog.Description
+
+<PropsTable name="alert-dialog-description" />
+
+### AlertDialog.Body
+
+<PropsTable name="alert-dialog-body" />
+
+### AlertDialog.Footer
+
+<PropsTable name="alert-dialog-footer" />
+
+### AlertDialog.Cancel
+
+<PropsTable name="alert-dialog-cancel" />
