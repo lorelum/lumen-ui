@@ -6,6 +6,7 @@ import type { BundledLanguage, Highlighter } from "shiki/bundle/web";
 import { useMaterial, type MaterialInput } from "../themes";
 import { Button } from "./button";
 import { Separator } from "./separator";
+import { ScrollArea } from "./scroll-area";
 
 export type CodeBlockProps = Omit<React.ComponentProps<"div">, "children"> & {
   code: string;
@@ -168,12 +169,11 @@ export function CodeBlock({
         copyButton
       )}
       <div className="relative rounded-b-xl">
-        <div
+        <ScrollArea
           ref={viewportRef}
+          render={<div data-slot="code-block-viewport" />}
           id={contentId}
-          data-slot="code-block-viewport"
           className={cn(
-            "overflow-clip",
             showHeader ? "rounded-b-xl" : "rounded-xl",
             !showHeader && copyable && "pr-10",
             scrollMode && "py-4",
@@ -182,24 +182,27 @@ export function CodeBlock({
               !expanded &&
               "[mask-image:linear-gradient(to_bottom,black_calc(100%_-_96px),transparent_100%)]",
           )}
-          style={{ maxHeight: scrollMode || expanded ? undefined : maxHeight }}
+          style={{ overflow: "clip", maxHeight: scrollMode || expanded ? undefined : maxHeight }}
         >
-          <pre
-            ref={preRef}
-            tabIndex={horizontalOverflow || (scrollMode && overflowing) ? 0 : undefined}
-            style={{ maxHeight: scrollMode ? `${scrollLines}lh` : undefined }}
+          <ScrollArea.Viewport
+            render={<pre ref={preRef} />}
+            tabIndex={horizontalOverflow || (scrollMode && overflowing) ? 0 : -1}
+            style={{
+              maxHeight: scrollMode ? `${scrollLines}lh` : undefined,
+              outline: "none",
+              overflow:
+                scrollMode && overflowing ? "auto" : horizontalOverflow ? "auto hidden" : "visible",
+            }}
             aria-label={filename ? `${filename} 代码` : `${normalizedLanguage} 代码`}
             className={cn(
               "m-0 p-4 font-mono text-[13px] leading-6 outline-none focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:ring-inset",
               scrollMode && "py-0",
-              scrollMode && overflowing
-                ? "overflow-auto"
-                : horizontalOverflow
-                  ? "overflow-x-auto overflow-y-hidden"
-                  : "overflow-visible",
             )}
           >
-            <code ref={contentRef} className="block min-w-max font-[inherit] text-[inherit]">
+            <ScrollArea.Content
+              render={<code ref={contentRef} role={undefined} />}
+              className="block min-w-max font-[inherit] text-[inherit]"
+            >
               {tokens
                 ? tokens.map((line, lineIndex) => (
                     <React.Fragment key={lineIndex}>
@@ -222,9 +225,12 @@ export function CodeBlock({
                     </React.Fragment>
                   ))
                 : code}
-            </code>
-          </pre>
-        </div>
+            </ScrollArea.Content>
+          </ScrollArea.Viewport>
+          {scrollMode && <ScrollArea.Scrollbar />}
+          <ScrollArea.Scrollbar orientation="horizontal" />
+          {scrollMode && <ScrollArea.Corner />}
+        </ScrollArea>
         {!scrollMode && (overflowing || expanded) && (
           <div
             className={

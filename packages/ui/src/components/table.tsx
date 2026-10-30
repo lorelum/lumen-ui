@@ -16,6 +16,7 @@ import { TableSortButton } from "./table/sort-button";
 import { TableLoading, TableState, TableToolbar } from "./table/feedback";
 import { useTableSelection } from "./table/selection";
 import { useMaterial, type MaterialColor, type MaterialInput } from "../themes";
+import { ScrollArea } from "./scroll-area";
 
 export type TableProps = ComponentProps<"table"> &
   TableColumnLayoutProps & {
@@ -106,56 +107,67 @@ function TableRoot({
       onColumnWidthsChange={onColumnWidthsChange}
     >
       {(layout) => (
-        <div
-          {...mergeProps<"div">(surfaceProps, viewportProps)}
-          ref={mergedContainerRef}
-          data-slot="table-container"
-          className={cn(
-            surfaceClassName,
-            "relative isolate w-full min-w-0 overflow-auto",
-            effectiveMaterial && "rounded-xl",
-            containerClassName,
-          )}
-          style={{ ...surfaceStyle, ...containerStyle }}
-        >
-          {loading && (
-            <div role="status" className="pointer-events-none sticky top-0 start-0 z-5 h-0">
-              <span className="absolute top-2 end-3 flex items-center gap-2 rounded-full bg-card px-3 py-1 text-xs text-muted-foreground shadow-sm">
-                <span className="size-2 rounded-full bg-primary motion-safe:animate-pulse" />
-                {loadingLabel}
-              </span>
-            </div>
-          )}
-          <table
-            data-slot="table"
-            aria-busy={loading || undefined}
-            data-size={size}
-            data-striped={striped ? "" : undefined}
-            data-sticky={stickyHeader ? "" : undefined}
-            data-variant={variant}
+        <ScrollArea className="w-full min-w-0" style={{ overflow: "visible" }}>
+          <ScrollArea.Viewport
+            render={<div data-slot="table-container" />}
+            {...mergeProps<"div">(surfaceProps, viewportProps)}
+            ref={mergedContainerRef}
             className={cn(
-              "group/table w-full border-separate border-spacing-0 caption-bottom text-sm",
-              layout.length > 0 && "table-fixed",
-              className,
+              surfaceClassName,
+              "relative isolate w-full min-w-0",
+              effectiveMaterial && "rounded-xl",
+              containerClassName,
             )}
-            style={{
-              ...(layout.length > 0
-                ? { width: layout.reduce((sum, column) => sum + column.width, 0) }
-                : {}),
-              ...style,
-            }}
-            {...props}
+            style={{ ...surfaceStyle, ...containerStyle }}
           >
-            {layout.length > 0 && (
-              <colgroup>
-                {layout.map((column) => (
-                  <col key={column.id} style={{ width: column.width }} />
-                ))}
-              </colgroup>
+            {loading && (
+              <div role="status" className="pointer-events-none sticky top-0 start-0 z-5 h-0">
+                <span className="absolute top-2 end-3 flex items-center gap-2 rounded-full bg-card px-3 py-1 text-xs text-muted-foreground shadow-sm">
+                  <span className="size-2 rounded-full bg-primary motion-safe:animate-pulse" />
+                  {loadingLabel}
+                </span>
+              </div>
             )}
-            {children}
-          </table>
-        </div>
+            <ScrollArea.Content
+              role="table"
+              style={{ minWidth: undefined }}
+              render={
+                <table
+                  data-slot="table"
+                  aria-busy={loading || undefined}
+                  data-size={size}
+                  data-striped={striped ? "" : undefined}
+                  data-sticky={stickyHeader ? "" : undefined}
+                  data-variant={variant}
+                  className={cn(
+                    "group/table w-full border-separate border-spacing-0 caption-bottom text-sm",
+                    layout.length > 0 && "table-fixed",
+                    className,
+                  )}
+                  style={{
+                    ...(layout.length > 0
+                      ? { width: layout.reduce((sum, column) => sum + column.width, 0) }
+                      : {}),
+                    ...style,
+                  }}
+                  {...props}
+                />
+              }
+            >
+              {layout.length > 0 && (
+                <colgroup>
+                  {layout.map((column) => (
+                    <col key={column.id} style={{ width: column.width }} />
+                  ))}
+                </colgroup>
+              )}
+              {children}
+            </ScrollArea.Content>
+          </ScrollArea.Viewport>
+          <ScrollArea.Scrollbar />
+          <ScrollArea.Scrollbar orientation="horizontal" />
+          <ScrollArea.Corner />
+        </ScrollArea>
       )}
     </TableColumnLayout>
   );

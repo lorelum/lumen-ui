@@ -57,8 +57,8 @@ function ScrollAreaRoot({
             const root = event.currentTarget;
             if (
               !(target instanceof HTMLElement) ||
-              target.dataset.slot !== "scroll-area-viewport" ||
-              target.closest('[data-slot="scroll-area"]') !== root
+              !target.hasAttribute("data-lumen-custom-scrollbar") ||
+              target.closest("[data-lumen-scroll-area-root]") !== root
             )
               return;
             clearTimeout(timer.current);
@@ -71,6 +71,7 @@ function ScrollAreaRoot({
         props,
       )}
       data-slot="scroll-area"
+      data-lumen-scroll-area-root=""
       data-edge-fade={edgeFade || undefined}
       className={classes(cn(styles.root, surfaceClass), className)}
       style={
@@ -95,14 +96,8 @@ function ScrollAreaViewport({ className, ...props }: ScrollAreaViewportProps) {
   );
 }
 
-function ScrollAreaContent({ className, ...props }: ScrollAreaContentProps) {
-  return (
-    <Primitive.Content
-      {...props}
-      data-slot="scroll-area-content"
-      className={classes(styles.content, className)}
-    />
-  );
+function ScrollAreaContent(props: ScrollAreaContentProps) {
+  return <Primitive.Content {...props} data-slot="scroll-area-content" />;
 }
 
 function ScrollAreaScrollbar({ className, children, ...props }: ScrollAreaScrollbarProps) {

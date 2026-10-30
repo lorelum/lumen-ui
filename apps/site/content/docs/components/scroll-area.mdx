@@ -28,7 +28,7 @@ icon: SlidersHorizontal
 
 ### 动态内容与定位
 
-内容变长或缩短时，内核更新滑块尺寸和渐隐边缘；无溢出时不渐隐。通过 Viewport 的 ref 调用原生 `scrollTo`；组件不自动跟随追加内容。默认根只是布局与裁切，独立面板可显式指定 `material`。
+内容变长或缩短时，内核更新滑块尺寸和渐隐边缘；无溢出时不渐隐。通过 Viewport 的 ref 调用原生 `scrollTo`；组件不自动跟随追加内容。默认根只是布局与裁切，没有圆角，Viewport 和 Content 也不添加圆角；独立面板可显式指定 `material`，并在根上设置需要的圆角，由根按同一轮廓裁切内容。
 
 <ComponentPreview name="scroll-area/dynamic" />
 

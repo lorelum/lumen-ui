@@ -427,7 +427,7 @@ export const componentProps = {
       name: "className / style",
       type: "string | CSSProperties | function",
       defaultValue: "—",
-      description: "设置区域尺寸，支持通过 Base UI 状态计算。",
+      description: "设置区域尺寸和显式圆角；默认无圆角，支持通过 Base UI 状态计算。",
     },
     {
       name: "ref",
@@ -461,7 +461,12 @@ export const componentProps = {
       defaultValue: "—",
       description: "为可聚焦滚动区域提供名称。",
     },
-    { name: "tabIndex", type: "number", defaultValue: "0", description: "原生键盘聚焦顺序。" },
+    {
+      name: "tabIndex",
+      type: "number",
+      defaultValue: "溢出时 0，否则 -1",
+      description: "原生键盘聚焦顺序。",
+    },
   ],
   "scroll-area-content": [
     {
@@ -3974,7 +3979,7 @@ export const componentProps = {
       type: "number",
       defaultValue: "—",
       description:
-        "正整数。设置后按代码行数限制最大高度，超出时原生纵向滚动，不显示展开按钮；优先于 maxHeight。短内容自然撑高。无效值按未设置处理。",
+        "正整数。设置后按代码行数限制最大高度，超出时在代码区内纵向滚动，不显示展开按钮；优先于 maxHeight。短内容自然撑高，滚动条不额外占行。无效值按未设置处理。",
     },
     {
       name: "showHeader",

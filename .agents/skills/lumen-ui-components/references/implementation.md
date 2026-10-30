@@ -108,6 +108,8 @@ HoverCard、Popup、Tooltip 分别使用 PreviewCard、Popover、Tooltip 内核�
 
 这里适用于 Tabs、分页、共享提示等实际有移动效果的部件，不给所有组件新增动画。
 
+一般内容局部滚动优先组合 ScrollArea，Root 默认没有圆角与材质，实际面板显式设置。Viewport 保持真实滚动 DOM 与 ref，Content 可通过 render 复用已有语义节点；不能用额外包装改变表格固定行列或列表排序边界。Tabs 的隐藏滚动条、箭头与 Indicator 几何，以及 Select/Combobox/Command 的专用列表、Drawer 的手势滚动继续归原内核；原生输入文本滚动和单纯 overflow 裁切不迁移。具体清单见 [滚动区域复用](../../../../docs/development/滚动区域复用.md)。
+
 移动表面与按住反馈先查 [控件运动规范](../../../../docs/development/控件运动规范.md)。主题 `--control-motion-duration/easing` 统一时序，默认活动配方用 `controlMotionMaterial`；需要静止/选中/活动层时组合 `shared/motion-material.tsx` 的 `MotionMaterialLayers`，按住标记用 `shared/use-press-motion.ts`。不要在各控件复制 Clear 参数、曲线或另建一套定时阶段。已有 Primitive dragging 直接驱动活动态，坐标继续归原内核。Radio 只有局部放大反馈，Switch/Slider 只放大滑块材质而不带动轨道和内容；几何大小与提交语义按用途保留差异。
 
 - 让唯一指示器持续挂载，变位置与尺寸，不在新旧 item 间重新创建材质。文字不跟着缩放。

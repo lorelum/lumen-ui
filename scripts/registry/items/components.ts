@@ -222,6 +222,9 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
         : []),
     ],
     files: [
+      ...(["table", "code-block"].includes(name)
+        ? createComponentRegistry("scroll-area").files.filter((file) => file.type === "registry:ui")
+        : []),
       ...(name === "command"
         ? (["input", "separator", "empty"] as const).flatMap((dependency) =>
             createComponentRegistry(dependency).files.filter((file) => file.type === "registry:ui"),

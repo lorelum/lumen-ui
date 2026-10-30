@@ -52,7 +52,7 @@ icon: Table2
 
 ### 滚动与固定
 
-Table 默认提供横向滚动容器；`containerProps` 可设置滚动区域高度，`stickyHeader` 让表头在容器内固定。单个起始列或末尾列可直接在 `Table.Head` 和 `Table.Cell` 上设置 `sticky="start"` 或 `sticky="end"`。
+Table 默认组合 ScrollArea 提供横向滚动；`containerProps` 可设置滚动区域高度，`stickyHeader` 让表头在容器内固定。`containerProps.ref`、事件与可访问属性仍作用于实际滚动节点；滚动条覆盖在内容边缘，不额外占用表格宽高。单个起始列或末尾列可直接在 `Table.Head` 和 `Table.Cell` 上设置 `sticky="start"` 或 `sticky="end"`。
 
 <ComponentPreview name="table/scroll" />
 
