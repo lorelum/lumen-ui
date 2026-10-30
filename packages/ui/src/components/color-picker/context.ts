@@ -5,6 +5,9 @@ export type ColorPickerFormat = "hex" | "rgb" | "hsl";
 export interface ColorPickerContextValue {
   color: Color;
   setColor: (color: Color) => void;
+  commitColor: (color: Color) => void;
+  selectedFormat: ColorPickerFormat;
+  setFormat: (format: ColorPickerFormat) => void;
   format: ColorFormat;
   alpha: boolean;
   disabled: boolean;

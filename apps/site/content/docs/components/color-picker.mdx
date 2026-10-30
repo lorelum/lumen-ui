@@ -1,6 +1,6 @@
 ---
 title: ColorPicker 颜色选择
-description: 通过颜色平面、色相、透明度和文本输入选择颜色。
+description: 通过颜色平面、精确通道、预设和屏幕取色选择颜色。
 icon: Palette
 ---
 
@@ -26,11 +26,29 @@ icon: Palette
 
 ### 受控值与输出格式
 
-`value` 与 `onValueChange` 管理颜色，`format` 决定下一次变化的输出格式。输入接受 `#RGB`、`#RGBA`、`#RRGGBB`、`#RRGGBBAA` 和数字通道的 `rgb()`、`rgba()`、`hsl()`、`hsla()`；不解析颜色名称、CSS 变量或 `oklch()`。代码传入的值必须是合法颜色。
-
-文本中的不完整输入会保留，完整合法颜色即时更新平面与输出。Enter 或失焦时校验；错误保留原文与最近有效颜色，按 Escape 恢复有效值。
+`onValueChange` 连续返回合法颜色，`onValueChangeEnd` 在拖动结束、数字提交或文本 Enter／失焦时返回最终值。格式选择在 HEX 文本与 RGB、HSL 数值通道之间切换，不改变颜色或触发颜色回调。`defaultFormat` 设置初始格式；要控制格式，使用 `format` 和 `onFormatChange`。
 
 <ComponentPreview name="color-picker/formats" />
+
+### 完整颜色文本
+
+`ColorPicker.Input` 接受 `#RGB`、`#RGBA`、`#RRGGBB`、`#RRGGBBAA` 和数字通道的 `rgb()`、`rgba()`、`hsl()`、`hsla()`；不解析颜色名称、CSS 变量或 `oklch()`。代码传入的值必须是合法颜色。
+
+不完整输入会保留，完整合法颜色即时更新平面。Enter 或失焦时校验，错误保留原文与最近有效颜色；Escape 恢复有效值。数值通道由 NumberInput 处理范围、方向键与输入中间态。
+
+<ComponentPreview name="color-picker/input" />
+
+### 预设颜色
+
+`colors` 由调用方提供，点击或用键盘选择会更新同一个颜色值。组件不维护历史记录；关闭 `alpha` 时，预设中的透明度同样被忽略。
+
+<ComponentPreview name="color-picker/presets" />
+
+### 屏幕取色
+
+使用浏览器原生 EyeDropper，确认后更新颜色并保留透明度，取消不改变值。需要安全上下文和浏览器支持；不支持时按钮禁用并提示继续使用平面或输入。
+
+<ComponentPreview name="color-picker/eye-dropper" />
 
 ### 禁用与只读
 
@@ -71,3 +89,15 @@ icon: Palette
 ### ColorPicker.Swatch
 
 <PropsTable name="color-picker-swatch" />
+
+### ColorPicker.Fields
+
+<PropsTable name="color-picker-fields" />
+
+### ColorPicker.Presets
+
+<PropsTable name="color-picker-presets" />
+
+### ColorPicker.EyeDropper
+
+<PropsTable name="color-picker-eye-dropper" />

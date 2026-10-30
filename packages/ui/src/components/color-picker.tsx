@@ -8,9 +8,21 @@ import { useMaterial, type MaterialInput } from "../themes";
 import { ColorPickerContext, type ColorPickerFormat } from "./color-picker/context";
 import { ColorPickerArea } from "./color-picker/area";
 import { ColorPickerSliders, ColorPickerInput, ColorPickerSwatch } from "./color-picker/controls";
+import { ColorPickerFields } from "./color-picker/fields";
+import { ColorPickerPresets } from "./color-picker/presets";
+import { ColorPickerEyeDropper } from "./color-picker/eye-dropper";
+import {
+  controlledColor,
+  opaqueColor,
+  outputFormat,
+  type ColorInteraction,
+} from "./color-picker/color";
 
 export type { ColorPickerFormat } from "./color-picker/context";
 export type { ColorPickerAreaProps } from "./color-picker/area";
+export type { ColorPickerFieldsProps } from "./color-picker/fields";
+export type { ColorPickerPresetsProps } from "./color-picker/presets";
+export type { ColorPickerEyeDropperProps } from "./color-picker/eye-dropper";
 export type {
   ColorPickerSlidersProps,
   ColorPickerInputProps,
@@ -23,7 +35,10 @@ export type ColorPickerProps = Omit<
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
+  onValueChangeEnd?: (value: string) => void;
   format?: ColorPickerFormat;
+  defaultFormat?: ColorPickerFormat;
+  onFormatChange?: (format: ColorPickerFormat) => void;
   alpha?: boolean;
   disabled?: boolean;
   readOnly?: boolean;
@@ -34,7 +49,10 @@ function ColorPickerRoot({
   value,
   defaultValue = "#808080",
   onValueChange,
-  format = "hex",
+  onValueChangeEnd,
+  format: formatProp,
+  defaultFormat = "hex",
+  onFormatChange,
   alpha = false,
   disabled = false,
   readOnly = false,
@@ -45,23 +63,35 @@ function ColorPickerRoot({
   style,
   ...props
 }: ColorPickerProps) {
-  const outputFormat = alpha
-    ? format === "hex"
-      ? "hexa"
-      : format === "rgb"
-        ? "rgba"
-        : "hsla"
-    : format;
+  const [uncontrolledFormat, setUncontrolledFormat] = React.useState(defaultFormat);
+  const selectedFormat = formatProp ?? uncontrolledFormat;
+  const format = outputFormat(selectedFormat, alpha);
+  // A serialized gray/black cannot carry the hue the user is currently editing.
+  // Retain that native representation only while it matches the controlled value.
+  const [interactionColor, setInteractionColor] = React.useState<ColorInteraction | null>(null);
   const state = useColorPickerState({
-    value,
+    value: controlledColor(value, interactionColor, alpha),
     defaultValue,
-    onChange: (color) => onValueChange?.(color.toString(outputFormat)),
+    onChange: (color) => onValueChange?.(opaqueColor(color, alpha).toString(format)),
   });
-  const color = alpha ? state.color : state.color.withChannelValue("alpha", 1);
+  const color = opaqueColor(state.color, alpha);
   const setColor = (next: typeof color) => {
-    if (!disabled && !readOnly) state.setColor(alpha ? next : next.withChannelValue("alpha", 1));
+    if (!disabled && !readOnly) {
+      const normalized = opaqueColor(next, alpha);
+      if (value !== undefined)
+        setInteractionColor({ color: normalized, value: normalized.toString(format) });
+      state.setColor(normalized);
+    }
   };
-  const surface = useMaterial(material ?? "panel", {
+  const commitColor = (next: typeof color) => {
+    if (!disabled && !readOnly) onValueChangeEnd?.(opaqueColor(next, alpha).toString(format));
+  };
+  const setFormat = (next: ColorPickerFormat) => {
+    if (disabled || readOnly || next === selectedFormat) return;
+    if (formatProp === undefined) setUncontrolledFormat(next);
+    onFormatChange?.(next);
+  };
+  const surface = useMaterial(material ?? { preset: "panel", tint: "var(--card)" }, {
     color: "default",
     surface: "control",
     shadow: "sm",
@@ -69,7 +99,17 @@ function ColorPickerRoot({
   });
   return (
     <ColorPickerContext
-      value={{ color, setColor, format: outputFormat, alpha, disabled, readOnly }}
+      value={{
+        color,
+        setColor,
+        commitColor,
+        format,
+        selectedFormat,
+        setFormat,
+        alpha,
+        disabled,
+        readOnly,
+      }}
     >
       <div
         role="group"
@@ -78,7 +118,7 @@ function ColorPickerRoot({
         data-disabled={disabled || undefined}
         className={cn(
           surface.className,
-          "relative grid w-72 max-w-full gap-3 rounded-xl p-4 data-disabled:opacity-50",
+          "relative grid w-80 min-w-0 max-w-full gap-4 rounded-2xl p-4 data-disabled:opacity-50",
           className,
         )}
         style={{ ...surface.style, ...style }}
@@ -86,22 +126,17 @@ function ColorPickerRoot({
         {children === undefined ? (
           <>
             <ColorPickerArea />
-            <ColorPickerSliders />
-            <div className="flex items-center gap-3">
-              <ColorPickerSwatch />
-              <ColorPickerInput />
+            <div className="flex items-center gap-4">
+              <ColorPickerSwatch className="size-10 rounded-lg" />
+              <ColorPickerSliders className="min-w-0 flex-1" />
             </div>
+            <ColorPickerFields />
           </>
         ) : (
           children
         )}
         {name && (
-          <input
-            type="hidden"
-            name={name}
-            value={color.toString(outputFormat)}
-            disabled={disabled}
-          />
+          <input type="hidden" name={name} value={color.toString(format)} disabled={disabled} />
         )}
       </div>
     </ColorPickerContext>
@@ -112,4 +147,7 @@ export const ColorPicker = /* @__PURE__ */ Object.assign(ColorPickerRoot, {
   Sliders: ColorPickerSliders,
   Input: ColorPickerInput,
   Swatch: ColorPickerSwatch,
+  Fields: ColorPickerFields,
+  Presets: ColorPickerPresets,
+  EyeDropper: ColorPickerEyeDropper,
 });

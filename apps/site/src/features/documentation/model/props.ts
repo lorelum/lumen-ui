@@ -205,10 +205,16 @@ export const componentProps = {
   ],
   "color-picker": [
     {
-      name: "value / defaultValue",
+      name: "value",
+      type: "string",
+      defaultValue: "—",
+      description: "受控颜色；接受 HEX、RGB、HSL 字符串，代码传入值须合法。",
+    },
+    {
+      name: "defaultValue",
       type: "string",
       defaultValue: "#808080",
-      description: "受控颜色或初始颜色；接受 HEX、RGB、HSL 字符串，代码传入值须合法。",
+      description: "非受控初始颜色。",
     },
     {
       name: "onValueChange",
@@ -217,10 +223,29 @@ export const componentProps = {
       description: "合法输入、平面或滑块变化时回调，返回 format 指定格式。",
     },
     {
+      name: "onValueChangeEnd",
+      type: "(value: string) => void",
+      defaultValue: "—",
+      description:
+        "平面或滑块释放、数字提交、文本 Enter／失焦、预设选择或屏幕取色确认时返回最终颜色。",
+    },
+    {
       name: "format",
       type: '"hex" | "rgb" | "hsl"',
+      defaultValue: "—",
+      description: "受控格式；决定字段表示与后续输出，alpha 开启后对应 HEXA、RGBA、HSLA。",
+    },
+    {
+      name: "defaultFormat",
+      type: '"hex" | "rgb" | "hsl"',
       defaultValue: "hex",
-      description: "输出与文本显示格式；alpha 开启后对应 HEXA、RGBA、HSLA。",
+      description: "非受控初始格式，Fields 可直接切换。",
+    },
+    {
+      name: "onFormatChange",
+      type: '(format: "hex" | "rgb" | "hsl") => void',
+      defaultValue: "—",
+      description: "用户切换格式时回调，不触发颜色变化事件。",
     },
     {
       name: "alpha",
@@ -229,10 +254,16 @@ export const componentProps = {
       description: "显示透明度滑块并保留 alpha；关闭时忽略输入透明度并输出不透明颜色。",
     },
     {
-      name: "disabled / readOnly",
+      name: "disabled",
       type: "boolean",
       defaultValue: "false",
-      description: "禁用全部交互；只读允许选择和复制文本，但不修改值。",
+      description: "禁用所有改色控件与文本输入，隐藏表单字段不提交。",
+    },
+    {
+      name: "readOnly",
+      type: "boolean",
+      defaultValue: "false",
+      description: "停止改色和格式切换，仍可选择、复制文本并提交有效值。",
     },
     {
       name: "name",
@@ -243,14 +274,14 @@ export const componentProps = {
     {
       name: "material",
       type: "MaterialInput",
-      defaultValue: "panel",
+      defaultValue: "中性 Panel",
       description: "根面板表面；颜色平面和色块不受材质染色。",
     },
     {
       name: "children",
       type: "ReactNode",
       defaultValue: "默认部件",
-      description: "省略时渲染平面、滑块、色块与输入；显式 children 替换组合。",
+      description: "省略时渲染平面、预览、色相／透明度滑块与 Fields；显式 children 替换组合。",
     },
     {
       name: "ref / className / style",
@@ -333,6 +364,12 @@ export const componentProps = {
   ],
   "color-picker-swatch": [
     {
+      name: "value",
+      type: "string",
+      defaultValue: "根颜色",
+      description: "显式颜色；传入后可在 ColorPicker 外作为弹层触发器预览使用。",
+    },
+    {
       name: "aria-label",
       type: "string",
       defaultValue: "格式化颜色值",
@@ -343,6 +380,66 @@ export const componentProps = {
       type: "span props",
       defaultValue: "—",
       description: "色块尺寸和布局；透明度以棋盘底展示。",
+    },
+  ],
+  "color-picker-fields": [
+    {
+      name: "variant",
+      type: '"glass" | "flat"',
+      defaultValue: "glass",
+      description: "选择器、文本和数值输入统一使用的表面。",
+    },
+    {
+      name: "ref / className / style",
+      type: "div props",
+      defaultValue: "—",
+      description: "精确输入区的原生布局属性；格式、通道、透明度和状态来自根。",
+    },
+  ],
+  "color-picker-presets": [
+    {
+      name: "colors",
+      type: "readonly string[]",
+      defaultValue: "—",
+      description: "合法 HEX、RGB 或 HSL 预设颜色，按传入顺序排列。",
+    },
+    {
+      name: "aria-label",
+      type: "string",
+      defaultValue: "预设颜色",
+      description: "色块选择组的可访问名称；每个选项以颜色值命名。",
+    },
+    {
+      name: "ref / className / style",
+      type: "div props",
+      defaultValue: "—",
+      description: "预设区域属性，空间不足时自动换行。",
+    },
+  ],
+  "color-picker-eye-dropper": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "屏幕取色",
+      description: "按钮文字；保留内置吸管图标。",
+    },
+    {
+      name: "onError",
+      type: "(error: Error) => void",
+      defaultValue: "—",
+      description: "浏览器取色失败时回调；用户取消不触发，也不改变颜色。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "额外禁用按钮；不支持、取色中和根禁用／只读时也自动禁用。",
+    },
+    {
+      name: "variant / color / size / material",
+      type: "Button props",
+      defaultValue: "glass / default / sm / —",
+      description: "沿用 Button 的外观；ref、aria-label、className、style 和 render 作用于按钮。",
     },
   ],
   "alert-dialog": [

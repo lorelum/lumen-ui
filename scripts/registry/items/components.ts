@@ -97,9 +97,15 @@ const styles = [
 ];
 
 export const registrySources = [
-  ...["color-picker/context.ts", "color-picker/area.tsx", "color-picker/controls.tsx"].map(
-    (path) => new URL(path, componentRoot),
-  ),
+  ...[
+    "color-picker/context.ts",
+    "color-picker/color.ts",
+    "color-picker/area.tsx",
+    "color-picker/controls.tsx",
+    "color-picker/fields.tsx",
+    "color-picker/presets.tsx",
+    "color-picker/eye-dropper.tsx",
+  ].map((path) => new URL(path, componentRoot)),
   new URL("shared/motion-material.tsx", componentRoot),
   new URL("shared/use-press-motion.ts", componentRoot),
   new URL("calendar/calendar.module.css", componentRoot),
@@ -228,15 +234,20 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
         : []),
       ...(name === "color-picker"
         ? [
-            ...(["slider", "input"] as const).flatMap((dependency) =>
-              createComponentRegistry(dependency).files.filter(
-                (file) => file.type === "registry:ui",
-              ),
+            ...(["slider", "input", "select", "number-input", "toggle", "button"] as const).flatMap(
+              (dependency) =>
+                createComponentRegistry(dependency).files.filter(
+                  (file) => file.type === "registry:ui",
+                ),
             ),
             ...[
               "color-picker/context.ts",
+              "color-picker/color.ts",
               "color-picker/area.tsx",
               "color-picker/controls.tsx",
+              "color-picker/fields.tsx",
+              "color-picker/presets.tsx",
+              "color-picker/eye-dropper.tsx",
             ].map((path): RegistryFile => ({
               path: `components/ui/${path}`,
               type: "registry:ui",

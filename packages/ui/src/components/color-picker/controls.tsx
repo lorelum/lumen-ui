@@ -3,13 +3,8 @@ import { parseColor } from "@react-stately/color";
 import { cn } from "cn";
 import { Input, type InputProps } from "../input";
 import { Slider } from "../slider";
-import { useColorPicker } from "./context";
-
-const checkerboard: React.CSSProperties = {
-  backgroundImage:
-    "conic-gradient(var(--muted) 25%, var(--background) 0 50%, var(--muted) 0 75%, var(--background) 0)",
-  backgroundSize: "12px 12px",
-};
+import { ColorPickerContext, useColorPicker } from "./context";
+import { checkerboard } from "./color";
 export type ColorPickerSlidersProps = React.ComponentPropsWithRef<"div"> & {
   hueLabel?: string;
   alphaLabel?: string;
@@ -20,11 +15,15 @@ export function ColorPickerSliders({
   alphaLabel = "透明度",
   ...props
 }: ColorPickerSlidersProps) {
-  const { color, setColor, alpha, disabled, readOnly } = useColorPicker();
+  const { color, setColor, commitColor, alpha, disabled, readOnly } = useColorPicker();
   const hsb = color.toFormat("hsb");
   const opacity = color.getChannelValue("alpha");
   return (
-    <div {...props} className={cn("grid gap-1", className)}>
+    <div
+      {...props}
+      data-slot="color-picker-sliders"
+      className={cn("grid min-w-0 gap-2", className)}
+    >
       <Slider
         aria-label={hueLabel}
         value={hsb.getChannelValue("hue")}
@@ -32,11 +31,12 @@ export function ColorPickerSliders({
         max={360}
         disabled={disabled || readOnly}
         onValueChange={(value) => setColor(hsb.withChannelValue("hue", value))}
+        onValueCommitted={(value) => commitColor(hsb.withChannelValue("hue", value))}
       >
-        <Slider.Control>
+        <Slider.Control className="data-[orientation=horizontal]:h-5">
           <div
             aria-hidden="true"
-            className="h-2 w-full rounded-full"
+            className="h-3 w-full rounded-full"
             style={{
               background: "linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00)",
             }}
@@ -52,11 +52,12 @@ export function ColorPickerSliders({
           max={100}
           disabled={disabled || readOnly}
           onValueChange={(value) => setColor(color.withChannelValue("alpha", value / 100))}
+          onValueCommitted={(value) => commitColor(color.withChannelValue("alpha", value / 100))}
         >
-          <Slider.Control>
+          <Slider.Control className="data-[orientation=horizontal]:h-5">
             <div
               aria-hidden="true"
-              className="h-2 w-full overflow-hidden rounded-full"
+              className="h-3 w-full overflow-hidden rounded-full"
               style={checkerboard}
             >
               <div
@@ -84,7 +85,7 @@ export function ColorPickerInput({
   "aria-describedby": describedBy,
   ...props
 }: ColorPickerInputProps) {
-  const { color, setColor, format, disabled, readOnly } = useColorPicker();
+  const { color, setColor, commitColor, format, disabled, readOnly } = useColorPicker();
   const canonical = color.toString(format);
   const [draft, setDraft] = React.useState<string | null>(null);
   const [invalid, setInvalid] = React.useState(false);
@@ -98,12 +99,15 @@ export function ColorPickerInput({
   };
   const validateDraft = () => {
     if (draft === null) return;
-    const valid = parseDraft(draft) !== null;
-    setInvalid(!valid);
-    if (valid) setDraft(null);
+    const next = parseDraft(draft);
+    setInvalid(!next);
+    if (next) {
+      setDraft(null);
+      commitColor(next);
+    }
   };
   return (
-    <div className="min-w-0 flex-1">
+    <div data-slot="color-picker-input" className="min-w-0 flex-1">
       <Input
         size="sm"
         aria-label="颜色值"
@@ -152,14 +156,17 @@ export function ColorPickerInput({
     </div>
   );
 }
-export type ColorPickerSwatchProps = React.ComponentPropsWithRef<"span">;
-export function ColorPickerSwatch({ className, style, ...props }: ColorPickerSwatchProps) {
-  const { color, format } = useColorPicker();
+export type ColorPickerSwatchProps = React.ComponentPropsWithRef<"span"> & { value?: string };
+export function ColorPickerSwatch({ value, className, style, ...props }: ColorPickerSwatchProps) {
+  const context = React.useContext(ColorPickerContext);
+  const color = value ? parseColor(value) : context?.color;
+  if (!color) throw new Error("ColorPicker.Swatch requires value or a ColorPicker parent.");
   return (
     <span
       role="img"
-      aria-label={color.toString(format)}
+      aria-label={color.toString(context?.format ?? "hexa")}
       {...props}
+      data-slot="color-picker-swatch"
       className={cn("relative block size-9 shrink-0 overflow-hidden rounded-md", className)}
       style={{ ...checkerboard, ...style }}
     >

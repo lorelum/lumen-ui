@@ -20,7 +20,7 @@ export function ColorPickerArea({
   "aria-label": label = "颜色",
   ...props
 }: ColorPickerAreaProps) {
-  const { color, setColor, disabled, readOnly } = useColorPicker();
+  const { color, setColor, commitColor, disabled, readOnly } = useColorPicker();
   const containerRef = React.useRef<HTMLDivElement>(null);
   const inputXRef = React.useRef<HTMLInputElement>(null);
   const inputYRef = React.useRef<HTMLInputElement>(null);
@@ -28,6 +28,7 @@ export function ColorPickerArea({
   const options = {
     value: color,
     onChange: setColor,
+    onChangeEnd: commitColor,
     colorSpace: "hsb" as const,
     xChannel: "saturation" as const,
     yChannel: "brightness" as const,
@@ -55,7 +56,7 @@ export function ColorPickerArea({
       {...mergeProps<"div">(colorAreaProps, props)}
       ref={containerRef}
       data-slot="color-picker-area"
-      className={cn("relative h-44 w-full touch-none rounded-lg", className)}
+      className={cn("relative h-48 w-full touch-none rounded-lg", className)}
       style={{
         ...colorAreaProps.style,
         background: `linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent), hsl(${hue} 100% 50%)`,
@@ -70,7 +71,7 @@ export function ColorPickerArea({
         data-motion-surface=""
         data-motion-phase={state.isDragging ? "dragging" : undefined}
         data-material-focus=""
-        className="absolute size-5 rounded-full outline-none"
+        className="absolute size-5 rounded-full outline-none [--control-expand-x:var(--control-thumb-scale)] [--control-expand-y:var(--control-thumb-scale)]"
         style={{
           ...thumbProps.style,
           left: `${position.x * 100}%`,
@@ -83,6 +84,11 @@ export function ColorPickerArea({
           motionMaterial={motionMaterial}
         />
         <MaterialFocus active={focused} />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-1 rounded-full"
+          style={{ background: state.getDisplayColor().toString("css") }}
+        />
         <input {...xInputProps} ref={inputXRef} className="sr-only" />
         <input {...yInputProps} ref={inputYRef} className="sr-only" />
       </div>
