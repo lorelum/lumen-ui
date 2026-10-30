@@ -400,6 +400,18 @@ export const componentProps = {
 
   "scroll-area": [
     {
+      name: "edgeFade",
+      type: "boolean",
+      defaultValue: "false",
+      description: "仅尚有内容的边缘透明渐隐，横纵轴独立；只遮罩 Viewport，不影响轨道与滚动。",
+    },
+    {
+      name: "edgeFadeSize",
+      type: "number | string",
+      defaultValue: "32",
+      description: "边缘渐隐范围，数字为像素，字符串为 CSS 长度；每侧最多占视口对应尺寸的一半。",
+    },
+    {
       name: "material",
       type: "MaterialInput",
       defaultValue: "—",

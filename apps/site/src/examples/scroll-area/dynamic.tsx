@@ -18,7 +18,7 @@ export default function ScrollAreaDynamic() {
           Top
         </Button>
       </div>
-      <ScrollArea className="h-48" material="panel">
+      <ScrollArea edgeFade className="h-48" material="panel">
         <ScrollArea.Viewport ref={viewport} aria-label="Notes">
           <ScrollArea.Content className="space-y-3 p-4">
             {Array.from({ length: count }, (_, index) => (

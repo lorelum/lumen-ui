@@ -1,3 +1,24 @@
+@property --lumen-scroll-area-fade-left {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --lumen-scroll-area-fade-right {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --lumen-scroll-area-fade-top {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --lumen-scroll-area-fade-bottom {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 .root {
   position: relative;
   isolation: isolate;
@@ -95,5 +116,49 @@
 @media (forced-colors: active) {
   .thumb::before {
     background: CanvasText;
+  }
+}
+
+/* Registered lengths interpolate the mask stops; the scrollbar siblings remain unmasked. */
+.root[data-edge-fade] > .viewport {
+  mask-image:
+    linear-gradient(
+      to right,
+      transparent,
+      black var(--lumen-scroll-area-fade-left),
+      black calc(100% - var(--lumen-scroll-area-fade-right)),
+      transparent
+    ),
+    linear-gradient(
+      to bottom,
+      transparent,
+      black var(--lumen-scroll-area-fade-top),
+      black calc(100% - var(--lumen-scroll-area-fade-bottom)),
+      transparent
+    );
+  mask-composite: intersect;
+  transition:
+    --lumen-scroll-area-fade-left var(--scrollbar-fade-duration) ease,
+    --lumen-scroll-area-fade-right var(--scrollbar-fade-duration) ease,
+    --lumen-scroll-area-fade-top var(--scrollbar-fade-duration) ease,
+    --lumen-scroll-area-fade-bottom var(--scrollbar-fade-duration) ease;
+}
+.root[data-edge-fade] > .viewport[data-overflow-y-start] {
+  --lumen-scroll-area-fade-top: clamp(0px, var(--lumen-scroll-area-fade-size), 50%);
+}
+.root[data-edge-fade] > .viewport[data-overflow-y-end] {
+  --lumen-scroll-area-fade-bottom: clamp(0px, var(--lumen-scroll-area-fade-size), 50%);
+}
+.root[data-edge-fade] > .viewport[data-scroll-direction="ltr"][data-overflow-x-start],
+.root[data-edge-fade] > .viewport[data-scroll-direction="rtl"][data-overflow-x-end] {
+  --lumen-scroll-area-fade-left: clamp(0px, var(--lumen-scroll-area-fade-size), 50%);
+}
+.root[data-edge-fade] > .viewport[data-scroll-direction="ltr"][data-overflow-x-end],
+.root[data-edge-fade] > .viewport[data-scroll-direction="rtl"][data-overflow-x-start] {
+  --lumen-scroll-area-fade-right: clamp(0px, var(--lumen-scroll-area-fade-size), 50%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .root[data-edge-fade] > .viewport {
+    transition: none;
   }
 }

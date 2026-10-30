@@ -18,19 +18,23 @@ icon: SlidersHorizontal
 
 ## 示例
 
-### 双轴滚动
+### 双轴边缘渐隐
 
 根组件设置可用尺寸，Viewport 是真正的滚动容器，Content 包含可溢出的内容。横向内容使用自身所需宽度，两条 Scrollbar 与 Corner 放在 Viewport 外，滚动时不会跟着正文移动。
+
+`edgeFade` 默认关闭。开启后，仅尚有内容的一侧透明渐隐；到达边缘后恢复完整显示。`edgeFadeSize` 设置渐隐范围，数字按像素计算，也接受 CSS 长度。下面使用 40px，横纵两轴分别判断，不遮挡滚动条，也不覆盖页面底色。
 
 <ComponentPreview name="scroll-area/both-axes" />
 
 ### 动态内容与定位
 
-内容变长或缩短时，内核更新滑块尺寸。通过 Viewport 的 ref 调用原生 `scrollTo`；组件不自动跟随追加内容。默认根只是布局与裁切，独立面板可显式指定 `material`。
+内容变长或缩短时，内核更新滑块尺寸和渐隐边缘；无溢出时不渐隐。通过 Viewport 的 ref 调用原生 `scrollTo`；组件不自动跟随追加内容。默认根只是布局与裁切，独立面板可显式指定 `material`。
 
 <ComponentPreview name="scroll-area/dynamic" />
 
 滚动时显示细滑块，最后一次滚动后等待 1 秒，再用 180ms 淡出；仅悬停滑块时平滑变粗。尺寸和时序来自主题滚动条变量，轨道始终保持固定几何。Viewport 隐藏原生滚动条，并退出 Provider 的原生滚动条观察；其他原生滚动容器不受影响。
+
+渐隐边缘沿用 Base UI 的溢出状态，水平方向跟随其 DirectionProvider 的 LTR / RTL 语义。边缘变化使用短过渡，减少动态效果时直接切换。
 
 聚焦 Viewport 后使用方向键、Page Up / Page Down、Home / End，沿用浏览器原生行为。滚动容器用 `aria-label` 或 `aria-labelledby` 命名。
 

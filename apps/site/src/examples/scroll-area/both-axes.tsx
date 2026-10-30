@@ -2,7 +2,7 @@ import { ScrollArea } from "@lorelum/lumen-ui/components/scroll-area";
 
 export default function ScrollAreaBothAxes() {
   return (
-    <ScrollArea className="h-64 w-80 max-w-full">
+    <ScrollArea edgeFade edgeFadeSize={40} className="h-64 w-80 max-w-full">
       <ScrollArea.Viewport aria-label="Build output">
         <ScrollArea.Content className="p-4">
           <pre className="w-max text-sm leading-7">

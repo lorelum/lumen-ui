@@ -1,13 +1,18 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
+import { useDirection } from "@base-ui/react/direction-provider";
 import { ScrollArea as Primitive } from "@base-ui/react/scroll-area";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
 import { useMaterial, type MaterialInput } from "../themes";
 import styles from "./scroll-area/scroll-area.module.css";
 
-export type ScrollAreaProps = Primitive.Root.Props & { material?: MaterialInput };
+export type ScrollAreaProps = Primitive.Root.Props & {
+  material?: MaterialInput;
+  edgeFade?: boolean;
+  edgeFadeSize?: number | string;
+};
 export type ScrollAreaViewportProps = Primitive.Viewport.Props;
 export type ScrollAreaContentProps = Primitive.Content.Props;
 export type ScrollAreaScrollbarProps = Primitive.Scrollbar.Props;
@@ -18,7 +23,14 @@ function classes<State>(base: string, value?: string | ((state: State) => string
   return typeof value === "function" ? (state: State) => cn(base, value(state)) : cn(base, value);
 }
 
-function ScrollAreaRoot({ material, className, style, ...props }: ScrollAreaProps) {
+function ScrollAreaRoot({
+  material,
+  edgeFade = false,
+  edgeFadeSize = 32,
+  className,
+  style,
+  ...props
+}: ScrollAreaProps) {
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
   const {
@@ -30,6 +42,11 @@ function ScrollAreaRoot({ material, className, style, ...props }: ScrollAreaProp
     surface: "control",
     shadow: material ? "sm" : "none",
   });
+  const rootStyle = {
+    ...surfaceStyle,
+    "--lumen-scroll-area-fade-size":
+      typeof edgeFadeSize === "number" ? `${edgeFadeSize}px` : edgeFadeSize,
+  } as CSSProperties;
   return (
     <Primitive.Root
       {...mergeProps<"div">(
@@ -54,21 +71,24 @@ function ScrollAreaRoot({ material, className, style, ...props }: ScrollAreaProp
         props,
       )}
       data-slot="scroll-area"
+      data-edge-fade={edgeFade || undefined}
       className={classes(cn(styles.root, surfaceClass), className)}
       style={
         typeof style === "function"
-          ? (state) => ({ ...surfaceStyle, ...style(state) })
-          : { ...surfaceStyle, ...style }
+          ? (state) => ({ ...rootStyle, ...style(state) })
+          : { ...rootStyle, ...style }
       }
     />
   );
 }
 
 function ScrollAreaViewport({ className, ...props }: ScrollAreaViewportProps) {
+  const direction = useDirection();
   return (
     <Primitive.Viewport
       {...props}
       data-slot="scroll-area-viewport"
+      data-scroll-direction={direction}
       data-lumen-custom-scrollbar=""
       className={classes(styles.viewport, className)}
     />
