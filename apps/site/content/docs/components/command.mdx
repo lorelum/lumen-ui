@@ -1,0 +1,81 @@
+---
+title: Command 命令列表
+description: 搜索并执行操作，支持分组、键盘导航和命令面板组合。
+icon: List
+---
+
+## 安装
+
+<ComponentInstallation name="command" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+通过 shadcn 安装时，从 `@/components/ui/command` 导入。
+
+## 用法
+
+<ComponentPreview name="command/basic" />
+
+## 示例
+
+### 分组
+
+`Group.heading` 为一组操作命名。每个 `Item` 使用稳定且唯一的 `value`；`keywords` 补充搜索别名，避免图标、说明或快捷键文本改变匹配内容。输入不存在的关键词可查看空结果。
+
+上下方向键移动高亮，Enter 执行操作，`loop` 允许在首尾循环。禁用项保持可见并跳过键盘选择。`Shortcut` 只显示提示，不注册快捷键。
+
+<ComponentPreview name="command/groups" />
+
+### 受控状态
+
+根组件的 `value` 表示高亮项，`Input.value` 表示搜索文本。移动高亮不会执行操作，只有 `Item.onSelect` 触发操作；不要把根组件的 `onValueChange` 当作执行回调。
+
+<ComponentPreview name="command/controlled" />
+
+### 命令面板
+
+组合 Dialog 管理打开、Escape 关闭和焦点返回；Command 使用 `variant="plain"`，由 Dialog 承担外层表面和间距。操作完成后由调用方关闭面板。组件不会自动注册全局快捷键。
+
+<ComponentPreview name="command/dialog" />
+
+### 表面
+
+独立列表默认使用中性 Panel。`material` 替换列表外壳；输入表面通过 `Command.Input` 单独配置。嵌入已有 Card 或 Dialog 时使用 `plain`，去掉外壳材质和内边距。
+
+<ComponentPreview name="command/materials" />
+
+## 参数
+
+搜索、排序与键盘行为沿用 cmdk。列表部件接受对应的原生属性、ref、className 和 style；`Input` 的 ref 指向真实输入元素。数据获取、业务权限与操作执行由调用方负责。
+
+### Command
+
+<PropsTable name="command" />
+
+### Command.Input
+
+<PropsTable name="command-input" />
+
+### Command.List
+
+<PropsTable name="command-list" />
+
+### Command.Item
+
+<PropsTable name="command-item" />
+
+### Command.Group
+
+<PropsTable name="command-group" />
+
+### Command.Empty
+
+<PropsTable name="command-empty" />
+
+### Command.Separator
+
+<PropsTable name="command-separator" />
+
+### Command.Shortcut
+
+<PropsTable name="command-shortcut" />

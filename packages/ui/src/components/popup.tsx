@@ -13,6 +13,7 @@ export type PopupTitleProps = PopupPrimitive.Title.Props;
 export type PopupDescriptionProps = PopupPrimitive.Description.Props;
 export type PopupContentProps = PopupPrimitive.Popup.Props & {
   material?: MaterialInput;
+  width?: "default" | "content";
   showArrow?: boolean;
   portalContainer?: PopupPrimitive.Portal.Props["container"];
 } & Pick<
@@ -30,6 +31,7 @@ function PopupTrigger<Payload>(props: PopupTriggerProps<Payload>) {
 
 function PopupContent({
   showArrow = false,
+  width = "default",
   children,
   side = "bottom",
   align = "center",
@@ -61,6 +63,7 @@ function PopupContent({
         <PopupPrimitive.Popup
           {...props}
           data-slot="popup-content"
+          data-width={width}
           data-material-shape={showArrow ? "host" : undefined}
         >
           {showArrow && <PopupSurface />}

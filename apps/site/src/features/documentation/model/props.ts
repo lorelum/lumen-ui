@@ -5,7 +5,516 @@ export interface PropDefinition {
   description: string;
 }
 export const componentProps = {
+  "date-picker": [
+    {
+      name: "mode",
+      type: '"single" | "range"',
+      defaultValue: '"single"',
+      description: "单日或区间；区间使用两个独立输入框。",
+    },
+    {
+      name: "label",
+      type: "ReactNode",
+      defaultValue: "日期 / 开始日期",
+      description: "主输入框的可见标签，与真实输入关联。",
+    },
+    {
+      name: "endLabel",
+      type: "ReactNode",
+      defaultValue: "结束日期",
+      description: "区间终点输入框的可见标签。",
+    },
+    {
+      name: "value",
+      type: "Date | DateRange | null",
+      defaultValue: "—",
+      description: "受控日期；null 为空。区间使用 { from, to? }。",
+    },
+    {
+      name: "defaultValue",
+      type: "Date | DateRange | null",
+      defaultValue: "null",
+      description: "非受控初始日期。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: Date | DateRange | null) => void",
+      defaultValue: "—",
+      description: "提交有效输入、日历选择或清空时触发；类型随 mode 推导。",
+    },
+    {
+      name: "name",
+      type: "string | [string, string]",
+      defaultValue: "—",
+      description: "单日字段名或区间两个字段名；提交格式化字符串。",
+    },
+    {
+      name: "required",
+      type: "boolean",
+      defaultValue: "false",
+      description: "两个输入框均要求日期；通过 Field/Form 显示必填错误。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁止编辑与日历交互，不参与表单提交。",
+    },
+    {
+      name: "readOnly",
+      type: "boolean",
+      defaultValue: "false",
+      description: "允许聚焦、复制与提交，禁止编辑、清空及打开日历。",
+    },
+    {
+      name: "clearable",
+      type: "boolean",
+      defaultValue: "true",
+      description: "显示清空按钮；清空后值为 null，必填校验仍生效。",
+    },
+    {
+      name: "error",
+      type: "string",
+      defaultValue: "—",
+      description: "业务错误；显示错误并阻止表单提交，由调用方清除。",
+    },
+    {
+      name: "format",
+      type: "string",
+      defaultValue: '"yyyy-MM-dd"',
+      description: "date-fns 格式，用于完整日期输入、显示和表单字符串。",
+    },
+    {
+      name: "locale",
+      type: "DayPickerLocale",
+      defaultValue: "内核默认语言",
+      description: "完整日期语言对象；同时用于解析、显示和日历。",
+    },
+    {
+      name: "timeZone",
+      type: "string",
+      defaultValue: "浏览器本地时区",
+      description: "日期解释与日历使用的 IANA 时区。",
+    },
+    { name: "minDate", type: "Date", defaultValue: "—", description: "最早可选日期，含当天。" },
+    { name: "maxDate", type: "Date", defaultValue: "—", description: "最晚可选日期，含当天。" },
+    {
+      name: "disabledDates",
+      type: "Matcher | Matcher[]",
+      defaultValue: "—",
+      description: "禁选日期、星期、条件或函数；输入与日历共用。",
+    },
+    { name: "min", type: "number", defaultValue: "—", description: "区间最少晚数。" },
+    { name: "max", type: "number", defaultValue: "—", description: "区间最多晚数。" },
+    {
+      name: "excludeDisabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "区间不能包含禁选日期。",
+    },
+    {
+      name: "inputProps",
+      type: "DatePickerInputOptions",
+      defaultValue: "—",
+      description:
+        "Input 的原生属性和外观；含 placeholder、id、autoComplete、autoFocus、ref、render、事件、size、variant、material。",
+    },
+    {
+      name: "endInputProps",
+      type: "DatePickerInputOptions",
+      defaultValue: "—",
+      description: "区间终点的 Input 属性，与起点独立。",
+    },
+    {
+      name: "calendarProps",
+      type: "DatePickerCalendarOptions",
+      defaultValue: "—",
+      description: "日历月份、导航、周起点、月份数量、格式化与无障碍设置；选值和禁选统一由根管理。",
+    },
+    {
+      name: "popupProps",
+      type: "PopupContentProps",
+      defaultValue: "—",
+      description: "弹层位置、材质与无障碍属性；默认 content 宽度和 end 对齐。",
+    },
+    {
+      name: "open",
+      type: "boolean",
+      defaultValue: "—",
+      description: "受控展开状态；disabled/readOnly 时始终关闭。",
+    },
+    { name: "defaultOpen", type: "boolean", defaultValue: "false", description: "初始展开状态。" },
+    {
+      name: "onOpenChange",
+      type: "(open: boolean) => void",
+      defaultValue: "—",
+      description: "展开变化通知。",
+    },
+  ],
+
+  command: [
+    {
+      name: "label",
+      type: "string",
+      defaultValue: "—",
+      description: "命令列表的无障碍名称，同时命名搜索框。",
+    },
+    {
+      name: "value",
+      type: "string",
+      defaultValue: "—",
+      description: "受控高亮项的 value；不表示已执行操作。",
+    },
+    {
+      name: "defaultValue",
+      type: "string",
+      defaultValue: "—",
+      description: "非受控高亮项的初始 value。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string) => void",
+      defaultValue: "—",
+      description: "高亮变化回调；执行操作使用 Item.onSelect。",
+    },
+    {
+      name: "variant",
+      type: '"default" | "plain"',
+      defaultValue: '"default"',
+      description: "Default 使用 Panel 和内边距；Plain 无外壳材质和内边距。",
+    },
+    {
+      name: "material",
+      type: "MaterialInput",
+      defaultValue: "中性 Panel",
+      description: "替换外壳材质；显式值优先于 variant。",
+    },
+    { name: "loop", type: "boolean", defaultValue: "false", description: "方向键在首尾循环。" },
+    {
+      name: "shouldFilter",
+      type: "boolean",
+      defaultValue: "true",
+      description: "自动过滤与排序；关闭时由调用方提供可见结果。",
+    },
+    {
+      name: "filter",
+      type: "(value, search, keywords?) => number",
+      defaultValue: "cmdk 默认匹配",
+      description: "自定义匹配分数，0 隐藏，1 为最佳匹配。",
+    },
+    {
+      name: "disablePointerSelection",
+      type: "boolean",
+      defaultValue: "false",
+      description: "关闭指针移动时的高亮切换。",
+    },
+    {
+      name: "vimBindings",
+      type: "boolean",
+      defaultValue: "true",
+      description: "允许列表内 Ctrl+N/J/P/K 导航，不注册全局热键。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "组合 Input、List 和列表部件。",
+    },
+  ],
+  "command-input": [
+    { name: "placeholder", type: "string", defaultValue: "—", description: "空查询时的输入提示。" },
+    {
+      name: "value",
+      type: "string",
+      defaultValue: "—",
+      description: "受控搜索文本，与 Command.value 的高亮项分开。",
+    },
+    {
+      name: "onValueChange",
+      type: "(search: string) => void",
+      defaultValue: "—",
+      description: "搜索文本变化回调。",
+    },
+    {
+      name: "variant",
+      type: '"glass" | "flat"',
+      defaultValue: '"flat"',
+      description: "复用 Input 的输入表面。",
+    },
+    {
+      name: "size",
+      type: '"sm" | "default" | "lg"',
+      defaultValue: '"default"',
+      description: "输入框视觉尺寸。",
+    },
+    {
+      name: "material",
+      type: "MaterialInput",
+      defaultValue: "随 variant",
+      description: "替换输入表面材质。",
+    },
+    {
+      name: "focusEffect",
+      type: "boolean",
+      defaultValue: "true",
+      description: "显示共享焦点轮廓。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁止输入；不会禁用整个操作列表。",
+    },
+    {
+      name: "readOnly",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁止编辑查询；列表仍可操作。",
+    },
+    { name: "name", type: "string", defaultValue: "—", description: "真实输入元素的表单字段名。" },
+    { name: "maxLength", type: "number", defaultValue: "—", description: "原生输入字符数上限。" },
+    { name: "htmlSize", type: "number", defaultValue: "—", description: "原生输入 size 属性。" },
+    {
+      name: "ref",
+      type: "Ref<HTMLInputElement>",
+      defaultValue: "—",
+      description: "指向真实输入元素。",
+    },
+  ],
+  "command-list": [
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"操作"',
+      description: "结果列表的无障碍名称。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "放置 Item、Group、Empty 和 Separator。",
+    },
+    {
+      name: "className / style",
+      type: "string / CSSProperties",
+      defaultValue: "—",
+      description: "调整列表布局和最大高度，默认最大高度为 18rem。",
+    },
+  ],
+  "command-item": [
+    {
+      name: "value",
+      type: "string",
+      defaultValue: "由文字推导",
+      description: "建议显式提供稳定且唯一的值，避免说明和快捷键改变匹配。",
+    },
+    { name: "keywords", type: "string[]", defaultValue: "—", description: "搜索别名。" },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁止执行并从键盘导航中跳过。",
+    },
+    {
+      name: "onSelect",
+      type: "(value: string) => void",
+      defaultValue: "—",
+      description: "点击或按 Enter 时执行；高亮变化不会触发。",
+    },
+    {
+      name: "forceMount",
+      type: "boolean",
+      defaultValue: "false",
+      description: "忽略过滤结果并保持挂载。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "操作名称、图标、说明与 Shortcut。",
+    },
+  ],
+  "command-group": [
+    { name: "heading", type: "ReactNode", defaultValue: "—", description: "可见分组标题。" },
+    {
+      name: "value",
+      type: "string",
+      defaultValue: "由标题推导",
+      description: "没有 heading 时提供唯一分组值。",
+    },
+    {
+      name: "forceMount",
+      type: "boolean",
+      defaultValue: "false",
+      description: "忽略过滤结果并保持分组挂载。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "组内的 Command.Item。",
+    },
+  ],
+  "command-empty": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: '"没有匹配的操作"',
+      description: "无匹配结果时显示的内容，复用 Empty。",
+    },
+    {
+      name: "className / style",
+      type: "string / CSSProperties",
+      defaultValue: "—",
+      description: "空状态容器的布局属性。",
+    },
+  ],
+  "command-separator": [
+    {
+      name: "alwaysRender",
+      type: "boolean",
+      defaultValue: "false",
+      description: "搜索期间仍显示分隔线；默认仅空查询时显示。",
+    },
+    {
+      name: "className / style",
+      type: "string / CSSProperties",
+      defaultValue: "—",
+      description: "分隔线布局属性。",
+    },
+  ],
+  "command-shortcut": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "快捷键提示文字，不注册热键。",
+    },
+    {
+      name: "aria-label",
+      type: "string",
+      defaultValue: "—",
+      description: "为快捷键符号提供可读说明。",
+    },
+  ],
+
+  "scroll-area": [
+    {
+      name: "material",
+      type: "MaterialInput",
+      defaultValue: "—",
+      description: "显式为根添加材质；默认只管理布局与裁切。",
+    },
+    {
+      name: "overflowEdgeThreshold",
+      type: "number | { xStart?, xEnd?, yStart?, yEnd? }",
+      defaultValue: "0",
+      description: "设置溢出边缘状态的像素阈值。",
+    },
+    {
+      name: "className / style",
+      type: "string | CSSProperties | function",
+      defaultValue: "—",
+      description: "设置区域尺寸，支持通过 Base UI 状态计算。",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLDivElement>",
+      defaultValue: "—",
+      description: "指向根容器；滚动定位使用 Viewport.ref。",
+    },
+  ],
+  "scroll-area-viewport": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "放置 ScrollArea.Content。",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLDivElement>",
+      defaultValue: "—",
+      description: "实际可滚动 DOM，支持 scrollTo、scrollTop 与 scrollLeft。",
+    },
+    {
+      name: "onScroll",
+      type: "UIEventHandler<HTMLDivElement>",
+      defaultValue: "—",
+      description: "原生滚动事件，不控制滚动位置。",
+    },
+    {
+      name: "aria-label / aria-labelledby",
+      type: "string",
+      defaultValue: "—",
+      description: "为可聚焦滚动区域提供名称。",
+    },
+    { name: "tabIndex", type: "number", defaultValue: "0", description: "原生键盘聚焦顺序。" },
+  ],
+  "scroll-area-content": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "参与溢出测量的内容，支持动态追加与删除。",
+    },
+    {
+      name: "className / style",
+      type: "string | CSSProperties | function",
+      defaultValue: "—",
+      description: "内容尺寸和内边距；横向内容可使用 w-max。",
+    },
+  ],
+  "scroll-area-scrollbar": [
+    {
+      name: "orientation",
+      type: '"vertical" | "horizontal"',
+      defaultValue: '"vertical"',
+      description: "选择滚动轴。",
+    },
+    {
+      name: "keepMounted",
+      type: "boolean",
+      defaultValue: "false",
+      description: "无溢出时是否仍保留 DOM。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "内置 Thumb",
+      description: "显式提供时替换默认滑块。",
+    },
+  ],
+  "scroll-area-thumb": [
+    {
+      name: "render",
+      type: "ReactElement | function",
+      defaultValue: "—",
+      description: "替换滑块元素，保留 Primitive 拖动行为。",
+    },
+    {
+      name: "className / style",
+      type: "string | CSSProperties | function",
+      defaultValue: "—",
+      description: "自定义滑块；主题变量控制粗细和显隐时序。",
+    },
+  ],
+  "scroll-area-corner": [
+    {
+      name: "className / style",
+      type: "string | CSSProperties | function",
+      defaultValue: "—",
+      description: "双轴轨道交点的布局属性，尺寸由内核计算。",
+    },
+  ],
+
   calendar: [
+    {
+      name: "variant",
+      type: '"default" | "plain"',
+      defaultValue: '"default"',
+      description: "plain 去掉外壳材质与内边距，用于已有表面的弹层；显式 material 仍覆盖。",
+    },
     {
       name: "mode",
       type: '"single" | "range"',
@@ -7248,6 +7757,12 @@ export const componentProps = {
     },
   ],
   "popup-content": [
+    {
+      name: "width",
+      type: '"default" | "content"',
+      defaultValue: '"default"',
+      description: "默认固定宽度；content 随内容展开，并受可用视口宽度限制。",
+    },
     {
       name: "children",
       type: "ReactNode",

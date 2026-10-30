@@ -1,0 +1,99 @@
+.root {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+.viewport {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  scrollbar-width: none !important;
+  outline: none;
+}
+.viewport::-webkit-scrollbar {
+  display: none !important;
+}
+.viewport:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.content {
+  min-width: 100%;
+}
+.scrollbar {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  touch-action: none;
+  user-select: none;
+  background: transparent;
+}
+.scrollbar[data-orientation="vertical"] {
+  top: 0;
+  bottom: var(--scroll-area-corner-height);
+  inset-inline-end: 0;
+  width: var(--scrollbar-size);
+}
+.scrollbar[data-orientation="horizontal"] {
+  inset-inline-start: 0;
+  inset-inline-end: var(--scroll-area-corner-width);
+  bottom: 0;
+  height: var(--scrollbar-size);
+}
+.thumb {
+  position: relative;
+  border-radius: var(--radius);
+}
+.thumb::before {
+  content: "";
+  position: absolute;
+  border-radius: inherit;
+  background: var(--scrollbar-thumb);
+  opacity: 0;
+  transition:
+    opacity var(--scrollbar-fade-duration) ease,
+    inset var(--scrollbar-hover-duration) ease;
+}
+.scrollbar[data-orientation="vertical"] .thumb {
+  width: 100%;
+}
+.scrollbar[data-orientation="horizontal"] .thumb {
+  height: 100%;
+}
+.scrollbar[data-orientation="vertical"] .thumb::before {
+  inset: 0 calc((var(--scrollbar-size) - var(--scrollbar-thin-size)) / 2);
+}
+.scrollbar[data-orientation="horizontal"] .thumb::before {
+  inset: calc((var(--scrollbar-size) - var(--scrollbar-thin-size)) / 2) 0;
+}
+.root[data-scroll-active] > .scrollbar .thumb::before {
+  opacity: 1;
+}
+.scrollbar .thumb:hover::before,
+.scrollbar .thumb:active::before {
+  opacity: 1;
+}
+.scrollbar[data-orientation="vertical"] .thumb:hover::before,
+.scrollbar[data-orientation="vertical"] .thumb:active::before {
+  inset-inline: calc((var(--scrollbar-size) - var(--scrollbar-hover-size)) / 2);
+}
+.scrollbar[data-orientation="horizontal"] .thumb:hover::before,
+.scrollbar[data-orientation="horizontal"] .thumb:active::before {
+  inset-block: calc((var(--scrollbar-size) - var(--scrollbar-hover-size)) / 2);
+}
+.corner {
+  position: absolute;
+  bottom: 0;
+  inset-inline-end: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .thumb::before {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .thumb::before {
+    background: CanvasText;
+  }
+}

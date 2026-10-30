@@ -1,0 +1,79 @@
+---
+title: DatePicker 日期选择器
+description: 手动输入或从日历选择日期，支持区间、日期限制和表单校验。
+icon: CalendarDays
+---
+
+## 安装
+
+<ComponentInstallation name="date-picker" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+通过 shadcn 安装时，从 `@/components/ui/date-picker` 导入。
+
+## 用法
+
+<ComponentPreview name="date-picker/basic" />
+
+## 示例
+
+### 受控日期
+
+`value` 与 `onValueChange` 控制已选日期，空值使用 `null`。`defaultValue` 只设置初始值。手动输入时保留草稿，失焦或 Enter 提交合法日期；无效文本不会覆盖已选值，Escape 恢复已选日期。外部更新 `value` 会同步输入框。
+
+<ComponentPreview name="date-picker/controlled" />
+
+### 日期区间
+
+`mode="range"` 使用 `{ from, to? }`，可以连续调整起止日期，点击“完成”关闭日历。默认允许同日区间；需要至少相隔一晚时设置 `min={1}`。两个输入框分别编辑起止日期，不需要输入分隔符。`min` 和 `max` 按日期之间相隔的晚数计算。
+
+<ComponentPreview name="date-picker/range" />
+
+### 日期限制
+
+`minDate`、`maxDate` 与 `disabledDates` 同时约束日历选择和手动输入。输入非法日期、禁选日期或倒置区间时保留文本并显示错误。区间默认可以跨过禁选日期；设置 `excludeDisabled` 后，手动输入与日历选择都会检查区间内的日期。
+
+`calendarProps.startMonth` / `endMonth` 只限制浏览月份，不替代可选日期范围。
+
+<ComponentPreview name="date-picker/limits" />
+
+### 禁用、只读和业务错误
+
+`disabled` 停止交互并排除表单提交；`readOnly` 保留日期文本的选择、复制和提交，关闭编辑、清空与日历入口。`error` 显示调用方提供的业务错误，并阻止表单提交；修改日期后由调用方清除错误。
+
+<ComponentPreview name="date-picker/states" />
+
+### 语言、格式与时区
+
+`format` 使用 date-fns 的日期格式，例如 `yyyy-MM-dd` 或 `yyyy/MM/dd`。输入必须符合完整格式，不将未完成文本猜成日期。`locale` 同时控制解析与日历文字，`timeZone` 同时用于输入解析、日期展示与日历。
+
+固定时区时，用 `TZDate` 构造同一时区的日期。组件只选择日历日期，不提供时间选择；不要使用 `new Date("2026-11-12")` 代替本地日历日期，因为该字符串按 UTC 解释。
+
+<ComponentPreview name="date-picker/locale" />
+
+### 输入与弹层外观
+
+`inputProps` 调整 Input 的尺寸、Glass / Flat 和材质；区间的结束输入框通过 `endInputProps` 单独设置。`popupProps` 控制弹层材质和位置。日历复用 Calendar 的交互，弹层由 Popup 提供一层表面。
+
+<ComponentPreview name="date-picker/appearance" />
+
+### 表单
+
+DatePicker 内置 Field、Label 和 Error，不需要额外套一层 Field。`name` 和 `required` 接入 Form；单日提交一个格式化字符串，区间使用 `name={["start", "end"]}` 提交两个字符串。`onValueChange` 返回日期对象，表单值则与输入框的显示格式一致。
+
+<ComponentPreview name="date-picker/form" />
+
+### 键盘
+
+Tab 聚焦输入与操作按钮；在输入框按 Alt + ArrowDown 打开日历。日历内的方向键移动日期焦点，Enter 或 Space 选择日期。Escape 关闭日历并由 Popup 返回触发器焦点；输入框内的 Escape 恢复已选日期。
+
+## 参数
+
+### DatePicker
+
+这是组合组件，默认包含输入框、标签、清空入口和日历弹层。根节点接受 `className`、`style`、`ref` 与适用的 div 属性；输入原生属性传给 `inputProps`，区间终点传给 `endInputProps`。
+
+`inputProps` 保留 `id`、`placeholder`、`autoComplete`、`autoFocus`、`inputMode`、`maxLength`、`aria-*`、`ref`、`render` 以及 `onFocus`、`onBlur`、`onKeyDown`、`onChange`。值、禁用、只读、必填和字段名由 DatePicker 统一管理；用 `onValueChange` 接收已提交的日期。
+
+<PropsTable name="date-picker" />

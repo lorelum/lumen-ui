@@ -33,7 +33,8 @@ const surfaceTransition =
   "origin-(--transform-origin) outline-none transition-[opacity,scale] duration-150 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0 data-instant:transition-none motion-reduce:transition-none";
 const contentAppearance = {
   popup: {
-    className: "flex w-72 max-w-(--available-width) flex-col gap-3 rounded-xl p-4 text-sm ease-out",
+    className:
+      "flex w-72 data-[width=content]:w-max max-w-(--available-width) flex-col gap-3 rounded-xl p-4 text-sm ease-out",
     animation: surfaceTransition,
     positionMethod: "fixed",
     positionerClassName: "isolate z-50",

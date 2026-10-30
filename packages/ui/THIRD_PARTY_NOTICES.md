@@ -45,3 +45,11 @@ ColorPicker 使用 Adobe 的 @react-aria/color 与 @react-stately/color 作为�
 ## React DayPicker — MIT
 
 Calendar 使用 @daypicker/react 作为外部运行依赖，处理日期计算、选择与键盘导航。许可证随该包分发。
+
+## cmdk — MIT
+
+Command 使用 cmdk 1.1.1 作为外部运行依赖，处理搜索过滤、列表键盘导航与选中动作。Copyright (c) 2022 Paco Coursey，许可证随 cmdk 包分发。
+
+## date-fns — MIT
+
+DatePicker 使用 date-fns 4.4.0 作为外部运行依赖，处理日期格式化与解析。Copyright (c) 2021 Sasha Koss and Lesha Koss，许可证随 date-fns 包分发。

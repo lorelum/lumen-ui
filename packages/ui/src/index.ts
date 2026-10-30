@@ -47,3 +47,7 @@ export * from "./components/toggle";
 export * from "./components/alert-dialog";
 export * from "./components/calendar";
 export * from "./components/color-picker";
+
+export * from "./components/scroll-area";
+export * from "./components/command";
+export * from "./components/date-picker";

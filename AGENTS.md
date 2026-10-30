@@ -140,3 +140,10 @@
 - AlertDialog 使用 Base UI AlertDialog 承担确认语义，复用 Dialog 的表面、动画与结构，默认聚焦取消；确认由普通 Button 触发业务操作，成功后由调用方关闭，错误与提交状态不进入组件。
 - Calendar 使用 @daypicker/react 管理单日与区间选择、日期计算、禁选、导航与键盘；月份年份值选择组合 Select 的 Trigger/Value/Content/Item，前后导航组合 Button，日期格保留 DayPicker.DayButton。默认中性 Panel 外壳，主月份选中格复用共享 Solid，相邻月份已选格用同色 Flat 弱化，按住复用 motion 材质，非选中格保持轻量；语言与时区由显式 props 配置，后续 DatePicker 组合这个 Calendar。责任与过渡见 [Calendar 交互设计](docs/development/Calendar交互设计.md)。
 - ColorPicker 使用 React Aria/Stately 处理颜色解析、通道与二维交互；Sliders 组合 Slider，Fields 组合 Select、Input 和 NumberInput，Presets 组合 Toggle.Group，EyeDropper 组合 Button 与浏览器原生能力。根拥有受控/非受控颜色与格式，格式切换不改变颜色；连续变化与提交事件分开。输入草稿与有效颜色分离，非法草稿保留并显示错误，Escape 恢复有效值。颜色平面/轨道/色块显示真实色彩，不叠玻璃遮盖；外壳与独立滑块用共享材质，Area 按住/拖动复用 MotionMaterialLayers。Popup 由调用方组合，颜色状态可留在弹层外。布局和责任见 [ColorPicker 交互设计](docs/development/ColorPicker交互设计.md)。
+
+- ScrollArea 使用 Base UI ScrollArea 保留原生 viewport 滚动、键盘与拖动。Root 默认仅裁切，显式 material 才添加表面；Viewport/Content/Scrollbar/Thumb/Corner 分工，轨道在 Viewport 外保持固定几何。DOM 滚动条复用主题 scrollbar 尺寸与显隐变量，Viewport 隐藏原生滚动条并退出 Provider 原生观察，不扩散替换其他滚动容器。
+- Calendar 的 plain 变体去掉外壳材质与内边距，用于 Popup 内组合；默认独立表面不变。Popup.Content width=content 按内容宽度布局，保留公共内边距与视口限制。
+
+- Command 使用 cmdk 处理过滤、选择与键盘动作，Root 默认 Panel，plain 用于已有表面的组合。Input、Empty、Separator 复用现有组件；快捷键提示不注册全局热键，业务动作由 onSelect 回调承担。
+
+- DatePicker 组合 Calendar、Input、Popup、Button 与 Field，日期解析使用 date-fns；输入草稿和有效日期分离，非法文本保留并显示内联错误，值/展开均支持受控。单日选择后关闭，区间允许连续选择并用完成按钮关闭；Calendar plain 与 Popup content 宽度保证一层面板表面。业务时区与语言显式传入，表单分别命名起止值。

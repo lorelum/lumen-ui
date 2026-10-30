@@ -111,7 +111,9 @@ export function useScrollbarActivity(root: HTMLElement | null) {
       pointer = { x: event.clientX, y: event.clientY };
       let element = event.target instanceof HTMLElement ? event.target : null;
       while (element && element.closest("[data-lumen-scrollbars]") === root) {
-        const axes = thumbAt(element, event.clientX, event.clientY);
+        const axes = element.hasAttribute("data-lumen-custom-scrollbar")
+          ? { x: 0, y: 0 }
+          : thumbAt(element, event.clientX, event.clientY);
         if (axes.x || axes.y) {
           setHovered(element, axes);
           return;
@@ -136,7 +138,11 @@ export function useScrollbarActivity(root: HTMLElement | null) {
 
     function onScroll(event: Event) {
       const element = event.target;
-      if (!(element instanceof HTMLElement) || element.closest("[data-lumen-scrollbars]") !== root)
+      if (
+        !(element instanceof HTMLElement) ||
+        element.hasAttribute("data-lumen-custom-scrollbar") ||
+        element.closest("[data-lumen-scrollbars]") !== root
+      )
         return;
       if (pointer) {
         const axes = thumbAt(element, pointer.x, pointer.y);

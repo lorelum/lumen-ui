@@ -20,6 +20,9 @@ export interface RegistryItem {
 
 const themeRoot = new URL("../../../packages/theme/src/", import.meta.url);
 export const registryComponents = {
+  "scroll-area": "LumenUI ScrollArea",
+  command: "LumenUI Command",
+  "date-picker": "LumenUI DatePicker",
   "alert-dialog": "LumenUI AlertDialog",
   calendar: "LumenUI Calendar",
   "color-picker": "LumenUI ColorPicker",
@@ -97,6 +100,7 @@ const styles = [
 ];
 
 export const registrySources = [
+  new URL("scroll-area/scroll-area.module.css", componentRoot),
   ...[
     "color-picker/context.ts",
     "color-picker/color.ts",
@@ -175,6 +179,8 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
     type: "registry:ui",
     title: registryComponents[name],
     dependencies: [
+      ...(name === "command" ? ["cmdk@1.1.1"] : []),
+      ...(name === "date-picker" ? ["date-fns@4.4.0", "@daypicker/react@10.0.2"] : []),
       ...(name === "calendar" ? ["@daypicker/react@10.0.2"] : []),
       ...(name === "color-picker"
         ? ["@react-aria/color@3.2.1", "@react-stately/color@3.10.1"]
@@ -187,7 +193,9 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
       ...(name === "image" || name === "attachment" ? ["yet-another-react-lightbox@3.32.2"] : []),
       ...(name === "code-block" || name === "markdown" ? ["shiki@4.5.0"] : []),
       ...(name === "markdown" ? ["streamdown@2.7.1"] : []),
-      ...(name === "alert-dialog" ||
+      ...(name === "command" ||
+      name === "date-picker" ||
+      name === "alert-dialog" ||
       name === "calendar" ||
       name === "color-picker" ||
       name === "breadcrumb" ||
@@ -214,6 +222,42 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
         : []),
     ],
     files: [
+      ...(name === "command"
+        ? (["input", "separator", "empty"] as const).flatMap((dependency) =>
+            createComponentRegistry(dependency).files.filter((file) => file.type === "registry:ui"),
+          )
+        : []),
+      ...(name === "date-picker"
+        ? (["calendar", "input", "popup", "button", "field"] as const).flatMap((dependency) =>
+            createComponentRegistry(dependency).files.filter((file) => file.type === "registry:ui"),
+          )
+        : []),
+      ...(name === "command"
+        ? [
+            {
+              path: "components/ui/shared/floating-material.ts",
+              type: "registry:ui" as const,
+              target: "@ui/shared/floating-material.ts",
+              content: readFileSync(
+                new URL("shared/floating-material.ts", componentRoot),
+                "utf8",
+              ).replaceAll('from "../../themes"', 'from "@/lib/lumen"'),
+            },
+          ]
+        : []),
+      ...(name === "scroll-area"
+        ? [
+            {
+              path: "components/ui/scroll-area/scroll-area.module.css",
+              type: "registry:ui" as const,
+              target: "@ui/scroll-area/scroll-area.module.css",
+              content: readFileSync(
+                new URL("scroll-area/scroll-area.module.css", componentRoot),
+                "utf8",
+              ),
+            },
+          ]
+        : []),
       ...(name === "alert-dialog"
         ? createComponentRegistry("dialog").files.filter((file) => file.type === "registry:ui")
         : []),

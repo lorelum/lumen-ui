@@ -1,0 +1,63 @@
+---
+title: ScrollArea 滚动区域
+description: 保留原生滚动与键盘操作，为局部内容提供自定义滚动条。
+icon: SlidersHorizontal
+---
+
+## 安装
+
+<ComponentInstallation name="scroll-area" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+通过 shadcn 安装时，从 `@/components/ui/scroll-area` 导入。
+
+## 用法
+
+<ComponentPreview name="scroll-area/basic" />
+
+## 示例
+
+### 双轴滚动
+
+根组件设置可用尺寸，Viewport 是真正的滚动容器，Content 包含可溢出的内容。横向内容使用自身所需宽度，两条 Scrollbar 与 Corner 放在 Viewport 外，滚动时不会跟着正文移动。
+
+<ComponentPreview name="scroll-area/both-axes" />
+
+### 动态内容与定位
+
+内容变长或缩短时，内核更新滑块尺寸。通过 Viewport 的 ref 调用原生 `scrollTo`；组件不自动跟随追加内容。默认根只是布局与裁切，独立面板可显式指定 `material`。
+
+<ComponentPreview name="scroll-area/dynamic" />
+
+滚动时显示细滑块，最后一次滚动后等待 1 秒，再用 180ms 淡出；仅悬停滑块时平滑变粗。尺寸和时序来自主题滚动条变量，轨道始终保持固定几何。Viewport 隐藏原生滚动条，并退出 Provider 的原生滚动条观察；其他原生滚动容器不受影响。
+
+聚焦 Viewport 后使用方向键、Page Up / Page Down、Home / End，沿用浏览器原生行为。滚动容器用 `aria-label` 或 `aria-labelledby` 命名。
+
+## 参数
+
+各部件保留 Base UI 的 `render`、函数形式 `className` / `style`、原生事件和 ref。滚动事件、键盘属性与滚动定位 ref 应传给 Viewport。
+
+### ScrollArea
+
+<PropsTable name="scroll-area" />
+
+### ScrollArea.Viewport
+
+<PropsTable name="scroll-area-viewport" />
+
+### ScrollArea.Content
+
+<PropsTable name="scroll-area-content" />
+
+### ScrollArea.Scrollbar
+
+<PropsTable name="scroll-area-scrollbar" />
+
+### ScrollArea.Thumb
+
+<PropsTable name="scroll-area-thumb" />
+
+### ScrollArea.Corner
+
+<PropsTable name="scroll-area-corner" />

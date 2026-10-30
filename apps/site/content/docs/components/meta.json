@@ -1,5 +1,5 @@
 {
-  "title": "组件",
+  "title": "\u7ec4\u4ef6",
   "pages": [
     "accordion",
     "alert",
@@ -17,6 +17,8 @@
     "code-block",
     "color-picker",
     "combobox",
+    "command",
+    "date-picker",
     "dialog",
     "drawer",
     "dropdown",
@@ -34,6 +36,7 @@
     "popup",
     "progress",
     "radio",
+    "scroll-area",
     "select",
     "separator",
     "skeleton",

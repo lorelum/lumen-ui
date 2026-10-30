@@ -32,6 +32,7 @@ import styles from "./calendar/calendar.module.css";
 export type CalendarProps = Omit<PropsBase, "mode" | "required"> &
   (PropsSingle | PropsSingleRequired | PropsRange | PropsRangeRequired) & {
     material?: MaterialInput;
+    variant?: "default" | "plain";
     ref?: Ref<HTMLDivElement>;
   };
 
@@ -235,6 +236,7 @@ function CalendarNavigationButton({
 
 export function Calendar({
   material,
+  variant = "default",
   className,
   style,
   ref,
@@ -256,10 +258,10 @@ export function Calendar({
     className: surfaceClassName,
     style: surfaceStyle,
     ...surfaceProps
-  } = useMaterial(material ?? calendarMaterial, {
+  } = useMaterial(material ?? (variant === "plain" ? undefined : calendarMaterial), {
     surface: "control",
     interactive: false,
-    shadow: "sm",
+    shadow: variant === "plain" && !material ? "none" : "sm",
   });
 
   return (
@@ -270,7 +272,8 @@ export function Calendar({
       className={cn(
         surfaceClassName,
         styles.calendar,
-        "w-fit max-w-full rounded-2xl p-4",
+        "w-fit max-w-full rounded-2xl",
+        (variant !== "plain" || material) && "p-4",
         className,
       )}
       style={{ ...surfaceStyle, ...rangeStyle, ...style }}
