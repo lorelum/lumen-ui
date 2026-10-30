@@ -9,8 +9,8 @@ export default function Example() {
         <ColorPicker.Swatch value={value} className="size-5 rounded-sm" />
         {value.toUpperCase()}
       </Popup.Trigger>
-      <Popup.Content aria-label="选择颜色" className="w-auto p-0">
-        <ColorPicker value={value} onValueChange={setValue} material="clear" />
+      <Popup.Content aria-label="选择颜色">
+        <ColorPicker value={value} onValueChange={setValue} variant="plain" />
       </Popup.Content>
     </Popup>
   );

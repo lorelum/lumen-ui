@@ -43,6 +43,7 @@ export type ColorPickerProps = Omit<
   disabled?: boolean;
   readOnly?: boolean;
   name?: string;
+  variant?: "default" | "plain";
   material?: MaterialInput;
 };
 function ColorPickerRoot({
@@ -57,6 +58,7 @@ function ColorPickerRoot({
   disabled = false,
   readOnly = false,
   name,
+  variant = "default",
   material,
   children,
   className,
@@ -91,12 +93,15 @@ function ColorPickerRoot({
     if (formatProp === undefined) setUncontrolledFormat(next);
     onFormatChange?.(next);
   };
-  const surface = useMaterial(material ?? { preset: "panel", tint: "var(--card)" }, {
-    color: "default",
-    surface: "control",
-    shadow: "sm",
-    interactive: false,
-  });
+  const surface = useMaterial(
+    material ?? (variant === "default" ? { preset: "panel", tint: "var(--card)" } : undefined),
+    {
+      color: "default",
+      surface: "control",
+      shadow: "sm",
+      interactive: false,
+    },
+  );
   return (
     <ColorPickerContext
       value={{
@@ -115,10 +120,12 @@ function ColorPickerRoot({
         role="group"
         {...mergeProps<"div">(surface, props)}
         data-slot="color-picker"
+        data-variant={variant}
         data-disabled={disabled || undefined}
         className={cn(
           surface.className,
-          "relative grid w-80 min-w-0 max-w-full gap-4 rounded-2xl p-4 data-disabled:opacity-50",
+          "relative grid min-w-0 max-w-full gap-4 data-disabled:opacity-50",
+          variant === "default" && "w-80 rounded-2xl p-4",
           className,
         )}
         style={{ ...surface.style, ...style }}

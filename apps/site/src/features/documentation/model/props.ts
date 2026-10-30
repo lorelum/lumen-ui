@@ -272,10 +272,18 @@ export const componentProps = {
       description: "添加隐藏表单字段，提交最近合法颜色；非法输入不替换有效值。",
     },
     {
+      name: "variant",
+      type: '"default" | "plain"',
+      defaultValue: "default",
+      description:
+        "Default 为独立面板；Plain 用于嵌入已有容器，不加默认材质、阴影、固定宽度、圆角或内边距。",
+    },
+    {
       name: "material",
       type: "MaterialInput",
       defaultValue: "中性 Panel",
-      description: "根面板表面；颜色平面和色块不受材质染色。",
+      description:
+        "替换根表面；Plain 默认没有表面，显式 material 可添加材质。颜色平面和色块不受材质染色。",
     },
     {
       name: "children",
