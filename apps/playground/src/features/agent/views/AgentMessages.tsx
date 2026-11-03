@@ -1,3 +1,4 @@
+import { AgentPlan } from "./AgentPlan";
 import { AgentQuestion } from "./AgentQuestion";
 import { FileText } from "lucide-react";
 import { Button } from "@lorelum/lumen-ui/components/button";
@@ -36,6 +37,11 @@ export function AgentMessages({
                 {message.attachments.map((attachment) => (
                   <Attachment key={attachment.name} data={attachment} variant="chip" />
                 ))}
+              </div>
+            )}
+            {message.id === "release-answer" && (
+              <div className="mb-5">
+                <AgentPlan />
               </div>
             )}
             {message.tool && (

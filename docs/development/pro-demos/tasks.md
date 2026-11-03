@@ -241,4 +241,19 @@ Plan。组合简短且有内容的步骤状态，再完成失败重试与整页�
 - [x] UI/Playground/site typecheck、目标 lint/format、UI bundle/registry；Markdown/llms 返回200。新 tgz 与官方 shadcn 安装后，消费者泛型回调、form/button ref 和安装源码通过 TypeScript。
 - [x] Edge：空提交显示 Field 错误且两条消息保留；选择“输入与提交”后追加对应答复并保留来源。答复后点击另一 Label、聚焦后 ArrowUp 均不改变选中或三条消息；按钮 disabled，Radio 同步 aria-disabled/data-disabled。一张稳定截图已实际查看。
 - [x] Sol CR 修正原生 fieldset 无法向 Radio span 传递禁用的问题，复用 Base UI Fieldset/Field 上下文；不增加控件包装 API 或自建禁用状态。
-- [ ] commit/push 并核对远端。
+- [x] `f4abc86` commit/push 完成，远端 main 与本地 SHA 一致。
+
+## Plan 需求与文档覆盖
+
+- Root/Actions 复用 Card，Header 使用调用方提供的百分比组合 Progress，List/Step 输出有序步骤和共享 Status；不推导完成比例或调度任务。
+- Step.title 接受 ReactNode，直接组合 Textarea；修改回调与执行 Button 分别由调用方持有。文档覆盖状态/进度与实际编辑/本地完成两条路径，五部件参数独立。
+- Agent 发布说明展示读取记录、整理摘要、核对交付三条有依据的完成步骤；普通发送不强制经过计划。
+
+### Plan 交付验证
+
+- [x] 五部件点式 API/types、根/pro npm 入口、22文件唯一 shadcn 闭包与主题 CSS、两个真实示例、独立参数、A–Z 与路线图同步。
+- [x] UI/site typecheck、目标 lint/format、UI bundle/registry；实际 Markdown/llms 返回200，含完整TSX与参数。新 tgz/官方 shadcn 真实安装后，消费者 npm/ref/ReactNode标题与安装源码通过 TypeScript。
+- [x] Edge 文档真实编辑：步骤改为“检查本地交付”，点击本地完成后值保留、只读、进度100%、步骤completed；修改与执行分别处理。
+- [x] Sol 窄 CR 无阻断，组件不推导进度、不调度任务，沿用 Card/Progress/Status 和调用方输入。
+- [x] Agent 三个步骤均有具体完成依据，进度100%；Edge亮色整页截图已实际查看，计划、工具与发布说明上下文正常。
+- [ ] commit/push 与远端核对。

@@ -67,3 +67,4 @@ export * from "./pro/sources";
 export * from "./pro/artifact";
 export * from "./pro/tool-confirmation";
 export * from "./pro/question";
+export * from "./pro/plan";

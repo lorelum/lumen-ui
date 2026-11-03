@@ -5,6 +5,77 @@ export interface PropDefinition {
   description: string;
 }
 export const componentProps = {
+  plan: [
+    {
+      name: "children / ref / className / material / size",
+      type: "CardProps",
+      defaultValue: "size=sm",
+      description: "唯一 Card 表面；组合 Header/List/Actions，材质与原生容器属性沿用 Card。",
+    },
+  ],
+  "plan-header": [
+    {
+      name: "title / description",
+      type: "string",
+      defaultValue: "必填 / —",
+      description: "计划名称和具体说明。",
+    },
+    {
+      name: "progress",
+      type: "number",
+      defaultValue: "—",
+      description: "调用方提供的 0–100 百分比；省略时不显示进度，不推导步骤进度。",
+    },
+    {
+      name: "children / ref / className",
+      type: "原生 div 属性",
+      defaultValue: "—",
+      description: "附加说明与布局。",
+    },
+  ],
+  "plan-list": [
+    {
+      name: "children / ref / className",
+      type: "原生 ol 属性",
+      defaultValue: "—",
+      description: "有序列表，组合 Step；结构层不增加表面。",
+    },
+  ],
+  "plan-step": [
+    {
+      name: "title",
+      type: "ReactNode",
+      defaultValue: "必填",
+      description: "步骤标题，可组合 Textarea；值与修改回调由调用方持有。",
+    },
+    {
+      name: "description",
+      type: "string",
+      defaultValue: "—",
+      description: "步骤的具体内容或完成依据。",
+    },
+    {
+      name: "status",
+      type: "StatusState",
+      defaultValue: "必填",
+      description: "waiting/running/completed/failed/cancelled，直接复用 Status。",
+    },
+    {
+      name: "children / ref / className",
+      type: "原生 li 属性",
+      defaultValue: "—",
+      description: "补充错误、重试或执行动作；不由组件调度。",
+    },
+  ],
+  "plan-actions": [
+    {
+      name: "children / ref / className",
+      type: "Card.Footer 属性",
+      defaultValue: "—",
+      description: "组合调用方的执行或取消按钮，与文字修改分别处理。",
+    },
+  ],
+
   question: [
     {
       name: "status",

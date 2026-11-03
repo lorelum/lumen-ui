@@ -1,0 +1,49 @@
+---
+title: Plan 计划
+description: 组合有序步骤、执行状态与可编辑计划内容。
+icon: ListTodo
+---
+
+## 安装
+
+<ComponentInstallation name="plan" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+npm 包从 `@lorelum/lumen-ui/pro/plan` 导入 `Plan`，shadcn 安装从 `@/components/ui/pro/plan` 导入。
+
+## 用法
+
+Root 复用 Card 表面，List 输出有序列表，Step 显示调用方提供的状态和具体说明。Header 的 `progress` 是调用方提供的百分比，不根据步骤数量推导，也不触发执行。
+
+<ComponentPreview name="pro/plan/basic" />
+
+## 可编辑步骤与执行
+
+Step 的 `title` 接受 ReactNode，可直接组合已有 Textarea、Input 或普通文字。修改通过原控件的回调保存；执行通过 Actions 中的真实按钮触发，两者互不代替。下例只更新本地演示状态，不执行外部任务。
+
+<ComponentPreview name="pro/plan/editable" />
+
+组件不保存计划、安排顺序或调度工具。应用持有步骤和进度，运行失败时可在 Step 中放错误说明与重试按钮；状态支持 waiting、running、completed、failed、cancelled，与共享 Status 一致。
+
+## 参数
+
+### Plan
+
+<PropsTable name="plan" />
+
+### Plan.Header
+
+<PropsTable name="plan-header" />
+
+### Plan.List
+
+<PropsTable name="plan-list" />
+
+### Plan.Step
+
+<PropsTable name="plan-step" />
+
+### Plan.Actions
+
+<PropsTable name="plan-actions" />
