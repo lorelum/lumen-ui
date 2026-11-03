@@ -6,7 +6,7 @@ import type { DemoMessage } from "../model/scenarios";
 export function AgentMessages({ messages }: { messages: readonly DemoMessage[] }) {
   if (!messages.length) return null;
   return (
-    <div className="mx-auto w-full max-w-3xl space-y-8 px-6 py-8">
+    <>
       {messages.map((message) => (
         <Message key={message.id} from={message.from}>
           <Message.Header>{message.from === "user" ? "你" : "Lumen"}</Message.Header>
@@ -27,6 +27,6 @@ export function AgentMessages({ messages }: { messages: readonly DemoMessage[] }
           )}
         </Message>
       ))}
-    </div>
+    </>
   );
 }

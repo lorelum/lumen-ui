@@ -53,3 +53,7 @@ Command 使用 cmdk 1.1.1 作为外部运行依赖，处理搜索过滤、列表
 ## date-fns — MIT
 
 DatePicker 使用 date-fns 4.4.0 作为外部运行依赖，处理日期格式化与解析。Copyright (c) 2021 Sasha Koss and Lesha Koss，许可证随 date-fns 包分发。
+
+## use-stick-to-bottom — MIT
+
+Conversation 使用 use-stick-to-bottom 1.1.6 作为外部运行依赖，处理跟随底部、内容尺寸变化与用户滚动取消跟随。Copyright (c) 2024 - present StackBlitz，许可证随该包分发。

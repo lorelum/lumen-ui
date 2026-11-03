@@ -59,3 +59,4 @@ export * from "./pro/app-shell";
 export * from "./pro/sidebar";
 export * from "./pro/page-header";
 export * from "./pro/message";
+export * from "./pro/conversation";

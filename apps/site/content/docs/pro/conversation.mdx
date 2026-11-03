@@ -1,0 +1,49 @@
+---
+title: Conversation 对话
+description: 管理消息滚动、追加跟随与回到底部。
+icon: MessageSquare
+---
+
+## 安装
+
+<ComponentInstallation name="conversation" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+使用 npm 包时从 `@lorelum/lumen-ui/pro/conversation` 导入 `Conversation`。
+
+通过 shadcn 安装时，从 `@/components/ui/pro/conversation` 导入。消息可以组合 Message 或其他内容，不要求固定消息模型。
+
+## 用法
+
+<ComponentPreview name="pro/conversation/basic" />
+
+## 示例
+
+### 动态追加
+
+已经在底部时，追加内容会继续跟随。向上滚动阅读后，追加不会强制拉回；点击“回到底部”才恢复跟随。下面每次点击给最后一条消息增加一段内容，可观察这两种状态。
+
+<ComponentPreview name="pro/conversation/append" />
+
+### 从头阅读记录
+
+`initialScroll="preserve"` 在初次挂载时不主动滚到底，适合从开头阅读记录。它不保存或恢复任务的滚动位置，也不是受控的滚动位置。
+
+<ComponentPreview name="pro/conversation/preserve" />
+
+## 参数
+
+给 Conversation 提供确定的可用高度；放入 AppShell.Main 时使用 panels，避免 main 与 Conversation 同时滚动。Content 自带一个真实 viewport，`ref` 指向正文容器，`viewportProps.ref` 指向滚动节点；不要再套一个 ScrollArea。它不请求历史消息、不管理消息存储或加载状态，内容使用稳定 key。
+
+### Conversation
+
+<PropsTable name="conversation" />
+
+### Conversation.Content
+
+<PropsTable name="conversation-content" />
+
+### Conversation.ScrollButton
+
+<PropsTable name="conversation-scroll-button" />

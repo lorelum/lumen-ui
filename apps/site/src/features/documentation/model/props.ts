@@ -5,6 +5,74 @@ export interface PropDefinition {
   description: string;
 }
 export const componentProps = {
+  conversation: [
+    {
+      name: "initialScroll",
+      type: "'end' | 'preserve'",
+      defaultValue: "end",
+      description:
+        "end 在初次挂载时滚到底；preserve 不主动滚到底。不保存或恢复任务位置，也不是受控滚动值。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "组合 Content、ScrollButton；根负责布局与滚动内核，不建立消息数据。",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLDivElement>",
+      defaultValue: "—",
+      description: "指向根布局 div，不是滚动节点。",
+    },
+  ],
+  "conversation-content": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "真实消息内容，调用方提供稳定 key；内部正文尺寸变化由滚动内核观察。",
+    },
+    {
+      name: "viewportProps",
+      type: "Omit<ComponentPropsWithRef<'div'>, 'children'>",
+      defaultValue: "region / 对话消息 / tabIndex=0",
+      description: "传给唯一滚动 viewport 的原生属性、ref、onScroll、className 与 style。",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLDivElement>",
+      defaultValue: "—",
+      description: "指向内部正文 div，与内核 contentRef 合并。",
+    },
+  ],
+  "conversation-scroll-button": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "向下图标与回到底部",
+      description: "替换实际按钮内容；已经到底时不渲染按钮。",
+    },
+    {
+      name: "onClick",
+      type: "MouseEventHandler",
+      defaultValue: "—",
+      description: "先调用使用者处理器，未取消才回底；显式回底使用内核动画并尊重减少动态效果。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "沿用 Button 禁用行为。",
+    },
+    {
+      name: "render",
+      type: "ButtonProps['render']",
+      defaultValue: "—",
+      description: "沿用 Button 元素组合。",
+    },
+    { name: "ref", type: "ButtonProps['ref']", defaultValue: "—", description: "指向实际按钮。" },
+  ],
   message: [
     {
       name: "from",
@@ -51,7 +119,7 @@ export const componentProps = {
       name: "children",
       type: "ReactNode",
       defaultValue: "—",
-      description: "文字、Markdown、附件或工具等实际内容；用户内容使用轻量中性底色。",
+      description: "文字、Markdown、附件或工具等实际内容；表面由 variant 或 material 显式选择。",
     },
     { name: "ref", type: "Ref<HTMLDivElement>", defaultValue: "—", description: "指向正文 div。" },
   ],

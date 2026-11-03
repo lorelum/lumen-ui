@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { AppShell } from "@lorelum/lumen-ui/pro/app-shell";
+import { Conversation } from "@lorelum/lumen-ui/pro/conversation";
 import { agentTasks, taskMessages, type AgentTask } from "../model/scenarios";
 import { AgentNavigation } from "./AgentNavigation";
 import { AgentHeader } from "./AgentHeader";
@@ -28,8 +29,13 @@ export function AgentDemo({ appearanceControl }: { appearanceControl: ReactNode 
           appearanceControl={appearanceControl}
         />
       </AppShell.Header>
-      <AppShell.Main>
-        <AgentMessages messages={taskMessages[task]} />
+      <AppShell.Main scroll="panels">
+        <Conversation key={task}>
+          <Conversation.Content>
+            <AgentMessages messages={taskMessages[task]} />
+          </Conversation.Content>
+          <Conversation.ScrollButton />
+        </Conversation>
       </AppShell.Main>
     </AppShell>
   );

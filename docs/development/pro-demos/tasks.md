@@ -53,7 +53,7 @@
 
 ## 下一个组件
 
-Message。先交付单条消息的内容与动作，再由 Conversation 组合真实消息和滚动；随后 PromptInput，不预建空部件或临时 Main 内容。
+PromptInput。复用 Textarea 的真实 Control 组合一层输入表面、发送与停止，再接入本地草稿和附件。
 
 ## 完整 Agent 目标
 
@@ -124,4 +124,19 @@ Message。先交付单条消息的内容与动作，再由 Conversation 组合�
 - [x] Edge 任务选择显示两条消息、附件、Markdown 与代码；Message.Copy 成功且剪贴板内容与完整 Markdown 一致；新会话消息清空、title/current 复位；pageErrors 为空。
 - [x] Sol CR 修正 Content 的隐式用户气泡，改为 plain/bubble/material 共享材质；Copy 事件取消/ref/value 状态、拆分后的 Agent 共享状态无新增阻断。
 - [x] 材质修正后稳定截图实际查看：用户气泡尺寸适中、附件与正文清楚；助手正文、列表和代码完整可读。
+- [x] `125e292` commit/push 完成，远端 main 与本地 SHA 一致。
+
+## Conversation 需求与文档覆盖
+
+- 用途/API：Root、Content、ScrollButton 负责单一 viewport、追加时跟随底部、上滚后停止跟随和显式回底；初始位置 end/preserve。Content/viewport refs 都保留，消息由调用方提供稳定 key。
+- 内核：use-stick-to-bottom 1.1.6，MIT/React 19 peer 已核对，使用安装版本 hook，Base UI useRender 合并 refs；不另写滚动引擎，自动跟随即时，显式回底尊重减少动态效果。
+- 文档：最小对话、动态追加、保留初始位置；各部件独立参数，viewportProps 说明真实滚动 ref/事件归属。Agent Main panels 接入并删除被替代的私有消息布局。
+
+### Conversation 交付验证
+
+- [x] 点式 API/types、npm 根/pro 子路径、shadcn 16 文件唯一闭包与主题 CSS、三个真实 TSX、逐部件参数、A–Z 与路线图同步。
+- [x] UI/Playground/site typecheck、目标 lint/format、UI/site build 通过；导出 Markdown 与 llms 包含实际例子和参数。
+- [x] 独立文件名 tgz 与官方 shadcn 安装均完成，同一消费者 npm/ref 与安装源码通过 TypeScript、Vite/Tailwind build。
+- [x] Edge：Agent 单 viewport、Main overflowY=hidden；动态例贴底追加后继续跟随，上滚180px后追加仍保持 scrollTop=327；显式回底生效。preserve 初次挂载 scrollTop=0，回底后413/max416。两张截图已实际查看。
+- [x] Sol CR 无源码阻断；preserve 文案明确不保存或恢复任务位置，未把静态 Agent 内容无溢出当成滚动行为证据。
 - [ ] commit/push 与远端核对。
