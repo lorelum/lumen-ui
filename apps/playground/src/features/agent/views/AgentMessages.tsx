@@ -1,3 +1,4 @@
+import { AgentQuestion } from "./AgentQuestion";
 import { FileText } from "lucide-react";
 import { Button } from "@lorelum/lumen-ui/components/button";
 import type { AgentInspection } from "../model/inspection";
@@ -15,11 +16,13 @@ export function AgentMessages({
   inspection,
   onInspect,
   onConfirm,
+  onAnswerQuestion,
 }: {
   messages: readonly DemoMessage[];
   inspection: AgentInspection | null;
   onInspect: (inspection: AgentInspection) => void;
   onConfirm: (id: string, allow: boolean) => void;
+  onAnswerQuestion: (id: string, value: string) => void;
 }) {
   if (!messages.length) return null;
   return (
@@ -89,6 +92,14 @@ export function AgentMessages({
                     />
                   </ToolConfirmation.Actions>
                 </ToolConfirmation>
+              </div>
+            )}
+            {message.question && (
+              <div className="mt-5">
+                <AgentQuestion
+                  question={message.question}
+                  onAnswer={(value) => onAnswerQuestion(message.id, value)}
+                />
               </div>
             )}
             {message.sources && (

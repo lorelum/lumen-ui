@@ -5,6 +5,83 @@ export interface PropDefinition {
   description: string;
 }
 export const componentProps = {
+  question: [
+    {
+      name: "status",
+      type: "'pending' | 'answered'",
+      defaultValue: "pending",
+      description: "调用方状态；已答复通过Fieldset禁用内部Field与原生控件。",
+    },
+    {
+      name: "onFormSubmit",
+      type: 'FormProps<Values>["onFormSubmit"]',
+      defaultValue: "—",
+      description: "已有Form校验通过后通知调用方；始终阻止页面导航。",
+    },
+    {
+      name: "surfaceProps",
+      type: "CardProps",
+      defaultValue: "size=sm",
+      description: "调整内部唯一Card表面、尺寸与原生容器属性。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "Header/Content/Actions及输入；全部在fieldset内，结果摘要可放Question外。",
+    },
+    {
+      name: "ref / errors / validationMode",
+      type: "FormProps<Values>",
+      defaultValue: "onSubmit（validationMode）",
+      description: "保留真实form ref、外部错误与Form校验能力。",
+    },
+  ],
+  "question-header": [
+    {
+      name: "title / description",
+      type: "string",
+      defaultValue: "必填 / —",
+      description: "实际补充问题和说明，自动显示待答复/已答复状态。",
+    },
+    {
+      name: "children / ref / className",
+      type: "原生div属性",
+      defaultValue: "—",
+      description: "额外说明与布局。",
+    },
+  ],
+  "question-content": [
+    {
+      name: "children / ref / className",
+      type: "Card.Content属性",
+      defaultValue: "—",
+      description: "通过Field组合Radio、Checkbox、Textarea或Input。",
+    },
+  ],
+  "question-actions": [
+    {
+      name: "children / ref / className",
+      type: "Card.Footer属性",
+      defaultValue: "—",
+      description: "组合Submit及调用方动作。",
+    },
+  ],
+  "question-submit": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "提交答案",
+      description: "替换真实提交按钮内容。",
+    },
+    {
+      name: "disabled / render / ref",
+      type: "ButtonProps",
+      defaultValue: "false / button / —",
+      description: "复用按钮能力，type固定submit；answered时fieldset整体禁用。",
+    },
+  ],
+
   "tool-confirmation": [
     {
       name: "status",

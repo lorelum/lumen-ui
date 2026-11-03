@@ -20,12 +20,19 @@ export interface DemoArtifact {
   language: string;
   mimeType: string;
 }
+export interface DemoQuestion {
+  title: string;
+  description: string;
+  options: { value: string; label: string; reply: string }[];
+  answer?: string;
+}
 export interface DemoMessage {
   id: string;
   from: MessageFrom;
   content: string;
   attachments?: AttachmentData[];
   sources?: DemoSource[];
+  question?: DemoQuestion;
   artifacts?: DemoArtifact[];
   confirmation?: {
     id: string;
@@ -93,6 +100,24 @@ export const taskMessages: Record<AgentTask, DemoMessage[]> = {
     },
     {
       id: "research-answer",
+      question: {
+        title: "想继续核对哪一部分？",
+        description: "选择重点后，我会补充对应的验收要点。",
+        options: [
+          {
+            value: "reading",
+            label: "导航与阅读",
+            reply:
+              "重点核对导航与阅读：任务切换后标题和当前项一致；向上阅读时追加内容不抢滚动，回底按钮可以恢复跟随。",
+          },
+          {
+            value: "input",
+            label: "输入与提交",
+            reply:
+              "重点核对输入与提交：Shift+Enter换行，输入法组合期间不发送，普通Enter提交；停止后保留已有内容，外观切换保留草稿。",
+          },
+        ],
+      },
       sources: [
         {
           id: "layout-notes",

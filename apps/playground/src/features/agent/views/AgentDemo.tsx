@@ -50,6 +50,7 @@ export function AgentDemo({ appearanceControl }: { appearanceControl: ReactNode 
               inspection={inspection}
               onInspect={setInspection}
               onConfirm={conversation.confirm}
+              onAnswerQuestion={conversation.answerQuestion}
             />
           </Conversation.Content>
           <Conversation.ScrollButton />

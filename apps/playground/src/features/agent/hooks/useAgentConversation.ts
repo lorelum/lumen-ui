@@ -88,5 +88,30 @@ export function useAgentConversation(task: AgentTask, modelName: string) {
       ];
     });
   };
-  return { messages, draft, setDraft, files, setFiles, generating, send, stop, reset, confirm };
+  const answerQuestion = (id: string, value: string) => {
+    setMessages((previous) => {
+      const question = previous.find((message) => message.id === id)?.question;
+      const option = question?.options.find((option) => option.value === value);
+      if (!question || question.answer || !option) return previous;
+      return [
+        ...previous.map((message) =>
+          message.id === id ? { ...message, question: { ...question, answer: value } } : message,
+        ),
+        { id: crypto.randomUUID(), from: "assistant" as const, content: option.reply },
+      ];
+    });
+  };
+  return {
+    messages,
+    draft,
+    setDraft,
+    files,
+    setFiles,
+    generating,
+    send,
+    stop,
+    reset,
+    confirm,
+    answerQuestion,
+  };
 }

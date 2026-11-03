@@ -1,0 +1,59 @@
+---
+title: Question 追问
+description: 组合结构化问题、表单校验与已答复状态。
+icon: MessageSquare
+---
+
+## 安装
+
+<ComponentInstallation name="question" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+使用 npm 包时从 `@lorelum/lumen-ui/pro/question` 导入 `Question`。通过 shadcn 安装时，从 `@/components/ui/pro/question` 导入。
+
+## 用法
+
+Root 组合现有 Form 与 Card。问题输入使用已有 Field 和原子控件，校验通过后通过 `onFormSubmit` 交给调用方；提交阻止页面导航。`status` 由调用方管理，已答复后字段与提交按钮禁用，原选项和内容保留。
+
+<ComponentPreview name="pro/question/basic" />
+
+## 示例
+
+### 多选与校验
+
+单选使用 Radio.Group，多选使用 Checkbox.Group。输入按既有 Form 规范放入 Field，由 `name` 决定提交字段；`required` 与 `Field.validate` 负责校验，Field.Error 显示内联错误。Question 不重复定义这些控件的值或验证 API。
+
+<ComponentPreview name="pro/question/multiple" />
+
+### 文字答复
+
+文本可以直接组合 Textarea 或 Input，保留它们的 name、value/defaultValue、ref、placeholder、只读与表单能力。Root 使用 Base UI Fieldset 同步内部 Field 的 disabled 状态，同时保留原生 fieldset 语义。
+
+Root 的 children 都在 fieldset 内。需要让已答复内容便于选择复制时，将结果摘要放在 Question 外；下例的 output 就在禁用区域之外。
+
+<ComponentPreview name="pro/question/text" />
+
+## 参数
+
+Question 不保存答复、请求模型或决定下一步。应用在 `onFormSubmit` 中保存实际值并更新 status；需要新的问题时提供新的调用方状态。`surfaceProps` 只调整 Card 的尺寸与材质，Form 的原生属性仍放在 Root 上。
+
+### Question
+
+<PropsTable name="question" />
+
+### Question.Header
+
+<PropsTable name="question-header" />
+
+### Question.Content
+
+<PropsTable name="question-content" />
+
+### Question.Actions
+
+<PropsTable name="question-actions" />
+
+### Question.Submit
+
+<PropsTable name="question-submit" />

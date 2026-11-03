@@ -53,7 +53,7 @@
 
 ## 下一个组件
 
-Question。提供一个可重复操作的补充问题分支，选择和提交由调用方持有。
+Plan。组合简短且有内容的步骤状态，再完成失败重试与整页验收。
 
 ## 完整 Agent 目标
 
@@ -226,4 +226,19 @@ Question。提供一个可重复操作的补充问题分支，选择和提交由
 - [x] UI/Playground/site typecheck、目标 lint/format、UI bundle/registry；Markdown/llms 返回200，真实新 tgz/官方 shadcn 安装后消费者 npm/ref 与安装源码通过 TypeScript。
 - [x] Edge 先拒绝：denied/已拒绝，反馈明确保留发布摘要与产物；切任务复位后允许：allowed/已允许，显示本地模拟发送完成。产物按钮一直存在，非本地请求0。一张稳定截图已实际查看。
 - [x] Sol 窄 CR 无阻断；非pending按钮禁用，hook确认当前记录防重复反馈，不执行真实动作。
-- [ ] commit/push 与远端核对。
+- [x] `cda13e1` commit/push 完成，远端 main 与本地 SHA 一致。
+
+## Question 需求与文档覆盖
+
+- 用途/API：Root 组合现有 Form、Card 和 Base UI Fieldset（输出原生 fieldset 并同步内部 Field 的 disabled）；status 由调用方持有 pending/answered，已答复时禁用字段与提交，Form 校验通过才调用 onFormSubmit，不导航页面。Header、Content、Actions、Submit 各自负责结构/实际提交。
+- 单选、多选、文本直接组合现有 Radio、Checkbox、Textarea 与 Field，不为原子控件重复定义属性 API；必填与错误使用现有 Form/Field。已答复文本摘要由调用方放在 disabled fieldset 外便于选择复制。
+- Agent 的资料核对场景提供一次单选补充问题，提交后追加与选项匹配的明确答复，原消息与来源保留。
+- 文档覆盖：必填单选与内联错误、多选及最少一项校验、文本与只读答复；五部件独立参数，真实 Form/Card/Status/Button 安装闭包。
+
+### Question 交付验证
+
+- [x] 五部件点式 API/types、根/pro npm 入口、22文件唯一 shadcn 闭包与主题 CSS、三个真实示例、独立参数、A–Z 与路线图同步。
+- [x] UI/Playground/site typecheck、目标 lint/format、UI bundle/registry；Markdown/llms 返回200。新 tgz 与官方 shadcn 安装后，消费者泛型回调、form/button ref 和安装源码通过 TypeScript。
+- [x] Edge：空提交显示 Field 错误且两条消息保留；选择“输入与提交”后追加对应答复并保留来源。答复后点击另一 Label、聚焦后 ArrowUp 均不改变选中或三条消息；按钮 disabled，Radio 同步 aria-disabled/data-disabled。一张稳定截图已实际查看。
+- [x] Sol CR 修正原生 fieldset 无法向 Radio span 传递禁用的问题，复用 Base UI Fieldset/Field 上下文；不增加控件包装 API 或自建禁用状态。
+- [ ] commit/push 并核对远端。
