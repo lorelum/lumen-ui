@@ -9,6 +9,7 @@ import {
 
 export const registryProComponents = {
   "app-shell": "LumenUI AppShell",
+  message: "LumenUI Message",
   "page-header": "LumenUI PageHeader",
   sidebar: "LumenUI Sidebar",
 } as const;
@@ -17,11 +18,13 @@ export type RegistryProComponentName = keyof typeof registryProComponents;
 
 const proComponentDependencies = {
   "app-shell": [],
+  message: ["button"],
   "page-header": [],
   sidebar: ["button", "scroll-area"],
 } as const satisfies Record<RegistryProComponentName, readonly RegistryComponentName[]>;
 
 const proExternalDependencies: Partial<Record<RegistryProComponentName, readonly string[]>> = {
+  message: ["lucide-react@1.59.0"],
   sidebar: ["lucide-react@1.59.0"],
 };
 

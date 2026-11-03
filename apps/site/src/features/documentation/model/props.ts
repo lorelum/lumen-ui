@@ -5,6 +5,103 @@ export interface PropDefinition {
   description: string;
 }
 export const componentProps = {
+  message: [
+    {
+      name: "from",
+      type: "'user' | 'assistant' | 'system'",
+      defaultValue: "—",
+      description: "必填身份；用户消息靠右，其他消息保持正文布局。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "组合 Header、Content、Actions；根渲染 article。",
+    },
+    { name: "ref", type: "Ref<HTMLElement>", defaultValue: "—", description: "指向消息 article。" },
+  ],
+  "message-header": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "身份、头像或可见状态，由调用方组合。",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLDivElement>",
+      defaultValue: "—",
+      description: "指向消息头部 div。",
+    },
+  ],
+  "message-content": [
+    {
+      name: "variant",
+      type: "'plain' | 'bubble'",
+      defaultValue: "plain",
+      description: "Plain 无独立表面；Bubble 使用共享中性 Flat 材质，没有装饰跟随光或外部阴影。",
+    },
+    {
+      name: "material",
+      type: "MaterialInput",
+      defaultValue: "—",
+      description: "显式启用气泡表面并替换其共享材质。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "文字、Markdown、附件或工具等实际内容；用户内容使用轻量中性底色。",
+    },
+    { name: "ref", type: "Ref<HTMLDivElement>", defaultValue: "—", description: "指向正文 div。" },
+  ],
+  "message-actions": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "复制、编辑、重试等实际操作；不自动执行请求。",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLDivElement>",
+      defaultValue: "—",
+      description: "指向动作区 div。",
+    },
+  ],
+  "message-copy": [
+    {
+      name: "value",
+      type: "string",
+      defaultValue: "—",
+      description: "必填，实际写入剪贴板的完整文本。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "复制/完成图标",
+      description: "可替换按钮内容；默认名称随复制结果变化。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "沿用 Button 禁用行为。",
+    },
+    {
+      name: "onClick",
+      type: "MouseEventHandler",
+      defaultValue: "—",
+      description: "先调用使用者处理器；preventDefault 或 preventBaseUIHandler 阻止默认复制。",
+    },
+    {
+      name: "render",
+      type: "ButtonProps['render']",
+      defaultValue: "—",
+      description: "沿用 Button 的实际元素组合。",
+    },
+    { name: "ref", type: "ButtonProps['ref']", defaultValue: "—", description: "指向复制按钮。" },
+  ],
   "page-header": [
     {
       name: "children",

@@ -1,0 +1,65 @@
+---
+title: Message 消息
+description: 组合用户与助手的消息内容、附件和操作。
+icon: MessageSquare
+---
+
+## 安装
+
+<ComponentInstallation name="message" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+使用 npm 包时从 `@lorelum/lumen-ui/pro/message` 导入 `Message`。
+
+通过 shadcn 安装时，从 `@/components/ui/pro/message` 导入。示例组合的 Markdown、Attachment 和 Status 可按需分别添加。
+
+## 用法
+
+<ComponentPreview name="pro/message/basic" />
+
+## 示例
+
+### 用户附件
+
+`from` 只控制消息身份与对齐。Content 默认 plain，无独立表面；显式使用 bubble 时复用中性 Flat 配方。它接收真实节点，可以组合 Attachment、图片或普通文字；组件不上传文件、不推测模型是否读取内容。
+
+<ComponentPreview name="pro/message/attachment" />
+
+### 正文表面
+
+`material` 替换气泡的共享材质，并显式启用表面；普通助手正文保留 plain，避免每条消息变成卡片。
+
+<ComponentPreview name="pro/message/surfaces" />
+
+### 状态与动作
+
+状态、编辑与重试属于调用方。Header 可以组合 Status，Actions 放实际操作；Message 不发请求、不保存会话或管理重试策略。
+
+<ComponentPreview name="pro/message/status" />
+
+Copy 复制明确传入的 `value`，成功后短暂显示“已复制消息”，失败显示可重试提示。内容变更后不会沿用旧内容的成功状态。复制需要浏览器允许剪贴板写入。
+
+## 参数
+
+结构部件保留对应 DOM 属性、ref、className、style 与事件。Markdown 渲染由现有 Markdown 组件承担；`streaming`、代码显示和链接行为也在该组件配置，不新增一份消息格式。
+
+### Message
+
+<PropsTable name="message" />
+
+### Message.Header
+
+<PropsTable name="message-header" />
+
+### Message.Content
+
+<PropsTable name="message-content" />
+
+### Message.Actions
+
+<PropsTable name="message-actions" />
+
+### Message.Copy
+
+<PropsTable name="message-copy" />

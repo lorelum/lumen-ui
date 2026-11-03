@@ -22,7 +22,7 @@
 - [x] Dashboard 删除被替代的旧 grid 壳，Agent 同时采用公共 AppShell。
 - [x] 相关 typecheck、lint、build；AppShell 的 tgz 与 shadcn 真实消费安装各一次。
 - [x] Edge 桌面宽窄检查双入口、外观状态保留、固定头部/main 滚动。
-- [ ] AppShell 文档可选区域与 panels 的浏览器交互验收。
+- [x] AppShell 文档可选区域与 panels 的浏览器交互验收。
 - [x] Sol 审查完整 diff、检查敏感数据后本地 commit。
 
 ## 空壳纠正
@@ -102,4 +102,26 @@ Message。先交付单条消息的内容与动作，再由 Conversation 组合�
 - [x] 在同一消费项目真实安装新 tgz（独立文件名避开 Bun 同名缓存）和官方 shadcn page-header；npm/ref 类型与安装源码同时通过 TypeScript、Vite/Tailwind 编译。
 - [x] Edge 实际切任务更新标题、Header 外部按钮收缩 Sidebar 至 64.09px、折叠下新会话同时复位 title/current；Main 空，pageErrors 为空。已查看稳定截图。
 - [x] Sol CR 无阻断问题，确认 Root div 避免 header 嵌套、ref 原样透传、唯一 collapsed 与纯派生标题。
+- [x] `9985f8f` commit/push 完成，远端 main 与本地 SHA 一致。
+
+## AppShell 文档补验
+
+- [x] 修正测试脚本的跨示例全局查询与重复源码文本匹配后，Edge docs 检查通过；两张截图实际查看。
+- Regions：两个 checkbox 均未勾选，Navigation/Aside 均消失；shell x=335/w=770，Main x=336/w=768，扣除边框后填满。
+- Panels：Main overflowY=hidden/scrollTop=0；内部 panel scrollTop=334，clientHeight=324、scrollHeight=658；Header y 前后均 536.06，windowScrollY 前后均 1952。pageErrors 为空，原 MDX script 与未定位 404 保留为观察，不作为产品回归结论。
+
+## Message 需求与文档覆盖
+
+- 用途/API：`Message from="user|assistant|system"` 组合 Header、Content、Actions、Copy；Content 接收节点，Markdown/附件/状态继续组合原子，不创建消息协议。Root article，角色只控制身份与对齐；Content 默认 plain，bubble/material 显式启用共享材质，普通助手正文不增加卡片。
+- Copy 接收明确 value，沿用 Button/ref/render/事件与取消语义，复制有成功或失败反馈；内容变化不显示旧内容的复制状态。
+- 文档：最小助手Markdown+复制、用户附件、状态与重试动作；逐部件参数与npm/shadcn实际闭包。Agent只在任务选中时消费小fixtures，新会话仍空，导航/页头/消息拆为真实视图职责。
+
+### Message 交付验证
+
+- [x] API/types、根与 Pro npm 子路径、shadcn 实际 16 文件闭包、主题 CSS、中文文档与四份真实 TSX、参数、A–Z 与路线图完成。
+- [x] UI/Playground/site typecheck、目标 lint/format、增量 UI/site build 通过；Markdown 含四份 TSX 与参数，llms 同步。
+- [x] 同一消费项目真实安装独立文件名 tgz 与官方 shadcn message；npm/ref 与安装源码一起通过 TypeScript、Vite/Tailwind 编译。
+- [x] Edge 任务选择显示两条消息、附件、Markdown 与代码；Message.Copy 成功且剪贴板内容与完整 Markdown 一致；新会话消息清空、title/current 复位；pageErrors 为空。
+- [x] Sol CR 修正 Content 的隐式用户气泡，改为 plain/bubble/material 共享材质；Copy 事件取消/ref/value 状态、拆分后的 Agent 共享状态无新增阻断。
+- [x] 材质修正后稳定截图实际查看：用户气泡尺寸适中、附件与正文清楚；助手正文、列表和代码完整可读。
 - [ ] commit/push 与远端核对。
