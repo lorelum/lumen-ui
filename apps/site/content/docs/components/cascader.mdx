@@ -1,6 +1,6 @@
 ---
 title: Cascader 级联选择
-description: 逐级浏览分类，选择末级选项并保留完整路径。
+description: 逐级浏览或搜索分类路径，支持任意级选择与按需加载。
 icon: ListTree
 ---
 
@@ -26,6 +26,26 @@ icon: ListTree
 
 <ComponentPreview name="cascader/controlled" />
 
+### 搜索完整路径
+
+`searchable` 在面板内显示搜索框，按完整标签路径匹配，多个词用空格分开。结果保留每一级名称，选择后提交完整路径。搜索只覆盖 `options` 中已加载的数据，不会自动加载远程节点；清空搜索可回到分列浏览。
+
+<ComponentPreview name="cascader/search" />
+
+### 任意级选择与悬停展开
+
+`changeOnSelect` 允许点击中间级提交路径，面板保留展开以便继续深入；点击末级后关闭。`expandTrigger="hover"` 让鼠标悬停分支时展开，悬停本身不修改选中值。触摸和键盘仍通过激活选项展开。搜索也遵循选择策略：开启任意级选择后，中间级可以作为搜索结果。
+
+<ComponentPreview name="cascader/selection" />
+
+### 按需加载
+
+用 `isLeaf: false` 标记未加载的分支，`onExpand` 获取路径并由应用更新 `options`。节点的 `loading` 显示加载状态，根级加载使用组件的 `loading`。下面以延迟返回的本地数据演示加载过程。
+
+组件不请求接口。失败时由应用恢复 `loading` 并提供说明；保留 `isLeaf: false`，用户可再次点击分支重试。需要搜索尚未加载的数据时，应由应用先提供对应数据，不能把本地搜索当作远程搜索。
+
+<ComponentPreview name="cascader/async" />
+
 ### 禁用、只读与空数据
 
 `disabled` 禁止交互且不参与表单提交。`readOnly` 保留可聚焦的路径文本与提交值，但不允许展开、选择或清空。选项的 `disabled` 同时禁止进入它的下级；已有选中值不会因此被自动清除。空数组显示“暂无选项”。
@@ -34,9 +54,9 @@ icon: ListTree
 
 ### 表单
 
-组件已组合 Field 的标签、说明与错误，不需要再包一层 Field。`required` 校验完整末级路径，配合 Form 显示内联错误。`name` 对应一个隐藏表单字段，使用 `FormData` 获取 JSON 数组字符串；未选中时提交空字符串。下面使用 Form 的 `onSubmit` 读取原生表单数据。
+组件已组合 Field 的标签、说明与错误，不需要再包一层 Field。`required` 校验符合选择策略的有效路径，配合 Form 显示内联错误。`name` 对应一个隐藏表单字段，使用 `FormData` 获取 JSON 数组字符串；未选中时提交空字符串。下面使用 Form 的 `onSubmit` 读取原生表单数据。
 
-选项由调用方提供，兄弟节点的 `value` 必须唯一，不同父节点可以复用相同标识。缺失或只指向中间层的外部值不会作为完整路径提交；更新选项数据时，由调用方协调已保存的值。
+选项由调用方提供，兄弟节点的 `value` 必须唯一，不同父节点可以复用相同标识。缺失节点的外部值不参与提交；默认也不提交中间级，除非开启 `changeOnSelect`。更新选项数据时，由调用方协调已保存的值。
 
 <ComponentPreview name="cascader/form" />
 
@@ -50,7 +70,7 @@ icon: ListTree
 
 根组件接受原生 div 属性与 ref。`inputProps` 的 ref、事件、id、aria 属性和 render 对应真实输入元素，className/style 沿用 Input 的表面约定。`popupProps` 保留 Popup.Content 的原生属性、ref、函数样式、定位和 portal 配置。
 
-组件负责单条末级路径选择，不执行数据请求、不提供多选、搜索或任意级提交。需要按业务条件加载选项时，在组件外更新 `options`。
+组件负责单条路径，不提供多选，不管理业务接口、请求缓存或远程搜索。
 
 ### Cascader
 

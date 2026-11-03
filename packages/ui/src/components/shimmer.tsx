@@ -6,23 +6,32 @@ import styles from "./shimmer/shimmer.module.css";
 export type ShimmerProps = Omit<ComponentProps<"span">, "children" | "color"> & {
   children: string;
   active?: boolean;
+  paused?: boolean;
   speed?: number;
+  direction?: "left" | "right";
   color?: MaterialColor;
 };
 
 export function Shimmer({
   children,
   active = true,
+  paused = false,
   speed = 1,
+  direction = "right",
   color = "default",
   className,
   style,
   ...props
 }: ShimmerProps) {
   const { theme, mode } = useLumenTheme();
+  const ink = color === "default" ? undefined : resolveMaterialColor(color, theme, mode);
   const shimmerStyle = {
     "--lumen-shimmer-speed": Number.isFinite(speed) && speed > 0 ? speed : 1,
-    color: color === "default" ? "inherit" : resolveMaterialColor(color, theme, mode),
+    "--lumen-shimmer-base": ink ?? "var(--muted-foreground)",
+    "--lumen-shimmer-highlight": ink
+      ? `oklch(from ${ink} var(--control-ink-lightness) min(c, var(--control-ink-chroma)) h)`
+      : "var(--foreground)",
+    color: ink ?? "inherit",
     ...style,
   } as CSSProperties;
 
@@ -31,7 +40,9 @@ export function Shimmer({
       {...props}
       data-slot="shimmer"
       data-active={active ? "" : undefined}
-      className={cn(styles.root, className)}
+      data-paused={paused ? "" : undefined}
+      data-direction={direction}
+      className={cn("inline-block max-w-full align-baseline", styles.root, className)}
       style={shimmerStyle}
     >
       {children}

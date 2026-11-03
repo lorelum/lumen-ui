@@ -28,7 +28,7 @@ export const componentProps = {
       defaultValue: "—",
       name: "onValueChange",
       type: "(value: string[], options: CascaderOption[]) => void",
-      description: "选中末级或清空时回调；展开中间层不提交。",
+      description: "选中符合策略的路径或清空时回调；默认只提交末级。",
     },
     {
       defaultValue: "选择路径",
@@ -64,7 +64,7 @@ export const componentProps = {
       defaultValue: "false",
       name: "required",
       type: "boolean",
-      description: "配合 Form 校验完整末级路径，显示内联错误；只读时不执行必填校验。",
+      description: "配合 Form 校验符合选择策略的有效路径，显示内联错误；只读时不执行必填校验。",
     },
     {
       defaultValue: "false",
@@ -82,7 +82,37 @@ export const componentProps = {
       defaultValue: "true",
       name: "clearable",
       type: "boolean",
-      description: "显示独立的清空按钮。",
+      description: "选中后在输入区尾部显示清空入口。",
+    },
+    {
+      name: "searchable",
+      type: "boolean",
+      defaultValue: "false",
+      description: "在面板内搜索已加载的完整标签路径；多个词用空格分开。",
+    },
+    {
+      name: "changeOnSelect",
+      type: "boolean",
+      defaultValue: "false",
+      description: "允许点击中间级提交路径并保留展开；末级提交后关闭。搜索结果遵循相同策略。",
+    },
+    {
+      name: "expandTrigger",
+      type: '"click" | "hover"',
+      defaultValue: '"click"',
+      description: "分支的鼠标展开方式；悬停仅浏览不提交，键盘与触摸仍可激活。",
+    },
+    {
+      name: "onExpand",
+      type: "(value: string[], options: CascaderOption[]) => void",
+      defaultValue: "—",
+      description: "激活分支时回调完整路径，供应用加载下级；再次点击可重试。组件不执行请求。",
+    },
+    {
+      name: "loading",
+      type: "boolean",
+      defaultValue: "false",
+      description: "根级数据的加载状态；根列表为空时显示加载反馈。",
     },
     {
       defaultValue: "—",
@@ -114,7 +144,7 @@ export const componentProps = {
       name: "popupProps",
       type: 'Omit<PopupContentProps, "children">',
       description:
-        "配置面板 material、side、align、portalContainer、原生属性和 ref；默认底部 end 对齐，保留公共面板内边距。",
+        "配置面板 material、side、align、portalContainer、原生属性和 ref；默认底部 start 对齐、6px 距离与菜单内边距。",
     },
   ],
   "cascader-option": [
@@ -134,7 +164,7 @@ export const componentProps = {
       defaultValue: "—",
       name: "children",
       type: "readonly CascaderOption[]",
-      description: "下级选项；省略或空数组表示可提交的末级。",
+      description: "下级选项；省略或空数组通常表示末级，待加载分支须配 isLeaf=false。",
     },
     {
       defaultValue: "false",
@@ -142,8 +172,26 @@ export const componentProps = {
       type: "boolean",
       description: "禁止选择和进入下级；不会自动删除已有选中值。",
     },
+    {
+      name: "isLeaf",
+      type: "boolean",
+      defaultValue: "由 children 推导",
+      description: "false 声明待加载分支，避免未加载节点被当作末级提交。",
+    },
+    {
+      name: "loading",
+      type: "boolean",
+      defaultValue: "false",
+      description: "分支下级加载状态；由应用请求后更新 options。",
+    },
   ],
   "token-counter": [
+    {
+      name: "variant",
+      type: '"circular" | "text" | "bar"',
+      defaultValue: '"circular"',
+      description: "圆环与比例、文字计数或完整预算条；显式 children 替换预设内容。",
+    },
     {
       name: "value",
       type: "number",
@@ -177,14 +225,20 @@ export const componentProps = {
     {
       name: "numberFormat",
       type: "Intl.NumberFormatOptions",
-      defaultValue: "maximumFractionDigits: 0",
+      defaultValue: 'notation: "compact", maximumFractionDigits: 1',
       description: "Value 的可见数字格式；提示、剩余量和可访问说明始终保留完整整数。",
+    },
+    {
+      name: "breakdown",
+      type: "{ input?: number; output?: number; cachedInput?: number }",
+      defaultValue: "—",
+      description: "提示中的可选明细；缓存输入是输入的子集，总用量始终取 value，不从明细计算。",
     },
     {
       name: "children",
       type: "ReactNode",
-      defaultValue: "<TokenCounter.Value />",
-      description: "组合 Value、Meter 和 Remaining；显式 null 不渲染默认内容。",
+      defaultValue: "所选 variant 的组合",
+      description: "组合 Value、Meter、Circular 和 Remaining；显式 null 不渲染默认内容。",
     },
     {
       name: "aria-live",
@@ -201,22 +255,16 @@ export const componentProps = {
   ],
   "token-counter-value": [
     {
-      name: "size",
-      type: '"sm" | "default" | "lg"',
-      defaultValue: '"default"',
-      description: "沿用 Badge 的紧凑尺寸。",
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "用量 / 上限 tokens",
+      description: "替换可见计数内容；默认显示紧凑数值，未知上限只显示用量。",
     },
     {
-      name: "material",
-      type: "MaterialInput",
-      defaultValue: "共享 Flat 配方",
-      description: "替换数值表面；预算状态继续使用共享语义色。",
-    },
-    {
-      name: "ref / render / className / style",
-      type: "Badge 对应属性",
+      name: "ref / className / style",
+      type: "span 原生属性",
       defaultValue: "—",
-      description: "保留 Badge 的自定义渲染和原生能力；数值、颜色和提示由预算状态派生。",
+      description: "无独立材质的文字部件；提示由根组件统一提供。",
     },
   ],
   "token-counter-meter": [
@@ -254,6 +302,51 @@ export const componentProps = {
       description: "文字部件的 DOM 引用与样式。",
     },
   ],
+  "token-counter-circular": [
+    {
+      name: "size",
+      type: '"sm" | "default" | "lg"',
+      defaultValue: '"sm"',
+      description: "沿用 Progress.Circular 尺寸；根默认组合缩为 22px 以适配工具栏。",
+    },
+    {
+      name: "thickness",
+      type: "number",
+      defaultValue: "由 size 决定",
+      description: "圆弧厚度，沿用 Progress.Circular。",
+    },
+    { name: "speed", type: "number", defaultValue: "1", description: "沿用 Progress 动画倍速。" },
+    {
+      name: "material",
+      type: "MaterialInput",
+      defaultValue: "共享 Flat 与预算语义色",
+      description: "替换已使用圆弧的表面。",
+    },
+    {
+      name: "trackMaterial",
+      type: "MaterialInput",
+      defaultValue: "共享 Flat 与主题 accent",
+      description: "替换预算轨道的表面。",
+    },
+    {
+      name: "trackColor",
+      type: "MaterialColor",
+      defaultValue: '"default"',
+      description: "轨道染色，显式 trackMaterial.tint 优先。",
+    },
+    {
+      name: "aria-label",
+      type: "string",
+      defaultValue: '"Token 预算使用量"',
+      description: "圆环名称；完整用量通过 aria-valuetext 说明。",
+    },
+    {
+      name: "ref / className / style",
+      type: "Progress.Circular 对应属性",
+      defaultValue: "—",
+      description: "保留 DOM 与样式能力；未知或零预算不渲染。",
+    },
+  ],
   shimmer: [
     {
       defaultValue: "—",
@@ -265,8 +358,19 @@ export const componentProps = {
       defaultValue: "true",
       name: "active",
       type: "boolean",
-      description:
-        "启用文字光感；false 恢复普通文字，重新启用从头播放。仅控制动画，不表示任务状态。",
+      description: "启用文字光感；false 恢复普通文字，重新启用从头播放。不表示任务状态。",
+    },
+    {
+      name: "paused",
+      type: "boolean",
+      defaultValue: "false",
+      description: "暂停当前相位，恢复后继续播放。",
+    },
+    {
+      name: "direction",
+      type: '"left" | "right"',
+      defaultValue: '"right"',
+      description: "光带移动方向，不改变文字方向。",
     },
     {
       defaultValue: "1",
@@ -279,7 +383,8 @@ export const componentProps = {
       defaultValue: "default",
       name: "color",
       type: "MaterialColor",
-      description: "default 继承周围文字色；支持 primary、danger 和 CSS 颜色或变量。",
+      description:
+        "动画默认使用主题次要文字与正文色；显式颜色通过共享解析与主题文字明度规则派生。静态时继承文字色或显式色。",
     },
     {
       defaultValue: "—",

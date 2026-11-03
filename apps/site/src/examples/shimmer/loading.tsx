@@ -6,13 +6,18 @@ export default function Example() {
   const [loading, setLoading] = useState(true);
 
   return (
-    <div className="flex flex-col items-center gap-5">
-      <Shimmer active={loading} role="status" aria-atomic="true">
-        {loading ? "正在整理回答…" : "回答已准备好"}
-      </Shimmer>
-      <Button variant="flat" onClick={() => setLoading(!loading)}>
-        {loading ? "完成处理" : "重新开始"}
-      </Button>
+    <div className="flex max-w-sm flex-col gap-5">
+      <p>帮我整理这份会议记录的行动项。</p>
+      <div role="status" aria-atomic="true">
+        <Shimmer active={loading}>
+          {loading ? "正在提取负责人和截止日期…" : "已整理 3 个行动项，可以交给团队确认。"}
+        </Shimmer>
+      </div>
+      <div>
+        <Button variant="flat" onClick={() => setLoading(!loading)}>
+          {loading ? "显示完成结果" : "重播等待状态"}
+        </Button>
+      </div>
     </div>
   );
 }

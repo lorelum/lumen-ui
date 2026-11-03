@@ -9,11 +9,11 @@ export default function Example() {
   const [estimated, setEstimated] = useState(true);
   return (
     <div className="flex w-80 max-w-full flex-col gap-4">
-      <TokenCounter value={usage[step]!} limit={8000} estimated={estimated}>
-        <TokenCounter.Value />
-        <TokenCounter.Meter />
-        <TokenCounter.Remaining />
-      </TokenCounter>
+      <div className="flex items-center justify-between gap-6">
+        <TokenCounter value={usage[step]!} limit={8000} estimated={estimated} />
+        <TokenCounter variant="text" value={usage[step]!} limit={8000} estimated={estimated} />
+      </div>
+      <TokenCounter variant="bar" value={usage[step]!} limit={8000} estimated={estimated} />
       <div className="flex flex-wrap items-center gap-3">
         <Button size="sm" variant="flat" onClick={() => setStep((step + 1) % usage.length)}>
           切换用量

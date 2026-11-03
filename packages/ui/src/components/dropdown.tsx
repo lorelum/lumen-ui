@@ -5,14 +5,12 @@ import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import { cn } from "cn";
 import type { MaterialInput } from "../themes";
 import { ChevronRightIcon, CheckIcon } from "lucide-react";
+import { menuItemClassName } from "./shared/menu-item";
 import {
   FloatingContent,
   FloatingPortal,
   type FloatingPositionProps,
 } from "./shared/floating-content";
-
-const menuItemClassName =
-  "group/menu-item relative flex min-h-9 min-w-0 cursor-default items-center gap-2.5 rounded-md px-2.5 py-2 text-sm leading-5 font-medium tracking-[-0.01em] outline-none select-none transition-colors duration-100 data-highlighted:bg-accent data-inset:ps-9 data-disabled:pointer-events-none data-disabled:opacity-40 motion-reduce:transition-none forced-colors:data-highlighted:outline forced-colors:data-highlighted:outline-1 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
 
 function mergeClassName<State>(
   base: string,

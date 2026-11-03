@@ -105,6 +105,8 @@ const styles = [
 export const registrySources = [
   new URL("shimmer/shimmer.module.css", componentRoot),
   new URL("cascader/path.ts", componentRoot),
+  new URL("cascader/cascader.module.css", componentRoot),
+  new URL("shared/menu-item.ts", componentRoot),
   new URL("scroll-area/scroll-area.module.css", componentRoot),
   ...[
     "color-picker/context.ts",
@@ -230,22 +232,30 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
     ],
     files: [
       ...(name === "cascader"
-        ? (["button", "field", "input", "popup", "scroll-area"] as const).flatMap((dependency) =>
+        ? (["field", "input", "popup", "scroll-area"] as const).flatMap((dependency) =>
             createComponentRegistry(dependency).files.filter((file) => file.type === "registry:ui"),
           )
         : []),
       ...(name === "cascader"
+        ? ["cascader/path.ts", "cascader/cascader.module.css"].map((path): RegistryFile => ({
+            path: `components/ui/${path}`,
+            type: "registry:ui",
+            target: `@ui/${path}`,
+            content: readFileSync(new URL(path, componentRoot), "utf8"),
+          }))
+        : []),
+      ...(["dropdown", "cascader"].includes(name)
         ? [
             {
-              path: "components/ui/cascader/path.ts",
+              path: "components/ui/shared/menu-item.ts",
               type: "registry:ui" as const,
-              target: "@ui/cascader/path.ts",
-              content: readFileSync(new URL("cascader/path.ts", componentRoot), "utf8"),
+              target: "@ui/shared/menu-item.ts",
+              content: readFileSync(new URL("shared/menu-item.ts", componentRoot), "utf8"),
             },
           ]
         : []),
       ...(name === "token-counter"
-        ? (["badge", "progress", "tooltip"] as const).flatMap((dependency) =>
+        ? (["progress", "tooltip"] as const).flatMap((dependency) =>
             createComponentRegistry(dependency).files.filter((file) => file.type === "registry:ui"),
           )
         : []),

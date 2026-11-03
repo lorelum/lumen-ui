@@ -40,3 +40,16 @@ test("紧凑可见数字不损失可访问计数", () => {
   expect(html).toContain("12.4K");
   expect(html).toContain("实测用量 12,400 tokens");
 });
+
+test("默认圆环与条形组合保留超限比例，文字组合不绘制轨道", () => {
+  const circular = renderToStaticMarkup(<TokenCounter value={120} limit={100} />);
+  expect(circular).toContain('data-slot="circular-progress"');
+  expect(circular).toContain("120%");
+  expect(circular).toContain("超出 20 tokens");
+  const bar = renderToStaticMarkup(<TokenCounter variant="bar" value={120} limit={100} />);
+  expect(bar).toContain('data-slot="progress"');
+  expect(bar).toContain("120%");
+  const text = renderToStaticMarkup(<TokenCounter variant="text" value={120} limit={100} />);
+  expect(text).not.toContain('role="progressbar"');
+  expect(text).toContain("120");
+});
