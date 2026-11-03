@@ -26,6 +26,12 @@ export interface DemoQuestion {
   options: { value: string; label: string; reply: string }[];
   answer?: string;
 }
+export interface DemoTool {
+  name: string;
+  status: StatusState;
+  input: string;
+  output: string;
+}
 export interface DemoMessage {
   id: string;
   from: MessageFrom;
@@ -41,7 +47,7 @@ export interface DemoMessage {
     status: ToolConfirmationStatus;
     input: string;
   };
-  tool?: { name: string; status: StatusState; input: string; output: string };
+  tool?: DemoTool;
 }
 export const agentTasks = [
   { id: "release", title: "整理发布说明" },
@@ -117,6 +123,12 @@ export const taskMessages: Record<AgentTask, DemoMessage[]> = {
               "重点核对输入与提交：Shift+Enter换行，输入法组合期间不发送，普通Enter提交；停止后保留已有内容，外观切换保留草稿。",
           },
         ],
+      },
+      tool: {
+        name: "search_docs",
+        status: "failed",
+        input: JSON.stringify({ query: "Agent navigation and conversation layout" }, null, 2),
+        output: "补充检索暂时失败，已核对的内容与来源仍保留。",
       },
       sources: [
         {

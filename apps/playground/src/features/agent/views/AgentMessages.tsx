@@ -1,4 +1,3 @@
-import { AgentPlan } from "./AgentPlan";
 import { AgentQuestion } from "./AgentQuestion";
 import { FileText } from "lucide-react";
 import { Button } from "@lorelum/lumen-ui/components/button";
@@ -6,11 +5,12 @@ import type { AgentInspection } from "../model/inspection";
 import { Sources } from "@lorelum/lumen-ui/pro/sources";
 import { ToolConfirmation } from "@lorelum/lumen-ui/pro/tool-confirmation";
 import { CodeBlock } from "@lorelum/lumen-ui/components/code-block";
-import { ToolCall } from "@lorelum/lumen-ui/pro/tool-call";
 import { Message } from "@lorelum/lumen-ui/pro/message";
 import { Markdown } from "@lorelum/lumen-ui/components/markdown";
 import { Attachment } from "@lorelum/lumen-ui/components/attachment";
 import type { DemoMessage } from "../model/scenarios";
+import { AgentPlan } from "./AgentPlan";
+import { AgentToolCall } from "./AgentToolCall";
 
 export function AgentMessages({
   messages,
@@ -18,12 +18,14 @@ export function AgentMessages({
   onInspect,
   onConfirm,
   onAnswerQuestion,
+  onRetryTool,
 }: {
   messages: readonly DemoMessage[];
   inspection: AgentInspection | null;
   onInspect: (inspection: AgentInspection) => void;
   onConfirm: (id: string, allow: boolean) => void;
   onAnswerQuestion: (id: string, value: string) => void;
+  onRetryTool: (messageId: string) => void;
 }) {
   if (!messages.length) return null;
   return (
@@ -45,17 +47,7 @@ export function AgentMessages({
               </div>
             )}
             {message.tool && (
-              <div className="mb-5">
-                <ToolCall status={message.tool.status}>
-                  <ToolCall.Trigger>{message.tool.name}</ToolCall.Trigger>
-                  <ToolCall.Content>
-                    <div className="space-y-3">
-                      <ToolCall.Input code={message.tool.input} />
-                      <ToolCall.Output code={message.tool.output} />
-                    </div>
-                  </ToolCall.Content>
-                </ToolCall>
-              </div>
+              <AgentToolCall tool={message.tool} onRetry={() => onRetryTool(message.id)} />
             )}
             <Markdown>{message.content}</Markdown>
             {message.artifacts && (

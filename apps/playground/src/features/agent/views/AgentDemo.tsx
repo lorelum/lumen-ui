@@ -51,6 +51,7 @@ export function AgentDemo({ appearanceControl }: { appearanceControl: ReactNode 
               onInspect={setInspection}
               onConfirm={conversation.confirm}
               onAnswerQuestion={conversation.answerQuestion}
+              onRetryTool={conversation.retryTool}
             />
           </Conversation.Content>
           <Conversation.ScrollButton />

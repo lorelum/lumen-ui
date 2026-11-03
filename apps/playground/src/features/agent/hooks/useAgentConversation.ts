@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { taskMessages, type AgentTask, type DemoMessage } from "../model/scenarios";
 
 export function useAgentConversation(task: AgentTask, modelName: string) {
@@ -7,25 +7,35 @@ export function useAgentConversation(task: AgentTask, modelName: string) {
   const [files, setFiles] = useState<File[]>([]);
   const [generating, setGenerating] = useState(false);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
-  const stop = () => {
+  const retryTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const stop = useCallback(() => {
     if (timer.current) clearInterval(timer.current);
     timer.current = null;
     setGenerating(false);
-  };
-  const reset = (nextTask: AgentTask) => {
-    stop();
-    setMessages(taskMessages[nextTask]);
-    setDraft("");
-    setFiles([]);
-  };
+  }, []);
+  const clearToolRetry = useCallback(() => {
+    if (retryTimer.current) clearTimeout(retryTimer.current);
+    retryTimer.current = null;
+  }, []);
+  const reset = useCallback(
+    (nextTask: AgentTask) => {
+      stop();
+      clearToolRetry();
+      setMessages(taskMessages[nextTask]);
+      setDraft("");
+      setFiles([]);
+    },
+    [clearToolRetry, stop],
+  );
   useEffect(() => {
     reset(task);
-  }, [task]);
+  }, [reset, task]);
   useEffect(
     () => () => {
       if (timer.current) clearInterval(timer.current);
+      clearToolRetry();
     },
-    [],
+    [clearToolRetry],
   );
   const send = () => {
     if (generating || (!draft.trim() && files.length === 0)) return;
@@ -101,6 +111,53 @@ export function useAgentConversation(task: AgentTask, modelName: string) {
       ];
     });
   };
+  const retryTool = (messageId: string) => {
+    const message = messages.find((item) => item.id === messageId);
+    if (!message?.tool || message.tool.status !== "failed" || retryTimer.current) return;
+
+    setMessages((previous) =>
+      previous.map((item) =>
+        item.id === messageId && item.tool?.status === "failed"
+          ? {
+              ...item,
+              tool: {
+                ...item.tool,
+                status: "running",
+                output: "正在重试补充检索……",
+              },
+            }
+          : item,
+      ),
+    );
+
+    const scheduledRetry = setTimeout(() => {
+      if (retryTimer.current !== scheduledRetry) return;
+      retryTimer.current = null;
+      setMessages((previous) =>
+        previous.map((item) =>
+          item.id === messageId && item.tool?.status === "running"
+            ? {
+                ...item,
+                tool: {
+                  ...item.tool,
+                  status: "completed",
+                  output: JSON.stringify(
+                    {
+                      result: "补充检索已恢复，读取到 2 份演示资料",
+                      sources: ["Agent 布局约定", "交付核对记录"],
+                    },
+                    null,
+                    2,
+                  ),
+                },
+              }
+            : item,
+        ),
+      );
+    }, 800);
+    retryTimer.current = scheduledRetry;
+  };
+
   return {
     messages,
     draft,
@@ -113,5 +170,6 @@ export function useAgentConversation(task: AgentTask, modelName: string) {
     reset,
     confirm,
     answerQuestion,
+    retryTool,
   };
 }
