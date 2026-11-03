@@ -12,6 +12,7 @@ export const registryProComponents = {
   conversation: "LumenUI Conversation",
   message: "LumenUI Message",
   "page-header": "LumenUI PageHeader",
+  "prompt-input": "LumenUI PromptInput",
   sidebar: "LumenUI Sidebar",
 } as const;
 
@@ -22,12 +23,14 @@ const proComponentDependencies = {
   conversation: ["button"],
   message: ["button"],
   "page-header": [],
+  "prompt-input": ["textarea", "button"],
   sidebar: ["button", "scroll-area"],
 } as const satisfies Record<RegistryProComponentName, readonly RegistryComponentName[]>;
 
 const proExternalDependencies: Partial<Record<RegistryProComponentName, readonly string[]>> = {
   conversation: ["lucide-react@1.59.0", "use-stick-to-bottom@1.1.6"],
   message: ["lucide-react@1.59.0"],
+  "prompt-input": ["lucide-react@1.59.0"],
   sidebar: ["lucide-react@1.59.0"],
 };
 

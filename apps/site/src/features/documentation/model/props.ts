@@ -5,6 +5,178 @@ export interface PropDefinition {
   description: string;
 }
 export const componentProps = {
+  "prompt-input": [
+    {
+      name: "variant",
+      type: "'glass' | 'flat'",
+      defaultValue: "glass",
+      description: "整个输入区的共享材质配方。",
+    },
+    { name: "material", type: "MaterialInput", defaultValue: "—", description: "覆盖默认材质。" },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用内部 Textarea 与 Submit/Stop，阻止提交回调。",
+    },
+    {
+      name: "onSubmit",
+      type: "FormEventHandler<HTMLFormElement>",
+      defaultValue: "—",
+      description: "先阻止页面导航，再通知调用方；通过 FormData 读取原生字段。",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLFormElement>",
+      defaultValue: "—",
+      description: "指向真实 form；也接受其余原生 form 属性。",
+    },
+  ],
+  "prompt-input-textarea": [
+    {
+      name: "value / defaultValue",
+      type: "string",
+      defaultValue: "—",
+      description: "原生受控或非受控草稿；组件不自动清空输入。",
+    },
+    {
+      name: "onChange / onValueChange",
+      type: "原生事件 / Field.Control 回调",
+      defaultValue: "—",
+      description: "读取或更新实际 textarea 值。",
+    },
+    {
+      name: "name / id / required / maxLength",
+      type: "原生 textarea 属性",
+      defaultValue: "—",
+      description: "参与原生表单与标签关联。",
+    },
+    {
+      name: "placeholder / aria-label",
+      type: "string",
+      defaultValue: "输入消息（aria-label）",
+      description: "提示与可访问名称，按任务提供明确内容。",
+    },
+    {
+      name: "rows / autoSize",
+      type: "number / boolean",
+      defaultValue: "2 / true",
+      description: "按内容伸缩，默认最高20rem后在输入区内滚动。",
+    },
+    {
+      name: "disabled / readOnly",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁止编辑或保留只读选择；只读 Enter 不提交。",
+    },
+    {
+      name: "submitOnEnter",
+      type: "boolean",
+      defaultValue: "true",
+      description: "普通 Enter 提交；Shift+Enter 换行，IME 不提交。",
+    },
+    {
+      name: "onKeyDown",
+      type: "KeyboardEventHandler<HTMLTextAreaElement>",
+      defaultValue: "—",
+      description: "先执行外部处理器；取消事件可阻止内置提交。",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLTextAreaElement>",
+      defaultValue: "—",
+      description: "指向真实输入，支持聚焦、选择与原生属性。",
+    },
+  ],
+  "prompt-input-footer": [
+    {
+      name: "children / className / style",
+      type: "ReactNode / string / CSSProperties",
+      defaultValue: "—",
+      description: "工具区和操作区容器，窄宽时自然换行。",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLDivElement>",
+      defaultValue: "—",
+      description: "指向布局 div，保留原生属性。",
+    },
+  ],
+  "prompt-input-tools": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "附件、模型等实际工具；本部件不管理它们的值。",
+    },
+    {
+      name: "ref / className / style",
+      type: "原生 div 属性",
+      defaultValue: "—",
+      description: "控制布局并保留 ref。",
+    },
+  ],
+  "prompt-input-actions": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "组合 Submit、Stop 或调用方的动作。",
+    },
+    {
+      name: "ref / className / style",
+      type: "原生 div 属性",
+      defaultValue: "—",
+      description: "控制右侧操作布局并保留 ref。",
+    },
+  ],
+  "prompt-input-submit": [
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "Root disabled",
+      description: "由调用方根据空草稿、附件与运行状态决定可提交条件。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "向上箭头",
+      description: "替换真实按钮内容，并提供对应 aria-label。",
+    },
+    {
+      name: "onClick / render / ref",
+      type: "ButtonProps",
+      defaultValue: "—",
+      description: "沿用 Button 行为；type 固定 submit，提交由 form 接收。",
+    },
+  ],
+  "prompt-input-stop": [
+    {
+      name: "onClick",
+      type: 'ButtonProps["onClick"]',
+      defaultValue: "—",
+      description: "通知调用方停止，不自动请求或取消网络操作。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "Root disabled",
+      description: "沿用 Button 禁用行为。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "停止图标",
+      description: "替换真实按钮内容，并提供对应 aria-label。",
+    },
+    {
+      name: "render / ref",
+      type: "ButtonProps",
+      defaultValue: "—",
+      description: "沿用 Button 组合，type 固定 button，不触发表单提交。",
+    },
+  ],
+
   conversation: [
     {
       name: "initialScroll",

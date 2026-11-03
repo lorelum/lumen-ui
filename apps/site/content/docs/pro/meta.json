@@ -1,4 +1,4 @@
 {
   "title": "Pro 组件",
-  "pages": ["app-shell", "conversation", "message", "page-header", "sidebar"]
+  "pages": ["app-shell", "conversation", "message", "page-header", "prompt-input", "sidebar"]
 }

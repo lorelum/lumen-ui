@@ -139,4 +139,26 @@ PromptInput。复用 Textarea 的真实 Control 组合一层输入表面、发�
 - [x] 独立文件名 tgz 与官方 shadcn 安装均完成，同一消费者 npm/ref 与安装源码通过 TypeScript、Vite/Tailwind build。
 - [x] Edge：Agent 单 viewport、Main overflowY=hidden；动态例贴底追加后继续跟随，上滚180px后追加仍保持 scrollTop=327；显式回底生效。preserve 初次挂载 scrollTop=0，回底后413/max416。两张截图已实际查看。
 - [x] Sol CR 无源码阻断；preserve 文案明确不保存或恢复任务位置，未把静态 Agent 内容无溢出当成滚动行为证据。
+- [x] `eed3f7f` commit/push 完成，远端 main 与本地 SHA 一致。
+
+## PromptInput 需求与文档覆盖
+
+- 用途/API：Root 是原生 form，阻止页面导航后调用 onSubmit；Textarea 保留原生输入值、name、ref、表单、禁用与只读能力，普通 Enter 请求提交，Shift+Enter 换行，IME 期间不提交，外部可取消默认键盘动作。Footer/Tools/Actions 只布局；Submit/Stop 组合 Button，不自建任务状态。
+- 组合：`<PromptInput onSubmit={…}><PromptInput.Textarea name="prompt" value={draft} onChange={…}/><PromptInput.Footer><PromptInput.Tools>附件/模型入口</PromptInput.Tools><PromptInput.Actions><PromptInput.Submit/></PromptInput.Actions></PromptInput.Footer></PromptInput>`。草稿、附件、运行与停止由调用方受控。
+- 材质：Root 是唯一真实表面，默认 glass、可选 flat/material；内部 Textarea 复用提取后的 Control，不再绘制第二层表面。焦点使用共享 useControlFocus。
+- 文档：最小输入/提交结果，受控生成与停止，本地文件选择/移除，disabled/readOnly 与原生表单能力；每个部件单列参数。Agent 接入本地草稿、发送、停止与附件，不做上传服务或模型调用。
+
+### PromptInput 交付验证
+
+- [x] 点式 API/types、根/pro npm 入口、shadcn 18 文件闭包与主题 CSS、四份真实示例、七部件参数、A–Z 与路线图同步。
+- [x] Textarea 提取内部无表面 Control，保留原 Field/ref/resize 逻辑；Agent 的草稿、文件和定时生成在小 hook 中管理，新会话清空，停止保留已有消息。
+- [x] UI/Playground/site typecheck、目标 lint/format、UI/site build、Markdown/llms 与同一消费者的 npm/shadcn 安装、TypeScript/Vite build 通过。
+- [x] Edge：单个原生 textarea、无内层 textarea-surface；Shift+Enter 换行，IME Enter 不提交，普通 Enter 发送并显示 Stop，停止后保留消息。附件悬停后真实点击移除，文件状态清空；新会话清空消息和草稿。浅色稳定截图已实际查看。
+- [x] Sol 窄 CR 无阻断；未为既有 Attachment 的悬停显示行为修改产品。主题菜单脚本超时，暗色与 Textarea 文档回归未计为本轮通过项。
 - [ ] commit/push 与远端核对。
+
+## ModelSelector 需求与文档覆盖
+
+- 用途/API：保留 Combobox 的单选 items、value/defaultValue、onValueChange、disabled/name 合同；Trigger、Content、Search、List/Item、Group/GroupLabel/Collection、Empty 组合搜索与分组。名称、说明和能力标签由调用方用文字与 Badge 组合，不为静态文字新建部件。
+- 模型数据属于调用方，组件不持有模型目录、联网验证或供应商配置。Agent 使用明确的本地演示模型，选中值实际影响触发器与后续回复。
+- 文档覆盖：最小选择与真实选中结果、分组/说明/能力标签与搜索、受控/禁用/空搜索结果；各公开部件单列参数，真实安装闭包复用 Combobox 与 Button。

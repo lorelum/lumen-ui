@@ -1,0 +1,73 @@
+---
+title: PromptInput 提示输入
+description: 组合消息输入、工具栏、发送与停止操作。
+icon: TextCursorInput
+---
+
+## 安装
+
+<ComponentInstallation name="prompt-input" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+使用 npm 包时从 `@lorelum/lumen-ui/pro/prompt-input` 导入 `PromptInput`。通过 shadcn 安装时，从 `@/components/ui/pro/prompt-input` 导入。
+
+## 用法
+
+Root 是原生 form，提交时阻止页面导航，再调用 `onSubmit`。Textarea 保留原生 `name`、`defaultValue`、`required` 和 ref，可用 FormData 读取；提交后的清空由调用方决定。
+
+<ComponentPreview name="pro/prompt-input/basic" />
+
+## 示例
+
+### 草稿、生成与停止
+
+`value` / `onChange` 由调用方管理草稿；也可使用 Textarea 的 `onValueChange`。普通 Enter 提交，Shift + Enter 换行，输入法组合期间的 Enter 不提交。`submitOnEnter={false}` 可让 Enter 始终换行。外部 `onKeyDown` 可以取消内置行为。
+
+Submit 与 Stop 不执行生成请求，也不自动互换。用同一份运行状态决定显示哪个动作；停止后的内容保留策略属于应用。下例用四秒定时器模拟生成。
+
+<ComponentPreview name="pro/prompt-input/controlled" />
+
+### 本地附件
+
+Tools 可以组合文件选择器或模型入口；附件在 Textarea 上方组合 Attachment。文件选择、移除与上传由应用管理。下例只保存浏览器中的 File，不发送网络请求，也不创建预览 URL。
+
+<ComponentPreview name="pro/prompt-input/attachments" />
+
+### 禁用与只读
+
+Root 的 `disabled` 禁用输入与内置动作；只读使用 Textarea 的 `readOnly`，保留内容选择与复制。`placeholder`、`rows`、`autoSize`、`maxLength`、`aria-label` 等直接用于真实 textarea；`ref` 也指向它。
+
+<ComponentPreview name="pro/prompt-input/states" />
+
+## 参数
+
+Root 默认 glass，可通过 `variant="flat"` 或 `material` 改变整个输入表面。内部 Textarea 复用同一真实输入内核，不重复绘制表面。Footer、Tools、Actions 只组织布局。发送条件、草稿、附件、上传与生成状态由应用持有。
+
+### PromptInput
+
+<PropsTable name="prompt-input" />
+
+### PromptInput.Textarea
+
+<PropsTable name="prompt-input-textarea" />
+
+### PromptInput.Footer
+
+<PropsTable name="prompt-input-footer" />
+
+### PromptInput.Tools
+
+<PropsTable name="prompt-input-tools" />
+
+### PromptInput.Actions
+
+<PropsTable name="prompt-input-actions" />
+
+### PromptInput.Submit
+
+<PropsTable name="prompt-input-submit" />
+
+### PromptInput.Stop
+
+<PropsTable name="prompt-input-stop" />

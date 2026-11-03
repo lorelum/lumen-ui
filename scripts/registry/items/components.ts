@@ -104,6 +104,7 @@ const styles = [
 ];
 
 export const registrySources = [
+  new URL("shared/textarea-control.tsx", componentRoot),
   new URL("shared/use-control-focus.ts", componentRoot),
   new URL("shared/form-control.ts", componentRoot),
   new URL("shimmer/shimmer.module.css", componentRoot),
@@ -234,6 +235,16 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
         : []),
     ],
     files: [
+      ...(name === "textarea"
+        ? [
+            {
+              path: "components/ui/shared/textarea-control.tsx",
+              type: "registry:ui" as const,
+              target: "@ui/shared/textarea-control.tsx",
+              content: readFileSync(new URL("shared/textarea-control.tsx", componentRoot), "utf8"),
+            },
+          ]
+        : []),
       ...([
         "button",
         "input",

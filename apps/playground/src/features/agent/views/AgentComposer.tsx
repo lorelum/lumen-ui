@@ -1,0 +1,83 @@
+import { useRef } from "react";
+import { Paperclip } from "lucide-react";
+import { Button } from "@lorelum/lumen-ui/components/button";
+import { Attachment } from "@lorelum/lumen-ui/components/attachment";
+import { PromptInput } from "@lorelum/lumen-ui/pro/prompt-input";
+
+type AgentComposerProps = {
+  draft: string;
+  onDraftChange: (value: string) => void;
+  files: File[];
+  onFilesChange: (files: File[]) => void;
+  generating: boolean;
+  onSend: () => void;
+  onStop: () => void;
+};
+export function AgentComposer({
+  draft,
+  onDraftChange,
+  files,
+  onFilesChange,
+  generating,
+  onSend,
+  onStop,
+}: AgentComposerProps) {
+  const input = useRef<HTMLInputElement>(null);
+  return (
+    <div className="mx-auto w-full max-w-3xl shrink-0 px-6 pb-5 pt-2">
+      <PromptInput onSubmit={onSend}>
+        {files.length > 0 && (
+          <div className="relative z-1 flex flex-wrap gap-2 px-4 pt-3">
+            {files.map((file, index) => (
+              <Attachment
+                key={`${file.name}-${index}`}
+                data={{ name: file.name, type: file.type, size: file.size }}
+                variant="chip"
+                onRemove={() => onFilesChange(files.filter((_, i) => i !== index))}
+              >
+                <Attachment.Name />
+                <Attachment.Remove />
+              </Attachment>
+            ))}
+          </div>
+        )}
+        <PromptInput.Textarea
+          value={draft}
+          onChange={(event) => onDraftChange(event.target.value)}
+          placeholder="描述你的任务…"
+        />
+        <PromptInput.Footer>
+          <PromptInput.Tools>
+            <input
+              ref={input}
+              type="file"
+              multiple
+              className="hidden"
+              onChange={(event) => {
+                onFilesChange([...files, ...Array.from(event.target.files ?? [])]);
+                event.target.value = "";
+              }}
+              aria-label="选择本地附件"
+            />
+            <Button
+              variant="flat"
+              size="icon-sm"
+              aria-label="添加附件"
+              onClick={() => input.current?.click()}
+            >
+              <Paperclip />
+            </Button>
+            <span className="text-xs text-muted-foreground">本地演示</span>
+          </PromptInput.Tools>
+          <PromptInput.Actions>
+            {generating ? (
+              <PromptInput.Stop onClick={onStop} />
+            ) : (
+              <PromptInput.Submit disabled={!draft.trim() && !files.length} />
+            )}
+          </PromptInput.Actions>
+        </PromptInput.Footer>
+      </PromptInput>
+    </div>
+  );
+}

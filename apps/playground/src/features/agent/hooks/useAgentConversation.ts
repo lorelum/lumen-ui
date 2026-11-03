@@ -1,0 +1,60 @@
+import { useEffect, useRef, useState } from "react";
+import { taskMessages, type AgentTask, type DemoMessage } from "../model/scenarios";
+
+export function useAgentConversation(task: AgentTask) {
+  const [messages, setMessages] = useState<DemoMessage[]>(taskMessages[task]);
+  const [draft, setDraft] = useState("");
+  const [files, setFiles] = useState<File[]>([]);
+  const [generating, setGenerating] = useState(false);
+  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const stop = () => {
+    if (timer.current) clearInterval(timer.current);
+    timer.current = null;
+    setGenerating(false);
+  };
+  const reset = (nextTask: AgentTask) => {
+    stop();
+    setMessages(taskMessages[nextTask]);
+    setDraft("");
+    setFiles([]);
+  };
+  useEffect(() => {
+    reset(task);
+  }, [task]);
+  useEffect(
+    () => () => {
+      if (timer.current) clearInterval(timer.current);
+    },
+    [],
+  );
+  const send = () => {
+    if (generating || (!draft.trim() && files.length === 0)) return;
+    const id = crypto.randomUUID();
+    const question = draft.trim();
+    const response = `收到${question ? `「${question}」` : "你的附件"}。\n\n这是一段本地演示回复：先确认目标，再整理资料，最后保留可执行的下一步。可以继续输入，或在生成过程中停止。`;
+    const chunks = response.match(/.{1,5}|\n/g) ?? [];
+    let position = 0;
+    setMessages((previous) => [
+      ...previous,
+      {
+        id: `${id}-user`,
+        from: "user",
+        content: question,
+        attachments: files.map((file) => ({ name: file.name, type: file.type, size: file.size })),
+      },
+      { id, from: "assistant", content: "" },
+    ]);
+    setDraft("");
+    setFiles([]);
+    setGenerating(true);
+    timer.current = setInterval(() => {
+      position += 1;
+      const content = chunks.slice(0, position).join("");
+      setMessages((previous) =>
+        previous.map((message) => (message.id === id ? { ...message, content } : message)),
+      );
+      if (position >= chunks.length) stop();
+    }, 70);
+  };
+  return { messages, draft, setDraft, files, setFiles, generating, send, stop, reset };
+}
