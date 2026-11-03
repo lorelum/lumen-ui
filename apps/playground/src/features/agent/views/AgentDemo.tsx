@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { AppShell } from "@lorelum/lumen-ui/pro/app-shell";
 import { Conversation } from "@lorelum/lumen-ui/pro/conversation";
 import { agentTasks, type AgentTask } from "../model/scenarios";
+import { agentModels, type DemoModel } from "../model/models";
 import { AgentNavigation } from "./AgentNavigation";
 import { AgentHeader } from "./AgentHeader";
 import { AgentComposer } from "./AgentComposer";
@@ -11,7 +12,8 @@ import { AgentMessages } from "./AgentMessages";
 export function AgentDemo({ appearanceControl }: { appearanceControl: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
   const [task, setTask] = useState<AgentTask>("new");
-  const conversation = useAgentConversation(task);
+  const [model, setModel] = useState<DemoModel | null>(agentModels[0]);
+  const conversation = useAgentConversation(task, model?.name ?? agentModels[0].name);
   const selectTask = (next: AgentTask) => {
     if (next === "new") conversation.reset("new");
     setTask(next);
@@ -44,6 +46,8 @@ export function AgentDemo({ appearanceControl }: { appearanceControl: ReactNode 
           <Conversation.ScrollButton />
         </Conversation>
         <AgentComposer
+          model={model}
+          onModelChange={setModel}
           draft={conversation.draft}
           onDraftChange={conversation.setDraft}
           files={conversation.files}

@@ -1,4 +1,12 @@
 {
   "title": "Pro 组件",
-  "pages": ["app-shell", "conversation", "message", "page-header", "prompt-input", "sidebar"]
+  "pages": [
+    "app-shell",
+    "conversation",
+    "message",
+    "model-selector",
+    "page-header",
+    "prompt-input",
+    "sidebar"
+  ]
 }

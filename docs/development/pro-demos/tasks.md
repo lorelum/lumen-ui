@@ -53,7 +53,7 @@
 
 ## 下一个组件
 
-PromptInput。复用 Textarea 的真实 Control 组合一层输入表面、发送与停止，再接入本地草稿和附件。
+ToolCall。先展示可展开的工具输入、输出与状态，再接入来源与产物检查。
 
 ## 完整 Agent 目标
 
@@ -155,10 +155,24 @@ PromptInput。复用 Textarea 的真实 Control 组合一层输入表面、发�
 - [x] UI/Playground/site typecheck、目标 lint/format、UI/site build、Markdown/llms 与同一消费者的 npm/shadcn 安装、TypeScript/Vite build 通过。
 - [x] Edge：单个原生 textarea、无内层 textarea-surface；Shift+Enter 换行，IME Enter 不提交，普通 Enter 发送并显示 Stop，停止后保留消息。附件悬停后真实点击移除，文件状态清空；新会话清空消息和草稿。浅色稳定截图已实际查看。
 - [x] Sol 窄 CR 无阻断；未为既有 Attachment 的悬停显示行为修改产品。主题菜单脚本超时，暗色与 Textarea 文档回归未计为本轮通过项。
-- [ ] commit/push 与远端核对。
+- [x] `88cb69c` commit/push 完成，远端 main 与本地 SHA 一致。
 
 ## ModelSelector 需求与文档覆盖
 
 - 用途/API：保留 Combobox 的单选 items、value/defaultValue、onValueChange、disabled/name 合同；Trigger、Content、Search、List/Item、Group/GroupLabel/Collection、Empty 组合搜索与分组。名称、说明和能力标签由调用方用文字与 Badge 组合，不为静态文字新建部件。
 - 模型数据属于调用方，组件不持有模型目录、联网验证或供应商配置。Agent 使用明确的本地演示模型，选中值实际影响触发器与后续回复。
 - 文档覆盖：最小选择与真实选中结果、分组/说明/能力标签与搜索、受控/禁用/空搜索结果；各公开部件单列参数，真实安装闭包复用 Combobox 与 Button。
+
+### ModelSelector 交付验证
+
+- [x] Root 单选合同、点式部件和类型、根/pro npm 入口、20 文件唯一 shadcn 闭包与主题 CSS、三份真实 TSX、逐部件参数、A–Z 与路线图同步。
+- [x] UI/Playground/site typecheck、目标 lint/format、UI bundle/registry 通过；本地真实 Markdown 与 llms 路径返回200且含示例/参数。独立文件名 npm tgz 和官方 shadcn 安装后，同一消费者的 npm/ref 与安装源码通过 TypeScript；公共构建链未改，本轮未重复完整 site/消费者 Vite build。
+- [x] Edge：先输入草稿，再搜索并选 Lumen Reason，触发器更新、草稿原样保留、弹层关闭；发送后回复消费该模型名并正常完成。一张稳定截图已实际查看。
+- [x] Sol 窄 CR 无阻断，模型目录由调用方提供，不增加供应商协议或纯文字部件。
+- [ ] commit/push 与远端核对。
+
+## ToolCall 需求与文档覆盖
+
+- 用途/API：组合 Accordion 与 Status，展示工具名称、等待/运行/完成/失败/取消，以及可展开的真实输入输出；Root 支持 open/defaultOpen/onOpenChange，Trigger 保留键盘与按钮行为，Content 复用 Panel，Input/Output 复用 CodeBlock 的代码、语言、复制与滚动能力。
+- 不执行工具、不解析调用协议，也不根据状态强制展开。错误说明与重试属于调用方，可在 Content 组合 Alert/Button。Agent 的发布资料场景消费小型已完成 read_file 记录；普通输入不被迫运行工具。
+- 文档覆盖：已完成输入输出、状态与失败重试、受控展开；每个部件独立参数与真实 npm/shadcn 闭包。默认使用已有 Accordion 表面，不新建浮层、焦点或代码内核。

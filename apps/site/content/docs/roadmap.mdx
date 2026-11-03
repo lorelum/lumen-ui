@@ -16,7 +16,7 @@ icon: Route
 
 | 优先级 | 待开发基础组件 | 待开发 Pro 组件 | 主要结果                          |
 | ------ | -------------: | --------------: | --------------------------------- |
-| P0     |              0 |               6 | 完成 AI 对话与应用导航            |
+| P0     |              0 |               5 | 完成 AI 对话与应用导航            |
 | P1     |              0 |              14 | 管理 Agent 任务、上下文和业务数据 |
 | P2     |             12 |              14 | 构建 AI 工作台与专业工具          |
 
@@ -69,13 +69,15 @@ Cascader、Shimmer 和 TokenCounter 纳入已实现清单。Tree 不设独立自
 
 ## Pro 组件
 
-### 已实现 Pro 组件（6）
+### 已实现 Pro 组件（7）
 
 [AppShell](/docs/pro/app-shell)：固定视口的三列、两行布局，提供 Navigation、Header、Main、Aside 插槽；Main 支持自身滚动或由子面板组织滚动。
 
 [Conversation](/docs/pro/conversation)：单一消息 viewport，追加时跟随底部，向上阅读后停止跟随，并提供回到底部操作；初次挂载可选择不主动滚到底，消息数据由调用方提供。
 
 [Message](/docs/pro/message)：组合消息身份、正文、附件和实际动作；Content 默认 plain，可显式选择共享材质气泡，Copy 具有真实结果反馈。Markdown、状态和请求仍由现有组件与应用承担。
+
+[ModelSelector](/docs/pro/model-selector)：通过 Combobox 搜索、分组并选择调用方的模型，名称、说明与能力标签按内容组合；保留原生选择与键盘行为，不维护模型服务配置。
 
 [PageHeader](/docs/pro/page-header)：组合标题、说明、前导区和操作区，保留长标题换行；次要动作由调用方组合 Dropdown，不自动搬动按钮。
 
@@ -87,7 +89,6 @@ Cascader、Shimmer 和 TokenCounter 纳入已实现清单。Tree 不设独立自
 
 | 组件                 | 首版范围                                                                           | 原子组件依赖                                               | Pro 组件依赖                   |
 | -------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------ |
-| **ModelSelector**    | 模型搜索、分组、能力标签与选中态；模型列表由调用方提供。                           | `Avatar`、`Badge`、`Button`、`Combobox`、`Spinner`         | —                              |
 | **Reasoning**        | 折叠展示服务端提供的过程说明、公开摘要、运行状态和耗时；不自行补写推理内容。       | `Accordion`、`Markdown`、`Spinner`、`Status`               | —                              |
 | **Sources**          | 来源列表、标题、摘要、出处与正文引用定位；保留真实来源标识和链接。                 | `Badge`、`Button`、`Card`、`Citation`、`Popup`、`Skeleton` | —                              |
 | **SuggestionList**   | 分组建议、快捷追问与空白会话起始建议；选择行为交给调用方。                         | `Badge`、`Button`                                          | —                              |

@@ -1,0 +1,85 @@
+---
+title: ModelSelector 模型选择
+description: 搜索、分组并选择调用方提供的模型。
+icon: Sparkles
+---
+
+## 安装
+
+<ComponentInstallation name="model-selector" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+使用 npm 包时从 `@lorelum/lumen-ui/pro/model-selector` 导入 `ModelSelector`。通过 shadcn 安装时，从 `@/components/ui/pro/model-selector` 导入。
+
+## 用法
+
+组件复用 Combobox 的单选、搜索和键盘行为。模型目录由调用方提供，选中值由 `value` / `onValueChange` 管理；不联网验证模型，也不连接供应商 API。
+
+<ComponentPreview name="pro/model-selector/basic" />
+
+## 示例
+
+### 分组、说明与能力标签
+
+通过 Group、GroupLabel 和 Collection 渲染分组。模型名称、说明和 Badge 是调用方的内容，不要求固定模型结构。对象作为 value 时提供 `itemToStringLabel`；需要搜索说明或能力时，通过 `filter` 指定实际匹配字段。
+
+不可用模型可以单独禁用；说明里给出原因。图像、分析等标签描述调用方提供的信息，不表示组件核验了这些能力。
+
+<ComponentPreview name="pro/model-selector/groups" />
+
+### 默认值与禁用
+
+非受控用法使用 `defaultValue`，Value 显示选中项文本。Root 的 `disabled` 阻止触发和选择。搜索无结果时可以缩短或清空关键词；Empty 内容可替换为实际提示。
+
+打开后输入搜索词，通过上下方向键移动，Enter 选择，Escape 关闭。关闭后焦点回到触发器。
+
+<ComponentPreview name="pro/model-selector/states" />
+
+## 参数
+
+Trigger 默认使用 Button 的 flat 表面；Content 使用现有共享浮层材质，Search 组合真实 Combobox 输入。各部件保留对应 Combobox / Base UI 属性、ref 与 render；列表渲染时提供稳定 key。
+
+### ModelSelector
+
+<PropsTable name="model-selector" />
+
+### ModelSelector.Trigger
+
+<PropsTable name="model-selector-trigger" />
+
+### ModelSelector.Content
+
+<PropsTable name="model-selector-content" />
+
+### ModelSelector.Search
+
+<PropsTable name="model-selector-search" />
+
+### ModelSelector.List
+
+<PropsTable name="model-selector-list" />
+
+### ModelSelector.Item
+
+<PropsTable name="model-selector-item" />
+
+### ModelSelector.Group
+
+<PropsTable name="model-selector-group" />
+
+### ModelSelector.GroupLabel
+
+<PropsTable name="model-selector-group-label" />
+
+### ModelSelector.Collection
+
+<PropsTable name="model-selector-collection" />
+
+### ModelSelector.Value
+
+<PropsTable name="model-selector-value" />
+
+### ModelSelector.Empty
+
+<PropsTable name="model-selector-empty" />

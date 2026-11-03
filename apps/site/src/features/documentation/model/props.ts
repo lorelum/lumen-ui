@@ -5,6 +5,185 @@ export interface PropDefinition {
   description: string;
 }
 export const componentProps = {
+  "model-selector": [
+    {
+      name: "items",
+      type: "Combobox items",
+      defaultValue: "—",
+      description: "调用方的模型数组或分组；不自动加载目录。",
+    },
+    {
+      name: "value / defaultValue",
+      type: "Value | null",
+      defaultValue: "—",
+      description: "单选的受控或非受控值，沿用 Combobox 比较语义。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value, eventDetails) => void",
+      defaultValue: "—",
+      description: "实际选中值变化；数据由调用方更新。",
+    },
+    {
+      name: "itemToStringLabel / filter",
+      type: "Combobox 回调",
+      defaultValue: "—",
+      description: "对象标签与搜索字段；不规定模型数据结构。",
+    },
+    {
+      name: "disabled / name",
+      type: "boolean / string",
+      defaultValue: "false / —",
+      description: "禁用选择或参与原生表单。",
+    },
+    {
+      name: "open / onOpenChange",
+      type: "boolean / Combobox 回调",
+      defaultValue: "—",
+      description: "可控弹层状态，其余 Root 属性沿用 Combobox。",
+    },
+  ],
+  "model-selector-trigger": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "选择模型",
+      description: "显示实际选中模型名，末尾默认提供展开图标。",
+    },
+    {
+      name: "render / ref / disabled",
+      type: "Base UI Trigger 属性",
+      defaultValue: "Button flat/sm",
+      description: "复用按钮行为、禁用和焦点返回；可自定义真实触发元素。",
+    },
+  ],
+  "model-selector-content": [
+    {
+      name: "side / align",
+      type: "FloatingPositionProps",
+      defaultValue: "bottom / start",
+      description: "在输入区底部可用 side=top；沿用公共浮层定位。",
+    },
+    {
+      name: "material",
+      type: "MaterialInput",
+      defaultValue: "共享浮层配方",
+      description: "覆盖整个浮层表面。",
+    },
+    {
+      name: "className / ref",
+      type: "ComboboxContentProps",
+      defaultValue: "w-80",
+      description: "调整浮层宽度/样式，保留真实 popup ref。",
+    },
+  ],
+  "model-selector-search": [
+    {
+      name: "placeholder / aria-label",
+      type: "string",
+      defaultValue: "搜索模型… / 搜索模型",
+      description: "传给真实 Combobox 输入。",
+    },
+    {
+      name: "onChange",
+      type: "ChangeEventHandler<HTMLInputElement>",
+      defaultValue: "—",
+      description: "读取实际搜索输入；控制搜索词使用 Root 的 inputValue/onInputValueChange。",
+    },
+    {
+      name: "ref / render / className",
+      type: "Base UI Input 属性",
+      defaultValue: "—",
+      description: "保留输入 ref 和渲染组合。",
+    },
+  ],
+  "model-selector-list": [
+    {
+      name: "children",
+      type: "ReactNode | ((item) => ReactNode)",
+      defaultValue: "—",
+      description: "使用函数渲染过滤后的项或分组。",
+    },
+    {
+      name: "className / ref",
+      type: "Base UI List 属性",
+      defaultValue: "—",
+      description: "列表滚动与 ref 沿用 Combobox。",
+    },
+  ],
+  "model-selector-item": [
+    {
+      name: "value / disabled",
+      type: "Value / boolean",
+      defaultValue: "— / false",
+      description: "实际选中值与单项禁用。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "组合名称、说明、图标和 Badge，默认提供选中标记。",
+    },
+    {
+      name: "render / ref / className",
+      type: "Base UI Item 属性",
+      defaultValue: "—",
+      description: "保留键盘、点击和渲染行为。",
+    },
+  ],
+  "model-selector-group": [
+    {
+      name: "items",
+      type: "Item[]",
+      defaultValue: "—",
+      description: "本分组的真实数据，交给 Collection 渲染。",
+    },
+    {
+      name: "children / ref",
+      type: "Base UI Group 属性",
+      defaultValue: "—",
+      description: "组合 GroupLabel 与 Collection，保留分组语义。",
+    },
+  ],
+  "model-selector-group-label": [
+    {
+      name: "children / ref",
+      type: "Base UI GroupLabel 属性",
+      defaultValue: "—",
+      description: "提供可访问的分组名称。",
+    },
+  ],
+  "model-selector-collection": [
+    {
+      name: "children",
+      type: "(item, index) => ReactNode",
+      defaultValue: "—",
+      description: "渲染过滤后的分组项，不额外创建DOM。",
+    },
+  ],
+  "model-selector-value": [
+    {
+      name: "children",
+      type: "Base UI Value 渲染函数",
+      defaultValue: "选中项标签",
+      description: "需要自定义展示时读取实际选中值。",
+    },
+  ],
+  "model-selector-empty": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "没有匹配的模型",
+      description: "仅在没有匹配结果时显示。",
+    },
+    {
+      name: "className / ref",
+      type: "Base UI Empty 属性",
+      defaultValue: "—",
+      description: "保留原生提示容器属性。",
+    },
+  ],
+
   "prompt-input": [
     {
       name: "variant",

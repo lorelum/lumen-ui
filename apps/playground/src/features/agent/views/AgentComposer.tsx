@@ -2,9 +2,14 @@ import { useRef } from "react";
 import { Paperclip } from "lucide-react";
 import { Button } from "@lorelum/lumen-ui/components/button";
 import { Attachment } from "@lorelum/lumen-ui/components/attachment";
+import { Badge } from "@lorelum/lumen-ui/components/badge";
+import { ModelSelector } from "@lorelum/lumen-ui/pro/model-selector";
+import { agentModels, type DemoModel } from "../model/models";
 import { PromptInput } from "@lorelum/lumen-ui/pro/prompt-input";
 
 type AgentComposerProps = {
+  model: DemoModel | null;
+  onModelChange: (model: DemoModel | null) => void;
   draft: string;
   onDraftChange: (value: string) => void;
   files: File[];
@@ -14,6 +19,8 @@ type AgentComposerProps = {
   onStop: () => void;
 };
 export function AgentComposer({
+  model,
+  onModelChange,
   draft,
   onDraftChange,
   files,
@@ -67,6 +74,35 @@ export function AgentComposer({
             >
               <Paperclip />
             </Button>
+            <ModelSelector
+              items={agentModels}
+              value={model}
+              onValueChange={onModelChange}
+              itemToStringLabel={(item) => item.name}
+            >
+              <ModelSelector.Trigger>{model?.name ?? "选择模型"}</ModelSelector.Trigger>
+              <ModelSelector.Content side="top" align="start">
+                <ModelSelector.Search />
+                <ModelSelector.Empty />
+                <ModelSelector.List>
+                  {(item: DemoModel) => (
+                    <ModelSelector.Item key={item.id} value={item}>
+                      <span className="flex min-w-0 flex-col gap-1">
+                        <span>{item.name}</span>
+                        <span className="text-xs text-muted-foreground">{item.description}</span>
+                        <span className="flex gap-1">
+                          {item.capabilities.map((capability) => (
+                            <Badge key={capability} size="sm">
+                              {capability}
+                            </Badge>
+                          ))}
+                        </span>
+                      </span>
+                    </ModelSelector.Item>
+                  )}
+                </ModelSelector.List>
+              </ModelSelector.Content>
+            </ModelSelector>
             <span className="text-xs text-muted-foreground">本地演示</span>
           </PromptInput.Tools>
           <PromptInput.Actions>
