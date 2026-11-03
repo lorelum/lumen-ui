@@ -55,7 +55,12 @@ function Channel({
           />
         </NumberInput.Group>
       </NumberInput>
-      <label htmlFor={id} className="text-center text-[11px] leading-4 text-muted-foreground">
+      <label
+        htmlFor={id}
+        data-lumen-label=""
+        data-disabled={disabled || readOnly ? "" : undefined}
+        className="text-center text-[11px] leading-4 text-muted-foreground"
+      >
         {label}
       </label>
     </div>
@@ -134,6 +139,8 @@ export function ColorPickerFields({
               <ColorPickerInput id={inputId} variant={variant} />
               <label
                 htmlFor={inputId}
+                data-lumen-label=""
+                data-disabled={disabled || readOnly ? "" : undefined}
                 className="text-center text-[11px] leading-4 text-muted-foreground"
               >
                 {alpha ? "HEXA" : "HEX"}

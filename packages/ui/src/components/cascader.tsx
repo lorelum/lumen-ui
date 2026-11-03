@@ -354,6 +354,7 @@ export function Cascader({
                         const chosen = JSON.stringify(next) === JSON.stringify(value);
                         return (
                           <Toggle
+                            data-lumen-action=""
                             key={JSON.stringify(next)}
                             value={JSON.stringify(next)}
                             data-selected={chosen ? "" : undefined}
@@ -439,6 +440,7 @@ export function Cascader({
                                     complete && JSON.stringify(value) === JSON.stringify(next);
                                   return (
                                     <Toggle
+                                      data-lumen-action=""
                                       key={option.value}
                                       value={option.value}
                                       disabled={option.disabled}

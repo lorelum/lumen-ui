@@ -229,7 +229,7 @@ function ToastViewport({
   renderToast,
 }: Omit<ToastProviderProps, "children">) {
   const { toasts } = useToastManager();
-  const { theme, mode } = useLumenTheme();
+  const { theme, mode, pointer } = useLumenTheme();
   const groups = new Map<ToastPlacement, ToastObject[]>();
   for (const toast of toasts) {
     const key = toast.data?.placement ?? placement;
@@ -245,6 +245,7 @@ function ToastViewport({
         {
           ...theme.variables?.default,
           ...theme.variables?.[mode],
+          "--lumen-action-cursor": pointer ? "pointer" : "default",
           colorScheme: mode,
         } as CSSProperties
       }

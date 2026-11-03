@@ -61,26 +61,29 @@ function BadgeRoot({
     ref,
     render,
     state: { slot: "badge", variant, color, size },
-    props: mergeProps<"span">(
-      {
-        ...surface,
-        className: cn(surface.className, badgeVariants({ variant, size }), className),
-        style: { ...surface.style, ...style },
-        children: (
-          <>
-            {dot && (
-              <span
-                aria-hidden="true"
-                data-slot="badge-dot"
-                className="size-1.5 shrink-0 rounded-full bg-current"
-              />
-            )}
-            {children}
-          </>
-        ),
-      },
-      props,
-    ),
+    props: {
+      ...mergeProps<"span">(
+        {
+          ...surface,
+          className: cn(surface.className, badgeVariants({ variant, size }), className),
+          style: { ...surface.style, ...style },
+          children: (
+            <>
+              {dot && (
+                <span
+                  aria-hidden="true"
+                  data-slot="badge-dot"
+                  className="size-1.5 shrink-0 rounded-full bg-current"
+                />
+              )}
+              {children}
+            </>
+          ),
+        },
+        props,
+      ),
+      "data-lumen-action": "auto",
+    },
   });
 }
 

@@ -17,7 +17,12 @@
       [data-readonly]:not([data-readonly="false"]),
       [aria-readonly="true"]
     ),
-    label[data-lumen-label][data-disabled]:not([data-disabled="false"]),
+    label[data-lumen-label]:is(
+        [aria-disabled="true"],
+        [data-disabled]:not([data-disabled="false"]),
+        [data-readonly]:not([data-readonly="false"]),
+        [aria-readonly="true"]
+      ),
     label[data-lumen-label]:has(
         [data-lumen-action]:is(
           :disabled,
