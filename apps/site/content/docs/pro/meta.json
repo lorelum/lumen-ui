@@ -1,4 +1,4 @@
 {
   "title": "Pro 组件",
-  "pages": ["app-shell", "sidebar"]
+  "pages": ["app-shell", "page-header", "sidebar"]
 }

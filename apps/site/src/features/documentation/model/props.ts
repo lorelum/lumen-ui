@@ -5,6 +5,75 @@ export interface PropDefinition {
   description: string;
 }
 export const componentProps = {
+  "page-header": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "组合 Leading、Content 和 Actions；根为可换行 div，不自动生成标题或动作。",
+    },
+    { name: "ref", type: "Ref<HTMLDivElement>", defaultValue: "—", description: "指向根 div。" },
+  ],
+  "page-header-leading": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "前导操作、面包屑或导航切换；动作本身由调用方管理。",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLDivElement>",
+      defaultValue: "—",
+      description: "指向前导区 div。",
+    },
+  ],
+  "page-header-content": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "组合 Title 与 Description，允许随可用宽度收缩。",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLDivElement>",
+      defaultValue: "—",
+      description: "指向内容区 div。",
+    },
+  ],
+  "page-header-title": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "真实页面标题；渲染 h1，长文本允许换行。",
+    },
+    { name: "ref", type: "Ref<HTMLHeadingElement>", defaultValue: "—", description: "指向 h1。" },
+  ],
+  "page-header-description": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "标题下的说明文字，渲染 p。",
+    },
+    { name: "ref", type: "Ref<HTMLParagraphElement>", defaultValue: "—", description: "指向 p。" },
+  ],
+  "page-header-actions": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "右侧动作，宽度不足时换行；可显式组合 Dropdown 收纳次要操作。",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLDivElement>",
+      defaultValue: "—",
+      description: "指向动作区 div。",
+    },
+  ],
   sidebar: [
     {
       name: "collapsed",

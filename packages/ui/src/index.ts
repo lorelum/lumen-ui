@@ -57,3 +57,4 @@ export * from "./components/shimmer";
 export * from "./components/cascader";
 export * from "./pro/app-shell";
 export * from "./pro/sidebar";
+export * from "./pro/page-header";

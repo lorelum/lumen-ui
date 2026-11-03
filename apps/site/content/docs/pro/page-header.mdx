@@ -1,0 +1,61 @@
+---
+title: PageHeader 页面标题
+description: 组合页面标题、说明、前导操作与动作区。
+icon: PanelTop
+---
+
+## 安装
+
+<ComponentInstallation name="page-header" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+使用 npm 包时从 `@lorelum/lumen-ui/pro/page-header` 导入 `PageHeader`。
+
+通过 shadcn 安装时，从 `@/components/ui/pro/page-header` 导入。
+
+## 用法
+
+<ComponentPreview name="pro/page-header/basic" />
+
+## 示例
+
+### 前导操作与说明
+
+Leading 放返回、导航切换或面包屑，Content 组织标题与说明。Root 使用 div，可直接放在 AppShell.Header 内，不增加嵌套 header。
+
+<ComponentPreview name="pro/page-header/leading" />
+
+### 次要操作
+
+Actions 空间不足时自然换行。次要动作通过 Dropdown 显式收纳，PageHeader 不移动或复制调用方按钮，也不注册快捷键。
+
+<ComponentPreview name="pro/page-header/actions" />
+
+## 参数
+
+各部件保留对应 DOM 的属性、ref、事件、className 与 style。标题和描述不自动从路由读取；动作与状态属于调用方。结构层不添加材质。
+
+### PageHeader
+
+<PropsTable name="page-header" />
+
+### PageHeader.Leading
+
+<PropsTable name="page-header-leading" />
+
+### PageHeader.Content
+
+<PropsTable name="page-header-content" />
+
+### PageHeader.Title
+
+<PropsTable name="page-header-title" />
+
+### PageHeader.Description
+
+<PropsTable name="page-header-description" />
+
+### PageHeader.Actions
+
+<PropsTable name="page-header-actions" />

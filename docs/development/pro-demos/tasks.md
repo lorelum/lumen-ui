@@ -53,7 +53,7 @@
 
 ## 下一个组件
 
-PageHeader。组合实际任务标题与操作，保持 Sidebar 折叠的唯一状态；随后逐步形成 Conversation、Message、PromptInput，不预建空部件或临时 Main 内容。
+Message。先交付单条消息的内容与动作，再由 Conversation 组合真实消息和滚动；随后 PromptInput，不预建空部件或临时 Main 内容。
 
 ## 完整 Agent 目标
 
@@ -85,4 +85,21 @@ PageHeader。组合实际任务标题与操作，保持 Sidebar 折叠的唯一�
 - [x] scoped tgz 安装与官方 shadcn CLI 安装均完成；消费项目同时导入 npm 根/pro 路径与安装源码，包含 ref/render 类型用例，TypeScript 与 Vite/Tailwind build 通过。registry 18 个文件目标唯一，主题 CSS import 随安装生效。消费构建有既有模块指令与 CSS at-rule 警告，未当作视觉证据。
 - [x] Edge 1440×1000：宽度 256 → 64.1 → 256px；任务与新会话 current/active 唯一切换，Main 始终为空，pageErrors 为空。实际查看修正后的展开/折叠截图，普通项透明，当前项有可辨 accent，不再逐行玻璃胶囊。
 - [x] Sol CR 修正 Button 覆盖 slot 与 Trigger 事件取消组合，确认不把 AppShell 包进 Sidebar、不复制 controlled 状态；registry CSS 合并缺口已修。
-- [ ] commit/push 与远端 SHA 核对。
+- [x] `9a480c7` commit/push 完成，远端 main 与本地 SHA 一致。
+
+## PageHeader 需求与文档覆盖
+
+- 用途/API：页头按 Leading、Content、Title、Description、Actions 组合；Root 是 div，可放入 AppShell.Header，避免嵌套 header。结构层无材质/状态；标题、面包屑与动作由调用方组合。
+- 公开能力：对应 DOM 属性/ref 保留，内容区允许收缩，操作区换行；次要操作由调用方组合 Dropdown，不基于 children 自动搬动或复制按钮。
+- 文档：最小标题操作、带说明与前导操作、Dropdown 次要操作三个真实例子；各部件独立参数表；Agent 用外部 Button 控制已有唯一 collapsed，任务切换同步实际标题。
+- 验证：类型/lint、增量UI bundle+registry/文档导出、复用消费项目；Agent标题切换/外部折叠及一张截图，Sol CR后提交推送。
+
+### PageHeader 交付验证
+
+- [x] 公开点式 API/types、根与 npm Pro 子路径、单文件 shadcn、中文文档与三个真实 TSX、各部件参数、A–Z 分区和路线图同步。
+- [x] Agent 页头实际标题、外部折叠与新会话动作接入；Main 继续空白。
+- [x] UI/Playground/site typecheck、目标 lint/format、增量 UI 与 site build 通过；Markdown 包含三个真实例子与参数，llms 包含 PageHeader。
+- [x] 在同一消费项目真实安装新 tgz（独立文件名避开 Bun 同名缓存）和官方 shadcn page-header；npm/ref 类型与安装源码同时通过 TypeScript、Vite/Tailwind 编译。
+- [x] Edge 实际切任务更新标题、Header 外部按钮收缩 Sidebar 至 64.09px、折叠下新会话同时复位 title/current；Main 空，pageErrors 为空。已查看稳定截图。
+- [x] Sol CR 无阻断问题，确认 Root div 避免 header 嵌套、ref 原样透传、唯一 collapsed 与纯派生标题。
+- [ ] commit/push 与远端核对。

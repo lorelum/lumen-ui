@@ -16,7 +16,7 @@ icon: Route
 
 | 优先级 | 待开发基础组件 | 待开发 Pro 组件 | 主要结果                          |
 | ------ | -------------: | --------------: | --------------------------------- |
-| P0     |              0 |              10 | 完成 AI 对话与应用导航            |
+| P0     |              0 |               9 | 完成 AI 对话与应用导航            |
 | P1     |              0 |              14 | 管理 Agent 任务、上下文和业务数据 |
 | P2     |             12 |              14 | 构建 AI 工作台与专业工具          |
 
@@ -69,9 +69,11 @@ Cascader、Shimmer 和 TokenCounter 纳入已实现清单。Tree 不设独立自
 
 ## Pro 组件
 
-### 已实现 Pro 组件（2）
+### 已实现 Pro 组件（3）
 
 [AppShell](/docs/pro/app-shell)：固定视口的三列、两行布局，提供 Navigation、Header、Main、Aside 插槽；Main 支持自身滚动或由子面板组织滚动。
+
+[PageHeader](/docs/pro/page-header)：组合标题、说明、前导区和操作区，保留长标题换行；次要动作由调用方组合 Dropdown，不自动搬动按钮。
 
 [Sidebar](/docs/pro/sidebar)：可收缩的分组导航，支持受控与非受控折叠、当前项、固定头尾与独立滚动；品牌和账户区由调用方组合，需要窄屏抽屉时组合 Drawer。
 
@@ -82,7 +84,6 @@ Cascader、Shimmer 和 TokenCounter 纳入已实现清单。Tree 不设独立自
 | **Conversation**     | 消息列表、生成时跟随底部、用户滚离后停止跟随、回到底部和加载旧消息时保持位置。     | `Button`、`Empty`、`Spinner`                                                 | `Message`（P0）                                                        |
 | **Message**          | 单条消息的身份、内容、附件与状态；提供复制、编辑、重试的操作入口。                 | `Attachment`、`Avatar`、`Button`、`Dropdown`、`Markdown`、`Status`           | `Reasoning`（P0，可选）、`Sources`（P0，可选）、`ToolCall`（P0，可选） |
 | **ModelSelector**    | 模型搜索、分组、能力标签与选中态；模型列表由调用方提供。                           | `Avatar`、`Badge`、`Button`、`Combobox`、`Spinner`                           | —                                                                      |
-| **PageHeader**       | 面包屑、标题、说明和操作区；空间不足时收纳次要操作。                               | `Badge`、`Breadcrumb`、`Button`、`Dropdown`                                  | —                                                                      |
 | **PromptInput**      | 自适应输入、附件、发送与停止、输入法处理；工具栏留出模型与上下文选择位置。         | `Alert`、`Attachment`、`Button`、`Dropzone`、`Spinner`、`Status`、`Textarea` | `ModelSelector`（P0，可选）                                            |
 | **Reasoning**        | 折叠展示服务端提供的过程说明、公开摘要、运行状态和耗时；不自行补写推理内容。       | `Accordion`、`Markdown`、`Spinner`、`Status`                                 | —                                                                      |
 | **Sources**          | 来源列表、标题、摘要、出处与正文引用定位；保留真实来源标识和链接。                 | `Badge`、`Button`、`Card`、`Citation`、`Popup`、`Skeleton`                   | —                                                                      |
