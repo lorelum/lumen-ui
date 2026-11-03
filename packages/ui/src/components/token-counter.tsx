@@ -146,11 +146,7 @@ function TokenCounterRoot({
               </>
             ) : variant === "circular" && percentage ? (
               <>
-                <span className="inline-flex size-[22px] shrink-0">
-                  <TokenCounterCircular
-                    style={{ transform: "scale(0.55)", transformOrigin: "top left" }}
-                  />
-                </span>
+                <TokenCounterCircular />
                 <span className="font-medium">
                   {estimated ? "≈ " : ""}
                   {percentage}
@@ -277,12 +273,23 @@ function TokenCounterMeter(props: TokenCounterMeterProps) {
   );
 }
 
-function TokenCounterCircular({ material, trackMaterial, ...props }: TokenCounterCircularProps) {
+function TokenCounterCircular({
+  size = "sm",
+  material,
+  trackMaterial,
+  style,
+  ...props
+}: TokenCounterCircularProps) {
   const { value, limit, ink, summary } = useCounter();
   if (limit === undefined || limit === 0) return null;
   return (
     <Progress.Circular
-      size="sm"
+      size={size}
+      style={
+        typeof style === "function"
+          ? (state) => ({ ...(size === "sm" && { width: 18, height: 18 }), ...style(state) })
+          : { ...(size === "sm" && { width: 18, height: 18 }), ...style }
+      }
       aria-label="Token 预算使用量"
       {...props}
       value={Math.min(value, limit)}

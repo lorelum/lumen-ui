@@ -307,7 +307,8 @@ export const componentProps = {
       name: "size",
       type: '"sm" | "default" | "lg"',
       defaultValue: '"sm"',
-      description: "沿用 Progress.Circular 尺寸；根默认组合缩为 22px 以适配工具栏。",
+      description:
+        "Small 为 18px，适合输入工具栏；Default 与 Large 沿用 Progress.Circular 的 64px 与 96px。",
     },
     {
       name: "thickness",
