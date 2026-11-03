@@ -21,7 +21,7 @@ export function PageButton({
   ...props
 }: PageButtonProps) {
   const classes = cn(
-    "relative z-1 inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full font-medium tabular-nums outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 disabled:cursor-default disabled:opacity-35 [&_svg]:size-4 [&_svg]:shrink-0",
+    "relative z-1 inline-flex shrink-0 items-center justify-center rounded-full font-medium tabular-nums outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 disabled:opacity-35 [&_svg]:size-4 [&_svg]:shrink-0",
     selected
       ? "font-semibold text-(--pagination-selected-foreground)"
       : "text-inherit opacity-65 group-data-page-hover/pagination:hover:enabled:bg-accent group-data-page-hover/pagination:hover:enabled:opacity-100 focus-visible:opacity-100",
@@ -33,6 +33,7 @@ export function PageButton({
       type={props.type ?? "button"}
       disabled={disabled}
       data-slot="pagination-button"
+      data-lumen-action=""
       data-selected={selected || undefined}
       className={
         typeof className === "function"

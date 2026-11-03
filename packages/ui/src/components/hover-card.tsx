@@ -20,7 +20,13 @@ function HoverCardRoot<Payload>(props: HoverCardProps<Payload>) {
   return <HoverCardPrimitive.Root {...props} />;
 }
 function HoverCardTrigger<Payload>(props: HoverCardTriggerProps<Payload>) {
-  return <HoverCardPrimitive.Trigger data-slot="hover-card-trigger" {...props} />;
+  return (
+    <HoverCardPrimitive.Trigger
+      data-slot="hover-card-trigger"
+      data-lumen-action="auto"
+      {...props}
+    />
+  );
 }
 function HoverCardContent({
   side = "bottom",

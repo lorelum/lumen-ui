@@ -90,12 +90,13 @@ type BadgeRemoveProps = Omit<ButtonPrimitive.Props, "children" | "aria-label"> &
 
 function BadgeRemove({ className, ...props }: BadgeRemoveProps) {
   const base =
-    "inline-flex size-(--badge-remove-size) shrink-0 cursor-pointer items-center justify-center rounded-full text-current opacity-65 transition-opacity hover:bg-accent hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-35 motion-reduce:transition-none";
+    "inline-flex size-(--badge-remove-size) shrink-0 items-center justify-center rounded-full text-current opacity-65 transition-opacity hover:bg-accent hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-35 motion-reduce:transition-none";
   return (
     <ButtonPrimitive
       {...props}
       type="button"
       data-slot="badge-remove"
+      data-lumen-action=""
       className={
         typeof className === "function"
           ? (state) => cn(base, className(state))

@@ -1,0 +1,56 @@
+/* Only library-owned action regions opt in; application DOM keeps its native cursor. */
+@layer base {
+  :where(
+    [data-lumen-action=""],
+    [data-lumen-action="auto"]:is(button, a[href], [role="button"], [role="link"]),
+    label[data-lumen-label][for],
+    label[data-lumen-label]:has([data-lumen-action=""])
+  ) {
+    cursor: var(--lumen-action-cursor, pointer);
+  }
+
+  :where(
+    [data-lumen-action]:is(
+      :disabled,
+      [aria-disabled="true"],
+      [data-disabled]:not([data-disabled="false"]),
+      [data-readonly]:not([data-readonly="false"]),
+      [aria-readonly="true"]
+    ),
+    label[data-lumen-label][data-disabled]:not([data-disabled="false"]),
+    label[data-lumen-label]:has(
+        [data-lumen-action]:is(
+          :disabled,
+          [aria-disabled="true"],
+          [data-disabled]:not([data-disabled="false"]),
+          [data-readonly]:not([data-readonly="false"]),
+          [aria-readonly="true"]
+        )
+      ),
+    .peer:is(
+        :disabled,
+        [aria-disabled="true"],
+        [data-disabled]:not([data-disabled="false"]),
+        [data-readonly]:not([data-readonly="false"]),
+        [aria-readonly="true"]
+      )
+      ~ label[data-lumen-label],
+    [data-slot="field"]:has(
+        :is(
+          [data-slot="checkbox"],
+          [data-slot="radio"],
+          [data-slot="switch"],
+          [data-slot="select-trigger"]
+        ):is(
+          :disabled,
+          [aria-disabled="true"],
+          [data-disabled]:not([data-disabled="false"]),
+          [data-readonly]:not([data-readonly="false"]),
+          [aria-readonly="true"]
+        )
+      )
+      > label[data-lumen-label]
+  ) {
+    cursor: default;
+  }
+}

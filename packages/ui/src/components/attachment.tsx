@@ -205,10 +205,8 @@ function AttachmentPreview({ className, children, ...props }: AttachmentPreviewP
     >
       {onOpen && !insideOpen ? (
         <ButtonPrimitive
-          className={cn(
-            previewClass,
-            "cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring",
-          )}
+          data-lumen-action=""
+          className={cn(previewClass, "outline-none focus-visible:ring-2 focus-visible:ring-ring")}
           aria-label={`打开 ${data.name}`}
           onClick={onOpen}
         >
@@ -249,6 +247,7 @@ function AttachmentOpen({ className, onClick, children, ...props }: AttachmentOp
   return (
     <AttachmentOpenContext value={true}>
       <ButtonPrimitive
+        data-lumen-action=""
         aria-label={`打开 ${data.name}`}
         {...props}
         className={
@@ -256,14 +255,10 @@ function AttachmentOpen({ className, onClick, children, ...props }: AttachmentOp
             ? (state) =>
                 cn(
                   base,
-                  "cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  "outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   className(state),
                 )
-            : cn(
-                base,
-                "cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                className,
-              )
+            : cn(base, "outline-none focus-visible:ring-2 focus-visible:ring-ring", className)
         }
         onClick={(event) => {
           onClick?.(event);

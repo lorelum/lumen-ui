@@ -74,7 +74,7 @@ export function RadioSurface({
       "data-motion-selected": emphasized ? "" : undefined,
       "data-invalid": invalid ? "" : undefined,
       className: cn(
-        "peer relative inline-flex size-5 shrink-0 items-center justify-center rounded-full align-middle select-none outline-none data-disabled:cursor-not-allowed data-disabled:opacity-50 data-readonly:cursor-default not-data-disabled:not-data-readonly:cursor-pointer data-invalid:[--focus-color:var(--destructive)]",
+        "peer relative inline-flex size-5 shrink-0 items-center justify-center rounded-full align-middle select-none outline-none data-disabled:opacity-50 data-invalid:[--focus-color:var(--destructive)]",
         className,
       ),
       style: { ...ink, ...style },

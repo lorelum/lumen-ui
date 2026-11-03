@@ -222,6 +222,7 @@ export function Cascader({
         <Popup open={open} onOpenChange={setOpen}>
           <div className={formControlAnchor}>
             <Popup.Trigger
+              data-lumen-action={readOnly ? undefined : ""}
               nativeButton={false}
               disabled={disabled}
               render={
@@ -240,9 +241,8 @@ export function Cascader({
                   title={display || undefined}
                   className={
                     typeof inputClassName === "function"
-                      ? (state) =>
-                          cn("cursor-default", formControlEndActionsPadding, inputClassName(state))
-                      : cn("cursor-default", formControlEndActionsPadding, inputClassName)
+                      ? (state) => cn(formControlEndActionsPadding, inputClassName(state))
+                      : cn(formControlEndActionsPadding, inputClassName)
                   }
                   onKeyDown={(event) => {
                     onKeyDown?.(event);
@@ -263,6 +263,7 @@ export function Cascader({
             <span className={cn(formControlEndActions, disabled && "opacity-40")}>
               {clearable && value.length > 0 && !disabled && !readOnly && (
                 <button
+                  data-lumen-action=""
                   type="button"
                   className={cn(formControlAction, "pointer-events-auto")}
                   aria-label="清空路径"

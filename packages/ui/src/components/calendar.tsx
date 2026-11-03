@@ -62,7 +62,7 @@ const calendarClasses = {
   day: "group/day relative h-10 p-0 text-center text-sm tabular-nums",
   day_button: cn(
     styles.dayButton,
-    "relative z-1 mx-auto flex size-9.5 cursor-pointer items-center justify-center rounded-xl outline-none disabled:pointer-events-none aria-disabled:pointer-events-none",
+    "relative z-1 mx-auto flex size-9.5 items-center justify-center rounded-xl outline-none disabled:pointer-events-none aria-disabled:pointer-events-none",
   ),
   selected: "",
   today: "",
@@ -108,6 +108,7 @@ function CalendarDayButton({
   });
   return (
     <DayButton
+      data-lumen-action=""
       day={props.day}
       modifiers={props.modifiers}
       {...mergeProps<"button">(press, props, focus.focusProps)}

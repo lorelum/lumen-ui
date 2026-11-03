@@ -6,11 +6,13 @@ import { ThemeContext, useLumenTheme } from "./theme-context";
 export interface LumenProviderProps extends ComponentProps<"div"> {
   theme?: ThemeDefinition;
   mode?: "light" | "dark";
+  pointer?: boolean;
 }
 
 export function LumenProvider({
   theme,
   mode,
+  pointer,
   className,
   style,
   children,
@@ -20,6 +22,7 @@ export function LumenProvider({
   const [portalContainer, setPortalContainer] = useState<HTMLDivElement | null>(null);
   useScrollbarActivity(portalContainer?.parentElement ?? null);
   const resolvedMode = mode ?? parent.mode;
+  const resolvedPointer = pointer ?? parent.pointer;
   const resolvedTheme = useMemo<ThemeDefinition>(() => {
     const materials = { ...parent.theme.materials };
     for (const [name, override] of Object.entries(theme?.materials ?? {})) {
@@ -41,8 +44,8 @@ export function LumenProvider({
     };
   }, [parent.theme, theme]);
   const value = useMemo(
-    () => ({ mode: resolvedMode, theme: resolvedTheme, portalContainer }),
-    [resolvedMode, resolvedTheme, portalContainer],
+    () => ({ mode: resolvedMode, pointer: resolvedPointer, theme: resolvedTheme, portalContainer }),
+    [resolvedMode, resolvedPointer, resolvedTheme, portalContainer],
   );
   return (
     <ThemeContext value={value}>
@@ -56,6 +59,7 @@ export function LumenProvider({
           {
             ...resolvedTheme.variables?.default,
             ...resolvedTheme.variables?.[resolvedMode],
+            "--lumen-action-cursor": resolvedPointer ? "pointer" : "default",
             colorScheme: resolvedMode,
             ...style,
           } as CSSProperties

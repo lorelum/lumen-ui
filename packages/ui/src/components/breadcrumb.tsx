@@ -46,15 +46,18 @@ function BreadcrumbLink({ render, ref, className, ...props }: BreadcrumbLinkProp
     render,
     ref,
     state: { slot: "breadcrumb-link" },
-    props: mergeProps<"a">(
-      {
-        className: cn(
-          "inline-flex min-w-0 items-center gap-1.5 rounded-sm text-muted-foreground no-underline transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring motion-reduce:transition-none [&_svg]:size-3.5 [&_svg]:shrink-0",
-          className,
-        ),
-      },
-      props,
-    ),
+    props: {
+      ...mergeProps<"a">(
+        {
+          className: cn(
+            "inline-flex min-w-0 items-center gap-1.5 rounded-sm text-muted-foreground no-underline transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring motion-reduce:transition-none [&_svg]:size-3.5 [&_svg]:shrink-0",
+            className,
+          ),
+        },
+        props,
+      ),
+      "data-lumen-action": "auto",
+    },
   });
 }
 

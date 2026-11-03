@@ -93,7 +93,7 @@ function TextareaSurface({
   const { ref: controlRef, ...merged } = mergeProps<"textarea">(textareaProps, controlProps, {
     onChange: resize,
     className: cn(
-      "relative z-1 block w-full min-w-0 rounded-[inherit] border-0 bg-transparent px-4 py-3 text-base leading-6 text-inherit outline-none selection:bg-primary/20 placeholder:text-muted-foreground placeholder:opacity-100 disabled:cursor-not-allowed md:text-sm",
+      "relative z-1 cursor-text block w-full min-w-0 rounded-[inherit] border-0 bg-transparent px-4 py-3 text-base leading-6 text-inherit outline-none selection:bg-primary/20 placeholder:text-muted-foreground placeholder:opacity-100 disabled:cursor-not-allowed md:text-sm",
       autoSize ? "resize-none overflow-y-auto" : "resize-y",
       !focusEffect && "focus-visible:outline-1 focus-visible:outline-ring",
       "forced-colors:focus-visible:outline-2",
@@ -120,6 +120,7 @@ function TextareaSurface({
       {focusEffect && <MaterialFocus active={focus.active} glow={variant !== "flat"} />}
       <textarea
         {...merged}
+        className={cn(merged.className, textareaProps.className)}
         ref={(element) => {
           elementRef.current = element;
           if (typeof controlRef === "function") return controlRef(element);

@@ -27,7 +27,7 @@ export type CitationDescriptionProps = PopupDescriptionProps;
 export type CitationCloseProps = PopupCloseProps;
 
 const markerClassName =
-  "inline-flex min-w-4 cursor-pointer items-center justify-center rounded-sm px-0.5 align-super text-[0.7em] leading-none font-medium tabular-nums text-primary no-underline outline-none hover:underline underline-offset-2 focus-visible:ring-2 focus-visible:ring-ring/40 disabled:cursor-default disabled:opacity-50 disabled:no-underline";
+  "inline-flex min-w-4 items-center justify-center rounded-sm px-0.5 align-super text-[0.7em] leading-none font-medium tabular-nums text-primary no-underline outline-none hover:underline underline-offset-2 focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-50 disabled:no-underline";
 
 function CitationRoot<Payload>(props: CitationProps<Payload>) {
   return <Popup {...props} />;
@@ -44,6 +44,7 @@ function CitationTrigger<Payload>({
     <Popup.Trigger
       {...props}
       data-slot="citation-trigger"
+      data-lumen-action=""
       aria-label={ariaLabel ?? `引用 ${index}`}
       className={
         typeof className === "function"
@@ -67,6 +68,7 @@ function CitationLink({
     <a
       {...props}
       data-slot="citation-link"
+      data-lumen-action="auto"
       aria-label={ariaLabel ?? `引用 ${index}`}
       className={cn(markerClassName, className)}
     >

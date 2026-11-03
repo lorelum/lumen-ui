@@ -171,11 +171,12 @@ function ToastDescription({ className, ...props }: ToastDescriptionProps) {
 }
 function ToastAction({ className, ...props }: ToastActionProps) {
   const classes =
-    "inline-flex min-h-7 shrink-0 cursor-pointer items-center justify-center rounded-md bg-current/10 px-2.5 py-1 text-xs leading-5 font-medium text-(--toast-ink) hover:bg-current/15 focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50";
+    "inline-flex min-h-7 shrink-0 items-center justify-center rounded-md bg-current/10 px-2.5 py-1 text-xs leading-5 font-medium text-(--toast-ink) hover:bg-current/15 focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50";
   return (
     <ToastPrimitive.Action
       {...props}
       data-slot="toast-action"
+      data-lumen-action=""
       className={
         typeof className === "function" ? (s) => cn(classes, className(s)) : cn(classes, className)
       }
@@ -189,11 +190,12 @@ function ToastClose({
   ...props
 }: ToastCloseProps) {
   const classes =
-    "flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md opacity-55 hover:bg-current/10 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50";
+    "flex size-7 shrink-0 items-center justify-center rounded-md opacity-55 hover:bg-current/10 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50";
   return (
     <ToastPrimitive.Close
       {...props}
       data-slot="toast-close"
+      data-lumen-action=""
       aria-label={label}
       className={
         typeof className === "function" ? (s) => cn(classes, className(s)) : cn(classes, className)

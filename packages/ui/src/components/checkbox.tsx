@@ -23,6 +23,7 @@ function CheckboxRoot({
     <CheckboxPrimitive.Root
       {...props}
       data-slot="checkbox"
+      data-lumen-action=""
       data-variant={variant}
       data-color={color}
       render={(nativeProps, state) => (

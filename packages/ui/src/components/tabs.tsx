@@ -235,6 +235,7 @@ function TabsTrigger({ className, style, ...props }: TabsPrimitive.Tab.Props) {
   return (
     <TabsPrimitive.Tab
       data-slot="tabs-trigger"
+      data-lumen-action=""
       className={(state) =>
         cn(
           "relative z-10 inline-flex h-10 min-h-10 flex-none items-center justify-center gap-1.5 rounded-[max(0px,calc(var(--tabs-radius)-4px))] px-3.5 py-1 text-[13px] font-medium whitespace-nowrap text-foreground/60 transition-colors hover:text-foreground outline-none focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-current group-data-[tabs-pointer]/tabs-list:focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 dark:text-muted-foreground dark:hover:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",

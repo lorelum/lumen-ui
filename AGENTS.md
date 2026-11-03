@@ -98,6 +98,8 @@
 
 ## 样式实现
 
+- 动作光标由 `LumenProvider pointer` 统一配置，默认开启并继承最近 Provider。组件只在真实可点击区域接内部 `data-lumen-action`，可替换标签的静态部件按最终语义启用；Label 使用关联控件规则。禁用/只读复用 Primitive/DOM，公共规则归 theme 的 interaction.css，不复制 cursor-pointer 或逐组件 Effect。文字编辑、拖拽、resize、zoom 保留专用光标；className/style 仍可覆盖。边界见 [交互光标统一](docs/development/交互光标统一.md)。
+
 - 普通布局、间距、排版、颜色、状态和响应式优先使用 Tailwind CSS，不另写语义 class 对应一段简单 CSS，也不把简单 CSS 搬进 Module 规避此规则。
 - 只有 Tailwind 难以清楚实现的复杂视觉、动画或必要的第三方覆盖才写 CSS；页面和 feature 的局部 CSS 优先使用 `.module.css`，由所属组件导入。
 - 全局 CSS 仅保留导入、基础规则、主题变量映射及必要的全局集成。公共主题、可独立导入的材质 CSS 需要稳定作用域，保留共享全局入口；不能改成只有文档站可用的 Module。

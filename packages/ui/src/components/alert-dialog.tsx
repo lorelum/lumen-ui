@@ -20,7 +20,13 @@ function AlertDialogRoot<Payload>(props: AlertDialogProps<Payload>) {
 }
 
 function AlertDialogTrigger<Payload>(props: AlertDialogTriggerProps<Payload>) {
-  return <AlertDialogPrimitive.Trigger data-slot="alert-dialog-trigger" {...props} />;
+  return (
+    <AlertDialogPrimitive.Trigger
+      data-slot="alert-dialog-trigger"
+      data-lumen-action=""
+      {...props}
+    />
+  );
 }
 
 function AlertDialogContent({ ref, initialFocus, ...props }: AlertDialogContentProps) {
@@ -54,6 +60,7 @@ function AlertDialogCancel(props: AlertDialogCancelProps) {
     <AlertDialogPrimitive.Close
       {...props}
       data-slot="alert-dialog-cancel"
+      data-lumen-action=""
       data-alert-dialog-cancel=""
     />
   );

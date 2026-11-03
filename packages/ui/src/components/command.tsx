@@ -90,8 +90,9 @@ function CommandItem({ className, ...props }: CommandItemProps) {
     <Primitive.Item
       {...props}
       data-slot="command-item"
+      data-lumen-action=""
       className={cn(
-        "relative flex min-h-10 min-w-0 cursor-default items-center gap-2.5 rounded-lg px-3 py-2 text-sm outline-none select-none transition-colors duration-(--control-motion-duration) ease-(--control-motion-easing) data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-40 motion-reduce:transition-none forced-colors:data-[selected=true]:outline [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+        "relative flex min-h-10 min-w-0 items-center gap-2.5 rounded-lg px-3 py-2 text-sm outline-none select-none transition-colors duration-(--control-motion-duration) ease-(--control-motion-easing) data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-40 motion-reduce:transition-none forced-colors:data-[selected=true]:outline [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
         className,
       )}
     />

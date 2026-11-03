@@ -47,6 +47,7 @@ API 取舍与完整示例见 [实现设计](references/implementation.md)。不�
 - 所有有真实表面的控件都接公共材质；布局和文字部件不强加玻璃。颜色、样式和材质不是同一个属性。
 - 输入与选择类表面的几何复用 `shared/form-control.ts`，同名 size 对齐高度、padding、字号、leading、圆角和图标操作；按 [输入与表单](references/implementation.md#输入与表单) 保留各 Primitive 的 DOM、ref/render 与行为，组合 Input 时用真实表面高度定位操作，不在示例或 transform 中修默认布局。
 - 不因彩色背景、主题名、组件名称添加公共样式特判。共享颜色或边缘问题回到 theme 修复。
+- 动作区域的手形由 `LumenProvider pointer` 与 theme 的共享规则管理。给真实行为节点接内部 `data-lumen-action`，静态容器不接；禁用/只读复用 Primitive 状态，不复制 cursor-pointer、状态或监听器。核对 label、render 组合与 portal；输入 text、拖拽、resize、zoom 保留专用光标，显式 className/style 仍可覆盖。边界见 `docs/development/交互光标统一.md`。
 - 移动表面与按住反馈按 [实现设计：运动与滚动](references/implementation.md#运动与滚动) 接公共时序、清晰玻璃配方与持续材质层。几何仍由具体控件或 Primitive 拥有，不能只复制 Tabs 外观或另写一套按住定时阶段。
 - 单文件足够就不拆；存在独立职责时建立组件子目录。复杂组件不能只把很多文件散在顶层，也不能机械建立空 model/view-model/view 层。
 

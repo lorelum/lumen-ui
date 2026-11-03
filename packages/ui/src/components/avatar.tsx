@@ -60,12 +60,13 @@ function AvatarRoot({
     interactive: false,
   });
   const rootClasses = cn(
-    "group/avatar relative inline-flex size-[var(--avatar-size,2rem)] shrink-0 rounded-[var(--avatar-radius,999px)] text-[length:var(--avatar-font-size,0.75rem)] font-medium select-none [&:is(button,a)]:cursor-pointer",
+    "group/avatar relative inline-flex size-[var(--avatar-size,2rem)] shrink-0 rounded-[var(--avatar-radius,999px)] text-[length:var(--avatar-font-size,0.75rem)] font-medium select-none",
     avatarAppearance({ size, shape }),
   );
   return (
     <AvatarPrimitive.Root
       data-slot="avatar"
+      data-lumen-action="auto"
       data-size={size}
       data-shape={shape}
       data-color={color}

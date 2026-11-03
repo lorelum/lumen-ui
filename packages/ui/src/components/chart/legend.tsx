@@ -99,12 +99,13 @@ export function ChartLegendContent({
           const classes = cn("inline-flex items-center gap-1.5", inactive && "opacity-40");
           return interactive ? (
             <button
+              data-lumen-action=""
               key={`${key}-${index}`}
               type="button"
               aria-pressed={!inactive}
               className={cn(
                 classes,
-                "cursor-pointer rounded-md px-2 py-1 transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                "rounded-md px-2 py-1 transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
               )}
               onClick={(event) => {
                 onItemClick?.(key);

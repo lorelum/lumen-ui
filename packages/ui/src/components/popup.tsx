@@ -26,7 +26,7 @@ function PopupRoot<Payload>(props: PopupProps<Payload>) {
 }
 
 function PopupTrigger<Payload>(props: PopupTriggerProps<Payload>) {
-  return <PopupPrimitive.Trigger data-slot="popup-trigger" {...props} />;
+  return <PopupPrimitive.Trigger data-slot="popup-trigger" data-lumen-action="" {...props} />;
 }
 
 function PopupContent({
@@ -112,7 +112,7 @@ function PopupDescription({ className, ...props }: PopupDescriptionProps) {
 }
 
 function PopupClose(props: PopupCloseProps) {
-  return <PopupPrimitive.Close data-slot="popup-close" {...props} />;
+  return <PopupPrimitive.Close data-slot="popup-close" data-lumen-action="" {...props} />;
 }
 
 export const Popup = /* @__PURE__ */ Object.assign(PopupRoot, {

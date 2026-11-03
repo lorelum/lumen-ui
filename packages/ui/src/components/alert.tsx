@@ -167,11 +167,12 @@ function AlertActions({ className, placement = "below", ...props }: AlertActions
 }
 function AlertClose({ className, children, ...props }: AlertCloseProps) {
   const closeClassName =
-    "-mt-0.5 -mr-1 group-data-[size=sm]/alert:-my-0.5 inline-flex h-7 min-w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent p-1 text-current opacity-60 transition-[background-color,opacity] hover:bg-accent hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current disabled:pointer-events-none disabled:opacity-30 motion-reduce:transition-none [&_svg]:size-4";
+    "-mt-0.5 -mr-1 group-data-[size=sm]/alert:-my-0.5 inline-flex h-7 min-w-7 shrink-0 items-center justify-center rounded-lg border-0 bg-transparent p-1 text-current opacity-60 transition-[background-color,opacity] hover:bg-accent hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current disabled:pointer-events-none disabled:opacity-30 motion-reduce:transition-none [&_svg]:size-4";
   return (
     <Collapsible.Trigger
       {...props}
       data-slot="alert-close"
+      data-lumen-action=""
       className={
         typeof className === "function"
           ? (state) => cn(closeClassName, className(state))

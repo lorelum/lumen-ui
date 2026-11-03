@@ -82,6 +82,7 @@ function InputSurface({
     props: {
       ...props,
       className: cn(
+        (!("data-lumen-action" in props) || props["data-lumen-action"] == null) && "cursor-text",
         className,
         "absolute inset-0 z-1 size-full min-w-0 rounded-[inherit] border-0 bg-transparent [font:inherit] text-inherit outline-none selection:bg-primary/20 selection:text-foreground file:mr-3 file:inline-flex file:h-7 file:items-center file:rounded-md file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground placeholder:opacity-100 data-disabled:opacity-100 data-invalid:outline-none disabled:cursor-not-allowed",
         isNumber &&
@@ -107,6 +108,7 @@ function InputSurface({
             const Icon = direction === 1 ? Plus : Minus;
             return (
               <button
+                data-lumen-action=""
                 key={direction}
                 type="button"
                 aria-label={direction === 1 ? "增加数值" : "减少数值"}

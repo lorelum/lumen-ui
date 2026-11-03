@@ -7,7 +7,7 @@ import { controlMaterial, useLumenTheme, useMaterial, type MaterialInput } from 
 import { useControlFocus } from "./shared/use-control-focus";
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 cursor-pointer items-center justify-center rounded-control text-sm font-medium tracking-[-0.025em] whitespace-nowrap transition-[background-color,color,box-shadow,transform,scale,translate] duration-200 ease-out outline-none select-none [-webkit-tap-highlight-color:transparent] motion-safe:active:enabled:scale-[0.98] motion-reduce:transition-none disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center rounded-control text-sm font-medium tracking-[-0.025em] whitespace-nowrap transition-[background-color,color,box-shadow,transform,scale,translate] duration-200 ease-out outline-none select-none [-webkit-tap-highlight-color:transparent] motion-safe:active:enabled:scale-[0.98] motion-reduce:transition-none disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -83,6 +83,7 @@ function Button({
       data-focus-managed=""
       disabled={disabled}
       data-slot="button"
+      data-lumen-action=""
       data-variant={selectedVariant}
       data-color={selectedColor}
       className={

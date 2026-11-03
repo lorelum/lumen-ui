@@ -24,7 +24,7 @@ function DialogRoot<Payload>({ modal = true, ...props }: DialogPrimitive.Root.Pr
 }
 
 function DialogTrigger<Payload>({ ...props }: DialogPrimitive.Trigger.Props<Payload>) {
-  return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />;
+  return <DialogPrimitive.Trigger data-slot="dialog-trigger" data-lumen-action="" {...props} />;
 }
 
 function DialogPortal({ container, className, ...props }: DialogPrimitive.Portal.Props) {
@@ -44,7 +44,7 @@ function DialogPortal({ container, className, ...props }: DialogPrimitive.Portal
 }
 
 function DialogClose({ ...props }: DialogPrimitive.Close.Props) {
-  return <DialogPrimitive.Close data-slot="dialog-close" {...props} />;
+  return <DialogPrimitive.Close data-slot="dialog-close" data-lumen-action="" {...props} />;
 }
 
 function DialogOverlay({ className, ...props }: DialogPrimitive.Backdrop.Props) {
@@ -124,6 +124,7 @@ function DialogContent({
           {showCloseButton && (
             <DialogPrimitive.Close
               data-slot="dialog-close"
+              data-lumen-action=""
               render={
                 <Button
                   variant="clear"

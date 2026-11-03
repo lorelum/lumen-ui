@@ -38,6 +38,7 @@ function TooltipTrigger<Payload>({
     <TooltipPrimitive.Trigger
       {...props}
       data-slot="tooltip-trigger"
+      data-lumen-action="auto"
       aria-describedby={[describedBy, descriptionId].filter(Boolean).join(" ") || undefined}
     />
   );

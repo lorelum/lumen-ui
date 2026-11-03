@@ -19,13 +19,14 @@ export function TabsScrollControls({
         const visible = direction === -1 ? previous : next;
         return (
           <button
+            data-lumen-action=""
             key={direction}
             type="button"
             tabIndex={-1}
             disabled={!visible}
             aria-label={direction === -1 ? "向前滚动标签" : "向后滚动标签"}
             className={cn(
-              "pointer-events-auto absolute grid place-items-center text-foreground cursor-pointer transition-opacity disabled:pointer-events-none disabled:opacity-0",
+              "pointer-events-auto absolute grid place-items-center text-foreground transition-opacity disabled:pointer-events-none disabled:opacity-0",
               vertical ? "inset-x-0 h-7" : "inset-y-0 w-7",
               direction === -1
                 ? vertical

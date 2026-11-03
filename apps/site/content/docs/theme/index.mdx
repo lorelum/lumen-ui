@@ -39,9 +39,26 @@ const appTheme = defineTheme({
 </LumenProvider>;
 ```
 
-`LumenProvider` 的 props 为可选的 `theme?: ThemeDefinition`、`mode?: "light" | "dark"` 及标准 `div` props。它创建 `.lumen-ui` 主题根和弹层容器。应用负责保存当前 `mode` 并传入 provider；provider 不读取或写入 `localStorage`。嵌套的 `LumenProvider` 继承外层主题和模式，也可以传入自己的 `theme` 或 `mode` 覆盖局部值。
+`LumenProvider` 的 props 为可选的 `theme?: ThemeDefinition`、`mode?: "light" | "dark"`、`pointer?: boolean` 及标准 `div` props。它创建 `.lumen-ui` 主题根和弹层容器。应用负责保存当前 `mode` 并传入 provider；provider 不读取或写入 `localStorage`。嵌套的 `LumenProvider` 继承外层主题、模式和 pointer 配置，也可以传入对应属性覆盖局部值。
 
-`defineTheme` 用于声明主题配置。`materials` 为具名材质提供基础值及亮暗模式覆盖；`variables` 可按模式设置 CSS 自定义属性。`useLumenTheme()` 返回最近 provider 的有效 `theme` 和 `mode`。应用可从 `@lorelum/lumen-ui/themes` 或 `@lorelum/lumen-ui` 包根导入这些 API。
+`defineTheme` 用于声明主题配置。`materials` 为具名材质提供基础值及亮暗模式覆盖；`variables` 可按模式设置 CSS 自定义属性。`useLumenTheme()` 返回最近 provider 的有效 `theme`、`mode` 和 `pointer`。应用可从 `@lorelum/lumen-ui/themes` 或 `@lorelum/lumen-ui` 包根导入这些 API。
+
+## 交互光标
+
+按钮、链接、菜单项、选择入口和 Tab 等可操作区域默认显示手形。应用偏好普通箭头时，在入口设置 `pointer={false}`；配置同时作用于子组件和默认弹层。局部 Provider 省略该属性时继承外层，显式 `pointer` 可重新开启：
+
+```tsx
+import { LumenProvider } from "@lorelum/lumen-ui/themes";
+
+<LumenProvider pointer={false}>
+  <Application />
+  <LumenProvider pointer>
+    <ActionPanel />
+  </LumenProvider>
+</LumenProvider>;
+```
+
+开关只改变动作区域的光标，不改变交互。禁用和不可操作的只读控件不显示手形；loading 是否阻止操作由组件实际的 disabled 状态决定。文字输入保留 text，拖拽、列宽调整和图片缩放保留各自的专用光标。静态内容不会因为处于 Provider 内就变成手形，应用自己的原生 DOM 也不受统一规则影响。单个组件仍可通过 className 或 style 显式覆盖。加载主题 CSS 但没有 Provider 时，可操作组件默认显示手形。
 
 ## 设置品牌色
 

@@ -115,6 +115,7 @@ function ToggleRoot<Value extends string>({
     <TogglePrimitive
       {...props}
       data-slot="toggle"
+      data-lumen-action=""
       data-variant={variant}
       data-color={color}
       render={(nativeProps, state) => (

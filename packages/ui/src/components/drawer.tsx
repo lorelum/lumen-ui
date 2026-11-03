@@ -38,7 +38,7 @@ function DrawerRoot<Payload>({ modal = true, side = "right", ...props }: DrawerP
 }
 
 function DrawerTrigger<Payload>({ ...props }: DrawerPrimitive.Trigger.Props<Payload>) {
-  return <DrawerPrimitive.Trigger data-slot="drawer-trigger" {...props} />;
+  return <DrawerPrimitive.Trigger data-slot="drawer-trigger" data-lumen-action="" {...props} />;
 }
 
 function DrawerPortal({ container, className, ...props }: DrawerPrimitive.Portal.Props) {
@@ -58,7 +58,7 @@ function DrawerPortal({ container, className, ...props }: DrawerPrimitive.Portal
 }
 
 function DrawerClose({ ...props }: DrawerPrimitive.Close.Props) {
-  return <DrawerPrimitive.Close data-slot="drawer-close" {...props} />;
+  return <DrawerPrimitive.Close data-slot="drawer-close" data-lumen-action="" {...props} />;
 }
 
 function DrawerOverlay({ className, ...props }: DrawerPrimitive.Backdrop.Props) {
@@ -147,6 +147,7 @@ function DrawerContent({
           {showCloseButton && (
             <DrawerPrimitive.Close
               data-slot="drawer-close"
+              data-lumen-action=""
               render={
                 <Button
                   variant="clear"

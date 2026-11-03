@@ -76,7 +76,7 @@ export function CheckboxSurface({
       "data-invalid": invalid ? "" : undefined,
       className: cn(
         materialClassName,
-        "peer relative inline-flex shrink-0 items-center justify-center align-middle select-none outline-none transition-colors duration-150 motion-reduce:transition-none data-disabled:cursor-not-allowed data-disabled:opacity-50 data-readonly:cursor-default not-data-disabled:not-data-readonly:cursor-pointer data-invalid:[--focus-color:var(--destructive)]",
+        "peer relative inline-flex shrink-0 items-center justify-center align-middle select-none outline-none transition-colors duration-150 motion-reduce:transition-none data-disabled:opacity-50 data-invalid:[--focus-color:var(--destructive)]",
         "size-5 rounded-[min(var(--radius),0.375rem)]",
         className,
       ),

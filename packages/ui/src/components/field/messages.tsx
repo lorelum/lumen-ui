@@ -9,10 +9,11 @@ export type FieldErrorProps = FieldPrimitive.Error.Props & {
 
 export function FieldLabel({ className, ...props }: FieldLabelProps) {
   const base =
-    "inline-flex w-fit items-center gap-2 text-sm leading-5 font-medium select-none data-disabled:cursor-not-allowed data-disabled:opacity-50";
+    "inline-flex w-fit items-center gap-2 text-sm leading-5 font-medium select-none data-disabled:opacity-50";
   return (
     <FieldPrimitive.Label
       data-slot="field-label"
+      data-lumen-label=""
       className={
         typeof className === "function"
           ? (state) => cn(base, className(state))

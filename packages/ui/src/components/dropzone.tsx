@@ -95,10 +95,11 @@ function DropzoneRoot({
         }
         aria-invalid={rejections.length ? true : props["aria-invalid"]}
         data-slot="dropzone"
+        data-lumen-action=""
         data-dragging={dragging && !disabled ? "" : undefined}
         className={cn(
           surfaceClassName,
-          "group/dropzone relative flex w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl px-6 py-8 text-center outline-none transition-[outline-color] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-dragging:outline-2 data-dragging:outline-offset-2 data-dragging:outline-ring disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none",
+          "group/dropzone relative flex w-full flex-col items-center justify-center gap-2 rounded-2xl px-6 py-8 text-center outline-none transition-[outline-color] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-dragging:outline-2 data-dragging:outline-offset-2 data-dragging:outline-ring disabled:opacity-50 motion-reduce:transition-none",
           className,
         )}
         style={{ ...surfaceStyle, ...style }}

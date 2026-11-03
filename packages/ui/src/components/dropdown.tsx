@@ -32,7 +32,7 @@ function DropdownPortal(props: MenuPrimitive.Portal.Props) {
 }
 
 function DropdownTrigger({ ...props }: MenuPrimitive.Trigger.Props) {
-  return <MenuPrimitive.Trigger data-slot="dropdown-trigger" {...props} />;
+  return <MenuPrimitive.Trigger data-slot="dropdown-trigger" data-lumen-action="" {...props} />;
 }
 
 function DropdownContent({
@@ -107,6 +107,7 @@ function DropdownItem({
   return (
     <MenuPrimitive.Item
       data-slot="dropdown-item"
+      data-lumen-action=""
       data-inset={inset}
       data-color={color}
       className={mergeClassName(
@@ -136,6 +137,7 @@ function DropdownSubTrigger({
   return (
     <MenuPrimitive.SubmenuTrigger
       data-slot="dropdown-sub-trigger"
+      data-lumen-action=""
       data-inset={inset}
       className={mergeClassName(cn(menuItemClassName, "data-popup-open:bg-accent"), className)}
       {...props}
@@ -177,6 +179,7 @@ function DropdownCheckboxItem({
   return (
     <MenuPrimitive.CheckboxItem
       data-slot="dropdown-checkbox-item"
+      data-lumen-action=""
       data-inset={inset}
       className={mergeClassName(cn(menuItemClassName, "pe-9"), className)}
       checked={checked}
@@ -216,6 +219,7 @@ function DropdownRadioItem({
   return (
     <MenuPrimitive.RadioItem
       data-slot="dropdown-radio-item"
+      data-lumen-action=""
       data-inset={inset}
       className={mergeClassName(cn(menuItemClassName, "pe-9"), className)}
       {...props}

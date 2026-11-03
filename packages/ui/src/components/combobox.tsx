@@ -106,7 +106,7 @@ function ComboboxInput({ className, ...props }: Primitive.Input.Props) {
       {...props}
       data-slot="combobox-input"
       className={classes(
-        "relative z-1 min-w-12 flex-1 border-0 bg-transparent p-0 [font:inherit] text-inherit outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed",
+        "relative z-1 cursor-text min-w-12 flex-1 border-0 bg-transparent p-0 [font:inherit] text-inherit outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed",
         className,
       )}
     />
@@ -115,6 +115,7 @@ function ComboboxInput({ className, ...props }: Primitive.Input.Props) {
 function ComboboxTrigger({ className, children, ...props }: Primitive.Trigger.Props) {
   return (
     <Primitive.Trigger
+      data-lumen-action=""
       aria-label="显示选项"
       {...props}
       className={classes(formControlAction, className)}
@@ -126,6 +127,7 @@ function ComboboxTrigger({ className, children, ...props }: Primitive.Trigger.Pr
 function ComboboxClear({ className, children, ...props }: Primitive.Clear.Props) {
   return (
     <Primitive.Clear
+      data-lumen-action=""
       aria-label="清空选择"
       {...props}
       className={classes(formControlAction, className)}
@@ -180,9 +182,10 @@ function ComboboxList({ className, ...props }: Primitive.List.Props) {
 function ComboboxItem({ className, children, ...props }: Primitive.Item.Props) {
   return (
     <Primitive.Item
+      data-lumen-action=""
       {...props}
       className={classes(
-        "relative flex min-w-0 cursor-default items-center gap-2 rounded-lg py-2 pr-8 pl-3 text-sm outline-none select-none data-highlighted:bg-accent data-disabled:pointer-events-none data-disabled:opacity-50",
+        "relative flex min-w-0 items-center gap-2 rounded-lg py-2 pr-8 pl-3 text-sm outline-none select-none data-highlighted:bg-accent data-disabled:pointer-events-none data-disabled:opacity-50",
         className,
       )}
     >
@@ -254,6 +257,7 @@ function ComboboxChip({
     >
       <span className="truncate">{children}</span>
       <Primitive.ChipRemove
+        data-lumen-action=""
         aria-label={removeLabel}
         className="inline-flex size-5 shrink-0 items-center justify-center rounded-sm outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring/40 data-disabled:pointer-events-none"
       >

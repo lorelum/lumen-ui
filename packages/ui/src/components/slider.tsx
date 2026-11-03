@@ -81,9 +81,10 @@ function SliderControl({ className, children, ...props }: SliderControlProps) {
     <SliderPrimitive.Control
       {...props}
       data-slot="slider-control"
+      data-lumen-action=""
       className={(state) =>
         cn(
-          "relative flex items-center justify-center select-none data-disabled:cursor-not-allowed not-data-disabled:cursor-pointer data-[orientation=horizontal]:h-10 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-10 data-[orientation=vertical]:min-h-0",
+          "relative flex items-center justify-center select-none data-[orientation=horizontal]:h-10 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-10 data-[orientation=vertical]:min-h-0",
           typeof className === "function" ? className(state) : className,
         )
       }

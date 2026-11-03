@@ -120,7 +120,7 @@ function NumberInputInput({ className, ...props }: NumberInputInputProps) {
       {...props}
       data-slot="number-input-input"
       className={classes(
-        "relative z-1 h-full w-full min-w-0 flex-1 rounded-[inherit] border-0 bg-transparent px-2 [font:inherit] text-center tabular-nums text-inherit outline-none selection:bg-primary/20 placeholder:text-muted-foreground placeholder:opacity-100 disabled:cursor-not-allowed",
+        "relative z-1 cursor-text h-full w-full min-w-0 flex-1 rounded-[inherit] border-0 bg-transparent px-2 [font:inherit] text-center tabular-nums text-inherit outline-none selection:bg-primary/20 placeholder:text-muted-foreground placeholder:opacity-100 disabled:cursor-not-allowed",
         className,
       )}
     />
@@ -130,6 +130,7 @@ function NumberInputInput({ className, ...props }: NumberInputInputProps) {
 function NumberInputDecrement({ className, children, ...props }: NumberInputDecrementProps) {
   return (
     <Primitive.Decrement
+      data-lumen-action=""
       aria-label="减少数值"
       {...props}
       data-slot="number-input-decrement"
@@ -142,6 +143,7 @@ function NumberInputDecrement({ className, children, ...props }: NumberInputDecr
 function NumberInputIncrement({ className, children, ...props }: NumberInputIncrementProps) {
   return (
     <Primitive.Increment
+      data-lumen-action=""
       aria-label="增加数值"
       {...props}
       data-slot="number-input-increment"

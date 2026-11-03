@@ -22,8 +22,9 @@ export function TableSortButton({
       {...props}
       type={props.type ?? "button"}
       data-slot="table-sort-button"
+      data-lumen-action=""
       className={cn(
-        "inline-flex cursor-pointer items-center gap-1.5 rounded-sm py-1 text-inherit outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default disabled:opacity-50",
+        "inline-flex items-center gap-1.5 rounded-sm py-1 text-inherit outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50",
         className,
       )}
       onClick={(event) => {

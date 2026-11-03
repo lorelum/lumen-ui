@@ -33,7 +33,7 @@ export function formControlLayout(
 ) {
   const geometry = sizes[size];
   return cn(
-    "relative min-w-0 items-center rounded-lg font-normal tracking-[-0.015em] motion-reduce:transition-none data-disabled:cursor-not-allowed data-disabled:opacity-50 data-invalid:[--focus-color:var(--destructive)] data-invalid:[--ring:var(--destructive)]",
+    "relative min-w-0 items-center rounded-lg font-normal tracking-[-0.015em] motion-reduce:transition-none data-disabled:opacity-50 data-invalid:[--focus-color:var(--destructive)] data-invalid:[--ring:var(--destructive)]",
     geometry.text,
     layout === "wrap" ? geometry.minHeight : geometry.height,
     layout === "stepper" ? geometry.stepperPadding : geometry.padding,
@@ -57,4 +57,4 @@ export const formControlAction =
   "relative z-2 inline-flex size-6 shrink-0 items-center justify-center rounded-sm text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40 disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0";
 
 export const formControlStepper =
-  "relative z-2 inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none transition-colors duration-[var(--control-motion-duration)] ease-[var(--control-motion-easing)] hover:bg-foreground/5 hover:text-foreground active:bg-foreground/10 focus-visible:ring-2 focus-visible:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:opacity-40 data-disabled:hover:bg-transparent data-disabled:hover:text-muted-foreground motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0";
+  "relative z-2 inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors duration-[var(--control-motion-duration)] ease-[var(--control-motion-easing)] hover:bg-foreground/5 hover:text-foreground active:bg-foreground/10 focus-visible:ring-2 focus-visible:ring-ring/30 disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-muted-foreground data-disabled:opacity-40 data-disabled:hover:bg-transparent data-disabled:hover:text-muted-foreground motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0";

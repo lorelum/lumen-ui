@@ -27,6 +27,7 @@ function RadioRoot<Value>({
     <RadioPrimitive.Root
       {...props}
       data-slot="radio"
+      data-lumen-action=""
       data-variant={variant}
       data-color={color}
       render={(nativeProps, state) => (

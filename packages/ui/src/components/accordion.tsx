@@ -96,9 +96,10 @@ function AccordionTrigger({ children, className, ...props }: AccordionTriggerPro
     <AccordionPrimitive.Trigger
       {...props}
       data-slot="accordion-trigger"
+      data-lumen-action=""
       className={(state) =>
         cn(
-          "group/accordion-trigger flex w-full cursor-pointer items-center gap-3 px-4 py-4 text-start text-sm font-medium outline-none transition-colors hover:bg-accent/40 group-first/accordion-item:rounded-t-xl group-last/accordion-item:[&:not([data-panel-open])]:rounded-b-xl focus-visible:ring-2 focus-visible:ring-ring/50 data-disabled:cursor-not-allowed data-disabled:opacity-50 motion-reduce:transition-none",
+          "group/accordion-trigger flex w-full items-center gap-3 px-4 py-4 text-start text-sm font-medium outline-none transition-colors hover:bg-accent/40 group-first/accordion-item:rounded-t-xl group-last/accordion-item:[&:not([data-panel-open])]:rounded-b-xl focus-visible:ring-2 focus-visible:ring-ring/50 data-disabled:opacity-50 motion-reduce:transition-none",
           typeof className === "function" ? className(state) : className,
         )
       }

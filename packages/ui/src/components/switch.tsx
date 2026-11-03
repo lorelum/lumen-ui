@@ -67,7 +67,7 @@ function SwitchSurface({
       "data-motion-selected": state.checked ? "" : undefined,
       "data-invalid": invalid ? "" : undefined,
       className: cn(
-        "group/switch relative inline-flex shrink-0 touch-pan-y items-center rounded-full p-[3px] align-middle select-none outline-none data-disabled:cursor-not-allowed data-disabled:opacity-50 data-readonly:cursor-default not-data-disabled:not-data-readonly:cursor-pointer data-invalid:[--focus-color:var(--destructive)]",
+        "group/switch relative inline-flex shrink-0 touch-pan-y items-center rounded-full p-[3px] align-middle select-none outline-none data-disabled:opacity-50 data-invalid:[--focus-color:var(--destructive)]",
         size === "sm"
           ? "h-5 w-9 [--switch-thumb:14px] [--switch-travel:16px]"
           : size === "lg"
@@ -194,6 +194,7 @@ function SwitchRoot({
     <SwitchPrimitive.Root
       {...props}
       data-slot="switch"
+      data-lumen-action=""
       data-size={size}
       data-color={color}
       render={(nativeProps, state) => (

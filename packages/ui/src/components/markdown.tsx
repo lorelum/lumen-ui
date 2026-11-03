@@ -45,7 +45,12 @@ const renderers: Components = {
   a: ({ node: _node, href, children, ...props }) => {
     const { onLinkClick } = useContext(MarkdownContext);
     return (
-      <a {...props} href={href} onClick={(event) => onLinkClick?.(href ?? "", event)}>
+      <a
+        {...props}
+        data-lumen-action="auto"
+        href={href}
+        onClick={(event) => onLinkClick?.(href ?? "", event)}
+      >
         {children}
       </a>
     );
