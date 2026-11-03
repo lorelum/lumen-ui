@@ -58,5 +58,35 @@ export function useAgentConversation(task: AgentTask, modelName: string) {
       if (position >= chunks.length) stop();
     }, 70);
   };
-  return { messages, draft, setDraft, files, setFiles, generating, send, stop, reset };
+  const confirm = (id: string, allow: boolean) => {
+    setMessages((previous) => {
+      if (
+        !previous.some(
+          (message) => message.confirmation?.id === id && message.confirmation.status === "pending",
+        )
+      )
+        return previous;
+      return [
+        ...previous.map((message) =>
+          message.confirmation?.id === id
+            ? {
+                ...message,
+                confirmation: {
+                  ...message.confirmation,
+                  status: allow ? ("allowed" as const) : ("denied" as const),
+                },
+              }
+            : message,
+        ),
+        {
+          id: crypto.randomUUID(),
+          from: "assistant" as const,
+          content: allow
+            ? "模拟发送已完成，发布摘要仍可预览和下载。"
+            : "已拒绝模拟发送，发布摘要与产物仍然保留。",
+        },
+      ];
+    });
+  };
+  return { messages, draft, setDraft, files, setFiles, generating, send, stop, reset, confirm };
 }

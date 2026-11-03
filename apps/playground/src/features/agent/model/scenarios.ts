@@ -1,3 +1,4 @@
+import type { ToolConfirmationStatus } from "@lorelum/lumen-ui/pro/tool-confirmation";
 import type { StatusState } from "@lorelum/lumen-ui/components/status";
 import type { MessageFrom } from "@lorelum/lumen-ui/pro/message";
 import type { AttachmentData } from "@lorelum/lumen-ui/components/attachment";
@@ -26,6 +27,13 @@ export interface DemoMessage {
   attachments?: AttachmentData[];
   sources?: DemoSource[];
   artifacts?: DemoArtifact[];
+  confirmation?: {
+    id: string;
+    title: string;
+    description: string;
+    status: ToolConfirmationStatus;
+    input: string;
+  };
   tool?: { name: string; status: StatusState; input: string; output: string };
 }
 export const agentTasks = [
@@ -43,6 +51,13 @@ export const taskMessages: Record<AgentTask, DemoMessage[]> = {
     },
     {
       id: "release-answer",
+      confirmation: {
+        id: "send-release",
+        title: "发送发布摘要",
+        description: "模拟发送到团队频道；确认后在本地显示结果。",
+        status: "pending",
+        input: JSON.stringify({ channel: "演示团队频道", artifact: "release-summary.md" }, null, 2),
+      },
       tool: {
         name: "read_file",
         status: "completed",

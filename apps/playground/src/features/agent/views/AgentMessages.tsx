@@ -2,6 +2,8 @@ import { FileText } from "lucide-react";
 import { Button } from "@lorelum/lumen-ui/components/button";
 import type { AgentInspection } from "../model/inspection";
 import { Sources } from "@lorelum/lumen-ui/pro/sources";
+import { ToolConfirmation } from "@lorelum/lumen-ui/pro/tool-confirmation";
+import { CodeBlock } from "@lorelum/lumen-ui/components/code-block";
 import { ToolCall } from "@lorelum/lumen-ui/pro/tool-call";
 import { Message } from "@lorelum/lumen-ui/pro/message";
 import { Markdown } from "@lorelum/lumen-ui/components/markdown";
@@ -12,10 +14,12 @@ export function AgentMessages({
   messages,
   inspection,
   onInspect,
+  onConfirm,
 }: {
   messages: readonly DemoMessage[];
   inspection: AgentInspection | null;
   onInspect: (inspection: AgentInspection) => void;
+  onConfirm: (id: string, allow: boolean) => void;
 }) {
   if (!messages.length) return null;
   return (
@@ -59,6 +63,32 @@ export function AgentMessages({
                     {artifact.filename}
                   </Button>
                 ))}
+              </div>
+            )}
+            {message.confirmation && (
+              <div className="mt-5">
+                <ToolConfirmation status={message.confirmation.status}>
+                  <ToolConfirmation.Header
+                    title={message.confirmation.title}
+                    description={message.confirmation.description}
+                  />
+                  <ToolConfirmation.Content>
+                    <CodeBlock
+                      code={message.confirmation.input}
+                      language="json"
+                      showHeader={false}
+                      maxLines={6}
+                    />
+                  </ToolConfirmation.Content>
+                  <ToolConfirmation.Actions>
+                    <ToolConfirmation.Allow
+                      onClick={() => onConfirm(message.confirmation!.id, true)}
+                    />
+                    <ToolConfirmation.Deny
+                      onClick={() => onConfirm(message.confirmation!.id, false)}
+                    />
+                  </ToolConfirmation.Actions>
+                </ToolConfirmation>
               </div>
             )}
             {message.sources && (

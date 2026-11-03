@@ -49,6 +49,7 @@ export function AgentDemo({ appearanceControl }: { appearanceControl: ReactNode 
               messages={conversation.messages}
               inspection={inspection}
               onInspect={setInspection}
+              onConfirm={conversation.confirm}
             />
           </Conversation.Content>
           <Conversation.ScrollButton />

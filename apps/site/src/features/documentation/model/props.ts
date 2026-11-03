@@ -5,6 +5,97 @@ export interface PropDefinition {
   description: string;
 }
 export const componentProps = {
+  "tool-confirmation": [
+    {
+      name: "status",
+      type: "'pending' | 'processing' | 'allowed' | 'denied'",
+      defaultValue: "pending",
+      description: "调用方持有实际状态；非pending时内置决定按钮禁用。",
+    },
+    {
+      name: "variant / material / size",
+      type: "CardProps",
+      defaultValue: "default / — / sm",
+      description: "复用Card共享表面，plain可嵌入已有容器。",
+    },
+    {
+      name: "ref / className / style",
+      type: "CardProps",
+      defaultValue: "—",
+      description: "原生根容器属性。",
+    },
+  ],
+  "tool-confirmation-header": [
+    {
+      name: "title / description",
+      type: "string",
+      defaultValue: "必填 / —",
+      description: "明确动作、对象和影响，自动组合状态标签。",
+    },
+    {
+      name: "children / ref / className",
+      type: "原生div属性",
+      defaultValue: "—",
+      description: "额外说明与头部布局。",
+    },
+  ],
+  "tool-confirmation-content": [
+    {
+      name: "children / ref / className",
+      type: "Card.Content属性",
+      defaultValue: "—",
+      description: "真实参数或业务说明，组件不解析调用协议。",
+    },
+  ],
+  "tool-confirmation-actions": [
+    {
+      name: "children / ref / className",
+      type: "Card.Footer属性",
+      defaultValue: "—",
+      description: "组合允许与拒绝，已决定时可以省略区域。",
+    },
+  ],
+  "tool-confirmation-allow": [
+    {
+      name: "onClick",
+      type: 'ButtonProps["onClick"]',
+      defaultValue: "—",
+      description: "通知调用方允许，组件不自动改变status或执行动作。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "调用方禁用或状态非pending时不可操作。",
+    },
+    {
+      name: "children / render / ref",
+      type: "ButtonProps",
+      defaultValue: "允许 / button / —",
+      description: "复用按钮与渲染，type固定button。",
+    },
+  ],
+  "tool-confirmation-deny": [
+    {
+      name: "onClick",
+      type: 'ButtonProps["onClick"]',
+      defaultValue: "—",
+      description: "通知调用方拒绝；已有内容的保留由调用方负责。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "调用方禁用或状态非pending时不可操作。",
+    },
+    {
+      name: "children / render / ref",
+      type: "ButtonProps",
+      defaultValue: "拒绝 / button / —",
+      description: "默认中性flat，type固定button。",
+    },
+  ],
+
   artifact: [
     {
       name: "value / defaultValue",

@@ -65,3 +65,4 @@ export * from "./pro/model-selector";
 export * from "./pro/tool-call";
 export * from "./pro/sources";
 export * from "./pro/artifact";
+export * from "./pro/tool-confirmation";

@@ -53,7 +53,7 @@
 
 ## 下一个组件
 
-ToolConfirmation。提供允许/拒绝的明确结果，并保留已生成内容。
+Question。提供一个可重复操作的补充问题分支，选择和提交由调用方持有。
 
 ## 完整 Agent 目标
 
@@ -212,4 +212,18 @@ ToolConfirmation。提供允许/拒绝的明确结果，并保留已生成内容
 - [x] Source/Artifact 共用一个联合检查对象与 Aside；发布资料产物使用同一份 releaseSummary 进行回复、预览、源码与下载。
 - [x] Edge：默认 Markdown 预览，源码复制与完整175字符fixture精确一致；下载文件名 release-summary.md，文本与fixture精确一致且含 bun run build；切回预览、关闭后两条消息保留。窄检查器截图已实际查看，标题、标签和正文间距正常。
 - [x] Sol 窄 CR 无阻断；复用 Tabs/CodeBlock、Download 保留取消与禁用语义，异步回收 URL 并在卸载清理。
+- [x] `8b400df` commit/push 完成，远端 main 与本地 SHA 一致。
+
+## ToolConfirmation 需求与文档覆盖
+
+- 用途/API：Root 使用 Card 表面与 caller 提供的 pending/processing/allowed/denied；Header 显示动作标题、说明与 Status，Content 放真实参数，Actions/Allow/Deny 组合真实按钮。状态单一 owner，处理或已决定时内置按钮禁用；组件不执行动作、不保存权限。
+- Agent 发布说明包含一次模拟发送到团队频道的请求；允许/拒绝只更新本地确认结果并追加可读反馈，已有消息、工具输出和产物始终保留。普通输入仍直接完成，不强迫确认。
+- 文档覆盖：实际允许/拒绝、processing、取消事件/禁用、只读已决定状态；每部件参数与 Card/Status/Button 的真实安装闭包。
+
+### ToolConfirmation 交付验证
+
+- [x] 六部件点式 API/types、根/pro npm 入口、21 文件唯一 shadcn 闭包与主题 CSS、三个真实示例、逐部件参数、A–Z 与路线图同步。
+- [x] UI/Playground/site typecheck、目标 lint/format、UI bundle/registry；Markdown/llms 返回200，真实新 tgz/官方 shadcn 安装后消费者 npm/ref 与安装源码通过 TypeScript。
+- [x] Edge 先拒绝：denied/已拒绝，反馈明确保留发布摘要与产物；切任务复位后允许：allowed/已允许，显示本地模拟发送完成。产物按钮一直存在，非本地请求0。一张稳定截图已实际查看。
+- [x] Sol 窄 CR 无阻断；非pending按钮禁用，hook确认当前记录防重复反馈，不执行真实动作。
 - [ ] commit/push 与远端核对。

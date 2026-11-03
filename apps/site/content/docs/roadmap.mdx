@@ -16,7 +16,7 @@ icon: Route
 
 | 优先级 | 待开发基础组件 | 待开发 Pro 组件 | 主要结果                          |
 | ------ | -------------: | --------------: | --------------------------------- |
-| P0     |              0 |               3 | 完成 AI 对话与应用导航            |
+| P0     |              0 |               2 | 完成 AI 对话与应用导航            |
 | P1     |              0 |              13 | 管理 Agent 任务、上下文和业务数据 |
 | P2     |             12 |              14 | 构建 AI 工作台与专业工具          |
 
@@ -69,7 +69,7 @@ Cascader、Shimmer 和 TokenCounter 纳入已实现清单。Tree 不设独立自
 
 ## Pro 组件
 
-### 已实现 Pro 组件（10）
+### 已实现 Pro 组件（11）
 
 [AppShell](/docs/pro/app-shell)：固定视口的三列、两行布局，提供 Navigation、Header、Main、Aside 插槽；Main 支持自身滚动或由子面板组织滚动。
 
@@ -91,31 +91,32 @@ Cascader、Shimmer 和 TokenCounter 纳入已实现清单。Tree 不设独立自
 
 [ToolCall](/docs/pro/tool-call)：组合状态与可展开的真实输入输出，支持受控展开，复用 Accordion、Status 与 CodeBlock；工具执行、错误恢复与重试由调用方管理。
 
+[ToolConfirmation](/docs/pro/tool-confirmation)：通过明确的动作说明、参数和状态组合允许/拒绝按钮，处理和结果由调用方控制；组件不执行请求或保存权限。
+
 ### P0：可用的 AI 对话与应用骨架
 
-| 组件                 | 首版范围                                                                           | 原子组件依赖                                 | Pro 组件依赖 |
-| -------------------- | ---------------------------------------------------------------------------------- | -------------------------------------------- | ------------ |
-| **Reasoning**        | 折叠展示服务端提供的过程说明、公开摘要、运行状态和耗时；不自行补写推理内容。       | `Accordion`、`Markdown`、`Spinner`、`Status` | —            |
-| **SuggestionList**   | 分组建议、快捷追问与空白会话起始建议；选择行为交给调用方。                         | `Badge`、`Button`                            | —            |
-| **ToolConfirmation** | 展示待执行动作和参数，支持同意、拒绝、处理中和已处理状态；服务端确认授权后再执行。 | `Alert`、`Button`、`CodeBlock`、`Status`     | —            |
+| 组件               | 首版范围                                                                     | 原子组件依赖                                 | Pro 组件依赖 |
+| ------------------ | ---------------------------------------------------------------------------- | -------------------------------------------- | ------------ |
+| **Reasoning**      | 折叠展示服务端提供的过程说明、公开摘要、运行状态和耗时；不自行补写推理内容。 | `Accordion`、`Markdown`、`Spinner`、`Status` | —            |
+| **SuggestionList** | 分组建议、快捷追问与空白会话起始建议；选择行为交给调用方。                   | `Badge`、`Button`                            | —            |
 
 ### P1：Agent 任务与管理流程
 
-| 组件                   | 首版范围                                                                                  | 原子组件依赖                                                                                    | Pro 组件依赖                                                                |
-| ---------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| **AgentRun**           | 展示单次 Agent 运行的状态、步骤与错误；提供取消、重试和查看工具详情的入口。               | `Accordion`、`Alert`、`Button`、`Progress`、`Status`                                            | `Plan`（P1，可选）、`Reasoning`（P0）、`ToolCall`、`ToolConfirmation`（P0） |
-| **ContextPanel**       | 展示选入会话的文件、资料和工具，允许增删并显示上下文预算。                                | `Attachment`、`Badge`、`Button`、`Checkbox`、`TokenCounter`、外部文件树能力                     | `Sources`（P0，可选）                                                       |
-| **DataTable**          | 整合搜索、过滤、批量操作、分页与加载/空/错误状态；沿用现有 Table，不引入 TanStack Table。 | `Button`、`Checkbox`、`Dropdown`、`Empty`、`Input`、`Pagination`、`Select`、`Skeleton`、`Table` | `FilterBar`（P1，可选）                                                     |
-| **FilterBar**          | 组合关键词、枚举、日期和选择条件，显示已选条件并支持重置；向调用方输出过滤值。            | `Badge`、`Button`、`Checkbox`、`Combobox`、`DatePicker`、`Input`、`Popup`、`Select`             | —                                                                           |
-| **GlobalSearch**       | 跨会话、资源和页面的分组搜索、历史记录及跳转入口；数据源与导航回调外置。                  | `Badge`、`Button`、`Command`、`Empty`、`Input`、`Spinner`                                       | —                                                                           |
-| **MessageBranch**      | 切换同一位置的多版回复，关联编辑、重试产生的分支；消息树由调用方管理。                    | `Button`、`Dropdown`、`Status`、`Tooltip`                                                       | `Message`（P0）                                                             |
-| **NotificationCenter** | 未读与历史通知、分类、批量已读、加载和空状态。                                            | `Badge`、`Button`、`Empty`、`Popup`、`ScrollArea`、`Skeleton`、`Tabs`                           | —                                                                           |
-| **Plan**               | 步骤说明、执行状态、进度和可编辑计划项；修改与执行分别回调。                              | `Accordion`、`Button`、`Checkbox`、`Progress`、`Status`、`Textarea`                             | —                                                                           |
-| **Question**           | Agent 的结构化追问：单选、多选和文本答复、必填校验、提交与已答复状态。                    | `Button`、`Checkbox`、`Field`、`Form`、`Input`、`Radio`、`Status`、`Textarea`                   | —                                                                           |
-| **SettingsPanel**      | 分类设置、字段说明、即时开关与提交型设置，统一保存和错误反馈。                            | `Alert`、`Button`、`Field`、`Form`、`Input`、`Radio`、`Select`、`Switch`、`Tabs`                | —                                                                           |
-| **TaskQueue**          | 等待中与运行中任务、取消、调整顺序、重试和进度；队列执行逻辑由宿主管理。                  | `Button`、`Dropdown`、`Empty`、`Progress`、`ScrollArea`、`Status`                               | `AgentRun`（P1，可选）                                                      |
-| **UploadQueue**        | 多文件上传队列、进度、取消、失败重试与完成结果。                                          | `Alert`、`Attachment`、`Button`、`Dropzone`、`Progress`、`Toast`                                | —                                                                           |
-| **UsagePanel**         | 展示输入/输出 token、上下文额度、耗时与费用；计数和计费口径来自调用方。                   | `Badge`、`Chart`、`Progress`、`Select`、`TokenCounter`、`Tooltip`                               | —                                                                           |
+| 组件                   | 首版范围                                                                                  | 原子组件依赖                                                                                    | Pro 组件依赖                                                          |
+| ---------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| **AgentRun**           | 展示单次 Agent 运行的状态、步骤与错误；提供取消、重试和查看工具详情的入口。               | `Accordion`、`Alert`、`Button`、`Progress`、`Status`                                            | `Plan`（P1，可选）、`Reasoning`（P0）、`ToolCall`、`ToolConfirmation` |
+| **ContextPanel**       | 展示选入会话的文件、资料和工具，允许增删并显示上下文预算。                                | `Attachment`、`Badge`、`Button`、`Checkbox`、`TokenCounter`、外部文件树能力                     | `Sources`（P0，可选）                                                 |
+| **DataTable**          | 整合搜索、过滤、批量操作、分页与加载/空/错误状态；沿用现有 Table，不引入 TanStack Table。 | `Button`、`Checkbox`、`Dropdown`、`Empty`、`Input`、`Pagination`、`Select`、`Skeleton`、`Table` | `FilterBar`（P1，可选）                                               |
+| **FilterBar**          | 组合关键词、枚举、日期和选择条件，显示已选条件并支持重置；向调用方输出过滤值。            | `Badge`、`Button`、`Checkbox`、`Combobox`、`DatePicker`、`Input`、`Popup`、`Select`             | —                                                                     |
+| **GlobalSearch**       | 跨会话、资源和页面的分组搜索、历史记录及跳转入口；数据源与导航回调外置。                  | `Badge`、`Button`、`Command`、`Empty`、`Input`、`Spinner`                                       | —                                                                     |
+| **MessageBranch**      | 切换同一位置的多版回复，关联编辑、重试产生的分支；消息树由调用方管理。                    | `Button`、`Dropdown`、`Status`、`Tooltip`                                                       | `Message`（P0）                                                       |
+| **NotificationCenter** | 未读与历史通知、分类、批量已读、加载和空状态。                                            | `Badge`、`Button`、`Empty`、`Popup`、`ScrollArea`、`Skeleton`、`Tabs`                           | —                                                                     |
+| **Plan**               | 步骤说明、执行状态、进度和可编辑计划项；修改与执行分别回调。                              | `Accordion`、`Button`、`Checkbox`、`Progress`、`Status`、`Textarea`                             | —                                                                     |
+| **Question**           | Agent 的结构化追问：单选、多选和文本答复、必填校验、提交与已答复状态。                    | `Button`、`Checkbox`、`Field`、`Form`、`Input`、`Radio`、`Status`、`Textarea`                   | —                                                                     |
+| **SettingsPanel**      | 分类设置、字段说明、即时开关与提交型设置，统一保存和错误反馈。                            | `Alert`、`Button`、`Field`、`Form`、`Input`、`Radio`、`Select`、`Switch`、`Tabs`                | —                                                                     |
+| **TaskQueue**          | 等待中与运行中任务、取消、调整顺序、重试和进度；队列执行逻辑由宿主管理。                  | `Button`、`Dropdown`、`Empty`、`Progress`、`ScrollArea`、`Status`                               | `AgentRun`（P1，可选）                                                |
+| **UploadQueue**        | 多文件上传队列、进度、取消、失败重试与完成结果。                                          | `Alert`、`Attachment`、`Button`、`Dropzone`、`Progress`、`Toast`                                | —                                                                     |
+| **UsagePanel**         | 展示输入/输出 token、上下文额度、耗时与费用；计数和计费口径来自调用方。                   | `Badge`、`Chart`、`Progress`、`Select`、`TokenCounter`、`Tooltip`                               | —                                                                     |
 
 ### P2：专业工作台
 

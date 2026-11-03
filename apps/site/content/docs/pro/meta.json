@@ -10,6 +10,7 @@
     "prompt-input",
     "sidebar",
     "sources",
-    "tool-call"
+    "tool-call",
+    "tool-confirmation"
   ]
 }

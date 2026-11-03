@@ -18,6 +18,7 @@ export const registryProComponents = {
   sidebar: "LumenUI Sidebar",
   sources: "LumenUI Sources",
   "tool-call": "LumenUI ToolCall",
+  "tool-confirmation": "LumenUI ToolConfirmation",
 } as const;
 
 export type RegistryProComponentName = keyof typeof registryProComponents;
@@ -33,6 +34,7 @@ const proComponentDependencies = {
   sidebar: ["button", "scroll-area"],
   sources: ["button"],
   "tool-call": ["accordion", "status", "code-block"],
+  "tool-confirmation": ["card", "status", "button"],
 } as const satisfies Record<RegistryProComponentName, readonly RegistryComponentName[]>;
 
 const proExternalDependencies: Partial<Record<RegistryProComponentName, readonly string[]>> = {

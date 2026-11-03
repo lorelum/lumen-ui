@@ -1,0 +1,63 @@
+---
+title: ToolConfirmation 工具确认
+description: 展示待执行动作，让调用方处理允许与拒绝。
+icon: ShieldAlert
+---
+
+## 安装
+
+<ComponentInstallation name="tool-confirmation" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+使用 npm 包时从 `@lorelum/lumen-ui/pro/tool-confirmation` 导入 `ToolConfirmation`。通过 shadcn 安装时，从 `@/components/ui/pro/tool-confirmation` 导入。
+
+## 用法
+
+先说明动作、对象与影响，再展示实际参数。允许和拒绝按钮通过 `onClick` 通知调用方，Root 的 `status` 由同一份状态控制。组件不执行工具、不发送请求，也不保存权限决定。
+
+<ComponentPreview name="pro/tool-confirmation/basic" />
+
+## 示例
+
+### 处理中
+
+状态可以是 pending、processing、allowed 或 denied。非 pending 时内置按钮禁用，避免重复决定。处理成功或失败后的实际内容与恢复由调用方管理；拒绝不应删除已经生成的文稿。
+
+下例在本地等待一秒，展示 processing 到 allowed；可通过“重新演示”回到待确认状态。
+
+<ComponentPreview name="pro/tool-confirmation/processing" />
+
+### 已决定的记录
+
+Header 使用共享 Status 显示当前结果。Actions 可以省略；`variant="plain"` 适合放进已有容器，`material` 可以显式覆盖整个 Card 表面。
+
+<ComponentPreview name="pro/tool-confirmation/decided" />
+
+## 参数
+
+Root 组合 Card，Header 组织标题、说明与结果；Content 接收参数、CodeBlock 或业务说明。Allow / Deny 保留 Button 的 ref、render、事件与禁用语义，表单中不会自动提交。
+
+### ToolConfirmation
+
+<PropsTable name="tool-confirmation" />
+
+### ToolConfirmation.Header
+
+<PropsTable name="tool-confirmation-header" />
+
+### ToolConfirmation.Content
+
+<PropsTable name="tool-confirmation-content" />
+
+### ToolConfirmation.Actions
+
+<PropsTable name="tool-confirmation-actions" />
+
+### ToolConfirmation.Allow
+
+<PropsTable name="tool-confirmation-allow" />
+
+### ToolConfirmation.Deny
+
+<PropsTable name="tool-confirmation-deny" />
