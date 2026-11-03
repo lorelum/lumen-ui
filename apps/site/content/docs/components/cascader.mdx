@@ -1,0 +1,61 @@
+---
+title: Cascader 级联选择
+description: 逐级浏览分类，选择末级选项并保留完整路径。
+icon: ListTree
+---
+
+## 安装
+
+<ComponentInstallation name="cascader" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+通过 shadcn 安装时，从 `@/components/ui/cascader` 导入。
+
+## 用法
+
+<ComponentPreview name="cascader/basic" />
+
+## 示例
+
+### 受控路径与清空
+
+`value` 是从根到末级的标识数组。展开上级只改变浏览位置，选择末级才触发 `onValueChange` 并关闭面板；回调的第二个参数是同一条路径上的完整选项。清空返回 `[]`。关闭后重新打开会回到已选路径。
+
+上下方向键在当前列移动，Home / End 跳到列首尾，Enter 或 Space 展开下级或选中末级。左右方向键进入下级或回到上级（RTL 下随方向反转），Tab / Shift+Tab 在列之间移动，Escape 关闭并返回触发器；禁用项跳过键盘导航。
+
+<ComponentPreview name="cascader/controlled" />
+
+### 禁用、只读与空数据
+
+`disabled` 禁止交互且不参与表单提交。`readOnly` 保留可聚焦的路径文本与提交值，但不允许展开、选择或清空。选项的 `disabled` 同时禁止进入它的下级；已有选中值不会因此被自动清除。空数组显示“暂无选项”。
+
+<ComponentPreview name="cascader/states" />
+
+### 表单
+
+组件已组合 Field 的标签、说明与错误，不需要再包一层 Field。`required` 校验完整末级路径，配合 Form 显示内联错误。`name` 对应一个隐藏表单字段，使用 `FormData` 获取 JSON 数组字符串；未选中时提交空字符串。下面使用 Form 的 `onSubmit` 读取原生表单数据。
+
+选项由调用方提供，兄弟节点的 `value` 必须唯一，不同父节点可以复用相同标识。缺失或只指向中间层的外部值不会作为完整路径提交；更新选项数据时，由调用方协调已保存的值。
+
+<ComponentPreview name="cascader/form" />
+
+### 长路径与表面
+
+默认输入表面沿用 Input 的 Glass，面板沿用 Popup 的中性 Panel。`inputProps` 调整输入尺寸与材质，`popupProps` 调整面板材质与位置，两者互不覆盖。长路径保留完整文本；列宽保持稳定，空间不足时在面板内横向滚动，各列单独纵向滚动。
+
+<ComponentPreview name="cascader/appearance" />
+
+## 参数
+
+根组件接受原生 div 属性与 ref。`inputProps` 的 ref、事件、id、aria 属性和 render 对应真实输入元素，className/style 沿用 Input 的表面约定。`popupProps` 保留 Popup.Content 的原生属性、ref、函数样式、定位和 portal 配置。
+
+组件负责单条末级路径选择，不执行数据请求、不提供多选、搜索或任意级提交。需要按业务条件加载选项时，在组件外更新 `options`。
+
+### Cascader
+
+<PropsTable name="cascader" />
+
+### CascaderOption
+
+<PropsTable name="cascader-option" />

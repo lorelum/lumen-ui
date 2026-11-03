@@ -1,0 +1,45 @@
+---
+title: Shimmer 流光文字
+description: 用柔和的文字光感提示正在等待或处理的短文本状态。
+icon: Sparkles
+---
+
+## 安装
+
+<ComponentInstallation name="shimmer" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+通过 shadcn 安装时，从 `@/components/ui/shimmer` 导入。
+
+## 用法
+
+<ComponentPreview name="shimmer/basic" />
+
+## 示例
+
+### 等待与完成
+
+`active` 只控制文字光感，不代表进度或操作结果。由请求的真实状态决定何时停止，并更新状态文案；本例用按钮演示切换。
+
+需要播报状态变化时，设置 `role="status"`。动画不会修改文本或反复触发播报，已有外层 live region 时无需重复设置。
+
+<ComponentPreview name="shimmer/loading" />
+
+### 动画与速度
+
+`speed` 为速度倍数，默认 `1`；`0.5` 是半速，`2` 是两倍速。关闭 `active` 会恢复普通文字，重新开启会从头播放。系统开启减少动态效果时自动显示静态文字，无需监听系统设置。
+
+<ComponentPreview name="shimmer/motion" />
+
+### 颜色
+
+默认继承周围文字颜色，也可使用主题语义色或 CSS 变量。字号与字重继承所在内容，文字没有独立玻璃表面。
+
+<ComponentPreview name="shimmer/colors" />
+
+## 参数
+
+### Shimmer
+
+<PropsTable name="shimmer" />

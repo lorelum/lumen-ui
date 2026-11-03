@@ -1,5 +1,5 @@
 {
-  "title": "\u7ec4\u4ef6",
+  "title": "组件",
   "pages": [
     "accordion",
     "alert",
@@ -11,6 +11,7 @@
     "button",
     "calendar",
     "card",
+    "cascader",
     "chart",
     "checkbox",
     "citation",
@@ -39,6 +40,7 @@
     "scroll-area",
     "select",
     "separator",
+    "shimmer",
     "skeleton",
     "slider",
     "spinner",
@@ -49,6 +51,7 @@
     "textarea",
     "toast",
     "toggle",
+    "token-counter",
     "tooltip"
   ],
   "icon": "Blocks"

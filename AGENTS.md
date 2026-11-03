@@ -11,6 +11,11 @@
 
 ## 组件开发
 
+- 文件树与差异展示优先使用成熟外部能力，文件树优先评估 Pierre 的 `@pierre/trees`，差异优先评估 `@pierre/diffs`；按场景核对功能、许可证和扩展能力，必要时适配主题，不包一层缩水 API。不独立排期自研 Tree 或 Diff；权限树、结构化数据和运行层级分别选择合适内核，不假定文件树可直接替代，也不限定只能使用某个供应方。
+- Cascader 组合 Input、Popup、ScrollArea 与 Base UI ToggleGroup 的分列选择；只有叶节点提交完整路径，分支浏览不改表单值。受控路径与展开状态由调用方提供；清空回到空路径，禁用与只读不展开或修改。name 提交 JSON 路径，必填通过 Field/Form 校验；不引入第二套浮层或树引擎。
+- TokenCounter 只展示调用方提供的非负整数计数；估算必须显式标记，未知上限不显示伪预算，零上限是零预算。数值表面复用 Badge Flat、提示复用 Tooltip、预算轨道复用 Progress；不按字符数伪算 token，不内置 tokenizer 或费用引擎。
+- Shimmer 只对短文本施加单层 CSS 流光，无独立材质；active 只控制动画，speed 为正数倍速，颜色沿用主题。原生 span 默认不播报，role=status 显式启用；减少动态效果和高对比显示普通文字。
+
 - 有独立移动表面或按住反馈的控件遵循 [控件运动规范](docs/development/控件运动规范.md)：时序使用主题 `--control-motion-duration/easing`，默认活动材质复用 `controlMotionMaterial`（Clear、transmission=100、blur=0），位置、形变、材质同时启动，按住保持、松手立即恢复，不加 delay。静止/选中/按住材质切换组合 `shared/motion-material.tsx`，按住标记用 `shared/use-press-motion.ts`，已有 Primitive 拖动状态直接复用。轨道与移动块独立，文字不缩放；Radio 只做局部按压，Switch/Slider 仅滑块进入活动态；不复制 Tabs 几何到其他语义控件。显式 motionMaterial 优先，motionColor 省略时跟随部件 color，实例 tint 优先。减少动态效果关闭过渡与形变，保留状态和焦点。
 
 - 开发、扩展或修复组件及其文档时，使用仓库内 [lumen-ui-components Skill](.agents/skills/lumen-ui-components/SKILL.md)。它提供执行步骤和按需参考；具体组件约定继续以本文件与组件开发规范为准。

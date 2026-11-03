@@ -1,0 +1,40 @@
+.root {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: baseline;
+}
+
+@supports (background-clip: text) {
+  .root[data-active] {
+    background-image: linear-gradient(
+      105deg,
+      color-mix(in srgb, currentColor 65%, transparent) 35%,
+      color-mix(in srgb, currentColor 82%, transparent) 44%,
+      currentColor 50%,
+      color-mix(in srgb, currentColor 82%, transparent) 56%,
+      color-mix(in srgb, currentColor 65%, transparent) 65%
+    );
+    background-size: 300% 100%;
+    background-repeat: no-repeat;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer calc(3.2s / var(--lumen-shimmer-speed, 1)) linear infinite;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .root[data-active] {
+    animation: none;
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}

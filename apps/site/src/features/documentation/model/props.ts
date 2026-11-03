@@ -5,6 +5,297 @@ export interface PropDefinition {
   description: string;
 }
 export const componentProps = {
+  cascader: [
+    {
+      defaultValue: "—",
+      name: "options",
+      type: "readonly CascaderOption[]",
+      description: "层级选项；每组兄弟节点的 value 唯一。空数组展示暂无选项。",
+    },
+    {
+      defaultValue: "—",
+      name: "value",
+      type: "readonly string[]",
+      description: "受控的完整路径标识数组；[] 为空。",
+    },
+    {
+      defaultValue: "[]",
+      name: "defaultValue",
+      type: "readonly string[]",
+      description: "非受控初始路径。",
+    },
+    {
+      defaultValue: "—",
+      name: "onValueChange",
+      type: "(value: string[], options: CascaderOption[]) => void",
+      description: "选中末级或清空时回调；展开中间层不提交。",
+    },
+    {
+      defaultValue: "选择路径",
+      name: "label",
+      type: "ReactNode",
+      description: "关联真实输入框的可见标签。",
+    },
+    {
+      defaultValue: "—",
+      name: "description",
+      type: "ReactNode",
+      description: "与输入框关联的补充说明。",
+    },
+    {
+      defaultValue: "请选择",
+      name: "placeholder",
+      type: "string",
+      description: "无选中路径时显示的提示。",
+    },
+    {
+      defaultValue: "—",
+      name: "name",
+      type: "string",
+      description: "原生 FormData 的字段名；完整路径提交为 JSON 数组字符串，空值提交空字符串。",
+    },
+    {
+      defaultValue: "—",
+      name: "form",
+      type: "string",
+      description: "隐藏提交字段关联的原生 form id；内联校验应在 Form 内使用。",
+    },
+    {
+      defaultValue: "false",
+      name: "required",
+      type: "boolean",
+      description: "配合 Form 校验完整末级路径，显示内联错误；只读时不执行必填校验。",
+    },
+    {
+      defaultValue: "false",
+      name: "disabled",
+      type: "boolean",
+      description: "禁用所有交互并排除原生表单提交。",
+    },
+    {
+      defaultValue: "false",
+      name: "readOnly",
+      type: "boolean",
+      description: "可聚焦查看路径并参与提交，禁止展开、选择和清空。",
+    },
+    {
+      defaultValue: "true",
+      name: "clearable",
+      type: "boolean",
+      description: "显示独立的清空按钮。",
+    },
+    {
+      defaultValue: "—",
+      name: "open",
+      type: "boolean",
+      description: "受控面板状态；禁用与只读时保持关闭。",
+    },
+    {
+      defaultValue: "false",
+      name: "defaultOpen",
+      type: "boolean",
+      description: "非受控初始展开状态。",
+    },
+    {
+      defaultValue: "—",
+      name: "onOpenChange",
+      type: "(open: boolean) => void",
+      description: "展开、外部关闭、Escape 或完成选择时回调。",
+    },
+    {
+      defaultValue: "—",
+      name: "inputProps",
+      type: "InputProps（排除值、字段名及行为状态）",
+      description:
+        "配置 Glass/Flat、尺寸、material、id、ref、原生事件与无障碍属性；输入值为路径标签，不接收自由文本。",
+    },
+    {
+      defaultValue: "—",
+      name: "popupProps",
+      type: 'Omit<PopupContentProps, "children">',
+      description:
+        "配置面板 material、side、align、portalContainer、原生属性和 ref；默认底部 end 对齐，保留公共面板内边距。",
+    },
+  ],
+  "cascader-option": [
+    {
+      defaultValue: "—",
+      name: "value",
+      type: "string",
+      description: "节点标识；只要求同级唯一，不同父节点可复用。",
+    },
+    {
+      defaultValue: "—",
+      name: "label",
+      type: "string",
+      description: "列内与选中路径中显示的文本。",
+    },
+    {
+      defaultValue: "—",
+      name: "children",
+      type: "readonly CascaderOption[]",
+      description: "下级选项；省略或空数组表示可提交的末级。",
+    },
+    {
+      defaultValue: "false",
+      name: "disabled",
+      type: "boolean",
+      description: "禁止选择和进入下级；不会自动删除已有选中值。",
+    },
+  ],
+  "token-counter": [
+    {
+      name: "value",
+      type: "number",
+      defaultValue: "—",
+      description: "必填，调用方提供的非负安全整数用量。",
+    },
+    {
+      name: "limit",
+      type: "number",
+      defaultValue: "—",
+      description: "非负安全整数预算；0 是零预算，省略是未知上限。",
+    },
+    {
+      name: "estimated",
+      type: "boolean",
+      defaultValue: "false",
+      description: "用量是否为估算；显示约等号并提供文字说明。",
+    },
+    {
+      name: "warningThreshold",
+      type: "number",
+      defaultValue: "0.8",
+      description: "接近上限的比例，范围 0–1；不负责限制输入或发送。",
+    },
+    {
+      name: "locale",
+      type: "Intl.LocalesArgument",
+      defaultValue: '"zh-CN"',
+      description: "数字格式的地区设置。",
+    },
+    {
+      name: "numberFormat",
+      type: "Intl.NumberFormatOptions",
+      defaultValue: "maximumFractionDigits: 0",
+      description: "Value 的可见数字格式；提示、剩余量和可访问说明始终保留完整整数。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "<TokenCounter.Value />",
+      description: "组合 Value、Meter 和 Remaining；显式 null 不渲染默认内容。",
+    },
+    {
+      name: "aria-live",
+      type: '"off" | "polite" | "assertive"',
+      defaultValue: "—",
+      description: "按应用需要启用播报，默认不播报频繁用量更新。",
+    },
+    {
+      name: "ref / className / style",
+      type: "div 原生属性",
+      defaultValue: "—",
+      description: "根布局、样式与 DOM 引用。",
+    },
+  ],
+  "token-counter-value": [
+    {
+      name: "size",
+      type: '"sm" | "default" | "lg"',
+      defaultValue: '"default"',
+      description: "沿用 Badge 的紧凑尺寸。",
+    },
+    {
+      name: "material",
+      type: "MaterialInput",
+      defaultValue: "共享 Flat 配方",
+      description: "替换数值表面；预算状态继续使用共享语义色。",
+    },
+    {
+      name: "ref / render / className / style",
+      type: "Badge 对应属性",
+      defaultValue: "—",
+      description: "保留 Badge 的自定义渲染和原生能力；数值、颜色和提示由预算状态派生。",
+    },
+  ],
+  "token-counter-meter": [
+    {
+      name: "size",
+      type: '"sm" | "default" | "lg"',
+      defaultValue: '"sm"',
+      description: "复用 Progress 的轨道尺寸。",
+    },
+    { name: "speed", type: "number", defaultValue: "1", description: "沿用 Progress 动画倍速。" },
+    {
+      name: "aria-label",
+      type: "string",
+      defaultValue: '"Token 预算使用量"',
+      description: "进度条名称；完整用量通过 aria-valuetext 说明。",
+    },
+    {
+      name: "ref / className / style",
+      type: "Progress 对应属性",
+      defaultValue: "—",
+      description: "保留 Progress 的 DOM 与样式能力；未知或零预算时不渲染。",
+    },
+  ],
+  "token-counter-remaining": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "派生的剩余量与状态",
+      description: "可替换文字；默认显示剩余、超出或上限未知，估算时标明估算。",
+    },
+    {
+      name: "ref / className / style",
+      type: "span 原生属性",
+      defaultValue: "—",
+      description: "文字部件的 DOM 引用与样式。",
+    },
+  ],
+  shimmer: [
+    {
+      defaultValue: "—",
+      name: "children",
+      type: "string",
+      description: "需要显示光感的短文本。字号与字重继承周围内容。",
+    },
+    {
+      defaultValue: "true",
+      name: "active",
+      type: "boolean",
+      description:
+        "启用文字光感；false 恢复普通文字，重新启用从头播放。仅控制动画，不表示任务状态。",
+    },
+    {
+      defaultValue: "1",
+      name: "speed",
+      type: "number",
+      description:
+        "正数速度倍数，与 Spinner 一致；0.5 为半速，2 为两倍速。非正数或非有限值使用 1。",
+    },
+    {
+      defaultValue: "default",
+      name: "color",
+      type: "MaterialColor",
+      description: "default 继承周围文字色；支持 primary、danger 和 CSS 颜色或变量。",
+    },
+    {
+      defaultValue: "—",
+      name: "role",
+      type: "React.AriaRole",
+      description:
+        "原生语义，默认不设置。需要播报状态变化时传 status；外层已有 live region 时不重复设置。",
+    },
+    {
+      defaultValue: "—",
+      name: "className / style",
+      type: "string / CSSProperties",
+      description:
+        "原生样式入口，可设置字号、字重与布局。继续支持 span 的 ref、id、aria-* 和事件。",
+    },
+  ],
   "date-picker": [
     {
       name: "mode",

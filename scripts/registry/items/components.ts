@@ -20,6 +20,9 @@ export interface RegistryItem {
 
 const themeRoot = new URL("../../../packages/theme/src/", import.meta.url);
 export const registryComponents = {
+  "token-counter": "LumenUI TokenCounter",
+  shimmer: "LumenUI Shimmer",
+  cascader: "LumenUI Cascader",
   "scroll-area": "LumenUI ScrollArea",
   command: "LumenUI Command",
   "date-picker": "LumenUI DatePicker",
@@ -100,6 +103,8 @@ const styles = [
 ];
 
 export const registrySources = [
+  new URL("shimmer/shimmer.module.css", componentRoot),
+  new URL("cascader/path.ts", componentRoot),
   new URL("scroll-area/scroll-area.module.css", componentRoot),
   ...[
     "color-picker/context.ts",
@@ -193,7 +198,9 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
       ...(name === "image" || name === "attachment" ? ["yet-another-react-lightbox@3.32.2"] : []),
       ...(name === "code-block" || name === "markdown" ? ["shiki@4.5.0"] : []),
       ...(name === "markdown" ? ["streamdown@2.7.1"] : []),
-      ...(name === "command" ||
+      ...(name === "cascader" ||
+      name === "token-counter" ||
+      name === "command" ||
       name === "date-picker" ||
       name === "alert-dialog" ||
       name === "calendar" ||
@@ -222,6 +229,36 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
         : []),
     ],
     files: [
+      ...(name === "cascader"
+        ? (["button", "field", "input", "popup", "scroll-area"] as const).flatMap((dependency) =>
+            createComponentRegistry(dependency).files.filter((file) => file.type === "registry:ui"),
+          )
+        : []),
+      ...(name === "cascader"
+        ? [
+            {
+              path: "components/ui/cascader/path.ts",
+              type: "registry:ui" as const,
+              target: "@ui/cascader/path.ts",
+              content: readFileSync(new URL("cascader/path.ts", componentRoot), "utf8"),
+            },
+          ]
+        : []),
+      ...(name === "token-counter"
+        ? (["badge", "progress", "tooltip"] as const).flatMap((dependency) =>
+            createComponentRegistry(dependency).files.filter((file) => file.type === "registry:ui"),
+          )
+        : []),
+      ...(name === "shimmer"
+        ? [
+            {
+              path: "components/ui/shimmer/shimmer.module.css",
+              type: "registry:ui" as const,
+              target: "@ui/shimmer/shimmer.module.css",
+              content: readFileSync(new URL("shimmer/shimmer.module.css", componentRoot), "utf8"),
+            },
+          ]
+        : []),
       ...(["table", "code-block"].includes(name)
         ? createComponentRegistry("scroll-area").files.filter((file) => file.type === "registry:ui")
         : []),
