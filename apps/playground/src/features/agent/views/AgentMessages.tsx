@@ -1,3 +1,4 @@
+import { ToolCall } from "@lorelum/lumen-ui/pro/tool-call";
 import { Message } from "@lorelum/lumen-ui/pro/message";
 import { Markdown } from "@lorelum/lumen-ui/components/markdown";
 import { Attachment } from "@lorelum/lumen-ui/components/attachment";
@@ -16,6 +17,19 @@ export function AgentMessages({ messages }: { messages: readonly DemoMessage[] }
                 {message.attachments.map((attachment) => (
                   <Attachment key={attachment.name} data={attachment} variant="chip" />
                 ))}
+              </div>
+            )}
+            {message.tool && (
+              <div className="mb-5">
+                <ToolCall status={message.tool.status}>
+                  <ToolCall.Trigger>{message.tool.name}</ToolCall.Trigger>
+                  <ToolCall.Content>
+                    <div className="space-y-3">
+                      <ToolCall.Input code={message.tool.input} />
+                      <ToolCall.Output code={message.tool.output} />
+                    </div>
+                  </ToolCall.Content>
+                </ToolCall>
               </div>
             )}
             <Markdown>{message.content}</Markdown>

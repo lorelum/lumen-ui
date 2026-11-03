@@ -5,6 +5,119 @@ export interface PropDefinition {
   description: string;
 }
 export const componentProps = {
+  "tool-call": [
+    {
+      name: "status",
+      type: "'waiting' | 'running' | 'completed' | 'failed' | 'cancelled'",
+      defaultValue: "必填",
+      description: "由调用方提供实际状态，复用 Status 展示。",
+    },
+    {
+      name: "open / defaultOpen",
+      type: "boolean",
+      defaultValue: "false（defaultOpen）",
+      description: "受控或非受控展开，不随状态自动改变。",
+    },
+    {
+      name: "onOpenChange",
+      type: "(open: boolean) => void",
+      defaultValue: "—",
+      description: "同步用户切换详情。",
+    },
+    {
+      name: "variant / material",
+      type: "AccordionProps",
+      defaultValue: "default / 默认中性表面",
+      description: "plain 可嵌入已有容器；材质来自 Accordion。",
+    },
+    {
+      name: "ref / className / disabled",
+      type: "AccordionProps",
+      defaultValue: "—",
+      description: "保留原生根与 Accordion 行为。",
+    },
+  ],
+  "tool-call-trigger": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "实际工具名称或说明，自动组合状态与展开标记。",
+    },
+    {
+      name: "ref / render / onClick",
+      type: "AccordionTriggerProps",
+      defaultValue: "—",
+      description: "保留可访问按钮与键盘行为。",
+    },
+  ],
+  "tool-call-content": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "输入、输出、错误说明与调用方动作。",
+    },
+    {
+      name: "keepMounted / ref / className",
+      type: "AccordionPanelProps",
+      defaultValue: "—",
+      description: "沿用 Panel 挂载、动画与渲染能力。",
+    },
+  ],
+  "tool-call-input": [
+    {
+      name: "code",
+      type: "string",
+      defaultValue: "必填",
+      description: "实际输入文本；对象由调用方序列化。",
+    },
+    {
+      name: "filename / language",
+      type: "string",
+      defaultValue: "输入 / json",
+      description: "代码头部标签与高亮语言。",
+    },
+    {
+      name: "copyable / maxLines / maxHeight",
+      type: "CodeBlockProps",
+      defaultValue: "true / — / 320",
+      description: "复用代码复制与长内容滚动。",
+    },
+    {
+      name: "ref / className / material",
+      type: "CodeBlockProps",
+      defaultValue: "—",
+      description: "沿用代码容器与共享表面。",
+    },
+  ],
+  "tool-call-output": [
+    {
+      name: "code",
+      type: "string",
+      defaultValue: "必填",
+      description: "实际结果文本，不主动解析结构。",
+    },
+    {
+      name: "filename / language",
+      type: "string",
+      defaultValue: "输出 / json",
+      description: "代码头部标签与高亮语言。",
+    },
+    {
+      name: "copyable / maxLines / maxHeight",
+      type: "CodeBlockProps",
+      defaultValue: "true / — / 320",
+      description: "复用代码复制与长内容滚动。",
+    },
+    {
+      name: "ref / className / material",
+      type: "CodeBlockProps",
+      defaultValue: "—",
+      description: "沿用代码容器与共享表面。",
+    },
+  ],
+
   "model-selector": [
     {
       name: "items",

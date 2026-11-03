@@ -62,3 +62,4 @@ export * from "./pro/message";
 export * from "./pro/conversation";
 export * from "./pro/prompt-input";
 export * from "./pro/model-selector";
+export * from "./pro/tool-call";

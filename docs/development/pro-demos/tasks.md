@@ -53,7 +53,7 @@
 
 ## 下一个组件
 
-ToolCall。先展示可展开的工具输入、输出与状态，再接入来源与产物检查。
+Sources。让资料来源可选择并在右侧读取原文，再接入产物预览。
 
 ## 完整 Agent 目标
 
@@ -169,10 +169,18 @@ ToolCall。先展示可展开的工具输入、输出与状态，再接入来源
 - [x] UI/Playground/site typecheck、目标 lint/format、UI bundle/registry 通过；本地真实 Markdown 与 llms 路径返回200且含示例/参数。独立文件名 npm tgz 和官方 shadcn 安装后，同一消费者的 npm/ref 与安装源码通过 TypeScript；公共构建链未改，本轮未重复完整 site/消费者 Vite build。
 - [x] Edge：先输入草稿，再搜索并选 Lumen Reason，触发器更新、草稿原样保留、弹层关闭；发送后回复消费该模型名并正常完成。一张稳定截图已实际查看。
 - [x] Sol 窄 CR 无阻断，模型目录由调用方提供，不增加供应商协议或纯文字部件。
-- [ ] commit/push 与远端核对。
+- [x] `262187d` commit/push 完成，远端 main 与本地 SHA 一致。
 
 ## ToolCall 需求与文档覆盖
 
 - 用途/API：组合 Accordion 与 Status，展示工具名称、等待/运行/完成/失败/取消，以及可展开的真实输入输出；Root 支持 open/defaultOpen/onOpenChange，Trigger 保留键盘与按钮行为，Content 复用 Panel，Input/Output 复用 CodeBlock 的代码、语言、复制与滚动能力。
 - 不执行工具、不解析调用协议，也不根据状态强制展开。错误说明与重试属于调用方，可在 Content 组合 Alert/Button。Agent 的发布资料场景消费小型已完成 read_file 记录；普通输入不被迫运行工具。
 - 文档覆盖：已完成输入输出、状态与失败重试、受控展开；每个部件独立参数与真实 npm/shadcn 闭包。默认使用已有 Accordion 表面，不新建浮层、焦点或代码内核。
+
+### ToolCall 交付验证
+
+- [x] Root/Trigger/Content/Input/Output 点式 API/types、根/pro npm 入口、26 文件唯一 shadcn 闭包与主题 CSS、三个真实示例、逐部件参数、A–Z 与路线图同步。
+- [x] UI/Playground/site typecheck、目标 lint/format、UI build/registry；本地 Markdown/llms 返回200，含可操作的重试与受控展开示例。真实新 tgz 与官方 shadcn 安装完成，同一消费者 npm/ref 与安装源码通过 TypeScript；未重复完整 site/Vite build。
+- [x] Agent 发布说明消息实际消费已完成的 read_file 记录。Edge 展开核对 release-notes.md 与 bun run build，折叠/再展开后内容完整，aria-expanded 正确。一张稳定截图已实际查看。
+- [x] Sol 窄 CR 无阻断；重试与状态在示例调用方，不进入组件或 Agent runtime。
+- [ ] commit/push 与远端核对。

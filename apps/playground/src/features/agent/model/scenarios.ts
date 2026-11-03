@@ -1,3 +1,4 @@
+import type { StatusState } from "@lorelum/lumen-ui/components/status";
 import type { MessageFrom } from "@lorelum/lumen-ui/pro/message";
 import type { AttachmentData } from "@lorelum/lumen-ui/components/attachment";
 
@@ -7,6 +8,7 @@ export interface DemoMessage {
   from: MessageFrom;
   content: string;
   attachments?: AttachmentData[];
+  tool?: { name: string; status: StatusState; input: string; output: string };
 }
 export const agentTasks = [
   { id: "release", title: "整理发布说明" },
@@ -23,6 +25,20 @@ export const taskMessages: Record<AgentTask, DemoMessage[]> = {
     },
     {
       id: "release-answer",
+      tool: {
+        name: "read_file",
+        status: "completed",
+        input: JSON.stringify({ path: "release-notes.md" }, null, 2),
+        output: JSON.stringify(
+          {
+            title: "发布记录",
+            changes: ["任务导航与页头保持一致", "窄窗口可收起侧栏"],
+            verification: "bun run build",
+          },
+          null,
+          2,
+        ),
+      },
       from: "assistant",
       content:
         "## 发布说明\n\n本次更新让任务导航与页面标题保持一致，窄窗口也能收起侧栏。\n\n- **导航**：按组查看任务，随时返回新会话。\n- **阅读**：标题跟随当前任务，正文保持清晰的行宽。\n- **验证**：先运行构建，再检查侧栏折叠与任务切换。\n\n```sh\nbun run build\n```\n\n这份内容来自演示资料，可继续调整语气或补充验收记录。",

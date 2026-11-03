@@ -1,0 +1,59 @@
+---
+title: ToolCall 工具调用
+description: 展示调用状态、可展开的输入与输出。
+icon: Code
+---
+
+## 安装
+
+<ComponentInstallation name="tool-call" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+使用 npm 包时从 `@lorelum/lumen-ui/pro/tool-call` 导入 `ToolCall`。通过 shadcn 安装时，从 `@/components/ui/pro/tool-call` 导入。
+
+## 用法
+
+调用方提供状态、工具名称与实际输入输出。Trigger 复用 Accordion 的展开、焦点和键盘行为；Input / Output 复用 CodeBlock 的语法、复制与长内容滚动。不执行工具，也不接入工具调用协议。
+
+<ComponentPreview name="pro/tool-call/basic" />
+
+## 示例
+
+### 失败与重试
+
+失败时保留输入，给出原因和可执行的下一步。重试按钮与状态转换由调用方管理，组件不自动重试或根据状态强制展开。下例用本地定时器模拟重试，点击后会从失败变为运行中，再显示输出。
+
+<ComponentPreview name="pro/tool-call/retry" />
+
+### 受控展开与取消
+
+`open` / `onOpenChange` 由一份状态控制外部入口与内部 Trigger。非受控使用 `defaultOpen`；缺省收起详情。`variant="plain"` 去掉 Accordion 的表面，适合嵌入已有容器；明确材质可使用 `material`。
+
+状态采用现有 Status 的 waiting、running、completed、failed、cancelled。取消不删除输入，也不表示组件执行了外部取消请求。
+
+<ComponentPreview name="pro/tool-call/controlled" />
+
+## 参数
+
+Content 可以组合文字、错误说明或调用方动作；Input / Output 接收明确的 `code` 字符串。对象序列化由调用方决定，不在组件里猜测业务数据。完整代码显示能力见 [CodeBlock](/docs/components/code-block)。
+
+### ToolCall
+
+<PropsTable name="tool-call" />
+
+### ToolCall.Trigger
+
+<PropsTable name="tool-call-trigger" />
+
+### ToolCall.Content
+
+<PropsTable name="tool-call-content" />
+
+### ToolCall.Input
+
+<PropsTable name="tool-call-input" />
+
+### ToolCall.Output
+
+<PropsTable name="tool-call-output" />
