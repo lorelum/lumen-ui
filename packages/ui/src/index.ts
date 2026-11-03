@@ -64,3 +64,4 @@ export * from "./pro/prompt-input";
 export * from "./pro/model-selector";
 export * from "./pro/tool-call";
 export * from "./pro/sources";
+export * from "./pro/artifact";

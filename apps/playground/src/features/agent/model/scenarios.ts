@@ -2,6 +2,9 @@ import type { StatusState } from "@lorelum/lumen-ui/components/status";
 import type { MessageFrom } from "@lorelum/lumen-ui/pro/message";
 import type { AttachmentData } from "@lorelum/lumen-ui/components/attachment";
 
+const releaseSummary =
+  "## 发布说明\n\n本次更新让任务导航与页面标题保持一致，窄窗口也能收起侧栏。\n\n- **导航**：按组查看任务，随时返回新会话。\n- **阅读**：标题跟随当前任务，正文保持清晰的行宽。\n- **验证**：先运行构建，再检查侧栏折叠与任务切换。\n\n```sh\nbun run build\n```\n\n这份内容来自演示资料，可继续调整语气或补充验收记录。";
+
 export type AgentTask = "new" | "release" | "research";
 export interface DemoSource {
   id: string;
@@ -9,12 +12,20 @@ export interface DemoSource {
   description: string;
   content: string;
 }
+export interface DemoArtifact {
+  id: string;
+  filename: string;
+  source: string;
+  language: string;
+  mimeType: string;
+}
 export interface DemoMessage {
   id: string;
   from: MessageFrom;
   content: string;
   attachments?: AttachmentData[];
   sources?: DemoSource[];
+  artifacts?: DemoArtifact[];
   tool?: { name: string; status: StatusState; input: string; output: string };
 }
 export const agentTasks = [
@@ -47,8 +58,16 @@ export const taskMessages: Record<AgentTask, DemoMessage[]> = {
         ),
       },
       from: "assistant",
-      content:
-        "## 发布说明\n\n本次更新让任务导航与页面标题保持一致，窄窗口也能收起侧栏。\n\n- **导航**：按组查看任务，随时返回新会话。\n- **阅读**：标题跟随当前任务，正文保持清晰的行宽。\n- **验证**：先运行构建，再检查侧栏折叠与任务切换。\n\n```sh\nbun run build\n```\n\n这份内容来自演示资料，可继续调整语气或补充验收记录。",
+      content: releaseSummary,
+      artifacts: [
+        {
+          id: "release-summary",
+          filename: "release-summary.md",
+          source: releaseSummary,
+          language: "markdown",
+          mimeType: "text/markdown;charset=utf-8",
+        },
+      ],
     },
   ],
   research: [

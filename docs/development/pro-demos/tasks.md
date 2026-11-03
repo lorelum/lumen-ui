@@ -53,7 +53,7 @@
 
 ## 下一个组件
 
-Artifact。右侧组合只读预览与源码，提供实际复制与下载。
+ToolConfirmation。提供允许/拒绝的明确结果，并保留已生成内容。
 
 ## 完整 Agent 目标
 
@@ -197,4 +197,19 @@ Artifact。右侧组合只读预览与源码，提供实际复制与下载。
 - [x] UI/Playground/site typecheck、目标 lint/format、UI bundle/registry；Markdown/llms 返回200且含实际例子。新 tgz/官方 shadcn 真实安装后，消费者 npm/ref/render 与安装源码通过 TypeScript。
 - [x] Agent 当前来源单一 owner，来源选择后在 Aside 阅读本地原文，切换任务关闭。Edge 核对两份原文切换、关闭后两条消息保留、重新打开正常；稳定截图已实际查看。
 - [x] Sol CR 修正默认 Button 主色继承，改 color=default 后实际来源行中性灰，无逐行品牌色；其余 ref/render/状态边界无阻断。
+- [x] `38b051c` commit/push 完成，远端 main 与本地 SHA 一致。
+
+## Artifact 需求与文档覆盖
+
+- 用途/API：Root 复用 Tabs 管理 preview/source；Header 组合标题与动作，ViewSwitcher 提供真实标签切换，Preview 接受调用方的只读预览，Source 复用 CodeBlock 的源码与复制。Download 复用 Button，接收 content/filename/mimeType，支持取消事件与禁用，触发下载后异步释放 Blob URL，卸载清理未释放资源。
+- Agent 的检查对象改为 source/artifact 联合值，只使用一个 AppShell.Aside。发布说明的 Markdown 产物可预览、查看源码、复制和下载；不增加编辑器、文件树、diff 或执行 HTML 的能力。
+- 文档覆盖：Markdown 预览/源码/复制/下载，受控切换，JSON 等文本产物；各部件独立参数，真实 Tabs/CodeBlock/Button 安装闭包。
+
+### Artifact 交付验证
+
+- [x] 六部件点式 API/types、根/pro npm 入口、29 文件唯一 shadcn 闭包与主题 CSS、两个实际完整示例、独立参数、图标/A–Z 与路线图同步。
+- [x] UI/Playground/site typecheck、目标 lint/format、UI bundle/registry；Markdown/llms 返回200且含预览与受控 JSON 示例。新 tgz/官方 shadcn 真实安装，消费者 npm/ref/panelRef 与安装源码通过 TypeScript。
+- [x] Source/Artifact 共用一个联合检查对象与 Aside；发布资料产物使用同一份 releaseSummary 进行回复、预览、源码与下载。
+- [x] Edge：默认 Markdown 预览，源码复制与完整175字符fixture精确一致；下载文件名 release-summary.md，文本与fixture精确一致且含 bun run build；切回预览、关闭后两条消息保留。窄检查器截图已实际查看，标题、标签和正文间距正常。
+- [x] Sol 窄 CR 无阻断；复用 Tabs/CodeBlock、Download 保留取消与禁用语义，异步回收 URL 并在卸载清理。
 - [ ] commit/push 与远端核对。

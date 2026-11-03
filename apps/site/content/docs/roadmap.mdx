@@ -17,7 +17,7 @@ icon: Route
 | 优先级 | 待开发基础组件 | 待开发 Pro 组件 | 主要结果                          |
 | ------ | -------------: | --------------: | --------------------------------- |
 | P0     |              0 |               3 | 完成 AI 对话与应用导航            |
-| P1     |              0 |              14 | 管理 Agent 任务、上下文和业务数据 |
+| P1     |              0 |              13 | 管理 Agent 任务、上下文和业务数据 |
 | P2     |             12 |              14 | 构建 AI 工作台与专业工具          |
 
 ### 已实现基础组件（52）
@@ -69,9 +69,11 @@ Cascader、Shimmer 和 TokenCounter 纳入已实现清单。Tree 不设独立自
 
 ## Pro 组件
 
-### 已实现 Pro 组件（9）
+### 已实现 Pro 组件（10）
 
 [AppShell](/docs/pro/app-shell)：固定视口的三列、两行布局，提供 Navigation、Header、Main、Aside 插槽；Main 支持自身滚动或由子面板组织滚动。
+
+[Artifact](/docs/pro/artifact)：只读预览与源码视图，复用 Tabs 和 CodeBlock 的复制，支持本地文本下载并释放 Blob URL；预览内容与文件数据由调用方提供。
 
 [Conversation](/docs/pro/conversation)：单一消息 viewport，追加时跟随底部，向上阅读后停止跟随，并提供回到底部操作；初次挂载可选择不主动滚到底，消息数据由调用方提供。
 
@@ -102,7 +104,6 @@ Cascader、Shimmer 和 TokenCounter 纳入已实现清单。Tree 不设独立自
 | 组件                   | 首版范围                                                                                  | 原子组件依赖                                                                                    | Pro 组件依赖                                                                |
 | ---------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
 | **AgentRun**           | 展示单次 Agent 运行的状态、步骤与错误；提供取消、重试和查看工具详情的入口。               | `Accordion`、`Alert`、`Button`、`Progress`、`Status`                                            | `Plan`（P1，可选）、`Reasoning`（P0）、`ToolCall`、`ToolConfirmation`（P0） |
-| **Artifact**           | 文本、Markdown 和代码产物，预览/源码切换、版本选择、复制和下载；首版不执行生成代码。      | `Button`、`Card`、`CodeBlock`、`Empty`、`Markdown`、`Popup`、`Skeleton`、`Tabs`                 | —                                                                           |
 | **ContextPanel**       | 展示选入会话的文件、资料和工具，允许增删并显示上下文预算。                                | `Attachment`、`Badge`、`Button`、`Checkbox`、`TokenCounter`、外部文件树能力                     | `Sources`（P0，可选）                                                       |
 | **DataTable**          | 整合搜索、过滤、批量操作、分页与加载/空/错误状态；沿用现有 Table，不引入 TanStack Table。 | `Button`、`Checkbox`、`Dropdown`、`Empty`、`Input`、`Pagination`、`Select`、`Skeleton`、`Table` | `FilterBar`（P1，可选）                                                     |
 | **FilterBar**          | 组合关键词、枚举、日期和选择条件，显示已选条件并支持重置；向调用方输出过滤值。            | `Badge`、`Button`、`Checkbox`、`Combobox`、`DatePicker`、`Input`、`Popup`、`Select`             | —                                                                           |
@@ -118,22 +119,22 @@ Cascader、Shimmer 和 TokenCounter 纳入已实现清单。Tree 不设独立自
 
 ### P2：专业工作台
 
-| 组件                  | 首版范围                                                                         | 原子组件依赖                                                                                                | Pro 组件依赖                                                                                      |
-| --------------------- | -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| **AgentWorkspace**    | 将对话、产物、编辑器和运行记录组合成可调整布局的 AI 工作台。                     | `Button`、`Empty`、`Resizable`（P2）、`Tabs`、外部文件树能力                                                | `AppShell`、`Artifact`（P1）、`CodeEditor`（P2）、`Conversation`、`PromptInput`、`RunTrace`（P2） |
-| **AuditExplorer**     | 按时间和条件检索操作记录，查看差异与详情，支持长记录列表。                       | `Badge`、`Button`、`CodeBlock`、`DatePicker`、`Timeline`（P2）、`VirtualList`（P2）                         | `DataTable`（P1）、`FilterBar`（P1）                                                              |
-| **CodeEditor**        | 代码编辑、高亮、查找、只读模式和语言选择；编辑内核单独接入，不执行代码。         | `Badge`、`Button`、`Dropdown`、`Select`、`Tooltip`                                                          | —                                                                                                 |
-| **DashboardBuilder**  | 组合图表与内容卡片，调整顺序和尺寸，输出受控布局。                               | `Button`、`Card`、`Chart`、`Dropdown`、`Resizable`（P2）                                                    | `DataTable`（P1，可选）、`UsagePanel`（P1，可选）                                                 |
-| **EvaluationPanel**   | 比较多次运行的输出、评分和指标，查看样本与运行详情；不在组件内执行模型评测。     | `Badge`、`Button`、`Chart`、`Markdown`、`Select`、`Table`                                                   | `DataTable`（P1）、`RunTrace`（P2）                                                               |
-| **FileManager**       | 目录导航、文件列表、上传、重命名和删除操作入口；文件服务与权限由宿主提供。       | `AlertDialog`、`Breadcrumb`、`Button`、`Dropdown`、`Dropzone`、`Empty`、`Input`、`Progress`、外部文件树能力 | `DataTable`（P1）、`UploadQueue`（P1）                                                            |
-| **ImportWizard**      | 文件选择、字段映射、预览校验、提交与结果；解析格式与导入接口由调用方接入。       | `Alert`、`Button`、`Dropzone`、`Field`、`Form`、`Progress`、`Select`、`Stepper`（P2）、`Table`              | `DataTable`（P1）、`UploadQueue`（P1）                                                            |
-| **Inspector**         | 结构化数据树、搜索、复制和只读代码视图，支持较大对象的分段显示。                 | `Button`、`CodeBlock`、`Input`、`Tabs`、`Tooltip`、外部结构化数据树能力、`VirtualList`（P2）                | —                                                                                                 |
-| **PermissionEditor**  | 权限树、继承状态、批量勾选和修改差异；不在前端实现业务授权裁决。                 | `Alert`、`Badge`、`Button`、`Checkbox`、`Field`、`Form`、外部权限树能力                                     | —                                                                                                 |
-| **RunTrace**          | 运行时间线、嵌套步骤、耗时、输入输出与错误定位；关联实际事件标识。               | `Badge`、`Button`、`CodeBlock`、`Status`、`Timeline`（P2）、外部层级展示能力、`VirtualList`（P2）           | `AgentRun`（P1）                                                                                  |
-| **Terminal**          | ANSI 输出、连接状态、复制与清屏；交互输入通过显式终端适配器接入。                | `Button`、`CodeBlock`、`ScrollArea`、`Status`                                                               | —                                                                                                 |
-| **VoiceConversation** | 语音输入、转写、朗读和打断的界面状态；录音权限与实时连接由宿主处理。             | `AudioPlayer`（P2）、`Button`、`Spinner`、`Status`、`Waveform`（P2）                                        | `Conversation`、`PromptInput`                                                                     |
-| **WebPreview**        | 地址、加载、失败和刷新控件，以及生成页面的隔离预览入口。                         | `Alert`、`Button`、`Input`、`Skeleton`、`Tabs`                                                              | —                                                                                                 |
-| **WorkflowBuilder**   | 节点与连接编辑、参数面板和校验结果；图形交互采用成熟内核，工作流执行由宿主提供。 | `Button`、`Card`、`Field`、`Form`、`Input`、`Popup`、`Resizable`（P2）、`Select`、`Tooltip`                 | `Inspector`（P2，可选）                                                                           |
+| 组件                  | 首版范围                                                                         | 原子组件依赖                                                                                                | Pro 组件依赖                                                                                |
+| --------------------- | -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| **AgentWorkspace**    | 将对话、产物、编辑器和运行记录组合成可调整布局的 AI 工作台。                     | `Button`、`Empty`、`Resizable`（P2）、`Tabs`、外部文件树能力                                                | `AppShell`、`Artifact`、`CodeEditor`（P2）、`Conversation`、`PromptInput`、`RunTrace`（P2） |
+| **AuditExplorer**     | 按时间和条件检索操作记录，查看差异与详情，支持长记录列表。                       | `Badge`、`Button`、`CodeBlock`、`DatePicker`、`Timeline`（P2）、`VirtualList`（P2）                         | `DataTable`（P1）、`FilterBar`（P1）                                                        |
+| **CodeEditor**        | 代码编辑、高亮、查找、只读模式和语言选择；编辑内核单独接入，不执行代码。         | `Badge`、`Button`、`Dropdown`、`Select`、`Tooltip`                                                          | —                                                                                           |
+| **DashboardBuilder**  | 组合图表与内容卡片，调整顺序和尺寸，输出受控布局。                               | `Button`、`Card`、`Chart`、`Dropdown`、`Resizable`（P2）                                                    | `DataTable`（P1，可选）、`UsagePanel`（P1，可选）                                           |
+| **EvaluationPanel**   | 比较多次运行的输出、评分和指标，查看样本与运行详情；不在组件内执行模型评测。     | `Badge`、`Button`、`Chart`、`Markdown`、`Select`、`Table`                                                   | `DataTable`（P1）、`RunTrace`（P2）                                                         |
+| **FileManager**       | 目录导航、文件列表、上传、重命名和删除操作入口；文件服务与权限由宿主提供。       | `AlertDialog`、`Breadcrumb`、`Button`、`Dropdown`、`Dropzone`、`Empty`、`Input`、`Progress`、外部文件树能力 | `DataTable`（P1）、`UploadQueue`（P1）                                                      |
+| **ImportWizard**      | 文件选择、字段映射、预览校验、提交与结果；解析格式与导入接口由调用方接入。       | `Alert`、`Button`、`Dropzone`、`Field`、`Form`、`Progress`、`Select`、`Stepper`（P2）、`Table`              | `DataTable`（P1）、`UploadQueue`（P1）                                                      |
+| **Inspector**         | 结构化数据树、搜索、复制和只读代码视图，支持较大对象的分段显示。                 | `Button`、`CodeBlock`、`Input`、`Tabs`、`Tooltip`、外部结构化数据树能力、`VirtualList`（P2）                | —                                                                                           |
+| **PermissionEditor**  | 权限树、继承状态、批量勾选和修改差异；不在前端实现业务授权裁决。                 | `Alert`、`Badge`、`Button`、`Checkbox`、`Field`、`Form`、外部权限树能力                                     | —                                                                                           |
+| **RunTrace**          | 运行时间线、嵌套步骤、耗时、输入输出与错误定位；关联实际事件标识。               | `Badge`、`Button`、`CodeBlock`、`Status`、`Timeline`（P2）、外部层级展示能力、`VirtualList`（P2）           | `AgentRun`（P1）                                                                            |
+| **Terminal**          | ANSI 输出、连接状态、复制与清屏；交互输入通过显式终端适配器接入。                | `Button`、`CodeBlock`、`ScrollArea`、`Status`                                                               | —                                                                                           |
+| **VoiceConversation** | 语音输入、转写、朗读和打断的界面状态；录音权限与实时连接由宿主处理。             | `AudioPlayer`（P2）、`Button`、`Spinner`、`Status`、`Waveform`（P2）                                        | `Conversation`、`PromptInput`                                                               |
+| **WebPreview**        | 地址、加载、失败和刷新控件，以及生成页面的隔离预览入口。                         | `Alert`、`Button`、`Input`、`Skeleton`、`Tabs`                                                              | —                                                                                           |
+| **WorkflowBuilder**   | 节点与连接编辑、参数面板和校验结果；图形交互采用成熟内核，工作流执行由宿主提供。 | `Button`、`Card`、`Field`、`Form`、`Input`、`Popup`、`Resizable`（P2）、`Select`、`Tooltip`                 | `Inspector`（P2，可选）                                                                     |
 
 ## 建议开工顺序
 

@@ -2,6 +2,7 @@
   "title": "Pro 组件",
   "pages": [
     "app-shell",
+    "artifact",
     "conversation",
     "message",
     "model-selector",

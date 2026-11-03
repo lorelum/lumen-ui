@@ -5,6 +5,139 @@ export interface PropDefinition {
   description: string;
 }
 export const componentProps = {
+  artifact: [
+    {
+      name: "value / defaultValue",
+      type: "'preview' | 'source'",
+      defaultValue: "preview（defaultValue）",
+      description: "受控或非受控视图，复用 Tabs 状态。",
+    },
+    {
+      name: "onValueChange",
+      type: "Tabs.Root 回调",
+      defaultValue: "—",
+      description: "同步标签或外部入口的视图切换。",
+    },
+    {
+      name: "ref / className / style",
+      type: "Tabs.Root 属性",
+      defaultValue: "—",
+      description: "指向根容器，不自行创建内容数据。",
+    },
+  ],
+  "artifact-header": [
+    {
+      name: "title / description",
+      type: "string",
+      defaultValue: "必填 / —",
+      description: "文件名与可选说明。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "组合 Download 等真实动作。",
+    },
+    {
+      name: "ref / className / style",
+      type: "原生 div 属性",
+      defaultValue: "—",
+      description: "控制头部布局。",
+    },
+  ],
+  "artifact-view-switcher": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "预览 / 源码标签",
+      description: "默认标签值分别为 preview 与 source；可用现有 Tabs.Trigger 组合替换。",
+    },
+    {
+      name: "aria-label",
+      type: "string",
+      defaultValue: "产物内容",
+      description: "标签列表的可访问名称。",
+    },
+    {
+      name: "ref / variant / material",
+      type: "TabsListProps",
+      defaultValue: "Tabs 默认配方",
+      description: "复用共享标签表面与运动。",
+    },
+  ],
+  "artifact-preview": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "调用方提供的只读内容，不解析或执行任意 HTML。",
+    },
+    {
+      name: "ref / keepMounted / className",
+      type: "Tabs.Panel 属性",
+      defaultValue: "—",
+      description: "真实 preview 面板的挂载、样式和引用。",
+    },
+  ],
+  "artifact-source": [
+    {
+      name: "code / language / filename",
+      type: "CodeBlockProps",
+      defaultValue: "必填 / text / —",
+      description: "实际源码、语言与头部文件名；复制来自 CodeBlock。",
+    },
+    {
+      name: "copyable / maxLines / maxHeight",
+      type: "CodeBlockProps",
+      defaultValue: "true / — / 320",
+      description: "源码复制与长内容滚动。",
+    },
+    {
+      name: "ref / className / material",
+      type: "CodeBlockProps",
+      defaultValue: "—",
+      description: "指向代码容器并保留共享表面。",
+    },
+    {
+      name: "panelProps",
+      type: "Omit<Tabs.Panel.Props, 'value' | 'children'>",
+      defaultValue: "—",
+      description: "传给真实 source 面板的 ref、className、style 和原生属性。",
+    },
+  ],
+  "artifact-download": [
+    {
+      name: "content / filename",
+      type: "string",
+      defaultValue: "必填",
+      description: "下载文本与建议文件名，由调用方保持与源码一致。",
+    },
+    {
+      name: "mimeType",
+      type: "string",
+      defaultValue: "text/plain;charset=utf-8",
+      description: "创建本地 Blob 的 MIME 类型。",
+    },
+    {
+      name: "onClick",
+      type: 'ButtonProps["onClick"]',
+      defaultValue: "—",
+      description: "先执行外部处理器，取消默认事件可阻止下载。",
+    },
+    {
+      name: "disabled / ref / render",
+      type: "ButtonProps",
+      defaultValue: "false / — / button",
+      description: "沿用真实按钮行为；Blob URL 异步释放，卸载也清理。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "下载图标与文字",
+      description: "替换按钮内容，提供对应 aria-label。",
+    },
+  ],
+
   sources: [
     {
       name: "children",

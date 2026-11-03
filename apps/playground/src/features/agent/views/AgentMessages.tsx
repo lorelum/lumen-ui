@@ -1,18 +1,21 @@
+import { FileText } from "lucide-react";
+import { Button } from "@lorelum/lumen-ui/components/button";
+import type { AgentInspection } from "../model/inspection";
 import { Sources } from "@lorelum/lumen-ui/pro/sources";
 import { ToolCall } from "@lorelum/lumen-ui/pro/tool-call";
 import { Message } from "@lorelum/lumen-ui/pro/message";
 import { Markdown } from "@lorelum/lumen-ui/components/markdown";
 import { Attachment } from "@lorelum/lumen-ui/components/attachment";
-import type { DemoMessage, DemoSource } from "../model/scenarios";
+import type { DemoMessage } from "../model/scenarios";
 
 export function AgentMessages({
   messages,
-  selectedSource,
-  onSourceSelect,
+  inspection,
+  onInspect,
 }: {
   messages: readonly DemoMessage[];
-  selectedSource: DemoSource | null;
-  onSourceSelect: (source: DemoSource) => void;
+  inspection: AgentInspection | null;
+  onInspect: (inspection: AgentInspection) => void;
 }) {
   if (!messages.length) return null;
   return (
@@ -42,6 +45,22 @@ export function AgentMessages({
               </div>
             )}
             <Markdown>{message.content}</Markdown>
+            {message.artifacts && (
+              <div className="mt-5 flex flex-wrap gap-2">
+                {message.artifacts.map((artifact) => (
+                  <Button
+                    key={artifact.id}
+                    variant="flat"
+                    color="default"
+                    onClick={() => onInspect({ type: "artifact", artifact })}
+                    aria-label={`查看产物 ${artifact.filename}`}
+                  >
+                    <FileText data-icon="inline-start" />
+                    {artifact.filename}
+                  </Button>
+                ))}
+              </div>
+            )}
             {message.sources && (
               <div className="mt-5">
                 <p className="mb-2 text-xs text-muted-foreground">参考来源</p>
@@ -52,8 +71,8 @@ export function AgentMessages({
                       index={index + 1}
                       title={source.title}
                       description={source.description}
-                      active={selectedSource?.id === source.id}
-                      onClick={() => onSourceSelect(source)}
+                      active={inspection?.type === "source" && inspection.source.id === source.id}
+                      onClick={() => onInspect({ type: "source", source })}
                     />
                   ))}
                 </Sources>
