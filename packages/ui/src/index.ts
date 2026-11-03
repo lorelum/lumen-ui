@@ -56,3 +56,4 @@ export * from "./components/token-counter";
 export * from "./components/shimmer";
 export * from "./components/cascader";
 export * from "./pro/app-shell";
+export * from "./pro/sidebar";

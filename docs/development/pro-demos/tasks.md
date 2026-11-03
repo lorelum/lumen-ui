@@ -29,7 +29,9 @@
 
 - [x] 删除临时侧栏、欢迎简报、营销内容、Dashboard 跳转与无真实消费的 workspace fixture。
 - [x] Agent 仅保留 AppShell 空结构与独立外观宿主；长期文档与开发规范同步独立、逐组件和无占位内容规则。
-- [ ] 截图检查空壳与外观入口，完成纠正 commit/push 并核对远端。
+- [x] 纠正提交 `82635bd` 推送到 main，`git ls-remote origin refs/heads/main` 与本地完整 SHA 一致。
+- [x] Edge 检查 Agent Main 无子节点与文字、没有 Navigation/Aside，独立外观 Popup 可打开。
+- [x] 实际查看空壳亮暗截图及关闭浮层后的稳定截图，确认没有临时内容。
 
 ## 验证记录
 
@@ -45,12 +47,13 @@
 - Dashboard 在 1440×1000、1000×800 下 main 分别滚动 755px、1335px，header/sidebar 几何不变、window.scrollY 为 0。已查看 Agent 亮色与 Dashboard 暗色截图，没有明显布局错位。
 - 新建项目已成功显示新行；后续详情的自动断言因项目名同时匹配收藏/更多按钮而中断，未将这项写成已验证。AppShell 文档隐藏 Navigation/Aside 后填满、panels 内外滚动的浏览器验收未完成，保留为定向补验项；不以构建或源码替代。
 - 浏览器观察到站点 React script tag 警告和一条 404，未定位具体资源；没有捕获到 pageerror。它们未被当作产品回归结论，也未计入通过项。
+- 空壳纠正后，Playground typecheck、相关 lint/format 与暂存 diff/敏感扫描通过；Edge 在 1440×1000 确认 AppShell 全视口、Header 72px、Main 928px，Main 的 childCount 为 0、text 为空，Navigation/Aside 均为 0，外观 Popup 可以打开。
 
 截图和几何 JSON 保存在本次临时验证目录，不入库。构建成功不能替代浏览器验证。
 
 ## 下一个组件
 
-Sidebar。只在 Agent 实装可收缩、分组任务选择与新会话，不改 Dashboard 业务。随后 PageHeader，再逐步形成 Conversation、Message、PromptInput；不预建空部件或临时 Main 内容。
+PageHeader。组合实际任务标题与操作，保持 Sidebar 折叠的唯一状态；随后逐步形成 Conversation、Message、PromptInput，不预建空部件或临时 Main 内容。
 
 ## 完整 Agent 目标
 
@@ -59,8 +62,27 @@ Sidebar。只在 Agent 实装可收缩、分组任务选择与新会话，不改
 - [ ] 草稿、发送与 IME、停止、模型选择、本地附件增删；外观更新不丢状态。
 - [ ] 普通生成直接完成，工具输入输出与状态可展开，来源可查看。
 - [ ] 产物右侧只读预览与源码，复制和下载。
+- 检查器范围：来源原文与产物；不为界面形式添加文件树/diff/IDE，也不将其列为完成阻碍。
 - [ ] 可重复的追问、允许/拒绝模拟外部动作、失败与重试分支；拒绝保留已有内容。
 - [ ] 有实际内容的简短计划/子任务，不创建调度器。
 - [ ] 每个公共 Pro 的 npm、shadcn、中文文档、真实 TSX、参数与 Markdown 完整；最终构建、截图、任务核对、工作区 clean 与远端同步。
 
 后续不提前建立 runtime、持久会话、API client、事件总线、重试 checkpoint 或大型状态 store。
+
+## Sidebar 初版需求与文档覆盖（2026-11-03）
+
+- 用途：Agent 左侧导航可展开/收缩，任务项可分组；新会话由调用方在 Header 中组合 Item。Sidebar 不保存任务、会话或路由状态；Agent Main 继续留空。
+- API：`Sidebar` 拥有唯一折叠状态，支持 `collapsed`、`defaultCollapsed`、`onCollapsedChange`；公开 `Header`、`Content`、`Footer`、`Group`、`Item`、`Trigger`。Content 使用 ScrollArea；Group 通过必需的 `label` 命名；Item 复用 Base UI Button 与共享 focus，提供 `icon`、`active` 并保留 render/ref/事件；Trigger 组合 Button 切换折叠。受控消费者可在 AppShell.Header 用自己的 Button 更新同一折叠值。
+- 边界：窄屏 Drawer 不由 Sidebar 自动管理，本轮 Agent 展示不实现该行为；路线图改为由调用方组合 Drawer。Agent 的少量任务 fixture 只在真实消费点创建，选中后清空或切换可观察的侧栏状态，不往 Main 增加临时内容。
+- 文档覆盖：安装说明 npm 与 shadcn 两条入口；最小分组导航示例展示实际选择和折叠；受控导航示例展示新会话选择与侧栏外按钮控制同一份 collapsed；长列表示例展示 Content 滚动、固定头尾和禁用项；参数表逐项覆盖 Root、各公开部件、Group 的命名、Item 的 Button 属性及 Trigger 的可访问名称。
+- 安装闭包：`@lorelum/lumen-ui/pro/sidebar`、根点式导出与 registry；shadcn 产物纳入 Sidebar 实际组合的 Button、ScrollArea 文件闭包，并重写安装后的相对 import。验证使用真实消费项目，不依赖仓库内已有组件安装。
+
+### Sidebar 交付验证
+
+- [x] 点式组件与全部公开类型、npm 根导出/pro 子路径、shadcn 实际依赖闭包、中文文档与三个真实示例、逐部件参数和路线图。
+- [x] Agent Navigation 直接使用 Sidebar，唯一受控折叠值与任务选择在 Agent owner；Main 保持空白，Dashboard 未改。
+- [x] UI、Playground、site typecheck，目标 lint/format、完整 build 通过。文档导出含三个实际 TSX 与参数，llms 全文包含 Sidebar。
+- [x] scoped tgz 安装与官方 shadcn CLI 安装均完成；消费项目同时导入 npm 根/pro 路径与安装源码，包含 ref/render 类型用例，TypeScript 与 Vite/Tailwind build 通过。registry 18 个文件目标唯一，主题 CSS import 随安装生效。消费构建有既有模块指令与 CSS at-rule 警告，未当作视觉证据。
+- [x] Edge 1440×1000：宽度 256 → 64.1 → 256px；任务与新会话 current/active 唯一切换，Main 始终为空，pageErrors 为空。实际查看修正后的展开/折叠截图，普通项透明，当前项有可辨 accent，不再逐行玻璃胶囊。
+- [x] Sol CR 修正 Button 覆盖 slot 与 Trigger 事件取消组合，确认不把 AppShell 包进 Sidebar、不复制 controlled 状态；registry CSS 合并缺口已修。
+- [ ] commit/push 与远端 SHA 核对。

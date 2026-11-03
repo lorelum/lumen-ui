@@ -1,0 +1,67 @@
+---
+title: Sidebar 侧栏
+description: 组合可收缩的分组导航，独立管理内容滚动。
+icon: PanelLeft
+---
+
+## 安装
+
+<ComponentInstallation name="sidebar" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+使用 npm 包时从 `@lorelum/lumen-ui/pro/sidebar` 导入 `Sidebar`。
+
+通过 shadcn 安装时，从 `@/components/ui/pro/sidebar` 导入。
+
+## 用法
+
+<ComponentPreview name="pro/sidebar/basic" />
+
+## 示例
+
+### 受控导航
+
+应用持有折叠与当前项。侧栏外的页头按钮直接更新同一份状态，不需要把整个应用放进 Sidebar。`active` 标记当前项，不触发路由；选择与新建由调用方处理。
+
+<ComponentPreview name="pro/sidebar/controlled" />
+
+### 长列表
+
+Header 和 Footer 固定，Content 组合 ScrollArea 管理滚动。禁用项保留原生 Button 行为。折叠时有图标的项隐藏文字但保留可访问名称，无图标的项继续显示文字。
+
+<ComponentPreview name="pro/sidebar/scroll" />
+
+窄窗口需要抽屉时，按页面需要组合 Drawer；Sidebar 不监听窗口、不持有第二份移动端状态。品牌、账户和操作直接放在 Header 或 Footer，不绑定具体业务。
+
+## 参数
+
+结构部件保留对应 DOM 属性、ref、className 与 style。Item 沿用 Base UI Button 的 render、ref、禁用与事件；导航项使用轻量的悬停和当前项背景。Trigger 组合 Button，保留其表面属性；`preventBaseUIHandler()` 可阻止默认切换，`preventDefault()` 同样阻止切换。
+
+### Sidebar
+
+<PropsTable name="sidebar" />
+
+### Sidebar.Header
+
+<PropsTable name="sidebar-header" />
+
+### Sidebar.Content
+
+<PropsTable name="sidebar-content" />
+
+### Sidebar.Footer
+
+<PropsTable name="sidebar-footer" />
+
+### Sidebar.Group
+
+<PropsTable name="sidebar-group" />
+
+### Sidebar.Item
+
+<PropsTable name="sidebar-item" />
+
+### Sidebar.Trigger
+
+<PropsTable name="sidebar-trigger" />

@@ -1,12 +1,27 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import type { RegistryItem } from "./components";
+import {
+  createComponentRegistry,
+  type RegistryComponentName,
+  type RegistryFile,
+  type RegistryItem,
+} from "./components";
 
 export const registryProComponents = {
   "app-shell": "LumenUI AppShell",
+  sidebar: "LumenUI Sidebar",
 } as const;
 
 export type RegistryProComponentName = keyof typeof registryProComponents;
+
+const proComponentDependencies = {
+  "app-shell": [],
+  sidebar: ["button", "scroll-area"],
+} as const satisfies Record<RegistryProComponentName, readonly RegistryComponentName[]>;
+
+const proExternalDependencies: Partial<Record<RegistryProComponentName, readonly string[]>> = {
+  sidebar: ["lucide-react@1.59.0"],
+};
 
 const proRoot = new URL("../../../packages/ui/src/pro/", import.meta.url);
 
@@ -16,20 +31,44 @@ export const proRegistrySources = Object.keys(registryProComponents).map((name) 
 
 export function createProRegistry(name: RegistryProComponentName): RegistryItem {
   const componentSource = new URL(`${name}.tsx`, proRoot);
+  const dependencyItems = proComponentDependencies[name].map(createComponentRegistry);
+  const files = [
+    ...dependencyItems.flatMap((item) => item.files),
+    {
+      path: `components/ui/pro/${name}.tsx`,
+      type: "registry:ui" as const,
+      target: `@ui/pro/${name}.tsx`,
+      content: rewriteProImports(readFileSync(componentSource, "utf8")),
+    },
+  ];
+
   return {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
     name,
     type: "registry:ui",
     title: registryProComponents[name],
-    dependencies: ["cn@0.5.0"],
-    files: [
-      {
-        path: `components/ui/pro/${name}.tsx`,
-        type: "registry:ui",
-        target: `@ui/pro/${name}.tsx`,
-        content: readFileSync(componentSource, "utf8"),
-      },
+    dependencies: [
+      ...new Set([
+        "cn@0.5.0",
+        ...dependencyItems.flatMap((item) => item.dependencies),
+        ...(proExternalDependencies[name] ?? []),
+      ]),
     ],
-    css: {},
+    files: uniqueFiles(files),
+    css: Object.assign({}, ...dependencyItems.map((item) => item.css)),
   };
+}
+
+function uniqueFiles(files: RegistryFile[]) {
+  const unique = new Map<string, RegistryFile>();
+  for (const file of files) {
+    if (!unique.has(file.path)) unique.set(file.path, file);
+  }
+  return [...unique.values()];
+}
+
+function rewriteProImports(content: string) {
+  return content
+    .replaceAll('from "../themes"', 'from "@/lib/lumen"')
+    .replaceAll('from "../components/', 'from "../');
 }

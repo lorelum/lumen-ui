@@ -5,6 +5,142 @@ export interface PropDefinition {
   description: string;
 }
 export const componentProps = {
+  sidebar: [
+    {
+      name: "collapsed",
+      type: "boolean",
+      defaultValue: "—",
+      description: "受控折叠状态；宽度在 256px 与 64px 间切换。",
+    },
+    {
+      name: "defaultCollapsed",
+      type: "boolean",
+      defaultValue: "false",
+      description: "非受控初始折叠状态。",
+    },
+    {
+      name: "onCollapsedChange",
+      type: "(collapsed: boolean) => void",
+      defaultValue: "—",
+      description: "内置 Trigger 请求切换时调用；受控时由调用方更新 collapsed。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "组合 Header、Content 和 Footer；根为 aside，不包裹整个应用。",
+    },
+    { name: "aria-label", type: "string", defaultValue: "—", description: "为侧栏说明用途。" },
+    { name: "ref", type: "Ref<HTMLElement>", defaultValue: "—", description: "指向根 aside。" },
+  ],
+  "sidebar-header": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "固定顶部区域，可组合 Trigger、品牌与新建操作。",
+    },
+    { name: "ref", type: "Ref<HTMLDivElement>", defaultValue: "—", description: "指向顶部 div。" },
+  ],
+  "sidebar-content": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "可滚动内容，通常组合 Group 与 Item。",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLDivElement>",
+      defaultValue: "—",
+      description: "指向外层内容 div，滚动由内部 ScrollArea.Viewport 承担。",
+    },
+  ],
+  "sidebar-footer": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "固定底部区域，可组合账户、设置或摘要。",
+    },
+    { name: "ref", type: "Ref<HTMLDivElement>", defaultValue: "—", description: "指向底部 div。" },
+  ],
+  "sidebar-group": [
+    {
+      name: "label",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "必填分组标题；折叠时仅视觉隐藏，仍为 section 命名。",
+    },
+    { name: "children", type: "ReactNode", defaultValue: "—", description: "该组的导航项。" },
+    { name: "ref", type: "Ref<HTMLElement>", defaultValue: "—", description: "指向分组 section。" },
+  ],
+  "sidebar-item": [
+    {
+      name: "icon",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "装饰性图标；有图标的项在折叠时隐藏正文。",
+    },
+    {
+      name: "active",
+      type: "boolean",
+      defaultValue: "false",
+      description: "当前项外观与 aria-current=true；不改变应用选择值或路由。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "项目名称，折叠后仍提供可访问名称。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "沿用 Button 禁用行为。",
+    },
+    {
+      name: "onClick",
+      type: "MouseEventHandler",
+      defaultValue: "—",
+      description: "由调用方选择任务或执行导航。",
+    },
+    {
+      name: "render",
+      type: "ButtonProps['render']",
+      defaultValue: "—",
+      description: "沿用 Button 的元素组合；链接需按 Button 的 nativeButton 约定配置。",
+    },
+    {
+      name: "ref",
+      type: "ButtonProps['ref']",
+      defaultValue: "—",
+      description: "指向实际行为元素。",
+    },
+  ],
+  "sidebar-trigger": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "折叠方向图标",
+      description: "替换触发器内容；默认有展开/收起的可访问名称。",
+    },
+    { name: "disabled", type: "boolean", defaultValue: "false", description: "禁止切换侧栏。" },
+    {
+      name: "onClick",
+      type: "MouseEventHandler",
+      defaultValue: "—",
+      description: "先执行调用方处理器，再请求切换；支持取消默认处理。",
+    },
+    {
+      name: "render",
+      type: "ButtonProps['render']",
+      defaultValue: "—",
+      description: "沿用 Button 的元素组合。",
+    },
+    { name: "ref", type: "ButtonProps['ref']", defaultValue: "—", description: "指向真实触发器。" },
+  ],
   "app-shell": [
     {
       name: "children",
