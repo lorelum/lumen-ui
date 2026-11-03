@@ -141,7 +141,7 @@ const surface = useMaterial(selectedMaterial, {
 
 Button/Input/Select 触发器保留；大面板、菜单容器通常关闭。关闭的是 `interactive`，不是材质所有反光。触摸移动保持反馈，不用滚动事件清空，也不阻止正常页面滚动。
 
-**焦点**表示键盘或输入的操作位置。MaterialFocus 放在真实表面内，由实际焦点状态驱动：
+**焦点**表示键盘或输入的操作位置。先用 `useControlFocus` 按 [控件焦点机制](../../../../docs/development/控件焦点机制.md) 选择 input/select/button 策略；MaterialFocus 放在真实表面内，由 Hook 的 active 驱动：
 
 ```tsx
 <span
@@ -149,11 +149,11 @@ Button/Input/Select 触发器保留；大面板、菜单容器通常关闭。关
   data-invalid={invalid ? "" : undefined}
   className="relative rounded-lg data-invalid:[--focus-color:var(--destructive)]"
 >
-  <MaterialFocus active={focused && !disabled} glow={variant !== "flat"} />
+  <MaterialFocus active={focus.active} glow={variant !== "flat"} />
   {control}
 </span>
 ```
 
-这是焦点层示意；表面本身还需合并完整 surface props。焦点直接增强已有轮廓，不另叠第二圈 ring；保留强制颜色模式与 focusEffect 关闭时的基础可见焦点。错误只换颜色，不改变轮廓粗细。Select 用 open/键盘焦点合适地控制反馈，不能强行 blur。
+这是焦点层示意；表面本身还需通过 mergeProps 合并完整 surface props 和 focus.focusProps。焦点直接增强已有轮廓，不另叠第二圈 ring；Button 的基础 ring 也由同一 data-focus-visible 控制。保留强制颜色模式与 focusEffect 关闭时的基础可见焦点。错误只换颜色，不改变轮廓粗细。Select 用 open/键盘焦点保持反馈，Combobox 则显示实际编辑焦点，不能强行 blur。
 
 Button 按住的整面高亮是独立组件行为，不推广成所有材质点击后发亮。动画不采用停顿后再变化；减少动态效果下仍保留能辨别状态的静态反馈。

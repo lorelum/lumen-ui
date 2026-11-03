@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type ComponentProps, type CSSProperties, type Ref } from "react";
+import { useRef, type ComponentProps, type CSSProperties, type Ref } from "react";
 import { mergeProps } from "@base-ui/react/merge-props";
 import {
   DayPicker,
@@ -27,6 +27,7 @@ import { Button } from "./button";
 import { Select } from "./select";
 import { MotionMaterialLayers, useMotionMaterialInk } from "./shared/motion-material";
 import { usePressMotion } from "./shared/use-press-motion";
+import { useControlFocus } from "./shared/use-control-focus";
 import styles from "./calendar/calendar.module.css";
 
 export type CalendarProps = Omit<PropsBase, "mode" | "required"> &
@@ -101,17 +102,15 @@ function CalendarDayButton({
   );
   const ink = useMotionMaterialInk({ material: selectedMaterial }, { color: "primary" });
   const press = usePressMotion(Boolean(props.disabled || props.modifiers.disabled));
-  const [focusVisible, setFocusVisible] = useState(false);
+  const focus = useControlFocus({
+    policy: "button",
+    disabled: Boolean(props.disabled || props.modifiers.disabled),
+  });
   return (
     <DayButton
       day={props.day}
       modifiers={props.modifiers}
-      {...mergeProps<"button">(press, props, {
-        onFocus: (event) => setFocusVisible(event.currentTarget.matches(":focus-visible")),
-        onBlur: () => setFocusVisible(false),
-        onPointerDown: () => setFocusVisible(false),
-        onKeyDown: () => setFocusVisible(true),
-      })}
+      {...mergeProps<"button">(press, props, focus.focusProps)}
       data-calendar-endpoint={emphasized ? "" : undefined}
       data-calendar-today={props.modifiers.today ? "" : undefined}
       data-motion-surface={emphasized ? "" : undefined}
@@ -126,7 +125,7 @@ function CalendarDayButton({
             motionColor="primary"
             shadow="none"
           />
-          <MaterialFocus active={focusVisible} glow={false} />
+          <MaterialFocus active={focus.active} glow={false} />
         </>
       )}
       <span className="pointer-events-none relative z-1">{children}</span>

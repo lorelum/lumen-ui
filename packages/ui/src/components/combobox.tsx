@@ -9,6 +9,7 @@ import { cn } from "cn";
 import { controlMaterial, MaterialFocus, useMaterial, type MaterialInput } from "../themes";
 import { FloatingContent, type FloatingPositionProps } from "./shared/floating-content";
 import { formControlAction, formControlInvalid, formControlLayout } from "./shared/form-control";
+import { useControlFocus } from "./shared/use-control-focus";
 
 function ComboboxRoot<Value, Multiple extends boolean | undefined = false, Item = Value>(
   props: Primitive.Root.Props<Value, Multiple, Item>,
@@ -44,7 +45,7 @@ function ControlSurface({
   render: Primitive.InputGroup.Props["render"];
 }) {
   const { className, style, ref, children, ...props } = nativeProps;
-  const [focused, setFocused] = React.useState(false);
+  const focus = useControlFocus({ policy: "input", within: true, disabled: state.disabled });
   const surface = useMaterial(material, {
     surface: "control",
     interactive: !state.disabled && !state.readOnly,
@@ -56,22 +57,14 @@ function ControlSurface({
     ref,
     state: { ...state },
     props: {
-      ...mergeProps<"div">(surface, props, {
-        onFocusCapture: () => setFocused(true),
-        onBlurCapture: (event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
-        },
-      }),
+      ...mergeProps<"div">(surface, props, focus.focusProps),
       "data-material-focus": state.disabled ? undefined : "",
       "data-invalid": formControlInvalid(state.valid, props["aria-invalid"]) ? "" : undefined,
       className: cn(surface.className, className),
       style: { ...surface.style, ...style },
       children: (
         <>
-          <MaterialFocus
-            active={(focused || state.open) && !state.disabled}
-            glow={variant !== "flat"}
-          />
+          <MaterialFocus active={focus.active} glow={variant !== "flat"} />
           {children}
         </>
       ),

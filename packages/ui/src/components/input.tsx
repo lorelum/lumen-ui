@@ -1,11 +1,13 @@
 import { Input as InputPrimitive } from "@base-ui/react/input";
 import { useRender } from "@base-ui/react/use-render";
-import { useRef, useState, type ReactElement, type ComponentPropsWithRef } from "react";
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRef, type ReactElement, type ComponentPropsWithRef } from "react";
 import { Minus, Plus } from "lucide-react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 import { controlMaterial, MaterialFocus, useMaterial, type MaterialInput } from "../themes";
 import { formControlInvalid, formControlLayout, formControlStepper } from "./shared/form-control";
+import { useControlFocus } from "./shared/use-control-focus";
 
 const inputVariants = cva("flex w-full", {
   variants: {
@@ -37,7 +39,13 @@ function InputSurface({
   render: InputPrimitive.Props["render"];
 }) {
   const { className, style, ref, ...props } = nativeProps as ComponentPropsWithRef<"input">;
-  const [focused, setFocused] = useState(false);
+  // A readonly popup input is a picker trigger, while ordinary readonly text remains an input.
+  const focus = useControlFocus({
+    policy: props.readOnly && props["aria-haspopup"] ? "select" : "input",
+    open: props["aria-expanded"] === true || props["aria-expanded"] === "true",
+    disabled: state.disabled,
+    within: true,
+  });
   const inputRef = useRef<HTMLInputElement | null>(null);
   const isNumber = props.type === "number";
   const step = (direction: 1 | -1) => {
@@ -83,9 +91,7 @@ function InputSurface({
   });
   return (
     <span
-      {...surface}
-      onFocusCapture={() => setFocused(true)}
-      onBlurCapture={() => setFocused(false)}
+      {...mergeProps<"span">(surface, focus.focusProps)}
       data-slot="input-surface"
       data-material-focus={focusEffect && !state.disabled ? "" : undefined}
       data-disabled={state.disabled ? "" : undefined}
@@ -93,9 +99,7 @@ function InputSurface({
       className={cn(surface.className, className, invalidOutlineClassName)}
       style={{ ...surface.style, ...style }}
     >
-      {focusEffect && (
-        <MaterialFocus active={focused && !state.disabled} glow={shadow !== "none"} />
-      )}
+      {focusEffect && <MaterialFocus active={focus.active} glow={shadow !== "none"} />}
       {input}
       {isNumber && (
         <span className="absolute inset-y-0 right-1.5 z-2 flex items-center gap-0.5">

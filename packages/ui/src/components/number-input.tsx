@@ -8,6 +8,7 @@ import { Minus, Plus } from "lucide-react";
 import { cn } from "cn";
 import { controlMaterial, MaterialFocus, useMaterial, type MaterialInput } from "../themes";
 import { formControlInvalid, formControlLayout, formControlStepper } from "./shared/form-control";
+import { useControlFocus } from "./shared/use-control-focus";
 
 function classes<State>(
   base: string,
@@ -50,7 +51,7 @@ function GroupSurface({
   render: Primitive.Group.Props["render"];
 }) {
   const { className, style, ref, children, ...props } = nativeProps;
-  const [focused, setFocused] = React.useState(false);
+  const focus = useControlFocus({ policy: "input", within: true, disabled: state.disabled });
   const invalid = formControlInvalid(state.valid, props["aria-invalid"]);
   const surface = useMaterial(material, {
     surface: "control",
@@ -63,25 +64,19 @@ function GroupSurface({
     ref,
     state: { ...state },
     props: {
-      ...mergeProps<"div">(surface, props, {
-        onFocusCapture: () => setFocused(true),
-        onBlurCapture: (event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
-        },
-      }),
+      ...mergeProps<"div">(surface, props, focus.focusProps),
       "data-material-focus": focusEffect && !state.disabled ? "" : undefined,
       "data-invalid": invalid ? "" : undefined,
       className: cn(
         surface.className,
         className,
+        !focusEffect && "data-focus-visible:outline-1 data-focus-visible:outline-ring",
         !focusEffect && invalid && "outline-1 outline-offset-0 outline-destructive/50",
       ),
       style: { ...surface.style, ...style },
       children: (
         <>
-          {focusEffect && (
-            <MaterialFocus active={focused && !state.disabled} glow={variant !== "flat"} />
-          )}
+          {focusEffect && <MaterialFocus active={focus.active} glow={variant !== "flat"} />}
           {children}
         </>
       ),

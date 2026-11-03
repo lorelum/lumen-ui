@@ -167,9 +167,18 @@
   }
 }
 
-.lumen-material:focus-visible:not(:has(> .lumen-material-focus)) {
+.lumen-material:is(
+    [data-focus-managed][data-focus-visible],
+    :focus-visible:not([data-focus-managed])
+  ):not(:has(> .lumen-material-focus)) {
   outline: 2px solid var(--ring, var(--lumen-ink));
   outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  .lumen-material[data-focus-managed][data-focus-visible] {
+    outline-color: Highlight;
+  }
 }
 
 /* 输入框的焦点显示在同一个材质轮廓上，原生输入只负责文字和编辑。 */

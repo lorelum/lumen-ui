@@ -60,6 +60,8 @@ export type { ExampleProps, ExampleContentProps, ExampleItemProps };
 - **外观状态**：是否展示焦点效果、拖动位置等；只在 Primitive 没提供所需信息时补充。坐标存在 ref/CSS 变量，不逐帧触发 React 渲染。
 - **业务状态**：保存结果、服务器错误、消息历史，由调用方维护。
 
+焦点反馈接 `shared/use-control-focus.ts`，详见 [控件焦点机制](../../../../docs/development/控件焦点机制.md)。输入用 input 策略保持真实编辑焦点，Select 用 select 策略组合 Primitive open 与键盘可见焦点，Button/离散选择控件用 button 策略。多部件表面用 within；portaled popup 不算该表面的 DOM 后代。React Aria useFocusRing 统一交互方式，组件不再自行采样 :focus-visible 或监听 document。保留 Primitive 焦点恢复，不用 blur 消除鼠标操作后的光圈；只读 popup Input 根据实际 aria 语义走选择策略。
+
 `useMaterial` 返回的不仅是 style/className，还有指针事件与 data 属性。展开后必须合并事件，不能用一次 `{...props}` 抹掉共享交互。函数形式 className/style 必须用实际 state 求值；ref/render 留在真正可聚焦、可输入或触发的元素。具体写法见 `assets/control-surface.tsx`：在独立 React 组件内调用 Hook，经 `useRender` 回到 Primitive 的同一个 DOM，不新增包裹层。
 
 `render` 是扩展真实元素，不是往外再套一个任意 div。若替换成链接，沿用 Primitive 的 nativeButton 等契约；示例不能因此真的离开页面。

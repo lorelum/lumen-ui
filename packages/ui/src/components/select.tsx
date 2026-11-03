@@ -10,6 +10,7 @@ import { controlMaterial, MaterialFocus, useMaterial, type MaterialInput } from 
 import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "lucide-react";
 import { FloatingContent, type FloatingPositionProps } from "./shared/floating-content";
 import { formControlInvalid, formControlLayout } from "./shared/form-control";
+import { useControlFocus } from "./shared/use-control-focus";
 
 function SelectRoot<Value, Multiple extends boolean | undefined = false>(
   props: SelectPrimitive.Root.Props<Value, Multiple>,
@@ -59,7 +60,7 @@ function SelectTriggerSurface({
   render: SelectPrimitive.Trigger.Props["render"];
 }) {
   const { className, style, children, ref, ...props } = nativeProps;
-  const [focusVisible, setFocusVisible] = React.useState(false);
+  const focus = useControlFocus({ policy: "select", open: state.open, disabled: state.disabled });
   const {
     className: materialClassName,
     style: materialStyle,
@@ -72,22 +73,14 @@ function SelectTriggerSurface({
   const invalid = formControlInvalid(state.valid, props["aria-invalid"]);
 
   const buttonProps = {
-    ...mergeProps<"button">(surfaceProps, props, {
-      onFocus: (event) => setFocusVisible(event.currentTarget.matches(":focus-visible")),
-      onBlur: () => setFocusVisible(false),
-      onPointerDown: () => setFocusVisible(false),
-      onKeyDown: () => setFocusVisible(true),
-    }),
+    ...mergeProps<"button">(surfaceProps, props, focus.focusProps),
     className: cn(materialClassName, className),
     style: { ...materialStyle, ...style },
     "data-material-focus": state.disabled ? undefined : "",
     "data-invalid": invalid ? "" : undefined,
     children: (
       <>
-        <MaterialFocus
-          active={(focusVisible || state.open) && !state.disabled}
-          glow={variant !== "flat"}
-        />
+        <MaterialFocus active={focus.active} glow={variant !== "flat"} />
         {children}
       </>
     ),

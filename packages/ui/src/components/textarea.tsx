@@ -1,14 +1,9 @@
 import { Field as FieldPrimitive } from "@base-ui/react/field";
 import { mergeProps } from "@base-ui/react/merge-props";
-import {
-  useLayoutEffect,
-  useRef,
-  useState,
-  type ComponentPropsWithRef,
-  type ReactElement,
-} from "react";
+import { useLayoutEffect, useRef, type ComponentPropsWithRef, type ReactElement } from "react";
 import { cn } from "cn";
 import { controlMaterial, MaterialFocus, useMaterial, type MaterialInput } from "../themes";
+import { useControlFocus } from "./shared/use-control-focus";
 
 export type TextareaProps = Omit<ComponentPropsWithRef<"textarea">, "children"> & {
   variant?: "glass" | "flat";
@@ -38,7 +33,7 @@ function TextareaSurface({
   focusEffect: boolean;
 }) {
   const elementRef = useRef<HTMLTextAreaElement | null>(null);
-  const [focused, setFocused] = useState(false);
+  const focus = useControlFocus({ policy: "input", within: true, disabled: state.disabled });
   const surface = useMaterial(material, {
     interactive: !state.disabled,
     shadow: variant === "flat" ? "none" : "sm",
@@ -110,23 +105,19 @@ function TextareaSurface({
   });
   return (
     <span
-      {...surface}
+      {...mergeProps<"span">(surface, focus.focusProps)}
       data-slot="textarea-surface"
       data-variant={variant}
       data-disabled={state.disabled ? "" : undefined}
       data-invalid={invalid ? "" : undefined}
       data-material-focus={focusEffect && !state.disabled ? "" : undefined}
-      onFocusCapture={() => setFocused(true)}
-      onBlurCapture={() => setFocused(false)}
       className={cn(
         surface.className,
         "relative block w-full min-w-0 rounded-lg font-normal tracking-[-0.015em] data-disabled:opacity-50 data-invalid:[--focus-color:var(--destructive)] data-invalid:[--ring:var(--destructive)]",
         !focusEffect && invalid && "outline-1 outline-destructive/50",
       )}
     >
-      {focusEffect && (
-        <MaterialFocus active={focused && !state.disabled} glow={variant !== "flat"} />
-      )}
+      {focusEffect && <MaterialFocus active={focus.active} glow={variant !== "flat"} />}
       <textarea
         {...merged}
         ref={(element) => {

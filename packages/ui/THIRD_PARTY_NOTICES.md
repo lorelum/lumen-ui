@@ -40,7 +40,7 @@ Image.Preview 使用 Yet Another React Lightbox 及其 Zoom 插件作为外部�
 
 ## React Aria / React Stately — Apache-2.0
 
-ColorPicker 使用 Adobe 的 @react-aria/color 与 @react-stately/color 作为外部运行依赖，处理颜色解析、色彩通道、二维选择与无障碍交互。许可证随对应包分发。
+ColorPicker 使用 Adobe 的 @react-aria/color 与 @react-stately/color 作为外部运行依赖，处理颜色解析、色彩通道、二维选择与无障碍交互。控件的共享焦点机制使用 react-aria 的 useFocusRing 跟踪真实焦点和交互方式。许可证随对应包分发。
 
 ## React DayPicker — MIT
 

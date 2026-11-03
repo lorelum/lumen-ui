@@ -37,6 +37,8 @@
 
 用户明确排除某类测试时遵守；本次明确要求触摸拖动时才做对应触摸操作，不能把一次“不要测移动端”理解为组件永久无需触摸支持。
 
+修改共享焦点时，至少在 Select 验证鼠标展开后于 portal 内按 Escape，以及键盘展开后用鼠标选择；恢复后的 data-focus-visible 与 MaterialFocus 应跟随关闭动作的方式。另确认 Combobox 关闭后 activeElement 仍是输入且可以继续输入，Dropdown 的 Button 不因菜单 open 伪造输入焦点。分别记录 DOM focus、可见焦点、open 与 hover，不从光圈截图反推真实焦点；具体矩阵见 [控件焦点机制](../../../../docs/development/控件焦点机制.md)。
+
 浮层位移需要分别量两类坐标：触发器相对预览容器的位置，以及页面和可滚动祖先的 scrollTop。先把控件滚入视口并等上一轮退出结束，再测打开前后，避免把测试工具自动 scrollIntoView 算成组件缺陷。若容器尺寸和 scrollTop 不变而控件移动，检查 Portal 包装是否新增 flex/grid 布局项及 gap；若 scrollTop 改变，再追焦点或滚动锁。选择关闭与 Escape 都应恢复稳定几何，不用 scrollTo 或 blur 抵消。
 
 ## 内容核对先于截图结论

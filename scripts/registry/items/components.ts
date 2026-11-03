@@ -103,6 +103,7 @@ const styles = [
 ];
 
 export const registrySources = [
+  new URL("shared/use-control-focus.ts", componentRoot),
   new URL("shared/form-control.ts", componentRoot),
   new URL("shimmer/shimmer.module.css", componentRoot),
   new URL("cascader/path.ts", componentRoot),
@@ -181,7 +182,7 @@ export const registrySources = [
 
 export function createComponentRegistry(name: RegistryComponentName): RegistryItem {
   const componentSource = new URL(`${name}.tsx`, componentRoot);
-  return {
+  const item: RegistryItem = {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
     name,
     type: "registry:ui",
@@ -232,6 +233,31 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
         : []),
     ],
     files: [
+      ...([
+        "button",
+        "input",
+        "textarea",
+        "select",
+        "combobox",
+        "number-input",
+        "checkbox",
+        "radio",
+        "switch",
+        "slider",
+        "toggle",
+        "calendar",
+        "dialog",
+        "code-block",
+      ].includes(name)
+        ? [
+            {
+              path: "components/ui/shared/use-control-focus.ts",
+              type: "registry:ui" as const,
+              target: "@ui/shared/use-control-focus.ts",
+              content: readFileSync(new URL("shared/use-control-focus.ts", componentRoot), "utf8"),
+            },
+          ]
+        : []),
       ...(["input", "select", "combobox", "number-input", "cascader"].includes(name)
         ? [
             {
@@ -674,4 +700,9 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
     ],
     css: { '@import "@/lib/lumen/theme.css"': {} },
   };
+  // Composed entries inherit helper files, so derive the dependency from the final closure.
+  if (item.files.some((file) => file.path === "components/ui/shared/use-control-focus.ts")) {
+    item.dependencies.push("react-aria@3.53.1");
+  }
+  return item;
 }

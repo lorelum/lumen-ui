@@ -1,4 +1,4 @@
-import { useState, type ReactElement } from "react";
+import type { ReactElement } from "react";
 import { Radio as RadioPrimitive } from "@base-ui/react/radio";
 import { useRender } from "@base-ui/react/use-render";
 import { mergeProps } from "@base-ui/react/merge-props";
@@ -13,6 +13,7 @@ import {
 import type { RadioVariant } from "../radio";
 import { MotionMaterialLayers, useMotionMaterialInk } from "../shared/motion-material";
 import { usePressMotion } from "../shared/use-press-motion";
+import { useControlFocus } from "../shared/use-control-focus";
 
 type RadioRender = Exclude<NonNullable<RadioPrimitive.Root.Props<unknown>["render"]>, ReactElement>;
 type RadioSurfaceProps = {
@@ -38,7 +39,7 @@ export function RadioSurface({
 }: RadioSurfaceProps) {
   const { className, style, children, ref, ...props } = nativeProps;
   const { theme, mode } = useLumenTheme();
-  const [focusVisible, setFocusVisible] = useState(false);
+  const focus = useControlFocus({ policy: "button", disabled: state.disabled });
   const pressMotion = usePressMotion(state.disabled || state.readOnly);
   const invalid =
     state.valid === false ||
@@ -67,12 +68,7 @@ export function RadioSurface({
     state: { ...state },
     stateAttributesMapping: { checked: () => null },
     props: {
-      ...mergeProps<"span">(pressMotion, props, {
-        onFocus: (event) => setFocusVisible(event.currentTarget.matches(":focus-visible")),
-        onBlur: () => setFocusVisible(false),
-        onPointerDown: () => setFocusVisible(false),
-        onKeyDown: () => setFocusVisible(true),
-      }),
+      ...mergeProps<"span">(pressMotion, props, focus.focusProps),
       "data-material-focus": state.disabled ? undefined : "",
       "data-motion-surface": "",
       "data-motion-selected": emphasized ? "" : undefined,
@@ -91,10 +87,7 @@ export function RadioSurface({
             motionColor={motionColor ?? activeColor}
             shadow={variant === "flat" ? "none" : "sm"}
           />
-          <MaterialFocus
-            active={!state.disabled && focusVisible}
-            glow={variant !== "flat" && focusVisible}
-          />
+          <MaterialFocus active={focus.active} glow={variant !== "flat"} />
           <RadioPrimitive.Indicator
             keepMounted
             data-slot="radio-indicator"

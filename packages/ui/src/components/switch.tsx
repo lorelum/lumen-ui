@@ -1,4 +1,4 @@
-import { useState, type ReactElement } from "react";
+import type { ReactElement } from "react";
 import { Switch as SwitchPrimitive } from "@base-ui/react/switch";
 import { useRender } from "@base-ui/react/use-render";
 import { mergeProps } from "@base-ui/react/merge-props";
@@ -13,6 +13,7 @@ import {
 import { MotionMaterialLayers, useMotionMaterialInk } from "./shared/motion-material";
 import { usePressMotion } from "./shared/use-press-motion";
 import { useSwitchDrag } from "./switch/use-switch-drag";
+import { useControlFocus } from "./shared/use-control-focus";
 
 export type SwitchProps = Omit<SwitchPrimitive.Root.Props, "color"> & {
   size?: "sm" | "default" | "lg";
@@ -45,7 +46,7 @@ function SwitchSurface({
 }) {
   const { className, style, children, ref, ...props } = nativeProps;
   const { theme, mode } = useLumenTheme();
-  const [focusVisible, setFocusVisible] = useState(false);
+  const focus = useControlFocus({ policy: "button", disabled: state.disabled });
   const pressMotion = usePressMotion(state.disabled || state.readOnly);
   const drag = useSwitchDrag(state.disabled || state.readOnly);
   const invalid =
@@ -61,12 +62,7 @@ function SwitchSurface({
     state: { ...state },
     stateAttributesMapping: { checked: () => null },
     props: {
-      ...mergeProps<"span">(pressMotion, drag, props, {
-        onFocus: (event) => setFocusVisible(event.currentTarget.matches(":focus-visible")),
-        onBlur: () => setFocusVisible(false),
-        onPointerDown: () => setFocusVisible(false),
-        onKeyDown: () => setFocusVisible(true),
-      }),
+      ...mergeProps<"span">(pressMotion, drag, props, focus.focusProps),
       "data-material-focus": state.disabled ? undefined : "",
       "data-motion-selected": state.checked ? "" : undefined,
       "data-invalid": invalid ? "" : undefined,
@@ -94,7 +90,7 @@ function SwitchSurface({
               color: material ? activeColor : undefined,
             }}
           />
-          <MaterialFocus active={!state.disabled && focusVisible} />
+          <MaterialFocus active={focus.active} />
           {children}
         </>
       ),

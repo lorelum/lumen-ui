@@ -31,6 +31,8 @@ Pro 的 `src/pro/` 与 `@lorelum/lumen-ui/pro/...` 是独立边界，实施时�
 
 表单控件的 `shared/form-control.ts` 必须随 Input、Select、Combobox、NumberInput 和 Cascader 交付；DatePicker、Calendar、ColorPicker、Command 等组合入口通过组件依赖闭包获得它。改共享布局后核对这些生成项的本地 import 与文件目标，不能只检查直接组件。
 
+使用共享焦点的组件还需包含 `shared/use-control-focus.ts` 与 `react-aria` 直接运行依赖。组合入口按最终文件闭包继承该依赖，不能只给直接使用 Hook 的根组件登记；registrySources 同时监听 Hook。
+
 registry 主产物为 `packages/ui/registry/example.json`；文档站提供 `/r/example.json`。公开命令从现有安装配置读取正式地址，禁止从浏览器 origin 生成 localhost 安装命令。
 
 ## 文档站的发现与导出

@@ -1,4 +1,4 @@
-import { useState, type ReactElement } from "react";
+import type { ReactElement } from "react";
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox";
 import { useRender } from "@base-ui/react/use-render";
 import { mergeProps } from "@base-ui/react/merge-props";
@@ -13,6 +13,7 @@ import {
 } from "../../themes";
 import { checkboxMaterial, type CheckboxVariant } from "./appearance";
 import { CheckboxMark } from "./mark";
+import { useControlFocus } from "../shared/use-control-focus";
 
 type CheckboxRender = Exclude<NonNullable<CheckboxPrimitive.Root.Props["render"]>, ReactElement>;
 
@@ -35,7 +36,7 @@ export function CheckboxSurface({
 }: CheckboxSurfaceProps) {
   const { className, style, children, ref, ...props } = nativeProps;
   const { theme, mode } = useLumenTheme();
-  const [focusVisible, setFocusVisible] = useState(false);
+  const focus = useControlFocus({ policy: "button", disabled: state.disabled });
   const invalid =
     state.valid === false ||
     (props["aria-invalid"] !== undefined &&
@@ -70,12 +71,7 @@ export function CheckboxSurface({
     // checked / unchecked 的标记由 Primitive 计算，半选时不额外添加 checked。
     stateAttributesMapping: { checked: () => null },
     props: {
-      ...mergeProps<"span">(surfaceProps, props, {
-        onFocus: (event) => setFocusVisible(event.currentTarget.matches(":focus-visible")),
-        onBlur: () => setFocusVisible(false),
-        onPointerDown: () => setFocusVisible(false),
-        onKeyDown: () => setFocusVisible(true),
-      }),
+      ...mergeProps<"span">(surfaceProps, props, focus.focusProps),
       "data-material-focus": state.disabled ? undefined : "",
       "data-invalid": invalid ? "" : undefined,
       className: cn(
@@ -87,10 +83,7 @@ export function CheckboxSurface({
       style: { ...materialStyle, ...style },
       children: (
         <>
-          <MaterialFocus
-            active={!state.disabled && focusVisible}
-            glow={variant !== "flat" && focusVisible}
-          />
+          <MaterialFocus active={focus.active} glow={variant !== "flat"} />
           <CheckboxPrimitive.Indicator
             keepMounted
             data-slot="checkbox-indicator"

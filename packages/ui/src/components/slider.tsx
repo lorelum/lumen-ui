@@ -13,6 +13,7 @@ import {
 } from "../themes";
 import { MotionMaterialLayers, useMotionMaterialInk } from "./shared/motion-material";
 import { usePressMotion } from "./shared/use-press-motion";
+import { useControlFocus } from "./shared/use-control-focus";
 
 export type SliderProps<Value extends number | readonly number[] = number | readonly number[]> =
   Omit<SliderPrimitive.Root.Props<Value>, "color"> & { color?: MaterialColor };
@@ -123,8 +124,8 @@ function Surface({
 }) {
   const appearance = React.useContext(Appearance);
   const { theme, mode } = useLumenTheme();
-  const [focused, setFocused] = React.useState(false);
   const disabled = state.disabled || thumbDisabled === true;
+  const focus = useControlFocus({ policy: "button", within: true, disabled });
   const pressMotion = usePressMotion(disabled || kind !== "thumb", [
     "ArrowLeft",
     "ArrowRight",
@@ -156,21 +157,7 @@ function Surface({
     ref,
     state: { ...state, disabled },
     props: {
-      ...mergeProps<"div">(
-        surface,
-        pressMotion,
-        props,
-        kind === "thumb"
-          ? {
-              onFocusCapture: (event) =>
-                setFocused(
-                  event.target instanceof Element && event.target.matches(":focus-visible"),
-                ),
-              onBlurCapture: () => setFocused(false),
-              onPointerDown: () => setFocused(false),
-            }
-          : {},
-      ),
+      ...mergeProps<"div">(surface, pressMotion, props, kind === "thumb" ? focus.focusProps : {}),
       "data-material-focus": kind === "thumb" ? "" : undefined,
       "data-motion-surface": kind === "thumb" ? "" : undefined,
       "data-motion-phase":
@@ -199,7 +186,7 @@ function Surface({
               motionColor={motionColor ?? resolvedColor}
             />
           )}
-          {kind === "thumb" && <MaterialFocus active={focused && !disabled} />}
+          {kind === "thumb" && <MaterialFocus active={focus.active} />}
           {children}
         </>
       ),
