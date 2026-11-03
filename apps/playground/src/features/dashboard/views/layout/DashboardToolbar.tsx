@@ -1,26 +1,23 @@
-import { Moon, Sun, RotateCcw, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import type { ReactNode } from "react";
+import { RotateCcw, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { Button } from "@lorelum/lumen-ui/components/button";
 import { themePresets } from "@lorelum/lumen-ui-theme";
 
-interface Props {
-  dark: boolean;
-  embedded?: boolean;
-  onToggleMode: () => void;
+interface DashboardToolbarProps {
   onReset: () => void;
   sidebarCollapsed: boolean;
   onToggleSidebar: () => void;
+  children: ReactNode;
 }
 
-export function ExampleToolbar({
-  dark,
-  embedded = false,
-  onToggleMode,
+export function DashboardToolbar({
   onReset,
   sidebarCollapsed,
   onToggleSidebar,
-}: Props) {
+  children,
+}: DashboardToolbarProps) {
   return (
-    <header className="flex h-[72px] shrink-0 items-center justify-between gap-4 px-8 py-4 max-[600px]:h-16 max-[600px]:px-5 max-[600px]:py-3">
+    <div className="flex h-[72px] shrink-0 items-center justify-between gap-4 px-8 py-4 max-[600px]:h-16 max-[600px]:px-5 max-[600px]:py-3">
       <div className="flex items-center gap-[18px] max-[600px]:gap-3">
         <Button
           className="max-[900px]:hidden"
@@ -46,19 +43,8 @@ export function ExampleToolbar({
           <RotateCcw data-icon="inline-start" />
           重置
         </Button>
-        {!embedded && (
-          <Button
-            variant="glass"
-            color="default"
-            size="icon-sm"
-            onClick={onToggleMode}
-            aria-label={dark ? "切换亮色模式" : "切换暗色模式"}
-            aria-pressed={dark}
-          >
-            {dark ? <Sun /> : <Moon />}
-          </Button>
-        )}
+        {children}
       </div>
-    </header>
+    </div>
   );
 }

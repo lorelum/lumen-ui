@@ -1,1 +1,3 @@
-import "../../playground/src/main";
+import { mountDemo } from "../../playground/src/main";
+
+mountDemo("dashboard");

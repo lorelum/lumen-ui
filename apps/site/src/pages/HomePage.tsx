@@ -1,8 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { Button } from "@lorelum/lumen-ui/components/button";
-import { ExampleFrame } from "../features/showcase/ExampleFrame";
-import { AppearanceControls } from "../features/appearance/AppearanceControls";
+import { ExampleShowcase } from "../features/showcase/ExampleShowcase";
 export function HomePage() {
   return (
     <>
@@ -48,27 +47,7 @@ export function HomePage() {
             <ArrowRight data-icon="inline-end" />
           </Button>
         </section>
-        <section id="example" aria-label="Dashboard 示例">
-          <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-sm font-medium">Dashboard</h2>
-            <a
-              className="flex items-center gap-1 text-xs text-muted-foreground"
-              href="/examples/dashboard/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              独立打开
-              <ArrowUpRight size={14} />
-            </a>
-          </div>
-          <div className="overflow-hidden rounded-[20px] border border-border shadow-md">
-            <ExampleFrame />
-          </div>
-          <AppearanceControls />
-          <p className="text-xs leading-[1.8] text-muted-foreground">
-            预览使用真实组件。调整外观会保留示例中的操作；具名预设仅有 Linen。
-          </p>
-        </section>
+        <ExampleShowcase />
         <section className="grid grid-cols-3 gap-12 py-[72px] max-[900px]:gap-6 max-[600px]:grid-cols-1 max-[600px]:gap-6 max-[600px]:py-12">
           <Link
             className="border-t border-[var(--border)] pt-6"

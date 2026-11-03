@@ -26,6 +26,10 @@
       "types": "./dist/components/*.d.ts",
       "import": "./dist/components/*.js"
     },
+    "./pro/*": {
+      "types": "./dist/pro/*.d.ts",
+      "import": "./dist/pro/*.js"
+    },
     "./themes": {
       "types": "./dist/themes.d.ts",
       "import": "./dist/themes.js"

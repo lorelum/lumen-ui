@@ -1,18 +1,22 @@
 # LumenUI
 
-基于 shadcn/ui 的 React 组件库。组件包为 `@lorelum/lumen-ui`，主题源为 `@lorelum/lumen-ui-theme`，`apps/playground` 用真实组件组成 Dashboard，`apps/site` 提供 Vite + Fumadocs 文档站与 iframe 演示。
+基于 shadcn/ui 的 React 组件库。组件包为 `@lorelum/lumen-ui`，主题源为 `@lorelum/lumen-ui-theme`，`apps/playground` 用真实组件组成 Agent 工作台与 Dashboard，`apps/site` 提供 Vite + Fumadocs 文档站与同源 iframe 演示。
 
 ## 开发
 
 ```sh
 bun install --frozen-lockfile
 bun run dev          # 文档站 http://127.0.0.1:5179
-bun run dev:example  # 独立 Dashboard
+bun run dev:example  # Playground，根入口兼容 Dashboard
 ```
 
-Dashboard 使用固定视口高度的左右布局：桌面侧栏可收起为图标栏，顶部导航独立固定，只有右侧 main 内容滚动。窄屏使用固定的顶部导航。
+两个开发服务均提供 `/examples/agent/` 与 `/examples/dashboard/`。两套 demo 共用挂载、Provider、样式与外观控件，直接使用 AppShell 的固定视口布局。Dashboard 桌面侧栏可收起，页头固定，只有 main 内容滚动；窄屏使用顶部导航。
 
-首页在 iframe 中展示 Dashboard，下方提供亮暗、颜色方案与圆角调整；文档页提供预览/代码切换、用法和参数表。页面使用唯一预设 Linen；顶栏切换亮暗模式，也可以重置演示数据。侧栏可进入概览、项目和团队成员。项目支持搜索、筛选、排序、收藏、多选完成、新建与详情；待办可以勾选。项目修改只保留在页面会话中，外观偏好保存在本机。图表使用固定的 10 月样本，不连接业务服务。
+首页可切换两套 iframe 并独立打开。外观支持亮暗、颜色、圆角和动作手形；修改外观保留页面输入，切换 demo 重新载入对应示例。独立页面通过顶栏“外观”使用同一组控件。文档提供预览、真实源码与参数；唯一具名预设为 Linen。
+
+Agent 页面以静态欢迎与 Northstar 简报内容展示组件组合；Dashboard 保留概览、项目、成员、搜索筛选、收藏、多选完成、新建详情与待办。演示内容不连接模型或业务服务；项目修改只在页面会话内保留，外观偏好保存在本机。
+
+Pro 按“研发一个组件、立即实装一个区域”的循环推进。进行中的阶段、交付范围与验证证据见 [双 Demo 任务](docs/development/pro-demos/tasks.md)，设计边界见[总览](docs/development/pro-demos/README.md)。
 
 ```sh
 bun run typecheck
@@ -34,6 +38,7 @@ packages/
     index.ts             # 预设名称与默认值
     theme.css            # CSS 入口
   ui/src/components/     # shadcn 组件、变体与公开 API
+  ui/src/pro/            # 可独立安装的组合组件
 apps/site/
   content/docs/          # 中文 MDX 与组件参考
   src/features/          # 文档预览、参数表、外观控制与 iframe
@@ -41,6 +46,8 @@ apps/site/
 apps/playground/src/
   app/model/             # 外观偏好
   app/views/             # 示例工具栏
+  entries/               # Agent 与 Dashboard 的显式入口
+  features/agent/        # 展示 fixtures 与页面组合
   features/dashboard/
     model/               # 项目类型与演示数据
     view-models/         # 筛选、选择、新建等页面状态

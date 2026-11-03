@@ -4,8 +4,9 @@
 
 - 品牌名称为 LumenUI，仓库和目录为 `lumen-ui`，组件包为 `@lorelum/lumen-ui`。仓库保持 private；公开仓库、发布 npm、部署和推送须有任务授权，构建不等于发布。
 - 使用 Bun、严格 TypeScript、OXC。文档站使用 Vite、TanStack Router、Fumadocs，不使用 Next.js。
-- `packages/ui` 维护 shadcn / Base UI 组件及工具；`packages/theme` 是主题、材质参数与 Tailwind 语义映射的唯一来源；`apps/site` 维护文档与材质调参页；`apps/playground` 组合真实组件演示 Dashboard。
+- `packages/ui` 维护 shadcn / Base UI 组件及工具，Pro 位于 `src/pro`；`packages/theme` 是主题、材质参数与 Tailwind 语义映射的唯一来源；`apps/site` 维护文档与材质调参页；`apps/playground` 组合真实组件展示 Agent 工作台和 Dashboard。
 - 按功能组织目录，区分 model、view-models、views；一个文件负责一件事，不靠拆文件代替模块划分。演示状态留在应用，不进入组件包。
+- 双 Demo 按 [tasks](docs/development/pro-demos/tasks.md) 持续跟踪，先完成共用入口，再逐个研发 Pro 并立即实装页面。demo 重在展示组件；数据用短小 fixtures，局部 hook 管交互，不预建 runtime、API client、持久会话或业务 store。没有独立职责就不创建空层。
 - React 为 peer dependency，产物不内置 React，不泄漏源码 alias。scoped 与 unscoped 包共用源码，只在临时打包目录改包名，不维护第二套组件。
 - 组件包不引入文档站、业务 Router、认证或权限框架，不请求业务接口。不为假设中的扩展预建框架，不保留已废弃 API 的兼容分支。
 
@@ -124,7 +125,7 @@
 - 预览在上，展开代码在下，代码使用 Fumadocs / Shiki 高亮。控制间距，不在代码末尾额外留空行；源码空行服从 formatter，不手工添加装饰性空白。
 - 预览右上角保留白、黑、彩色背景切换；彩色背景复用 Lumen 的 tahoe-flow.svg。单个预览设置不改变全站主题，不在示例内部重复添加亮暗开关或带背景的外壳。预览外框不裁剪弹层，避免成为错误的定位避让边界；背景用圆角处理，源码区单独裁剪。
 - 复制 Markdown、查看 Markdown、代码复制等使用 Fumadocs 官方组件和惯例，不自造重复控件。
-- 首页以同源 iframe 展示真实 Dashboard，下面提供外观调整，不复制 Dashboard 实现。iframe 消息核对 origin、source 和设置类型，调整外观不刷新整页或丢失演示状态。
+- 首页以同源 iframe 切换 Agent 与 Dashboard，下面提供共用外观调整，不复制 demo 实现。iframe 消息核对 origin、source 和完整设置类型，preset/mode/color/radius/pointer 更新不刷新页面或丢失演示状态；只有切换 demo 才重新载入 iframe。
 - Dashboard 使用固定视口壳、可折叠侧栏和固定 navbar，只有 main 滚动，保留移动端可用布局。
 
 ## 验证与交付

@@ -5,6 +5,143 @@ export interface PropDefinition {
   description: string;
 }
 export const componentProps = {
+  "app-shell": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "组合 AppShell.Navigation、Header、Main 与 Aside。",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLDivElement>",
+      defaultValue: "—",
+      description: "指向根 div。",
+    },
+    {
+      name: "className",
+      type: "string",
+      defaultValue: "内置布局类",
+      description: "合并到根布局；可覆盖默认高度或网格样式。",
+    },
+    {
+      name: "style",
+      type: "CSSProperties",
+      defaultValue: "—",
+      description: "根 div 的行内样式。",
+    },
+  ],
+  "app-shell-navigation": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "导航区域内容；可使用现有 aside 或其他布局内容。",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLDivElement>",
+      defaultValue: "—",
+      description: "指向导航结构槽的 div。",
+    },
+    {
+      name: "className",
+      type: "string",
+      defaultValue: "内置网格位置",
+      description: "合并到 div；可设置导航宽度。默认位于第一列并跨两行。",
+    },
+    {
+      name: "style",
+      type: "CSSProperties",
+      defaultValue: "—",
+      description: "导航结构槽的行内样式。",
+    },
+  ],
+  "app-shell-header": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "页头内容。",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLElement>",
+      defaultValue: "—",
+      description: "指向实际 header。",
+    },
+    {
+      name: "className",
+      type: "string",
+      defaultValue: "内置网格位置",
+      description: "合并到 header；默认位于第一行并跨主内容和侧栏列。",
+    },
+    {
+      name: "style",
+      type: "CSSProperties",
+      defaultValue: "—",
+      description: "header 的行内样式。",
+    },
+  ],
+  "app-shell-main": [
+    {
+      name: "scroll",
+      type: '"body" | "panels"',
+      defaultValue: '"body"',
+      description:
+        "body 让 main 自身滚动；panels 为内部面板提供 flex、min-h-0 和 overflow-hidden 布局。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "主内容；panels 模式下由子内容组织自己的滚动区域。",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLElement>",
+      defaultValue: "—",
+      description: "指向实际 main。",
+    },
+    {
+      name: "className",
+      type: "string",
+      defaultValue: "内置网格位置",
+      description: "合并到 main；默认位于第二行、中央列并占据剩余空间。",
+    },
+    {
+      name: "style",
+      type: "CSSProperties",
+      defaultValue: "—",
+      description: "main 的行内样式。",
+    },
+  ],
+  "app-shell-aside": [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "辅助侧栏内容。",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLElement>",
+      defaultValue: "—",
+      description: "指向实际 aside。",
+    },
+    {
+      name: "className",
+      type: "string",
+      defaultValue: "内置网格位置",
+      description: "合并到 aside；可设置侧栏宽度，默认位于第二行第三列。",
+    },
+    {
+      name: "style",
+      type: "CSSProperties",
+      defaultValue: "—",
+      description: "aside 的行内样式。",
+    },
+  ],
   cascader: [
     {
       defaultValue: "—",

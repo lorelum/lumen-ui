@@ -3,19 +3,34 @@ import {
   defaultAppearance,
   appearanceReady,
   isAppearanceSettings,
+  restoreAppearance,
   type AppearanceSettings,
 } from "@lorelum/lumen-ui-theme";
 
 export function useAppearance() {
   const embedded =
     window.parent !== window && new URLSearchParams(window.location.search).get("embed") === "1";
-  const [settings, setSettings] = useState<AppearanceSettings>(() => ({
-    ...defaultAppearance,
-    mode: localStorage.getItem("lumen-ui.mode") === "dark" ? "dark" : "light",
-  }));
+  const [settings, setSettings] = useState<AppearanceSettings>(() => {
+    if (embedded) return defaultAppearance;
+    try {
+      const saved: unknown = JSON.parse(localStorage.getItem("lumen-ui.appearance") ?? "null");
+      if (saved) return restoreAppearance(saved);
+      return {
+        ...defaultAppearance,
+        mode: localStorage.getItem("lumen-ui.mode") === "dark" ? "dark" : "light",
+      };
+    } catch {
+      return defaultAppearance;
+    }
+  });
   useEffect(() => {
-    if (!embedded) localStorage.setItem("lumen-ui.mode", settings.mode);
-  }, [embedded, settings.mode]);
+    if (embedded) return;
+    try {
+      localStorage.setItem("lumen-ui.appearance", JSON.stringify(settings));
+    } catch {
+      // 浏览器禁用存储时，外观修改仍在本次页面中生效。
+    }
+  }, [embedded, settings]);
   useEffect(() => {
     if (!embedded) return;
     function receive(event: MessageEvent<unknown>) {
@@ -41,8 +56,8 @@ export function useAppearance() {
   return {
     settings,
     embedded,
-    dark: settings.mode === "dark",
-    toggleMode: () =>
-      setSettings((value) => ({ ...value, mode: value.mode === "dark" ? "light" : "dark" })),
+    update: (value: Partial<AppearanceSettings>) =>
+      setSettings((previous) => ({ ...previous, ...value })),
+    reset: () => setSettings(defaultAppearance),
   };
 }

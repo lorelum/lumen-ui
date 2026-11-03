@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import { useTheme } from "fumadocs-ui/provider/base";
 import {
   defaultAppearance,
-  isAppearanceSettings,
+  restoreAppearance,
   type AppearanceSettings,
 } from "@lorelum/lumen-ui-theme";
 
@@ -16,7 +16,7 @@ const AppearanceContext = createContext<AppearanceContextValue | null>(null);
 function readSettings() {
   try {
     const saved: unknown = JSON.parse(localStorage.getItem("lumen-ui.appearance") ?? "null");
-    return isAppearanceSettings(saved) ? saved : defaultAppearance;
+    return restoreAppearance(saved);
   } catch {
     return defaultAppearance;
   }
@@ -24,7 +24,12 @@ function readSettings() {
 export function AppearanceProvider({ children }: { children: ReactNode }) {
   const [preferences, setPreferences] = useState(() => {
     const saved = readSettings();
-    return { preset: saved.preset, color: saved.color, radius: saved.radius };
+    return {
+      preset: saved.preset,
+      color: saved.color,
+      radius: saved.radius,
+      pointer: saved.pointer,
+    };
   });
   const { resolvedTheme, setTheme } = useTheme();
   const settings: AppearanceSettings = {
@@ -33,7 +38,11 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
   };
   const mode = settings.mode;
   useEffect(() => {
-    localStorage.setItem("lumen-ui.appearance", JSON.stringify({ ...preferences, mode }));
+    try {
+      localStorage.setItem("lumen-ui.appearance", JSON.stringify({ ...preferences, mode }));
+    } catch {
+      // 浏览器禁用存储时，预览仍可使用。
+    }
   }, [preferences, mode]);
   function update(value: SettingsUpdate) {
     if (value.mode) setTheme(value.mode);
@@ -50,6 +59,7 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
             preset: defaultAppearance.preset,
             color: defaultAppearance.color,
             radius: defaultAppearance.radius,
+            pointer: defaultAppearance.pointer,
           });
           setTheme(defaultAppearance.mode);
         },

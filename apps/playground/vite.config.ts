@@ -19,4 +19,13 @@ export default defineConfig({
       "@lorelum/lumen-ui": fileURLToPath(new URL("../../packages/ui/src", import.meta.url)),
     },
   },
+  build: {
+    rollupOptions: {
+      input: {
+        playground: fileURLToPath(new URL("./index.html", import.meta.url)),
+        agent: fileURLToPath(new URL("./examples/agent/index.html", import.meta.url)),
+        dashboard: fileURLToPath(new URL("./examples/dashboard/index.html", import.meta.url)),
+      },
+    },
+  },
 });

@@ -9,6 +9,7 @@ export {
   radiusOptions,
   defaultAppearance,
   isAppearanceSettings,
+  restoreAppearance,
   appearanceStyle,
   appearanceReady,
 } from "./appearance";

@@ -1,0 +1,57 @@
+---
+title: AppShell 应用框架
+description: 在固定视口中组合导航、页头、主内容与侧栏。
+icon: AppWindow
+---
+
+## 安装
+
+<ComponentInstallation name="app-shell" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+使用 npm 包时从 `@lorelum/lumen-ui/pro/app-shell` 导入 `AppShell`。
+
+通过 shadcn 安装时，从 `@/components/ui/pro/app-shell` 导入。
+
+## 用法
+
+<ComponentPreview name="pro/app-shell/basic" />
+
+## 示例
+
+### 可选区域
+
+调用方控制 Navigation 和 Aside 是否渲染；没有对应部件时，自动列收缩为零宽度。
+
+<ComponentPreview name="pro/app-shell/regions" />
+
+### 主内容滚动
+
+`body` 让 `main` 自身滚动；`panels` 保持 Main 外层固定，由子内容建立滚动区域。
+
+<ComponentPreview name="pro/app-shell/scroll" />
+
+## 参数
+
+各部件继承对应元素的其他原生属性、事件和无障碍属性。
+
+### AppShell
+
+<PropsTable name="app-shell" />
+
+### AppShell.Navigation
+
+<PropsTable name="app-shell-navigation" />
+
+### AppShell.Header
+
+<PropsTable name="app-shell-header" />
+
+### AppShell.Main
+
+<PropsTable name="app-shell-main" />
+
+### AppShell.Aside
+
+<PropsTable name="app-shell-aside" />

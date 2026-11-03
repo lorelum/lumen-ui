@@ -26,6 +26,7 @@ export function PreviewSurface({
         className,
       )}
       mode={background === "white" ? "light" : background === "black" ? "dark" : settings.mode}
+      pointer={settings.pointer}
       data-background={background}
       style={{
         ...(appearanceStyle(settings) as CSSProperties),

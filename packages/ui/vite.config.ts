@@ -10,6 +10,11 @@ const componentEntries = Object.fromEntries(
     .filter((name) => name.endsWith(".tsx"))
     .map((name) => [`components/${name.slice(0, -4)}`, `src/components/${name}`]),
 );
+const proEntries = Object.fromEntries(
+  readdirSync(new URL("./src/pro", import.meta.url))
+    .filter((name) => name.endsWith(".tsx"))
+    .map((name) => [`pro/${name.slice(0, -4)}`, `src/pro/${name}`]),
+);
 export default defineConfig({
   plugins: [
     {
@@ -47,7 +52,12 @@ export default defineConfig({
     cssCodeSplit: true,
     minify: false,
     lib: {
-      entry: { index: "src/index.ts", themes: "src/themes.ts", ...componentEntries },
+      entry: {
+        index: "src/index.ts",
+        themes: "src/themes.ts",
+        ...componentEntries,
+        ...proEntries,
+      },
       formats: ["es"],
       fileName: (_format, entryName) => `${entryName}.js`,
     },

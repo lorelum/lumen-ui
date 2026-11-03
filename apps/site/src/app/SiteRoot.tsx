@@ -8,6 +8,7 @@ function SiteShell() {
     <LumenProvider
       className="min-h-dvh bg-background text-foreground"
       mode={settings.mode}
+      pointer={settings.pointer}
       style={appearanceStyle(settings) as React.CSSProperties}
     >
       <Outlet />

@@ -10,12 +10,14 @@ export interface AppearanceSettings {
   mode: AppearanceMode;
   color: ColorScheme;
   radius: (typeof radiusOptions)[number];
+  pointer: boolean;
 }
 export const defaultAppearance: AppearanceSettings = {
   preset: "linen",
   mode: "light",
   color: "blue",
   radius: 16,
+  pointer: true,
 };
 export function isAppearanceSettings(value: unknown): value is AppearanceSettings {
   if (!value || typeof value !== "object") return false;
@@ -27,8 +29,18 @@ export function isAppearanceSettings(value: unknown): value is AppearanceSetting
     "color" in value &&
     colorSchemes.some((item) => item.id === value.color) &&
     "radius" in value &&
-    radiusOptions.some((radius) => radius === value.radius)
+    radiusOptions.some((radius) => radius === value.radius) &&
+    "pointer" in value &&
+    typeof value.pointer === "boolean"
   );
+}
+/** 为加入 pointer 前保存的偏好补上默认值。 */
+export function restoreAppearance(value: unknown): AppearanceSettings {
+  const candidate =
+    value && typeof value === "object" && !("pointer" in value)
+      ? { ...value, pointer: defaultAppearance.pointer }
+      : value;
+  return isAppearanceSettings(candidate) ? candidate : defaultAppearance;
 }
 export function appearanceStyle(settings: AppearanceSettings) {
   const geometry = {

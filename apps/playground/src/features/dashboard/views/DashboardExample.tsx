@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Plus } from "lucide-react";
 import { Button } from "@lorelum/lumen-ui/components/button";
+import { AppShell } from "@lorelum/lumen-ui/pro/app-shell";
 import type { DashboardModel } from "../view-models/use-dashboard";
 import { MetricCards } from "./overview/MetricCards";
 import { ActivityChart } from "./overview/ActivityChart";
@@ -26,9 +27,9 @@ export function DashboardExample({
     mainRef.current?.scrollTo({ top: 0 });
   }, [m.page]);
   return (
-    <main
+    <AppShell.Main
       ref={mainRef}
-      className="min-h-0 flex-1 overflow-y-auto overscroll-y-contain [scrollbar-gutter:stable]"
+      className="overscroll-y-contain [scrollbar-gutter:stable]"
       tabIndex={-1}
       id="workspace-main"
     >
@@ -72,6 +73,6 @@ export function DashboardExample({
         overlay={overlay}
       />
       <ProjectDetails model={m} overlay={overlay} />
-    </main>
+    </AppShell.Main>
   );
 }
