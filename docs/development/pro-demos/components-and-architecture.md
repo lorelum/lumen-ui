@@ -61,7 +61,7 @@ AppearanceSettings 包含 preset、mode、color、radius、pointer；pointer 默
 
 后续消息例子的最小数据可以是 `[{id, role, text}]`，输入例子的状态可以是 text 与几种可见展示状态。只有真实展示需求出现才加字段。它们不成为全库消息协议，也不建立 normalize store、typed events、checkpoint、API client 或持久 session。
 
-维护演练：新增一个外观字段时修改主题合同、唯一控件与两端 Provider 接线，feature 不变；调整 Agent 展示文本只改 fixture，AppShell 不变；加入 Sidebar 时替换两套 demo 的导航组合，AppShell 的布局与 Dashboard 业务不变。
+维护演练：新增一个外观字段时修改主题合同、唯一控件与两端 Provider 接线，feature 不变；调整 Agent 展示文本只改实际消费它的 fixture，AppShell 不变；加入 Sidebar 时只在 Agent 接入任务导航，Dashboard 的导航与业务保留。
 
 ## 安装边界
 

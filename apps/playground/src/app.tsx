@@ -1,7 +1,7 @@
 import { LumenProvider, appearanceStyle } from "@lorelum/lumen-ui/themes";
 import { cn } from "cn";
 import { useAppearance } from "./app/model/use-appearance";
-import { demos, type DemoKind } from "./app/model/demo";
+import type { DemoKind } from "./app/model/demo";
 import { DemoAppearance } from "./app/views/DemoAppearance";
 import { DashboardDemo } from "./features/dashboard/views/DashboardDemo";
 import { AgentDemo } from "./features/agent/views/AgentDemo";
@@ -22,7 +22,7 @@ export function App({ demo }: { demo: DemoKind }) {
       style={appearanceStyle(appearance.settings) as React.CSSProperties}
     >
       {demo === "agent" ? (
-        <AgentDemo appearanceControl={appearanceControl} dashboardHref={demos.dashboard.href} />
+        <AgentDemo appearanceControl={appearanceControl} />
       ) : (
         <DashboardDemo appearanceControl={appearanceControl} />
       )}

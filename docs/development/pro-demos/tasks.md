@@ -1,6 +1,6 @@
 # 双 Demo 与 Pro 交付任务
 
-这是双 Demo 的唯一进度入口。一次只细化正在实施的阶段；每个组件完成源码、安装、文档后，立即实装到页面，再选择下一个组件。长期方案见[总览](README.md)。
+这是双 Demo 的唯一进度入口。一次只细化当前组件与下一组件；每个组件完成源码、安装、文档、Agent 实装、截图交互和审查后 commit/push，核对远端并连续研发下一组件，直到整个 Agent Demo 可演示。长期方案见[总览](README.md)。
 
 ## 阶段 0：Playground 基础（已完成）
 
@@ -23,7 +23,13 @@
 - [x] 相关 typecheck、lint、build；AppShell 的 tgz 与 shadcn 真实消费安装各一次。
 - [x] Edge 桌面宽窄检查双入口、外观状态保留、固定头部/main 滚动。
 - [ ] AppShell 文档可选区域与 panels 的浏览器交互验收。
-- [x] Sol 审查完整 diff、检查敏感数据后本地 commit；不 push。
+- [x] Sol 审查完整 diff、检查敏感数据后本地 commit。
+
+## 空壳纠正
+
+- [x] 删除临时侧栏、欢迎简报、营销内容、Dashboard 跳转与无真实消费的 workspace fixture。
+- [x] Agent 仅保留 AppShell 空结构与独立外观宿主；长期文档与开发规范同步独立、逐组件和无占位内容规则。
+- [ ] 截图检查空壳与外观入口，完成纠正 commit/push 并核对远端。
 
 ## 验证记录
 
@@ -44,12 +50,17 @@
 
 ## 下一个组件
 
-Sidebar。先检查两套 demo 的真实导航需求，再细化 API 与任务；完成后立即替换页面中的导航组合。之后的 Conversation、Message、PromptInput 逐个推进，不预建一批空部件。
+Sidebar。只在 Agent 实装可收缩、分组任务选择与新会话，不改 Dashboard 业务。随后 PageHeader，再逐步形成 Conversation、Message、PromptInput；不预建空部件或临时 Main 内容。
 
-## 后续方向
+## 完整 Agent 目标
 
-- 输入与消息：用短小的固定场景展示输入、消息与滚动。
-- 工具与结果：按已交付组件加入来源、工具和产物展示。
-- Dashboard：出现稳定共同职责时再提炼筛选与表格组合，保留现有业务行为。
+- [ ] 独立入口与站内 iframe、固定壳、Sidebar 分组任务与新会话、实际页头操作。
+- [ ] 简洁新会话与固定场景选择；消息包含 Markdown、代码、附件、复制。
+- [ ] 草稿、发送与 IME、停止、模型选择、本地附件增删；外观更新不丢状态。
+- [ ] 普通生成直接完成，工具输入输出与状态可展开，来源可查看。
+- [ ] 产物右侧只读预览与源码，复制和下载。
+- [ ] 可重复的追问、允许/拒绝模拟外部动作、失败与重试分支；拒绝保留已有内容。
+- [ ] 有实际内容的简短计划/子任务，不创建调度器。
+- [ ] 每个公共 Pro 的 npm、shadcn、中文文档、真实 TSX、参数与 Markdown 完整；最终构建、截图、任务核对、工作区 clean 与远端同步。
 
 后续不提前建立 runtime、持久会话、API client、事件总线、重试 checkpoint 或大型状态 store。
