@@ -66,26 +66,27 @@ function Ring({
         <defs>
           <mask
             id={maskId}
-            maskUnits="userSpaceOnUse"
+            maskUnits="objectBoundingBox"
+            maskContentUnits="objectBoundingBox"
             x="0"
             y="0"
-            width={diameter}
-            height={diameter}
+            width="1"
+            height="1"
             style={{ maskType: "alpha" }}
           >
             <circle
               data-slot="circular-progress-arc"
-              cx={diameter / 2}
-              cy={diameter / 2}
-              r={radius}
+              cx={0.5}
+              cy={0.5}
+              r={radius / diameter}
               fill="none"
               stroke="white"
-              strokeWidth={thickness}
+              strokeWidth={thickness / diameter}
               strokeLinecap="round"
               pathLength="100"
               strokeDasharray="100 100"
               strokeDashoffset={100 - percentage}
-              transform={`rotate(-90 ${diameter / 2} ${diameter / 2})`}
+              transform="rotate(-90 0.5 0.5)"
               className="transition-[stroke-dashoffset] duration-200 ease-out motion-reduce:transition-none"
               visibility={percentage === 0 ? "hidden" : undefined}
             />
