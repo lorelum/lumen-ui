@@ -5,21 +5,19 @@ import { Minus, Plus } from "lucide-react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 import { controlMaterial, MaterialFocus, useMaterial, type MaterialInput } from "../themes";
+import { formControlInvalid, formControlLayout, formControlStepper } from "./shared/form-control";
 
-const inputVariants = cva(
-  "relative inline-flex w-full min-w-0 items-center rounded-lg font-normal tracking-[-0.015em] motion-reduce:transition-none data-disabled:cursor-not-allowed data-disabled:opacity-50 data-invalid:[--focus-color:var(--destructive)] data-invalid:[--ring:var(--destructive)]",
-  {
-    variants: {
-      variant: { glass: "", flat: "" },
-      size: {
-        sm: "h-9 px-3 py-1 text-base md:text-sm",
-        default: "h-11.5 px-4 py-2 text-base md:text-sm",
-        lg: "h-13 px-5 py-3 text-base",
-      },
+const inputVariants = cva("flex w-full", {
+  variants: {
+    variant: { glass: "", flat: "" },
+    size: {
+      sm: formControlLayout("sm"),
+      default: formControlLayout("default"),
+      lg: formControlLayout("lg"),
     },
-    defaultVariants: { variant: "glass", size: "default" },
   },
-);
+  defaultVariants: { variant: "glass", size: "default" },
+});
 
 // 原生输入不能承载共享的伪元素边缘层；材质由这个真实表面承载。
 type InputRender = Exclude<NonNullable<InputPrimitive.Props["render"]>, ReactElement>;
@@ -63,11 +61,7 @@ function InputSurface({
     shadow,
     surface: "control",
   });
-  const invalid =
-    state.valid === false ||
-    (props["aria-invalid"] !== undefined &&
-      props["aria-invalid"] !== false &&
-      props["aria-invalid"] !== "false");
+  const invalid = formControlInvalid(state.valid, props["aria-invalid"]);
   const invalidOutlineClassName =
     !focusEffect && invalid
       ? "data-invalid:outline-1 data-invalid:outline-offset-0 data-invalid:outline-destructive/50"
@@ -114,7 +108,7 @@ function InputSurface({
                 aria-label={direction === 1 ? "增加数值" : "减少数值"}
                 aria-controls={props.id}
                 disabled={state.disabled || props.readOnly}
-                className="inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-foreground/5 hover:text-foreground active:bg-foreground/10 focus-visible:ring-2 focus-visible:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-muted-foreground motion-reduce:transition-none"
+                className={formControlStepper}
                 onMouseDown={(event) => event.preventDefault()}
                 onClick={(event) => {
                   if (event.detail > 0) inputRef.current?.focus();
@@ -163,8 +157,8 @@ function Input({
       data-size={size ?? "default"}
       className={
         typeof className === "function"
-          ? (state) => cn(inputVariants({ variant, size }), className(state))
-          : cn(inputVariants({ variant, size }), className)
+          ? (state) => cn(inputVariants({ variant, size: size ?? "default" }), className(state))
+          : cn(inputVariants({ variant, size: size ?? "default" }), className)
       }
       style={style}
       render={(nativeProps, state) => (

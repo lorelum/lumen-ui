@@ -7,6 +7,7 @@ import { useRender } from "@base-ui/react/use-render";
 import { Minus, Plus } from "lucide-react";
 import { cn } from "cn";
 import { controlMaterial, MaterialFocus, useMaterial, type MaterialInput } from "../themes";
+import { formControlInvalid, formControlLayout, formControlStepper } from "./shared/form-control";
 
 function classes<State>(
   base: string,
@@ -50,6 +51,7 @@ function GroupSurface({
 }) {
   const { className, style, ref, children, ...props } = nativeProps;
   const [focused, setFocused] = React.useState(false);
+  const invalid = formControlInvalid(state.valid, props["aria-invalid"]);
   const surface = useMaterial(material, {
     surface: "control",
     interactive: !state.disabled && !state.readOnly,
@@ -68,12 +70,11 @@ function GroupSurface({
         },
       }),
       "data-material-focus": focusEffect && !state.disabled ? "" : undefined,
+      "data-invalid": invalid ? "" : undefined,
       className: cn(
         surface.className,
         className,
-        !focusEffect &&
-          state.valid === false &&
-          "outline-1 outline-offset-0 outline-destructive/50",
+        !focusEffect && invalid && "outline-1 outline-offset-0 outline-destructive/50",
       ),
       style: { ...surface.style, ...style },
       children: (
@@ -103,17 +104,7 @@ function NumberInputGroup({
       data-slot="number-input-group"
       data-variant={variant}
       data-size={size}
-      className={classes(
-        cn(
-          "relative flex w-full min-w-0 items-center gap-1 rounded-lg font-normal tracking-[-0.015em] data-disabled:cursor-not-allowed data-disabled:opacity-50 data-invalid:[--focus-color:var(--destructive)] data-invalid:[--ring:var(--destructive)]",
-          size === "sm"
-            ? "h-9 px-1 text-sm"
-            : size === "lg"
-              ? "h-13 px-2 text-base"
-              : "h-11.5 px-1.5 text-sm",
-        ),
-        className,
-      )}
+      className={classes(cn(formControlLayout(size, "stepper"), "flex w-full gap-1"), className)}
       render={(nativeProps, state) => (
         <GroupSurface
           nativeProps={nativeProps}
@@ -134,22 +125,20 @@ function NumberInputInput({ className, ...props }: NumberInputInputProps) {
       {...props}
       data-slot="number-input-input"
       className={classes(
-        "relative z-1 h-full w-full min-w-0 flex-1 rounded-[inherit] border-0 bg-transparent px-2 text-center text-base tabular-nums text-inherit outline-none selection:bg-primary/20 placeholder:text-muted-foreground placeholder:opacity-100 disabled:cursor-not-allowed md:text-[length:inherit]",
+        "relative z-1 h-full w-full min-w-0 flex-1 rounded-[inherit] border-0 bg-transparent px-2 [font:inherit] text-center tabular-nums text-inherit outline-none selection:bg-primary/20 placeholder:text-muted-foreground placeholder:opacity-100 disabled:cursor-not-allowed",
         className,
       )}
     />
   );
 }
 
-const stepperClass =
-  "relative z-1 inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none transition-colors duration-[var(--control-motion-duration)] ease-[var(--control-motion-easing)] hover:bg-foreground/5 hover:text-foreground active:bg-foreground/10 focus-visible:ring-2 focus-visible:ring-ring/30 data-disabled:cursor-not-allowed data-disabled:opacity-40 data-disabled:hover:bg-transparent data-disabled:hover:text-muted-foreground motion-reduce:transition-none [&_svg]:size-4";
 function NumberInputDecrement({ className, children, ...props }: NumberInputDecrementProps) {
   return (
     <Primitive.Decrement
       aria-label="减少数值"
       {...props}
       data-slot="number-input-decrement"
-      className={classes(stepperClass, className)}
+      className={classes(formControlStepper, className)}
     >
       {children ?? <Minus aria-hidden="true" />}
     </Primitive.Decrement>
@@ -161,7 +150,7 @@ function NumberInputIncrement({ className, children, ...props }: NumberInputIncr
       aria-label="增加数值"
       {...props}
       data-slot="number-input-increment"
-      className={classes(stepperClass, className)}
+      className={classes(formControlStepper, className)}
     >
       {children ?? <Plus aria-hidden="true" />}
     </Primitive.Increment>

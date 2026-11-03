@@ -24,13 +24,17 @@ Circular 适合输入工具栏，默认只显示小圆环与使用比例。Text 
 
 <ComponentPreview name="token-counter/variants" />
 
-### 预算与估算
+### 预算状态
 
-默认用量达到上限的 80% 时提示接近上限，达到和超过上限分别显示明确文字。切换用量观察三种形态的变化；关闭“估算值”表示计数来自实测结果，不会重新计算 token。
+默认用量达到上限的 80% 时提示接近上限，达到和超过上限分别显示明确文字。切换用量观察三种形态的变化。超限仍保留实际数值，进度条最多填满，不负责阻止发送。
 
 <ComponentPreview name="token-counter/budget" />
 
-`value` 和 `limit` 是非负安全整数。实际计数由模型响应或调用方 tokenizer 提供；组件不按字符数推算，不内置 tokenizer 或费用计算。`estimated` 默认 false，估算时必须显式开启，显示 `≈` 并在提示和可访问说明中标明估算。超限仍保留实际数值，进度条最多填满，不负责阻止发送。
+### 估算
+
+`value` 和 `limit` 是非负安全整数。实际计数由模型响应或调用方 tokenizer 提供；组件不按字符数推算，不内置 tokenizer 或费用计算。`estimated` 默认 false，估算时必须显式开启，显示 `≈` 并在提示和可访问说明中标明估算。这个属性只标记计数来源，不会重新计算 token。
+
+<ComponentPreview name="token-counter/estimated" />
 
 ### 用量明细
 
@@ -38,7 +42,7 @@ Circular 适合输入工具栏，默认只显示小圆环与使用比例。Text 
 
 <ComponentPreview name="token-counter/breakdown" />
 
-### 零预算与未知上限
+### 上限
 
 `limit={0}` 明确表示零预算，零用量也已达上限；正数用量显示超出。省略 `limit` 表示上限未知，只显示用量。两者都不绘制百分比进度条，避免虚构可用额度。
 

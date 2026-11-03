@@ -77,6 +77,8 @@ Input 的现有外层是因为原生输入不能承载共享伪元素边缘。�
 
 用现有 `Field`、`Form`，不引入新表单框架。现有 Input/Checkbox/Select 不重复包 Field.Control；没有 Field 集成的原生或自定义输入才通过它接入，并核对实际类型。不要只加 `aria-invalid` 就宣称支持 Form 的提交与校验。
 
+输入、选择触发器和数字字段的几何先用 `shared/form-control.ts`，具体规则见 [表单控件布局](../../../../docs/development/表单控件布局.md)。它拥有同名 size 的高度、padding、字号、leading、圆角、错误标记和图标操作尺寸，不负责 Primitive 的值、焦点或 DOM。Input 表面使用 flex 消除 baseline 尾部空隙；组合尾部操作使用共享 anchor、actions 和文本预留，不用 top/translate 微调。Combobox 的可增长高度与 NumberInput 的步进留白是明确布局差异，不复制整套规则，不新增第二套公共 InputGroup。DatePicker/Cascader 直接组合 Input，保留实际 input 的 ref/render。
+
 错误反馈从真实 valid/aria-invalid 派生，外层同步错误色；正常与错误焦点保持同一轮廓宽度。默认提交校验显示 Field.Error，不能弹浏览器气泡。Label 点击应聚焦真实输入；提交应包含它的值。
 
 ### Textarea 的工作示范

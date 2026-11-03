@@ -18,11 +18,9 @@ icon: ListTree
 
 ## 示例
 
-### 受控路径与清空
+### 受控状态
 
 `value` 是从根到末级的标识数组。展开上级只改变浏览位置，选择末级才触发 `onValueChange` 并关闭面板；回调的第二个参数是同一条路径上的完整选项。清空返回 `[]`。关闭后重新打开会回到已选路径。
-
-上下方向键在当前列移动，Home / End 跳到列首尾，Enter 或 Space 展开下级或选中末级。左右方向键进入下级或回到上级（RTL 下随方向反转），Tab / Shift+Tab 在列之间移动，Escape 关闭并返回触发器；禁用项跳过键盘导航。
 
 <ComponentPreview name="cascader/controlled" />
 
@@ -32,11 +30,21 @@ icon: ListTree
 
 <ComponentPreview name="cascader/search" />
 
-### 任意级选择与悬停展开
+### 任意级选择
 
-`changeOnSelect` 允许点击中间级提交路径，面板保留展开以便继续深入；点击末级后关闭。`expandTrigger="hover"` 让鼠标悬停分支时展开，悬停本身不修改选中值。触摸和键盘仍通过激活选项展开。搜索也遵循选择策略：开启任意级选择后，中间级可以作为搜索结果。
+`changeOnSelect` 允许点击中间级提交路径，面板保留展开以便继续深入；点击末级后关闭。搜索也遵循选择策略：开启任意级选择后，中间级可以作为搜索结果。
 
 <ComponentPreview name="cascader/selection" />
+
+### 悬停展开
+
+`expandTrigger="hover"` 让鼠标悬停分支时展开，悬停本身不修改选中值。触摸和键盘仍通过激活选项展开。
+
+<ComponentPreview name="cascader/hover" />
+
+### 键盘操作
+
+上下方向键在当前列移动，Home / End 跳到列首尾，Enter 或 Space 展开下级或选中末级。左右方向键进入下级或回到上级（RTL 下随方向反转），Tab / Shift+Tab 在列之间移动，Escape 关闭并返回触发器；禁用项跳过键盘导航。
 
 ### 按需加载
 
@@ -46,7 +54,7 @@ icon: ListTree
 
 <ComponentPreview name="cascader/async" />
 
-### 禁用、只读与空数据
+### 状态
 
 `disabled` 禁止交互且不参与表单提交。`readOnly` 保留可聚焦的路径文本与提交值，但不允许展开、选择或清空。选项的 `disabled` 同时禁止进入它的下级；已有选中值不会因此被自动清除。空数组显示“暂无选项”。
 
@@ -60,11 +68,23 @@ icon: ListTree
 
 <ComponentPreview name="cascader/form" />
 
-### 长路径与表面
+### 外观
 
-默认输入表面沿用 Input 的 Glass，面板沿用 Popup 的中性 Panel。`inputProps` 调整输入尺寸与材质，`popupProps` 调整面板材质与位置，两者互不覆盖。长路径保留完整文本；列宽保持稳定，空间不足时在面板内横向滚动，各列单独纵向滚动。
+通过 `inputProps.variant` 使用 Input 的 Glass 或 Flat 表面。
 
 <ComponentPreview name="cascader/appearance" />
+
+### 弹层材质
+
+`popupProps.material` 替换弹层表面，不改变输入区材质；定位仍通过 `popupProps.side` 和 `popupProps.align` 配置。
+
+<ComponentPreview name="cascader/materials" />
+
+### 长路径
+
+长路径保留完整文本，输入区可横向查看。展开时列宽保持稳定；空间足够时已有列保持原位，空间不足时在面板内横向滚动，各列单独纵向滚动。
+
+<ComponentPreview name="cascader/long-path" />
 
 ## 参数
 

@@ -29,6 +29,8 @@ Pro 的 `src/pro/` 与 `@lorelum/lumen-ui/pro/...` 是独立边界，实施时�
 
 确认生成 JSON 中所有本地 import 都能落到同次安装的文件或已声明依赖。不要从开发机 `node_modules` 或 workspace alias 偶然解析成功推断用户项目也能运行。
 
+表单控件的 `shared/form-control.ts` 必须随 Input、Select、Combobox、NumberInput 和 Cascader 交付；DatePicker、Calendar、ColorPicker、Command 等组合入口通过组件依赖闭包获得它。改共享布局后核对这些生成项的本地 import 与文件目标，不能只检查直接组件。
+
 registry 主产物为 `packages/ui/registry/example.json`；文档站提供 `/r/example.json`。公开命令从现有安装配置读取正式地址，禁止从浏览器 origin 生成 localhost 安装命令。
 
 ## 文档站的发现与导出

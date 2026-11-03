@@ -37,9 +37,7 @@ export default function Example() {
         value={value}
         onValueChange={setValue}
         changeOnSelect
-        expandTrigger="hover"
-        searchable
-        description="悬停展开，点击选中；也可以只选“设计”。"
+        description="点击任意级分类即可选中，例如只选“设计”。"
       />
       <output className="text-sm text-muted-foreground" aria-live="polite">
         {value.length ? `已选：${value.join(" / ")}` : "未选择"}

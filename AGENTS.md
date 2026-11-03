@@ -61,6 +61,8 @@
 
 ## 主题与材质
 
+表单外壳布局遵循 [表单控件布局](docs/development/表单控件布局.md)，Input、Select.Trigger、Combobox.Control、NumberInput.Group 共用 `shared/form-control.ts` 的尺寸、文字、圆角、状态与操作几何；DatePicker、Cascader 组合 Input。相同 size 保持同一高度和排版，多选内容可撑高，步进布局保留紧凑侧边。各 Primitive 保留自身 DOM、role、ref/render 和键盘语义，不新增第二套公共 InputGroup；不能在文档示例覆盖默认样式或靠 transform 微调图标居中。
+
 ### 输入与数据展示组件的默认染色
 
 - 有默认表面的输入和数据展示组件必须遵守染白规范：亮色模式以共享白色表面为默认值，不直接采用材质预设的灰色或品牌染色。Input、Select.Trigger、Table 等都按这条执行，不需要用户逐个提醒。

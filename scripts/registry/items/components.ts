@@ -103,6 +103,7 @@ const styles = [
 ];
 
 export const registrySources = [
+  new URL("shared/form-control.ts", componentRoot),
   new URL("shimmer/shimmer.module.css", componentRoot),
   new URL("cascader/path.ts", componentRoot),
   new URL("cascader/cascader.module.css", componentRoot),
@@ -231,6 +232,16 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
         : []),
     ],
     files: [
+      ...(["input", "select", "combobox", "number-input", "cascader"].includes(name)
+        ? [
+            {
+              path: "components/ui/shared/form-control.ts",
+              type: "registry:ui" as const,
+              target: "@ui/shared/form-control.ts",
+              content: readFileSync(new URL("shared/form-control.ts", componentRoot), "utf8"),
+            },
+          ]
+        : []),
       ...(name === "cascader"
         ? (["field", "input", "popup", "scroll-area"] as const).flatMap((dependency) =>
             createComponentRegistry(dependency).files.filter((file) => file.type === "registry:ui"),

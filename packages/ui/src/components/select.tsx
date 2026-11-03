@@ -9,6 +9,7 @@ import { cn } from "cn";
 import { controlMaterial, MaterialFocus, useMaterial, type MaterialInput } from "../themes";
 import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "lucide-react";
 import { FloatingContent, type FloatingPositionProps } from "./shared/floating-content";
+import { formControlInvalid, formControlLayout } from "./shared/form-control";
 
 function SelectRoot<Value, Multiple extends boolean | undefined = false>(
   props: SelectPrimitive.Root.Props<Value, Multiple>,
@@ -26,13 +27,13 @@ function mergeClassName<State>(
 }
 
 const triggerVariants = cva(
-  "relative inline-flex w-fit min-w-0 items-center justify-between gap-2 rounded-lg font-normal tracking-[-0.015em] whitespace-nowrap outline-none select-none data-disabled:cursor-not-allowed data-disabled:opacity-50 data-placeholder:text-muted-foreground data-invalid:[--focus-color:var(--destructive)] data-invalid:[--ring:var(--destructive)] motion-reduce:transition-none *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex w-fit justify-between gap-2 whitespace-nowrap outline-none select-none data-placeholder:text-muted-foreground *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       size: {
-        sm: "h-9 px-3 py-1 text-base md:text-sm",
-        default: "h-11.5 px-4 py-2 text-base md:text-sm",
-        lg: "h-13 px-5 py-3 text-base",
+        sm: formControlLayout("sm"),
+        default: formControlLayout("default"),
+        lg: formControlLayout("lg"),
       },
     },
     defaultVariants: { size: "default" },
@@ -68,11 +69,7 @@ function SelectTriggerSurface({
     interactive: !state.disabled,
     shadow: variant === "flat" ? "none" : "sm",
   });
-  const invalid =
-    state.valid === false ||
-    (props["aria-invalid"] !== undefined &&
-      props["aria-invalid"] !== false &&
-      props["aria-invalid"] !== "false");
+  const invalid = formControlInvalid(state.valid, props["aria-invalid"]);
 
   const buttonProps = {
     ...mergeProps<"button">(surfaceProps, props, {

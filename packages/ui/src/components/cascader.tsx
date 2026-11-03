@@ -12,6 +12,13 @@ import { Popup, type PopupContentProps } from "./popup";
 import { ScrollArea } from "./scroll-area";
 import { menuItemClassName } from "./shared/menu-item";
 import {
+  formControlAction,
+  formControlAnchor,
+  formControlEndActions,
+  formControlEndActionsPadding,
+  formControlIcon,
+} from "./shared/form-control";
+import {
   resolvePath,
   isCompletePath,
   isLeafOption,
@@ -61,9 +68,6 @@ export type CascaderProps = Omit<
   popupProps?: Omit<PopupContentProps, "children">;
 };
 
-const actionClass =
-  "relative z-2 inline-flex size-6 shrink-0 items-center justify-center rounded-sm text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40 disabled:pointer-events-none [&_svg]:size-4";
-
 export function Cascader({
   options,
   value: controlledValue,
@@ -99,6 +103,7 @@ export function Cascader({
   const open = !disabled && !readOnly && (controlledOpen ?? localOpen);
   const direction = useDirection();
   const viewportRef = React.useRef<HTMLDivElement>(null);
+  const stripRef = React.useRef<HTMLDivElement>(null);
   const inputRef = React.useRef<HTMLInputElement>(null);
   const searchRef = React.useRef<HTMLInputElement>(null);
   const columnRefs = React.useRef<(HTMLDivElement | null)[]>([]);
@@ -124,11 +129,27 @@ export function Cascader({
   }, [open, value]);
   React.useEffect(() => {
     const viewport = viewportRef.current;
-    if (viewport)
+    const strip = stripRef.current;
+    if (!open || searching || !viewport || !strip) return;
+    let cancelled = false;
+    const revealOverflow = () => {
+      if (cancelled || viewport.scrollWidth <= viewport.clientWidth + 1) return;
       viewport.scrollTo({
         left: direction === "rtl" ? -viewport.scrollWidth : viewport.scrollWidth,
       });
-  }, [columns.length, direction]);
+    };
+    // New columns overflow the old strip width while it grows. Only the final
+    // layout tells us whether the viewport is genuinely too narrow for them.
+    const animations = strip.getAnimations();
+    if (animations.length) {
+      Promise.all(animations.map((animation) => animation.finished)).then(revealOverflow, () => {});
+    } else {
+      revealOverflow();
+    }
+    return () => {
+      cancelled = true;
+    };
+  }, [columns.length, direction, open, searching]);
 
   const setOpen = (next: boolean) => {
     if (next && (disabled || readOnly)) return;
@@ -163,6 +184,19 @@ export function Cascader({
           "button[data-expanded]:not(:disabled),button[data-selected]:not(:disabled)",
         ) ?? column?.querySelector<HTMLButtonElement>("button:not(:disabled)");
       target?.focus({ preventScroll: true });
+      const viewport = viewportRef.current;
+      const strip = stripRef.current;
+      const columnElement = strip?.children[depth];
+      // Forward navigation during growth is revealed by the effect above.
+      // Once settled, keep backward navigation reachable inside a narrow popup.
+      if (viewport && strip && columnElement && strip.getAnimations().length === 0) {
+        const viewportRect = viewport.getBoundingClientRect();
+        const columnRect = columnElement.getBoundingClientRect();
+        if (columnRect.left < viewportRect.left)
+          viewport.scrollBy({ left: columnRect.left - viewportRect.left });
+        else if (columnRect.right > viewportRect.right)
+          viewport.scrollBy({ left: columnRect.right - viewportRect.right });
+      }
     });
   };
   const {
@@ -186,7 +220,7 @@ export function Cascader({
       >
         {label != null && <Field.Label>{label}</Field.Label>}
         <Popup open={open} onOpenChange={setOpen}>
-          <div className="relative min-w-0">
+          <div className={formControlAnchor}>
             <Popup.Trigger
               nativeButton={false}
               disabled={disabled}
@@ -206,8 +240,9 @@ export function Cascader({
                   title={display || undefined}
                   className={
                     typeof inputClassName === "function"
-                      ? (state) => cn("cursor-default pe-16", inputClassName(state))
-                      : cn("cursor-default pe-16", inputClassName)
+                      ? (state) =>
+                          cn("cursor-default", formControlEndActionsPadding, inputClassName(state))
+                      : cn("cursor-default", formControlEndActionsPadding, inputClassName)
                   }
                   onKeyDown={(event) => {
                     onKeyDown?.(event);
@@ -225,16 +260,11 @@ export function Cascader({
                 />
               }
             />
-            <span
-              className={cn(
-                "pointer-events-none absolute inset-y-0 end-2 z-2 flex items-center gap-0.5",
-                disabled && "opacity-40",
-              )}
-            >
+            <span className={cn(formControlEndActions, disabled && "opacity-40")}>
               {clearable && value.length > 0 && !disabled && !readOnly && (
                 <button
                   type="button"
-                  className={cn(actionClass, "pointer-events-auto")}
+                  className={cn(formControlAction, "pointer-events-auto")}
                   aria-label="清空路径"
                   onMouseDown={(event) => event.preventDefault()}
                   onClick={() => {
@@ -249,7 +279,8 @@ export function Cascader({
               <ChevronDown
                 aria-hidden="true"
                 className={cn(
-                  "mx-1 size-4 shrink-0 text-muted-foreground transition-transform duration-(--control-motion-duration) ease-(--control-motion-easing) motion-reduce:transition-none",
+                  formControlIcon,
+                  "mx-1 text-muted-foreground transition-transform duration-(--control-motion-duration) ease-(--control-motion-easing) motion-reduce:transition-none",
                   open && "rotate-180",
                 )}
               />
@@ -278,7 +309,7 @@ export function Cascader({
             }
           >
             {searchable && (
-              <div className="relative m-1.5 mb-0.5">
+              <div className={cn(formControlAnchor, "m-1.5 mb-0.5")}>
                 <Input
                   ref={searchRef}
                   size="sm"
@@ -297,7 +328,10 @@ export function Cascader({
                 />
                 <Search
                   aria-hidden="true"
-                  className="pointer-events-none absolute start-2.5 top-2.5 z-2 size-4 text-muted-foreground"
+                  className={cn(
+                    formControlIcon,
+                    "absolute inset-y-0 start-2.5 z-2 my-auto text-muted-foreground",
+                  )}
                 />
               </div>
             )}
@@ -367,6 +401,7 @@ export function Cascader({
               <ScrollArea className="max-w-full" edgeFade edgeFadeSize={12}>
                 <ScrollArea.Viewport ref={viewportRef}>
                   <ScrollArea.Content
+                    ref={stripRef}
                     className={styles.strip}
                     style={
                       { "--cascader-columns": columns.length, minWidth: 0 } as React.CSSProperties

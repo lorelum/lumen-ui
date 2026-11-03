@@ -8,6 +8,7 @@ import { CheckIcon, ChevronDownIcon, XIcon } from "lucide-react";
 import { cn } from "cn";
 import { controlMaterial, MaterialFocus, useMaterial, type MaterialInput } from "../themes";
 import { FloatingContent, type FloatingPositionProps } from "./shared/floating-content";
+import { formControlAction, formControlInvalid, formControlLayout } from "./shared/form-control";
 
 function ComboboxRoot<Value, Multiple extends boolean | undefined = false, Item = Value>(
   props: Primitive.Root.Props<Value, Multiple, Item>,
@@ -62,6 +63,7 @@ function ControlSurface({
         },
       }),
       "data-material-focus": state.disabled ? undefined : "",
+      "data-invalid": formControlInvalid(state.valid, props["aria-invalid"]) ? "" : undefined,
       className: cn(surface.className, className),
       style: { ...surface.style, ...style },
       children: (
@@ -91,17 +93,7 @@ function ComboboxControl({
       data-slot="combobox-control"
       data-size={size}
       data-variant={variant}
-      className={classes(
-        cn(
-          "relative flex w-full min-w-0 items-center gap-1.5 rounded-lg font-normal tracking-[-0.015em] data-disabled:cursor-not-allowed data-disabled:opacity-50 data-invalid:[--focus-color:var(--destructive)] data-invalid:[--ring:var(--destructive)]",
-          size === "sm"
-            ? "min-h-9 px-3 py-1 text-sm"
-            : size === "lg"
-              ? "min-h-13 px-5 py-2.5 text-base"
-              : "min-h-11.5 px-4 py-2 text-sm",
-        ),
-        className,
-      )}
+      className={classes(cn(formControlLayout(size, "wrap"), "flex w-full gap-1.5"), className)}
       render={(nativeProps, state) => (
         <ControlSurface
           nativeProps={nativeProps}
@@ -121,24 +113,30 @@ function ComboboxInput({ className, ...props }: Primitive.Input.Props) {
       {...props}
       data-slot="combobox-input"
       className={classes(
-        "relative z-1 min-w-12 flex-1 bg-transparent py-1 text-base text-inherit outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed md:text-[length:inherit]",
+        "relative z-1 min-w-12 flex-1 border-0 bg-transparent p-0 [font:inherit] text-inherit outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed",
         className,
       )}
     />
   );
 }
-const actionClass =
-  "relative z-1 inline-flex size-6 shrink-0 items-center justify-center rounded-sm text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:size-4";
 function ComboboxTrigger({ className, children, ...props }: Primitive.Trigger.Props) {
   return (
-    <Primitive.Trigger aria-label="显示选项" {...props} className={classes(actionClass, className)}>
+    <Primitive.Trigger
+      aria-label="显示选项"
+      {...props}
+      className={classes(formControlAction, className)}
+    >
       {children ?? <ChevronDownIcon aria-hidden="true" />}
     </Primitive.Trigger>
   );
 }
 function ComboboxClear({ className, children, ...props }: Primitive.Clear.Props) {
   return (
-    <Primitive.Clear aria-label="清空选择" {...props} className={classes(actionClass, className)}>
+    <Primitive.Clear
+      aria-label="清空选择"
+      {...props}
+      className={classes(formControlAction, className)}
+    >
       {children ?? <XIcon aria-hidden="true" />}
     </Primitive.Clear>
   );
