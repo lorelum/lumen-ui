@@ -53,7 +53,7 @@
 
 ## 下一个组件
 
-Sources。让资料来源可选择并在右侧读取原文，再接入产物预览。
+Artifact。右侧组合只读预览与源码，提供实际复制与下载。
 
 ## 完整 Agent 目标
 
@@ -183,4 +183,18 @@ Sources。让资料来源可选择并在右侧读取原文，再接入产物预�
 - [x] UI/Playground/site typecheck、目标 lint/format、UI build/registry；本地 Markdown/llms 返回200，含可操作的重试与受控展开示例。真实新 tgz 与官方 shadcn 安装完成，同一消费者 npm/ref 与安装源码通过 TypeScript；未重复完整 site/Vite build。
 - [x] Agent 发布说明消息实际消费已完成的 read_file 记录。Edge 展开核对 release-notes.md 与 bun run build，折叠/再展开后内容完整，aria-expanded 正确。一张稳定截图已实际查看。
 - [x] Sol 窄 CR 无阻断；重试与状态在示例调用方，不进入组件或 Agent runtime。
+- [x] `e14d242` commit/push 完成，远端 main 与本地 SHA 一致。
+
+## Sources 需求与文档覆盖
+
+- 用途/API：Root 有序来源列表，Item 显示标题、摘要、编号与当前项；复用 Button 的实际 ref/render/事件与共享焦点，不管理来源数据或选择状态。默认 flat 项，结构层不增加玻璃；链接由调用方显式 render 组合。
+- Agent：来源按钮选择后在 AppShell.Aside 阅读本地原文，关闭回到消息；原文不跳转外部页面，任务切换清空当前检查对象。仅持有少量实际消费的来源 fixture，不做文档服务或导航协议。
+- 文档覆盖：最小来源列表、选择后原文阅读、显式链接/禁用能力；Root/Item 独立参数，真实安装闭包复用 Button。
+
+### Sources 交付验证
+
+- [x] Root/Item 点式 API/types、根/pro npm 入口、16 文件唯一 shadcn 闭包与主题 CSS、三个真实 TSX、独立参数、A–Z 与路线图同步。
+- [x] UI/Playground/site typecheck、目标 lint/format、UI bundle/registry；Markdown/llms 返回200且含实际例子。新 tgz/官方 shadcn 真实安装后，消费者 npm/ref/render 与安装源码通过 TypeScript。
+- [x] Agent 当前来源单一 owner，来源选择后在 Aside 阅读本地原文，切换任务关闭。Edge 核对两份原文切换、关闭后两条消息保留、重新打开正常；稳定截图已实际查看。
+- [x] Sol CR 修正默认 Button 主色继承，改 color=default 后实际来源行中性灰，无逐行品牌色；其余 ref/render/状态边界无阻断。
 - [ ] commit/push 与远端核对。

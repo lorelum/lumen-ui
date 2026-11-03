@@ -3,11 +3,18 @@ import type { MessageFrom } from "@lorelum/lumen-ui/pro/message";
 import type { AttachmentData } from "@lorelum/lumen-ui/components/attachment";
 
 export type AgentTask = "new" | "release" | "research";
+export interface DemoSource {
+  id: string;
+  title: string;
+  description: string;
+  content: string;
+}
 export interface DemoMessage {
   id: string;
   from: MessageFrom;
   content: string;
   attachments?: AttachmentData[];
+  sources?: DemoSource[];
   tool?: { name: string; status: StatusState; input: string; output: string };
 }
 export const agentTasks = [
@@ -52,6 +59,22 @@ export const taskMessages: Record<AgentTask, DemoMessage[]> = {
     },
     {
       id: "research-answer",
+      sources: [
+        {
+          id: "layout-notes",
+          title: "Agent 布局约定",
+          description: "导航、阅读与草稿的交互边界",
+          content:
+            "## Agent 布局约定\n\n侧栏与页头共享当前任务与折叠状态，切换任务后标题和当前项应保持一致。\n\n### 阅读消息\n\n消息列表只有一个滚动 viewport。用户向上阅读后，追加回复不应强制把读者拉回底部；通过回到底部按钮可以恢复跟随。\n\n### 输入草稿\n\n调整外观只改变样式，不重新挂载应用，因此输入草稿应保留。新会话会明确清空草稿和消息。",
+        },
+        {
+          id: "delivery-notes",
+          title: "交付核对记录",
+          description: "真实输入、安装与截图验证",
+          content:
+            "## 交付核对记录\n\n公共组件需要同时提供可用的导出、安装闭包、真实示例与参数。\n\n运行构建后仍需检查实际交互：\n\n- 输入与发送可操作；\n- 工具输入输出可查看；\n- 来源按钮可以打开原文，关闭后仍在原对话。",
+        },
+      ],
       from: "assistant",
       content:
         "需要保留三点：\n\n1. 侧栏与页头共享当前任务和折叠状态。\n2. 阅读历史消息时不强制跳回底部。\n3. 输入草稿在调整外观时保留。\n\n资料核对结果可以继续补充来源和一份可下载的摘要。",

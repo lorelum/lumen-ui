@@ -5,6 +5,77 @@ export interface PropDefinition {
   description: string;
 }
 export const componentProps = {
+  sources: [
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "组合 Item，来源数据和选中值由调用方持有。",
+    },
+    {
+      name: "aria-label",
+      type: "string",
+      defaultValue: "参考来源",
+      description: "有序列表的可访问名称。",
+    },
+    {
+      name: "ref / className / style",
+      type: "原生 ol 属性",
+      defaultValue: "—",
+      description: "指向真实列表，结构层不绘制表面。",
+    },
+  ],
+  "sources-item": [
+    {
+      name: "title",
+      type: "string",
+      defaultValue: "必填",
+      description: "来源标题，显示为普通文本。",
+    },
+    {
+      name: "description",
+      type: "string",
+      defaultValue: "—",
+      description: "可选摘要，最多两行；全文由调用方另外展示。",
+    },
+    {
+      name: "index",
+      type: "number",
+      defaultValue: "文件图标",
+      description: "调用方提供的引用编号。",
+    },
+    {
+      name: "active",
+      type: "boolean",
+      defaultValue: "false",
+      description: "当前查看的来源，使用 aria-current 与语义 accent。",
+    },
+    {
+      name: "onClick",
+      type: 'ButtonProps["onClick"]',
+      defaultValue: "—",
+      description: "通知调用方选择，组件不自动导航或加载原文。",
+    },
+    {
+      name: "render / nativeButton / ref",
+      type: "ButtonProps",
+      defaultValue: "真实 button",
+      description: "显式组合链接或其他元素，保留真实 ref 与事件。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁止选择，原因可用 description 说明。",
+    },
+    {
+      name: "variant / color / material",
+      type: "ButtonProps",
+      defaultValue: "flat / default / —",
+      description: "中性默认项，沿用共享表面；可显式覆盖。",
+    },
+  ],
+
   "tool-call": [
     {
       name: "status",

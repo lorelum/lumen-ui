@@ -15,6 +15,7 @@ export const registryProComponents = {
   "page-header": "LumenUI PageHeader",
   "prompt-input": "LumenUI PromptInput",
   sidebar: "LumenUI Sidebar",
+  sources: "LumenUI Sources",
   "tool-call": "LumenUI ToolCall",
 } as const;
 
@@ -28,6 +29,7 @@ const proComponentDependencies = {
   "page-header": [],
   "prompt-input": ["textarea", "button"],
   sidebar: ["button", "scroll-area"],
+  sources: ["button"],
   "tool-call": ["accordion", "status", "code-block"],
 } as const satisfies Record<RegistryProComponentName, readonly RegistryComponentName[]>;
 
@@ -37,6 +39,7 @@ const proExternalDependencies: Partial<Record<RegistryProComponentName, readonly
   "model-selector": ["lucide-react@1.59.0"],
   "prompt-input": ["lucide-react@1.59.0"],
   sidebar: ["lucide-react@1.59.0"],
+  sources: ["lucide-react@1.59.0"],
 };
 
 const proRoot = new URL("../../../packages/ui/src/pro/", import.meta.url);

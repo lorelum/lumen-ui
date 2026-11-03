@@ -1,10 +1,19 @@
+import { Sources } from "@lorelum/lumen-ui/pro/sources";
 import { ToolCall } from "@lorelum/lumen-ui/pro/tool-call";
 import { Message } from "@lorelum/lumen-ui/pro/message";
 import { Markdown } from "@lorelum/lumen-ui/components/markdown";
 import { Attachment } from "@lorelum/lumen-ui/components/attachment";
-import type { DemoMessage } from "../model/scenarios";
+import type { DemoMessage, DemoSource } from "../model/scenarios";
 
-export function AgentMessages({ messages }: { messages: readonly DemoMessage[] }) {
+export function AgentMessages({
+  messages,
+  selectedSource,
+  onSourceSelect,
+}: {
+  messages: readonly DemoMessage[];
+  selectedSource: DemoSource | null;
+  onSourceSelect: (source: DemoSource) => void;
+}) {
   if (!messages.length) return null;
   return (
     <>
@@ -33,6 +42,23 @@ export function AgentMessages({ messages }: { messages: readonly DemoMessage[] }
               </div>
             )}
             <Markdown>{message.content}</Markdown>
+            {message.sources && (
+              <div className="mt-5">
+                <p className="mb-2 text-xs text-muted-foreground">参考来源</p>
+                <Sources>
+                  {message.sources.map((source, index) => (
+                    <Sources.Item
+                      key={source.id}
+                      index={index + 1}
+                      title={source.title}
+                      description={source.description}
+                      active={selectedSource?.id === source.id}
+                      onClick={() => onSourceSelect(source)}
+                    />
+                  ))}
+                </Sources>
+              </div>
+            )}
           </Message.Content>
           {message.from === "assistant" && (
             <Message.Actions>

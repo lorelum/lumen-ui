@@ -1,0 +1,45 @@
+---
+title: Sources 来源
+description: 展示可选择的资料来源与摘要。
+icon: BookOpen
+---
+
+## 安装
+
+<ComponentInstallation name="sources" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+使用 npm 包时从 `@lorelum/lumen-ui/pro/sources` 导入 `Sources`。通过 shadcn 安装时，从 `@/components/ui/pro/sources` 导入。
+
+## 用法
+
+Root 是有序列表，Item 复用 Button，展示标题、摘要与编号。来源数据、当前项与选择行为由调用方持有；组件不请求文档，也不自动导航。
+
+<ComponentPreview name="pro/sources/basic" />
+
+## 示例
+
+### 阅读原文
+
+按钮只通知选择，应用可以把原文显示在旁边的检查器或已有面板。`active` 标记当前查看的来源，不复制一份内部选择状态。原文与摘要分别来自调用方，不将摘要当成全文。
+
+<ComponentPreview name="pro/sources/reading" />
+
+### 链接与禁用
+
+默认 Item 是按钮。需要导航时显式使用 `render` 和 `nativeButton={false}` 组合链接；`disabled` 沿用 Button 的实际行为。可在 `description` 里说明不可用原因。
+
+<ComponentPreview name="pro/sources/links" />
+
+## 参数
+
+Root 只布局。Item 默认中性 flat，当前项使用语义 accent；也可通过 Button 的 `variant`、`color`、`material` 指定实际表面。标题和摘要是文字，交互内容不要嵌套进按钮。需要行内引用时组合 [Citation](/docs/components/citation)。
+
+### Sources
+
+<PropsTable name="sources" />
+
+### Sources.Item
+
+<PropsTable name="sources-item" />
