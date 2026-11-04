@@ -64,7 +64,7 @@ export function Reasoning({
           <Icon className="size-3.5" />
         )}
       </span>
-      <span className="flex min-w-0 flex-1 items-baseline gap-2">
+      <span className="flex min-w-0 flex-1 items-center gap-2">
         {presentation.working ? (
           <Shimmer className="min-w-0 truncate" title={presentation.label}>
             {presentation.label}
@@ -105,7 +105,7 @@ export function Reasoning({
               {label}
             </DisclosureTrigger>
           ) : (
-            <div data-slot="reasoning-label" className="flex min-w-0 items-start py-1.5 text-sm">
+            <div data-slot="reasoning-label" className="flex min-w-0 items-center py-1.5 text-sm">
               {label}
             </div>
           )}

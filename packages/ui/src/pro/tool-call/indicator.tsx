@@ -1,25 +1,19 @@
-import {
-  CheckIcon,
-  Clock3Icon,
-  CircleAlertIcon,
-  CircleSlashIcon,
-  TextCursorInputIcon,
-} from "lucide-react";
+import { Clock3Icon, CircleAlertIcon, CircleSlashIcon, TextCursorInputIcon } from "lucide-react";
 import { cn } from "cn";
 import { Spinner } from "../../components/spinner";
 import type { ToolCallStatus } from "./types";
 import { toolCallStatusLabels } from "./summary";
 export function ToolCallIndicator({ status }: { status: ToolCallStatus }) {
+  if (status === "completed")
+    return <span className="sr-only">{toolCallStatusLabels[status]}</span>;
   const Icon =
     status === "input-streaming"
       ? TextCursorInputIcon
       : status === "waiting"
         ? Clock3Icon
-        : status === "completed"
-          ? CheckIcon
-          : status === "failed"
-            ? CircleAlertIcon
-            : CircleSlashIcon;
+        : status === "failed"
+          ? CircleAlertIcon
+          : CircleSlashIcon;
   return (
     <span
       className={cn(
@@ -36,9 +30,7 @@ export function ToolCallIndicator({ status }: { status: ToolCallStatus }) {
       ) : (
         <Icon aria-hidden="true" className="size-3.5" />
       )}
-      <span className={status === "completed" ? "sr-only" : undefined}>
-        {toolCallStatusLabels[status]}
-      </span>
+      <span>{toolCallStatusLabels[status]}</span>
     </span>
   );
 }

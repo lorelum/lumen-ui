@@ -59,13 +59,13 @@ export function DisclosureTrigger({
       data-slot="disclosure-trigger"
       data-focus-managed=""
       data-lumen-action=""
-      className="flex w-full min-w-0 max-w-full flex-1 items-start gap-2 rounded-sm py-1.5 text-start text-sm outline-none transition-colors duration-(--control-motion-duration) ease-(--control-motion-easing) hover:text-foreground data-focus-visible:ring-2 data-focus-visible:ring-ring/50 data-disabled:opacity-50 motion-reduce:transition-none"
+      className="flex w-full min-w-0 max-w-full flex-1 items-center gap-2 rounded-sm py-1.5 text-start text-sm outline-none transition-colors duration-(--control-motion-duration) ease-(--control-motion-easing) hover:text-foreground data-focus-visible:ring-2 data-focus-visible:ring-ring/50 data-disabled:opacity-50 motion-reduce:transition-none"
     >
       {children}
       <ChevronRight
         aria-hidden="true"
         className={cn(
-          "mt-0.5 ml-auto size-3.5 shrink-0 text-muted-foreground transition-transform duration-(--control-motion-duration) ease-(--control-motion-easing) motion-reduce:transition-none",
+          "ml-auto size-3.5 shrink-0 text-muted-foreground transition-transform duration-(--control-motion-duration) ease-(--control-motion-easing) motion-reduce:transition-none",
           open && "rotate-90",
         )}
       />
@@ -73,4 +73,4 @@ export function DisclosureTrigger({
   );
 }
 export const disclosurePanelClassName =
-  "h-(--collapsible-panel-height) overflow-hidden transition-[height,opacity] duration-(--control-motion-duration) ease-(--control-motion-easing) data-starting-style:h-0 data-starting-style:opacity-0 data-ending-style:h-0 data-ending-style:opacity-0 motion-reduce:transition-none";
+  "h-(--collapsible-panel-height) overflow-visible data-closed:overflow-hidden data-starting-style:overflow-hidden data-ending-style:overflow-hidden transition-[height,opacity] duration-(--control-motion-duration) ease-(--control-motion-easing) data-starting-style:h-0 data-starting-style:opacity-0 data-ending-style:h-0 data-ending-style:opacity-0 motion-reduce:transition-none";

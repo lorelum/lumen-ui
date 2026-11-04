@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+import { ToolCallIndicator } from "./indicator";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ToolCall, type ToolCallData } from "../tool-call";
 import { resolveToolCalls } from "./metadata";
@@ -259,4 +260,13 @@ test("全部成功时不重复显示调用总数与完成尾缀，失败状态�
   expect(summarize([completed, { ...read("failed", ["b.ts"]), status: "failed" }]).statusText).toBe(
     "失败 1",
   );
+});
+
+test("成功状态只保留可访问说明，不添加对勾；失败仍有可见提示", () => {
+  const completed = renderToStaticMarkup(<ToolCallIndicator status="completed" />);
+  expect(completed).toContain("已完成");
+  expect(completed).not.toContain("<svg");
+  const failed = renderToStaticMarkup(<ToolCallIndicator status="failed" />);
+  expect(failed).toContain("失败");
+  expect(failed).toContain("<svg");
 });

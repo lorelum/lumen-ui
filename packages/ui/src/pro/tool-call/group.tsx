@@ -68,11 +68,11 @@ export function ToolCallGroup<Call extends ToolCallData>({
     >
       {(state) => {
         const label = (
-          <span className="flex min-w-0 flex-1 items-start gap-2">
-            <span className="mt-0.5 shrink-0">
+          <span className="flex min-w-0 flex-1 items-center gap-2">
+            <span className="inline-flex shrink-0 items-center justify-center">
               <ToolCallIcon>{icon}</ToolCallIcon>
             </span>
-            <span className="flex min-w-0 flex-1 items-baseline gap-2">
+            <span className="flex min-w-0 flex-1 items-center gap-2">
               <span className="min-w-0 flex-1 truncate" title={labelText}>
                 {labelText}
               </span>
@@ -86,7 +86,7 @@ export function ToolCallGroup<Call extends ToolCallData>({
         );
         return (
           <>
-            <div className="flex min-w-0 items-start gap-2">
+            <div className="flex min-w-0 items-center gap-2">
               {resolved.length ? (
                 <DisclosureTrigger open={state.open} disabled={state.disabled}>
                   {label}

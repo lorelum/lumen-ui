@@ -55,12 +55,12 @@ export function ToolCallItemView<Call extends ToolCallData>({
     >
       {(state) => {
         const label = (
-          <span className="flex min-w-0 flex-1 items-start gap-2">
-            <span className="mt-0.5">
+          <span className="flex min-w-0 flex-1 items-center gap-2">
+            <span className="inline-flex shrink-0 items-center justify-center">
               <ToolCallIcon metadata={metadata} />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="flex min-w-0 items-baseline gap-2">
+              <span className="flex min-w-0 items-center gap-2">
                 <span className="min-w-0 truncate text-foreground" title={call.toolName}>
                   {metadata.label ?? call.toolName}
                 </span>
@@ -82,7 +82,7 @@ export function ToolCallItemView<Call extends ToolCallData>({
         );
         return (
           <>
-            <div className="flex min-w-0 items-start gap-2">
+            <div className="flex min-w-0 items-center gap-2">
               {hasDetails ? (
                 <DisclosureTrigger open={state.open} disabled={state.disabled}>
                   {label}
