@@ -1,6 +1,6 @@
 ---
 title: Plan 计划
-description: 组合有序步骤、执行状态与可编辑计划内容。
+description: 紧凑展示当前执行步骤，按需查看和调整计划。
 icon: ListTodo
 ---
 
@@ -10,40 +10,50 @@ icon: ListTodo
 
 首次使用请先完成 [安装配置](/docs/installation)。
 
-npm 包从 `@lorelum/lumen-ui/pro/plan` 导入 `Plan`，shadcn 安装从 `@/components/ui/pro/plan` 导入。
+npm 包从 `@lorelum/lumen-ui/pro/plan` 导入，shadcn 安装从 `@/components/ui/pro/plan` 导入。
 
 ## 用法
 
-Root 复用 Card 表面，List 输出有序列表，Step 显示调用方提供的状态和具体说明。Header 的 `progress` 是调用方提供的百分比，不根据步骤数量推导，也不触发执行。
-
 <ComponentPreview name="pro/plan/basic" />
 
-## 可编辑步骤与执行
+## 示例
 
-Step 的 `title` 接受 ReactNode，可直接组合已有 Textarea、Input 或普通文字。修改通过原控件的回调保存；执行通过 Actions 中的真实按钮触发，两者互不代替。下例只更新本地演示状态，不执行外部任务。
+### 执行状态
+
+默认收起步骤，但正在执行的标题仍然可见。多项 running 时显示第一项标题及其他运行项数量，展开后可查看全部。没有 running 项时，不把第一个 waiting 项当作正在执行。
+
+步骤数量不是耗时百分比。Plan 只显示实际完成计数，失败与取消单独保留；全部步骤完成也不代表整轮 Agent 任务已经成功。下例切换调用方提供的快照，不运行任何任务。
+
+<ComponentPreview name="pro/plan/states" />
+
+### 调整计划
+
+应用持有 steps、编辑草稿和保存行为。保存后替换计划快照，取消不改变原计划；调整文字不启动、取消或完成步骤。updateNote 可说明真实变化，组件不会比较历史版本或生成修改原因。
+
+下例仅调整待开始步骤并可选增加一项检查，已完成和执行中的步骤保留。Dialog、Input 与 Button 使用已有公共组件，编辑入口位于摘要按钮旁边。
 
 <ComponentPreview name="pro/plan/editable" />
 
-组件不保存计划、安排顺序或调度工具。应用持有步骤和进度，运行失败时可在 Step 中放错误说明与重试按钮；状态支持 waiting、running、completed、failed、cancelled，与共享 Status 一致。
+### 受控展开
+
+open 与 onOpenChange 控制同一份展开状态，非受控使用 defaultOpen，默认 false。步骤变化或全部完成时，不强制改变用户的展开选择。disabled 只禁止展开，运行状态和独立动作仍由调用方负责。
+
+<ComponentPreview name="pro/plan/controlled" />
+
+### 独立区域的材质
+
+默认无独立表面，适合穿插在 Agent 正文中。material 只为整个计划增加一层表面，步骤不重复铺卡片或玻璃标签。
+
+<ComponentPreview name="pro/plan/materials" />
 
 ## 参数
+
+步骤的 id 应保持稳定，数组顺序即显示顺序。Plan 不排序、不推进执行、不保存历史，也不猜测整体任务状态。空数组显示“暂无步骤”，没有空展开入口。
 
 ### Plan
 
 <PropsTable name="plan" />
 
-### Plan.Header
+### PlanStepData
 
-<PropsTable name="plan-header" />
-
-### Plan.List
-
-<PropsTable name="plan-list" />
-
-### Plan.Step
-
-<PropsTable name="plan-step" />
-
-### Plan.Actions
-
-<PropsTable name="plan-actions" />
+<PropsTable name="plan-step-data" />

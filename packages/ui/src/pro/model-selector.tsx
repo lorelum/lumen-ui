@@ -1,76 +1,90 @@
+import * as React from "react";
 import { Combobox as Primitive } from "@base-ui/react/combobox";
-import { ChevronDown, Search } from "lucide-react";
-import { cn } from "cn";
-import { Button } from "../components/button";
-import { Combobox, type ComboboxContentProps } from "../components/combobox";
+import { Combobox } from "../components/combobox";
+import { ModelSelectorContext } from "./model-selector/context";
+import { filterModel, groupModels, type ModelSelectorModel } from "./model-selector/model";
+import {
+  ModelSelectorTrigger,
+  ModelSelectorValue,
+  ModelSelectorContent,
+  ModelSelectorSearch,
+  ModelSelectorList,
+  ModelSelectorItem,
+  ModelSelectorEmpty,
+  ModelSelectorStatus,
+  ModelSelectorHeader,
+  ModelSelectorFooter,
+} from "./model-selector/parts";
 
-export type ModelSelectorProps<Value> = Primitive.Root.Props<Value, false>;
-export type ModelSelectorTriggerProps = Primitive.Trigger.Props;
-export type ModelSelectorContentProps = ComboboxContentProps;
-export type ModelSelectorSearchProps = Primitive.Input.Props;
-export type ModelSelectorListProps = Primitive.List.Props;
-export type ModelSelectorItemProps = Primitive.Item.Props;
-export type ModelSelectorGroupProps = Primitive.Group.Props;
-export type ModelSelectorGroupLabelProps = Primitive.GroupLabel.Props;
-export type ModelSelectorCollectionProps = Primitive.Collection.Props;
-export type ModelSelectorValueProps = Primitive.Value.Props;
-export type ModelSelectorEmptyProps = Primitive.Empty.Props;
-
-function ModelSelectorRoot<Value>(props: ModelSelectorProps<Value>) {
-  return <Combobox {...props} />;
-}
-function ModelSelectorTrigger({ children, ...props }: ModelSelectorTriggerProps) {
-  return (
-    <Primitive.Trigger
-      data-lumen-action=""
-      aria-label="选择模型"
-      render={<Button variant="glass" color="default" size="sm" />}
-      {...props}
-    >
-      {children ?? "选择模型"}
-      <ChevronDown data-icon="inline-end" aria-hidden="true" />
-    </Primitive.Trigger>
-  );
-}
-function ModelSelectorContent({ className, ...props }: ModelSelectorContentProps) {
-  const base = "w-80 max-w-[calc(100vw-2rem)]";
-  return (
-    <Combobox.Content
-      {...props}
-      className={
-        typeof className === "function"
-          ? (state) => cn(base, className(state))
-          : cn(base, className)
-      }
-    />
-  );
-}
-function ModelSelectorSearch({
-  "aria-label": label = "搜索模型",
-  placeholder = "搜索模型…",
+export type { ModelSelectorModel, ModelSelectorProvider } from "./model-selector/model";
+export type {
+  ModelSelectorTriggerProps,
+  ModelSelectorValueProps,
+  ModelSelectorContentProps,
+  ModelSelectorSearchProps,
+  ModelSelectorListProps,
+  ModelSelectorItemProps,
+  ModelSelectorEmptyProps,
+  ModelSelectorStatusProps,
+  ModelSelectorHeaderProps,
+  ModelSelectorFooterProps,
+} from "./model-selector/parts";
+export type ModelSelectorProps<Model extends ModelSelectorModel> = Omit<
+  Primitive.Root.Props<Model, false>,
+  | "items"
+  | "filteredItems"
+  | "multiple"
+  | "itemToStringLabel"
+  | "itemToStringValue"
+  | "isItemEqualToValue"
+> & {
+  items: readonly Model[];
+  groupByProvider?: boolean;
+  loading?: boolean;
+};
+function ModelSelectorRoot<Model extends ModelSelectorModel>({
+  items,
+  groupByProvider = false,
+  loading = false,
+  filter = filterModel,
+  children,
   ...props
-}: ModelSelectorSearchProps) {
-  return (
-    <div className="p-2">
-      <Combobox.Control size="sm">
-        <Search aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
-        <Combobox.Input {...props} aria-label={label} placeholder={placeholder} />
-      </Combobox.Control>
-    </div>
+}: ModelSelectorProps<Model>) {
+  const collection = React.useMemo(
+    () => (groupByProvider ? groupModels(items) : items),
+    [items, groupByProvider],
   );
-}
-function ModelSelectorEmpty({ children = "没有匹配的模型", ...props }: ModelSelectorEmptyProps) {
-  return <Combobox.Empty {...props}>{children}</Combobox.Empty>;
+  return (
+    <ModelSelectorContext.Provider value={{ items, groupByProvider, loading }}>
+      <Combobox<Model>
+        {...props}
+        items={collection}
+        filter={filter}
+        itemToStringLabel={(item) => item.name}
+        itemToStringValue={(item) => item.id}
+        isItemEqualToValue={(a, b) => a.id === b.id}
+      >
+        {children === undefined ? (
+          <>
+            <ModelSelectorTrigger />
+            <ModelSelectorContent />
+          </>
+        ) : (
+          children
+        )}
+      </Combobox>
+    </ModelSelectorContext.Provider>
+  );
 }
 export const ModelSelector = Object.assign(ModelSelectorRoot, {
   Trigger: ModelSelectorTrigger,
+  Value: ModelSelectorValue,
   Content: ModelSelectorContent,
   Search: ModelSelectorSearch,
-  List: Combobox.List,
-  Item: Combobox.Item,
-  Group: Combobox.Group,
-  GroupLabel: Combobox.GroupLabel,
-  Collection: Combobox.Collection,
-  Value: Combobox.Value,
+  List: ModelSelectorList,
+  Item: ModelSelectorItem,
   Empty: ModelSelectorEmpty,
+  Status: ModelSelectorStatus,
+  Header: ModelSelectorHeader,
+  Footer: ModelSelectorFooter,
 });

@@ -1,46 +1,57 @@
 import { useState } from "react";
 import { Button } from "@lorelum/lumen-ui/components/button";
-import { Conversation } from "@lorelum/lumen-ui/pro/conversation";
-import { Message } from "@lorelum/lumen-ui/pro/message";
+import { Conversation, type ConversationTurnData } from "@lorelum/lumen-ui/pro/conversation";
 
-const notes = [
-  "确认资料范围",
-  "核对原文",
-  "整理关键变化",
-  "说明使用影响",
-  "记录验证方法",
-  "保留失败处理",
-  "列出验收要点",
-  "检查交付内容",
-];
 export default function ConversationAppend() {
-  const [parts, setParts] = useState(1);
+  const [revision, setRevision] = useState(1);
+  const turns: ConversationTurnData[] = [
+    {
+      id: "reading",
+      label: "阅读与追加",
+      messages: [
+        {
+          id: "answer",
+          from: "assistant",
+          parts: [
+            {
+              id: "intro",
+              type: "text",
+              text:
+                "向上回看已有记录，再追加进展。\n\n" +
+                Array.from(
+                  { length: 8 },
+                  (_, index) => `核对 ${index + 1}：保留原始依据，记录对应行为。`,
+                ).join("\n\n"),
+            },
+            {
+              id: "checks",
+              type: "tools",
+              tools: {
+                title: "核对资料",
+                status: "completed",
+                calls: Array.from({ length: revision }, (_, index) => ({
+                  id: `check-${index}`,
+                  title: `读取第 ${index + 1} 份资料`,
+                  status: "completed" as const,
+                })),
+              },
+            },
+            {
+              id: "result",
+              type: "text",
+              text: `已核对 ${revision} 份资料，可以继续回看前面的依据。`,
+            },
+          ],
+        },
+      ],
+    },
+  ];
   return (
-    <div className="w-full max-w-xl space-y-3">
-      <Button size="sm" onClick={() => setParts(parts + 1)}>
-        追加一段
+    <div className="w-full max-w-2xl space-y-3">
+      <Button size="sm" onClick={() => setRevision((value) => value + 1)}>
+        追加进展
       </Button>
-      <Conversation className="h-80 flex-none">
-        <Conversation.Content viewportProps={{ "aria-label": "动态追加消息" }}>
-          {notes.map((note, index) => (
-            <Message key={note} from="assistant">
-              <Message.Header>记录 {index + 1}</Message.Header>
-              <Message.Content>{note}。</Message.Content>
-            </Message>
-          ))}
-          <Message from="assistant">
-            <Message.Header>补充说明</Message.Header>
-            <Message.Content>
-              <div className="space-y-3">
-                {Array.from({ length: parts }, (_, index) => (
-                  <p key={index}>补充 {index + 1}：保留可核对的依据，让下一位读者能够继续处理。</p>
-                ))}
-              </div>
-            </Message.Content>
-          </Message>
-        </Conversation.Content>
-        <Conversation.ScrollButton />
-      </Conversation>
+      <Conversation turns={turns} updateKey={revision} className="h-80 flex-none" />
     </div>
   );
 }

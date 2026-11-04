@@ -1,0 +1,51 @@
+---
+title: Reasoning 公开摘要
+description: 折叠阅读来源提供的过程说明，保持展开状态与运行状态独立。
+icon: MessageSquare
+---
+
+## 安装
+
+<ComponentInstallation name="reasoning" />
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+通过 shadcn 安装时，从 `@/components/ui/pro/reasoning` 导入。
+
+## 用法
+
+Reasoning 只显示调用方提供的公开摘要，不生成或推断模型内部思考。没有公开摘要时不渲染该组件。默认收起，点击标题或使用键盘展开阅读。
+
+<ComponentPreview name="pro/reasoning/basic" />
+
+## 示例
+
+### 内容更新
+
+内容追加与运行完成不会改变展开选择。下例可逐段添加本地摘要，最后一次更新为已完成；已经展开的内容继续保持可读。
+
+<ComponentPreview name="pro/reasoning/streaming" />
+
+### 受控展开
+
+用 `open` 与 `onOpenChange` 接入外部状态；非受控时使用 `defaultOpen`。状态变为运行中不自动展开，变为完成也不自动收起。
+
+<ComponentPreview name="pro/reasoning/controlled" />
+
+### 状态和耗时
+
+`status` 反映来源提供的真实状态，失败或取消不会删除已有摘要。`durationMs` 只展示已知耗时；省略时不计时，也不推测进度。
+
+<ComponentPreview name="pro/reasoning/states" />
+
+### 在任务流中阅读
+
+[Conversation](/docs/pro/conversation) 默认入口会把公开摘要放在对应的内容位置。用户展开摘要时暂停底部跟随，避免阅读位置被后续更新带走；独立使用 Reasoning 不需要 Conversation。
+
+## 参数
+
+内容接受 ReactNode，可组合 Markdown 或普通文字。折叠与键盘行为复用 Base UI Collapsible，与工具阶段使用同一套轻量过程行；状态提示不逐字符播报公开摘要。
+
+### Reasoning
+
+<PropsTable name="reasoning" />

@@ -11,6 +11,8 @@ LumenUI 用两个展示型 demo 检验组件：Agent 工作台呈现 AI 产品�
 | [组件与代码架构](components-and-architecture.md) | 公共布局 API、状态拥有者、模块与依赖     |
 | [交付方式](delivery-plan.md)                     | 单组件循环、Dashboard 迁移、安装和验收   |
 
+Agent 长任务的信息组织、组件依赖和重设计见[重设计方案](redesign/README.md)。
+
 ## 决定
 
 - 同一 `apps/playground` 提供 Agent 与 Dashboard 两个 HTML 入口，共用 mount、Provider、样式与外观控件。站点通过同源 iframe 嵌入真实入口。

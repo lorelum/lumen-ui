@@ -1,119 +1,144 @@
-import { useRef } from "react";
-import { Paperclip } from "lucide-react";
+import { Brain, ShieldCheck, ChevronDown } from "lucide-react";
 import { Button } from "@lorelum/lumen-ui/components/button";
-import { Attachment } from "@lorelum/lumen-ui/components/attachment";
-import { Badge } from "@lorelum/lumen-ui/components/badge";
+import { Dropdown } from "@lorelum/lumen-ui/components/dropdown";
 import { ModelSelector } from "@lorelum/lumen-ui/pro/model-selector";
-import { agentModels, type DemoModel } from "../model/models";
 import { PromptInput } from "@lorelum/lumen-ui/pro/prompt-input";
+import {
+  agentModels,
+  selectDemoModel,
+  type DemoSettings,
+  type DemoPermission,
+} from "../model/models";
+import type { QueuedPrompt } from "../hooks/useAgentConversation";
+import { AgentDraftAttachment } from "./AgentDraftAttachment";
+import { AgentQueue } from "./AgentQueue";
 import { AgentBackdrop } from "./AgentBackdrop";
 
 type AgentComposerProps = {
-  model: DemoModel | null;
-  onModelChange: (model: DemoModel | null) => void;
+  settings: DemoSettings;
+  onSettingsChange: (settings: DemoSettings) => void;
   draft: string;
   onDraftChange: (value: string) => void;
   files: File[];
   onFilesChange: (files: File[]) => void;
   generating: boolean;
-  onSend: () => void;
+  onSend: (intent: "send" | "queue") => void;
   onStop: () => void;
+  queue: readonly QueuedPrompt[];
+  queuePaused: boolean;
+  onEditQueued: (id: string) => void;
+  onRemoveQueued: (id: string) => void;
+  onResumeQueue: () => void;
 };
-export function AgentComposer({
-  model,
-  onModelChange,
-  draft,
-  onDraftChange,
-  files,
-  onFilesChange,
-  generating,
-  onSend,
-  onStop,
-}: AgentComposerProps) {
-  const input = useRef<HTMLInputElement>(null);
+export function AgentComposer(props: AgentComposerProps) {
+  const { settings, files } = props;
+  const reasoning = settings.model.reasoning;
   return (
     <div className="relative mx-auto w-full max-w-3xl shrink-0 px-6 pb-5 pt-2">
       <AgentBackdrop region="composer" />
-      <PromptInput onSubmit={onSend}>
+      <AgentQueue
+        items={props.queue}
+        paused={props.queuePaused}
+        canEdit={!props.draft.trim() && !files.length}
+        onEdit={props.onEditQueued}
+        onRemove={props.onRemoveQueued}
+        onResume={props.onResumeQueue}
+      />
+      <PromptInput
+        runState={props.generating ? "running" : "idle"}
+        allowQueue
+        submitDisabled={!props.draft.trim() && !files.length}
+        onSubmit={(_, { intent }) => props.onSend(intent)}
+        onFilesSelect={(selected) => props.onFilesChange([...files, ...selected])}
+      >
         {files.length > 0 && (
-          <div className="relative z-1 flex flex-wrap gap-2 px-4 pt-3">
+          <PromptInput.Attachments>
             {files.map((file, index) => (
-              <Attachment
-                key={`${file.name}-${index}`}
-                data={{ name: file.name, type: file.type, size: file.size }}
-                variant="chip"
-                onRemove={() => onFilesChange(files.filter((_, i) => i !== index))}
-              >
-                <Attachment.Name />
-                <Attachment.Remove />
-              </Attachment>
+              <AgentDraftAttachment
+                key={`${file.name}-${file.lastModified}-${index}`}
+                file={file}
+                onRemove={() => props.onFilesChange(files.filter((_, i) => i !== index))}
+              />
             ))}
-          </div>
+          </PromptInput.Attachments>
         )}
         <PromptInput.Textarea
-          value={draft}
-          onChange={(event) => onDraftChange(event.target.value)}
-          placeholder="描述你的任务…"
+          value={props.draft}
+          onChange={(event) => props.onDraftChange(event.target.value)}
+          placeholder={props.generating ? "继续补充任务，Enter 加入队列…" : "描述你的任务…"}
         />
         <PromptInput.Footer>
           <PromptInput.Tools>
-            <input
-              ref={input}
-              type="file"
-              multiple
-              className="hidden"
-              onChange={(event) => {
-                onFilesChange([...files, ...Array.from(event.target.files ?? [])]);
-                event.target.value = "";
-              }}
-              aria-label="选择本地附件"
-            />
-            <Button
-              variant="glass"
-              color="default"
-              size="icon-sm"
-              aria-label="添加附件"
-              onClick={() => input.current?.click()}
-            >
-              <Paperclip />
-            </Button>
+            <PromptInput.Attach />
             <ModelSelector
               items={agentModels}
-              value={model}
-              onValueChange={onModelChange}
-              itemToStringLabel={(item) => item.name}
+              value={settings.model}
+              groupByProvider
+              onValueChange={(model) => {
+                if (model) props.onSettingsChange(selectDemoModel(settings, model));
+              }}
             >
-              <ModelSelector.Trigger>{model?.name ?? "选择模型"}</ModelSelector.Trigger>
-              <ModelSelector.Content side="top" align="start">
-                <ModelSelector.Search />
-                <ModelSelector.Empty />
-                <ModelSelector.List>
-                  {(item: DemoModel) => (
-                    <ModelSelector.Item key={item.id} value={item}>
-                      <span className="flex min-w-0 flex-col gap-1">
-                        <span>{item.name}</span>
-                        <span className="text-xs text-muted-foreground">{item.description}</span>
-                        <span className="flex gap-1">
-                          {item.capabilities.map((capability) => (
-                            <Badge key={capability} size="sm">
-                              {capability}
-                            </Badge>
-                          ))}
-                        </span>
-                      </span>
-                    </ModelSelector.Item>
-                  )}
-                </ModelSelector.List>
-              </ModelSelector.Content>
+              <ModelSelector.Trigger />
+              <ModelSelector.Content side="top" align="start" />
             </ModelSelector>
-            <span className="text-xs text-muted-foreground">本地演示</span>
+            {reasoning && (
+              <Dropdown>
+                <Dropdown.Trigger
+                  render={<Button variant="clear" color="default" size="sm" />}
+                  aria-label="推理强度"
+                >
+                  <Brain data-icon="inline-start" />
+                  {reasoning.options.find((item) => item.value === settings.reasoning)?.label}
+                  <ChevronDown data-icon="inline-end" />
+                </Dropdown.Trigger>
+                <Dropdown.Content side="top" align="start">
+                  <Dropdown.RadioGroup
+                    value={settings.reasoning ?? ""}
+                    onValueChange={(value) =>
+                      props.onSettingsChange({ ...settings, reasoning: value })
+                    }
+                  >
+                    {reasoning.options.map((option) => (
+                      <Dropdown.RadioItem key={option.value} value={option.value} closeOnClick>
+                        {option.label}
+                      </Dropdown.RadioItem>
+                    ))}
+                  </Dropdown.RadioGroup>
+                </Dropdown.Content>
+              </Dropdown>
+            )}
+            <Dropdown>
+              <Dropdown.Trigger
+                render={<Button variant="clear" color="default" size="sm" />}
+                aria-label="权限模式"
+              >
+                <ShieldCheck data-icon="inline-start" />
+                {settings.permission === "ask" ? "操作前确认" : "工作区操作"}
+                <ChevronDown data-icon="inline-end" />
+              </Dropdown.Trigger>
+              <Dropdown.Content side="top" align="start">
+                <Dropdown.RadioGroup
+                  value={settings.permission}
+                  onValueChange={(value) =>
+                    props.onSettingsChange({ ...settings, permission: value as DemoPermission })
+                  }
+                >
+                  <Dropdown.RadioItem value="ask" closeOnClick>
+                    操作前确认
+                  </Dropdown.RadioItem>
+                  <Dropdown.RadioItem value="workspace" closeOnClick>
+                    工作区操作
+                  </Dropdown.RadioItem>
+                </Dropdown.RadioGroup>
+                <p className="px-2 py-1 text-xs text-muted-foreground">
+                  仅用于本地演示，不授予系统权限。
+                </p>
+              </Dropdown.Content>
+            </Dropdown>
           </PromptInput.Tools>
           <PromptInput.Actions>
-            {generating ? (
-              <PromptInput.Stop onClick={onStop} />
-            ) : (
-              <PromptInput.Submit disabled={!draft.trim() && !files.length} />
-            )}
+            <PromptInput.Submit />
+            <PromptInput.Stop onClick={props.onStop} />
           </PromptInput.Actions>
         </PromptInput.Footer>
       </PromptInput>

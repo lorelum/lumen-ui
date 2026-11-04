@@ -215,12 +215,10 @@ export function createThemeRegistryFiles(): RegistryFile[] {
 }
 
 export function appendSurfaceHelpers(files: RegistryFile[]) {
-  for (const helper of ["use-surface-material", "panel-material"]) {
+  for (const helper of ["use-surface-material", "panel-material", "use-control-focus"]) {
     const path = `components/ui/shared/${helper}.ts`;
     const referenced = files.some((file) =>
-      [`./shared/${helper}`, `../shared/${helper}`, `./${helper}`].some((source) =>
-        file.content.includes(`from "${source}"`),
-      ),
+      new RegExp(`from ["'](?:\\.\\.?/)+(?:shared/)?${helper}["']`).test(file.content),
     );
     if (referenced && !files.some((file) => file.path === path)) {
       files.push({

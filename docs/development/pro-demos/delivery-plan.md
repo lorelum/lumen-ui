@@ -8,7 +8,7 @@
 
 AppShell 在两套 demo 使用。Dashboard 删除被替代的 grid 与滚动职责；Agent 从空壳开始，只显示已完成的公共组件和原子组合。两套应用不复制 Provider，不互相读取领域状态，也不在 Agent 内部提供 Dashboard 导航。
 
-持续按单组件循环完成整个 Agent Demo，不在每个组件结束后等待确认。先完成 Sidebar、PageHeader、Conversation、Message、PromptInput，再接入模型选择、工具、来源、产物、追问、确认与计划；只为有独立价值的能力创建公共组件。
+持续按单组件循环交付，实际顺序按依赖而非页面从上到下排列。先完成 ToolCall、Reasoning 和 Message，再完成 Conversation 的完整组合；ModelSelector 合同先于 PromptInput 组合；Plan、确认和追问进入有序消息流。具体重设计及依赖见[重设计方案](redesign/README.md)。只为有独立交互价值的能力创建公共组件，普通文件复用 Attachment。
 
 ## 每个组件的循环
 
@@ -16,7 +16,7 @@ AppShell 在两套 demo 使用。Dashboard 删除被替代的 grid 与滚动职�
 2. 组合已有原子，落实精炼的公开 API；没有业务需求不增加状态或扩展点。
 3. 接通 npm 子路径、声明与 shadcn 文件闭包。
 4. 提供中文文档、真实 TSX 示例与逐部件参数；预览和 Markdown 同源。
-5. 立即在 Agent 中使用，删除被替代的私有职责，截图查看外观并检查关键交互。
+5. 立即在 Agent 中使用，删除被替代的私有职责，完成本轮获准的检查。浏览器、截图和点击验收仅在用户明确要求时进行。
 6. 审查完整 diff、更新 tasks 与路线图，按授权 commit/push，核对远端 SHA 后继续下一组件。
 
 文档按“安装、用法、示例、参数”组织，主例无需重复 Provider。已交付组件才进入侧栏与路线图完成清单。组件与页面的界限由实际职责决定，不把每个区域都包装成 Pro。

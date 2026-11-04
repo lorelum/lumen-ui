@@ -1,4 +1,5 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   createComponentRegistry,
@@ -12,7 +13,6 @@ import {
 
 export const registryProComponents = {
   "app-shell": "LumenUI AppShell",
-  artifact: "LumenUI Artifact",
   conversation: "LumenUI Conversation",
   message: "LumenUI Message",
   "model-selector": "LumenUI ModelSelector",
@@ -20,6 +20,7 @@ export const registryProComponents = {
   plan: "LumenUI Plan",
   "prompt-input": "LumenUI PromptInput",
   question: "LumenUI Question",
+  reasoning: "LumenUI Reasoning",
   sidebar: "LumenUI Sidebar",
   sources: "LumenUI Sources",
   "tool-call": "LumenUI ToolCall",
@@ -30,48 +31,81 @@ export type RegistryProComponentName = keyof typeof registryProComponents;
 
 const proComponentDependencies = {
   "app-shell": [],
-  artifact: ["tabs", "code-block", "button"],
-  conversation: ["button"],
+  conversation: ["button", "markdown"],
   message: ["button"],
-  "model-selector": ["combobox", "button"],
+  "model-selector": ["combobox", "button", "spinner"],
   "page-header": [],
-  "prompt-input": ["textarea", "button"],
-  plan: ["card", "status", "progress"],
+  "prompt-input": ["textarea", "button", "form", "scroll-area", "spinner"],
+  plan: ["spinner", "status"],
   question: ["form", "card", "status", "button"],
+  reasoning: ["spinner", "status"],
   sidebar: ["button", "scroll-area", "tooltip"],
   sources: ["button"],
-  "tool-call": ["accordion", "status", "code-block"],
+  "tool-call": ["spinner", "status"],
   "tool-confirmation": ["card", "status", "button"],
 } as const satisfies Record<RegistryProComponentName, readonly RegistryComponentName[]>;
 
 const proExternalDependencies: Partial<Record<RegistryProComponentName, readonly string[]>> = {
-  artifact: ["lucide-react@1.59.0"],
   conversation: ["lucide-react@1.59.0", "use-stick-to-bottom@1.1.6"],
   message: ["lucide-react@1.59.0"],
   "model-selector": ["lucide-react@1.59.0"],
   "prompt-input": ["lucide-react@1.59.0"],
   sidebar: ["lucide-react@1.59.0"],
   sources: ["lucide-react@1.59.0"],
+  reasoning: ["@base-ui/react@1.9.0", "lucide-react@1.59.0"],
+  plan: ["@base-ui/react@1.9.0", "lucide-react@1.59.0"],
+  "tool-call": ["@base-ui/react@1.9.0", "lucide-react@1.59.0"],
 };
 
-const proRoot = new URL("../../../packages/ui/src/pro/", import.meta.url);
+const proRoot = fileURLToPath(new URL("../../../packages/ui/src/pro/", import.meta.url));
+const proDependencies: Partial<
+  Record<RegistryProComponentName, readonly RegistryProComponentName[]>
+> = {
+  conversation: ["message", "reasoning", "tool-call"],
+};
 
-export const proRegistrySources = Object.keys(registryProComponents).map((name) =>
-  fileURLToPath(new URL(`${name}.tsx`, proRoot)),
-);
+export const proRegistrySources = readdirSync(proRoot, { recursive: true, encoding: "utf8" })
+  .filter((name) => /\.tsx?$/.test(name) && !name.includes(".test."))
+  .map((name) => join(proRoot, name));
+
+// 跟随 Pro 内部的真实相对引用，包含拆分后的实现及共享阅读上下文。
+function proFiles(name: RegistryProComponentName): RegistryFile[] {
+  const files = new Map<string, RegistryFile>();
+  function visit(path: string) {
+    if (files.has(path)) return;
+    const content = readFileSync(path, "utf8");
+    const target = relative(proRoot, path).replaceAll("\\", "/");
+    files.set(path, {
+      path: `components/ui/pro/${target}`,
+      type: "registry:ui",
+      target: `@ui/pro/${target}`,
+      content: rewriteProImports(content),
+    });
+    for (const match of content.matchAll(/(?:from\s+|import\s*)["'](\.[^"']+)["']/g)) {
+      const base = resolve(dirname(path), match[1]);
+      if (relative(proRoot, base).startsWith("..")) continue;
+      const dependency = [
+        base + ".ts",
+        base + ".tsx",
+        join(base, "index.ts"),
+        join(base, "index.tsx"),
+      ].find(existsSync);
+      if (dependency) visit(dependency);
+    }
+  }
+  visit(join(proRoot, `${name}.tsx`));
+  return [...files.values()];
+}
 
 export function createProRegistry(name: RegistryProComponentName): RegistryItem {
-  const componentSource = new URL(`${name}.tsx`, proRoot);
-  const dependencyItems = proComponentDependencies[name].map(createComponentRegistry);
+  const dependencyItems = [
+    ...proComponentDependencies[name].map(createComponentRegistry),
+    ...(proDependencies[name] ?? []).map(createProRegistry),
+  ];
   const files = [
     ...dependencyItems.flatMap((item) => item.files),
     ...(name === "page-header" ? createThemeRegistryFiles() : []),
-    {
-      path: `components/ui/pro/${name}.tsx`,
-      type: "registry:ui" as const,
-      target: `@ui/pro/${name}.tsx`,
-      content: rewriteProImports(readFileSync(componentSource, "utf8")),
-    },
+    ...proFiles(name),
   ];
 
   appendSurfaceHelpers(files);
@@ -87,6 +121,9 @@ export function createProRegistry(name: RegistryProComponentName): RegistryItem 
         ...(name === "page-header" ? ["@base-ui/react@1.9.0", "tw-animate-css@1.4.0"] : []),
         ...dependencyItems.flatMap((item) => item.dependencies),
         ...(proExternalDependencies[name] ?? []),
+        ...(files.some((file) => file.path === "components/ui/shared/use-control-focus.ts")
+          ? ["react-aria@3.53.1"]
+          : []),
       ]),
     ],
     files: uniqueFiles(files),
@@ -108,6 +145,6 @@ function uniqueFiles(files: RegistryFile[]) {
 
 function rewriteProImports(content: string) {
   return content
-    .replaceAll('from "../themes"', 'from "@/lib/lumen"')
-    .replaceAll('from "../components/', 'from "../');
+    .replace(/from ["'](?:\.\.\/)+themes["']/g, 'from "@/lib/lumen"')
+    .replace(/(from ["'](?:\.\.\/)+)components\//g, "$1");
 }

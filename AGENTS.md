@@ -8,6 +8,7 @@
 - 按功能组织目录，区分 model、view-models、views；一个文件负责一件事，不靠拆文件代替模块划分。演示状态留在应用，不进入组件包。
 - 双 Demo 按 [tasks](docs/development/pro-demos/tasks.md) 持续跟踪，先完成共用入口，再逐个研发 Pro 并立即实装页面。demo 重在展示组件；数据用短小 fixtures，局部 hook 管交互，不预建 runtime、API client、持久会话或业务 store。没有独立职责就不创建空层。
 - Agent 与 Dashboard 是独立应用；站点外部可切换示例，Agent 内部不引入 Dashboard 的导航、链接、数据或状态。从空壳逐个搭建已交付组件，不提前画手写侧栏、欢迎简报、待开发卡片或以后会删除的填充。每个组件完成安装、文档、实装与本次获准的检查后，按任务授权 commit、push 并核对远端，再继续下一组件，不逐组件等待确认。
+- Agent Pro 以长任务为默认场景：正文、公开思考摘要和连续工具段按顺序组织；几十到上百次调用默认聚合为紧凑摘要，单项明细按需展开。组件设计先于实现，按实际依赖顺序交付，不用单个 Accordion、Card 或通用选择器的薄包装冒充完整交互。文件入口优先复用 Attachment，阅读工作区不等同于产物组件。重设计见[方案](docs/development/pro-demos/redesign/README.md)。
 - React 为 peer dependency，产物不内置 React，不泄漏源码 alias。scoped 与 unscoped 包共用源码，只在临时打包目录改包名，不维护第二套组件。
 - 组件包不引入文档站、业务 Router、认证或权限框架，不请求业务接口。不为假设中的扩展预建框架，不保留已废弃 API 的兼容分支。
 

@@ -1,8 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { AppShell } from "@lorelum/lumen-ui/pro/app-shell";
-import { Conversation } from "@lorelum/lumen-ui/pro/conversation";
 import { agentTasks, type AgentTask } from "../model/scenarios";
-import { agentModels, type DemoModel } from "../model/models";
+import { initialSettings } from "../model/models";
 import { AgentNavigation } from "./AgentNavigation";
 import { AgentHeader } from "./AgentHeader";
 import type { AgentInspection } from "../model/inspection";
@@ -14,12 +13,12 @@ import { AgentBackdrop } from "./AgentBackdrop";
 
 export function AgentDemo({ appearanceControl }: { appearanceControl: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
-  const [task, setTask] = useState<AgentTask>("new");
-  const [model, setModel] = useState<DemoModel | null>(agentModels[0]);
+  const [task, setTask] = useState<AgentTask>("release");
+  const [settings, setSettings] = useState(initialSettings);
   const [inspection, setInspection] = useState<AgentInspection | null>(null);
-  const conversation = useAgentConversation(task, model?.name ?? agentModels[0].name);
+  const conversation = useAgentConversation(task, settings);
   const selectTask = (next: AgentTask) => {
-    if (next === "new") conversation.reset("new");
+    conversation.reset(next);
     setInspection(null);
     setTask(next);
   };
@@ -47,22 +46,18 @@ export function AgentDemo({ appearanceControl }: { appearanceControl: ReactNode 
       </AppShell.Header>
       <AppShell.Main scroll="panels" className="relative">
         <AgentBackdrop region="conversation" />
-        <Conversation key={task}>
-          <Conversation.Content>
-            <AgentMessages
-              messages={conversation.messages}
-              inspection={inspection}
-              onInspect={setInspection}
-              onConfirm={conversation.confirm}
-              onAnswerQuestion={conversation.answerQuestion}
-              onRetryTool={conversation.retryTool}
-            />
-          </Conversation.Content>
-          <Conversation.ScrollButton />
-        </Conversation>
+        <AgentMessages
+          key={task}
+          messages={conversation.messages}
+          inspection={inspection}
+          onInspect={setInspection}
+          onConfirm={conversation.confirm}
+          onAnswerQuestion={conversation.answerQuestion}
+          onRetryTool={conversation.retryTool}
+        />
         <AgentComposer
-          model={model}
-          onModelChange={setModel}
+          settings={settings}
+          onSettingsChange={setSettings}
           draft={conversation.draft}
           onDraftChange={conversation.setDraft}
           files={conversation.files}
@@ -70,6 +65,14 @@ export function AgentDemo({ appearanceControl }: { appearanceControl: ReactNode 
           generating={conversation.generating}
           onSend={conversation.send}
           onStop={conversation.stop}
+          queue={conversation.queue}
+          queuePaused={conversation.queuePaused}
+          onRemoveQueued={conversation.removeQueued}
+          onResumeQueue={conversation.resumeQueue}
+          onEditQueued={(id) => {
+            const restored = conversation.editQueued(id);
+            if (restored) setSettings(restored);
+          }}
         />
       </AppShell.Main>
       {inspection && (

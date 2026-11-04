@@ -59,7 +59,7 @@ AppearanceSettings 包含 preset、mode、color、radius、pointer；pointer 默
 
 常量内容放 model；纯派生函数也放对应领域。包含交互规则的 hook 放 view-models；views 负责组件装配。一个普通开关可以就近 useState，不为符合 MVVM 新建转发 hook。多个区域协调同一状态时，提升到最近共享拥有者，不用 effect 复制。
 
-后续消息例子的最小数据可以是 `[{id, role, text}]`，输入例子的状态可以是 text 与几种可见展示状态。只有真实展示需求出现才加字段。它们不成为全库消息协议，也不建立 normalize store、typed events、checkpoint、API client 或持久 session。
+Agent 消息使用有序内容片段表达正文、公开思考摘要、连续工具段和需要处理的动作。阶段和调用使用稳定标识，不把工具固定排在正文前，也不跨正文合并工具。公共展示合同与 Demo fixture 按[重设计方案](redesign/README.md)确定；不建立模型连接、checkpoint、API client 或持久 session。
 
 维护演练：新增一个外观字段时修改主题合同、唯一控件与两端 Provider 接线，feature 不变；调整 Agent 展示文本只改实际消费它的 fixture，AppShell 不变；加入 Sidebar 时只在 Agent 接入任务导航，Dashboard 的导航与业务保留。
 

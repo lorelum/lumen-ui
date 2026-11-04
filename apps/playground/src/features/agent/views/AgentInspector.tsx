@@ -1,7 +1,7 @@
 import { X } from "lucide-react";
 import { Button } from "@lorelum/lumen-ui/components/button";
 import { Card } from "@lorelum/lumen-ui/components/card";
-import { Artifact } from "@lorelum/lumen-ui/pro/artifact";
+import { AgentFileView } from "./AgentFileView";
 import { Markdown } from "@lorelum/lumen-ui/components/markdown";
 import { ScrollArea } from "@lorelum/lumen-ui/components/scroll-area";
 import type { AgentInspection } from "../model/inspection";
@@ -13,7 +13,8 @@ export function AgentInspector({
   inspection: AgentInspection;
   onClose: () => void;
 }) {
-  const title = inspection.type === "source" ? inspection.source.title : "只读产物";
+  const title =
+    inspection.type === "source" ? inspection.source.title : inspection.artifact.filename;
   return (
     <Card
       shadow="none"
@@ -43,27 +44,7 @@ export function AgentInspector({
           {inspection.type === "source" ? (
             <Markdown>{inspection.source.content}</Markdown>
           ) : (
-            <Artifact key={inspection.artifact.id}>
-              <Artifact.Header
-                title={inspection.artifact.filename}
-                description="本地演示 · Markdown"
-              >
-                <Artifact.Download
-                  content={inspection.artifact.source}
-                  filename={inspection.artifact.filename}
-                  mimeType={inspection.artifact.mimeType}
-                />
-              </Artifact.Header>
-              <Artifact.ViewSwitcher />
-              <Artifact.Preview>
-                <Markdown>{inspection.artifact.source}</Markdown>
-              </Artifact.Preview>
-              <Artifact.Source
-                code={inspection.artifact.source}
-                language={inspection.artifact.language}
-                filename={inspection.artifact.filename}
-              />
-            </Artifact>
+            <AgentFileView key={inspection.artifact.id} file={inspection.artifact} />
           )}
         </Card.Content>
       </ScrollArea>

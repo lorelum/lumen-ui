@@ -13,6 +13,7 @@ export type MessageContentProps = React.ComponentPropsWithRef<"div"> & {
   variant?: "plain" | "bubble";
   material?: MaterialInput;
 };
+export type MessageBodyProps = React.ComponentPropsWithRef<"div">;
 export type MessageActionsProps = React.ComponentPropsWithRef<"div">;
 export type MessageCopyProps = Omit<ButtonProps, "value"> & { value: string };
 
@@ -67,6 +68,15 @@ function MessageContent({
         className,
       )}
       style={{ ...surfaceStyle, ...style }}
+    />
+  );
+}
+function MessageBody({ className, ...props }: MessageBodyProps) {
+  return (
+    <div
+      {...props}
+      data-slot="message-body"
+      className={cn("flex min-w-0 flex-col gap-4", className)}
     />
   );
 }
@@ -130,6 +140,7 @@ function MessageCopy({ value, onClick, children, ...props }: MessageCopyProps) {
 export const Message = Object.assign(MessageRoot, {
   Header: MessageHeader,
   Content: MessageContent,
+  Body: MessageBody,
   Actions: MessageActions,
   Copy: MessageCopy,
 });

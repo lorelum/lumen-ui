@@ -1,6 +1,6 @@
 ---
 title: PromptInput 提示输入
-description: 组合消息输入、工具栏、发送与停止操作。
+description: 输入任务、带入附件和上下文，在运行期间继续编辑、排队或停止。
 icon: TextCursorInput
 ---
 
@@ -10,39 +10,71 @@ icon: TextCursorInput
 
 首次使用请先完成 [安装配置](/docs/installation)。
 
-使用 npm 包时从 `@lorelum/lumen-ui/pro/prompt-input` 导入 `PromptInput`。通过 shadcn 安装时，从 `@/components/ui/pro/prompt-input` 导入。
+使用 npm 包时从 `@lorelum/lumen-ui/pro/prompt-input` 导入。通过 shadcn 安装时，从 `@/components/ui/pro/prompt-input` 导入。
 
 ## 用法
-
-Root 是原生 form，提交时阻止页面导航，再调用 `onSubmit`。Textarea 保留原生 `name`、`defaultValue`、`required` 和 ref，可用 FormData 读取；提交后的清空由调用方决定。
 
 <ComponentPreview name="pro/prompt-input/basic" />
 
 ## 示例
 
-### 草稿、生成与停止
+### 运行与排队
 
-`value` / `onChange` 由调用方管理草稿；也可使用 Textarea 的 `onValueChange`。普通 Enter 提交，Shift + Enter 换行，输入法组合期间的 Enter 不提交。`submitOnEnter={false}` 可让 Enter 始终换行。外部 `onKeyDown` 可以取消内置行为。
+`runState` 表示当前任务，`submitDisabled` 表示当前草稿是否可提交。运行期间保留编辑能力；开启 `allowQueue` 后，Submit 显示排队，Enter 也提交 `queue` 意图，Stop 始终独立。不开启排队时隐藏 Submit，Enter 换行。
 
-Submit 与 Stop 不执行生成请求，也不自动互换。用同一份运行状态决定显示哪个动作；停止后的内容保留策略属于应用。下例用四秒定时器模拟生成。
+队列、任务和取消由应用持有。下面使用本地定时器；自然完成继续下一项，停止后保留草稿和队列，等待明确继续。
 
 <ComponentPreview name="pro/prompt-input/controlled" />
 
-### 本地附件
+### 附件
 
-Tools 可以组合文件选择器或模型入口；附件在 Textarea 上方组合 Attachment。文件选择、移除与上传由应用管理。下例只保存浏览器中的 File，不发送网络请求，也不创建预览 URL。
+Attach、拖入与粘贴汇入同一个 `onFilesSelect` 回调。`accept` 只提示文件选择器，应用应统一校验三个入口。准备失败时设置 `submitDisabled`，保留附件和文字并提供重试或移除；不要禁用正在运行任务的 Stop。
+
+纯文本粘贴保持原生行为，混合文本和文件不会吞掉文字。附件展示使用 Attachment，文件、预览 URL 和上传生命周期属于应用；下面只在浏览器保存文件，不上传。
 
 <ComponentPreview name="pro/prompt-input/attachments" />
 
+### 模型与任务设置
+
+模型、推理档位和权限是独立入口。下面的示例模型拥有不同的推理配置；切换模型会保留仍合法的值，否则使用该模型声明的默认值，不凭空生成 Medium 或 Auto。选择配置和上下文后，提交结果显示实际捕获的设置。
+
+<ComponentPreview name="pro/prompt-input/settings" />
+
+### 多行与键盘
+
+默认从两行增长，超过 `20rem` 后在 textarea 内滚动；`rows` 控制最小行数，`style.maxHeight` 调整上限，`autoSize={false}` 保留原生调整高度。
+
+普通 Enter 提交，Shift + Enter 换行；输入法组合期间不提交。`submitOnEnter={false}` 让 Enter 始终换行。调用方的 `onKeyDown` 可以先取消内置行为。
+
+<ComponentPreview name="pro/prompt-input/multiline" />
+
+### 非受控表单
+
+Root 使用 Form 的字段校验，渲染真实 form；Textarea 保留 `name`、`defaultValue`、`required` 和 ref。直接设置 required 就能阻止空值提交并显示原生反馈；组合 Field 时优先显示内联错误。下例可以切换两种反馈，成功后读取 FormData 并 reset。允许纯附件任务时，不把文本设置为 required，应由应用判断组合内容是否可发送。
+
+<ComponentPreview name="pro/prompt-input/form" />
+
+### 接受中与失败
+
+`submitting` 只表示应用正在接受本次输入，不代表模型正在运行。接受时防止重复提交，失败保留输入；晚到的成功结果只能清掉对应版本，不能抹掉用户随后写的新草稿。以下只用一个局部版本计数演示这个边界。
+
+<ComponentPreview name="pro/prompt-input/submission" />
+
 ### 禁用与只读
 
-Root 的 `disabled` 禁用输入与内置动作；只读使用 Textarea 的 `readOnly`，保留内容选择与复制。`placeholder`、`rows`、`autoSize`、`maxLength`、`aria-label` 等直接用于真实 textarea；`ref` 也指向它。
+Root.disabled 禁用内置输入和动作；Root.readOnly 保留文字选择与复制，禁止编辑和提交，但运行中的 Stop 仍可使用。单独给 Textarea 设置 readOnly 只限制该字段。外部组合的模型或设置入口由调用方传 disabled。
 
 <ComponentPreview name="pro/prompt-input/states" />
 
+### 输入表面
+
+根拥有唯一输入表面。Glass、Flat 与显式 Panel 覆盖使用相同内容对照；Footer、工具和附件带只负责布局，不重复铺玻璃。
+
+<ComponentPreview name="pro/prompt-input/appearance" />
+
 ## 参数
 
-Root 默认 glass，可通过 `variant="flat"` 或 `material` 改变整个输入表面。内部 Textarea 复用同一真实输入内核，不重复绘制表面。Footer、Tools、Actions 只组织布局。发送条件、草稿、附件、上传与生成状态由应用持有。
+Root 的 `onSubmit(event, { intent })` 是唯一提交出口。Submit 不提供独立 disabled，统一使用 Root.submitDisabled；按钮、键盘和 requestSubmit 使用相同判定与表单约束；草稿、附件、队列与运行结果均由调用方管理。Root 不清空输入，不上传文件，不调用模型。
 
 ### PromptInput
 
@@ -51,6 +83,18 @@ Root 默认 glass，可通过 `variant="flat"` 或 `material` 改变整个输入
 ### PromptInput.Textarea
 
 <PropsTable name="prompt-input-textarea" />
+
+### PromptInput.Header
+
+<PropsTable name="prompt-input-header" />
+
+### PromptInput.Attachments
+
+<PropsTable name="prompt-input-attachments" />
+
+### PromptInput.Attach
+
+<PropsTable name="prompt-input-attach" />
 
 ### PromptInput.Footer
 

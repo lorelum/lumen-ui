@@ -32,6 +32,12 @@ icon: MessageSquare
 
 <ComponentPreview name="pro/message/surfaces" />
 
+### 有序内容
+
+同一条助手消息可以交替出现正文、公开摘要和工具阶段。用 Body 管理内容间距，多次 Content 保留各段正文的位置。需要直接接入有序数据与完整阅读行为时，使用 [Conversation](/docs/pro/conversation) 的 `turns` 入口。
+
+<ComponentPreview name="pro/message/parts" />
+
 ### 状态与动作
 
 状态、编辑与重试属于调用方。Header 可以组合 Status，Actions 放实际操作；Message 不发请求、不保存会话或管理重试策略。
@@ -55,6 +61,10 @@ Copy 复制明确传入的 `value`，成功后短暂显示“已复制消息”�
 ### Message.Content
 
 <PropsTable name="message-content" />
+
+### Message.Body
+
+<PropsTable name="message-body" />
 
 ### Message.Actions
 

@@ -64,7 +64,7 @@ export * from "./pro/prompt-input";
 export * from "./pro/model-selector";
 export * from "./pro/tool-call";
 export * from "./pro/sources";
-export * from "./pro/artifact";
 export * from "./pro/tool-confirmation";
 export * from "./pro/question";
+export * from "./pro/reasoning";
 export * from "./pro/plan";

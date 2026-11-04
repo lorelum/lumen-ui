@@ -1,6 +1,6 @@
 ---
 title: ToolCall 工具调用
-description: 展示调用状态、可展开的输入与输出。
+description: 先阅读连续工具阶段的摘要，再按需检查单次调用。
 icon: Code
 ---
 
@@ -10,50 +10,70 @@ icon: Code
 
 首次使用请先完成 [安装配置](/docs/installation)。
 
-使用 npm 包时从 `@lorelum/lumen-ui/pro/tool-call` 导入 `ToolCall`。通过 shadcn 安装时，从 `@/components/ui/pro/tool-call` 导入。
+使用 npm 包时从 `@lorelum/lumen-ui/pro/tool-call` 导入。通过 shadcn 安装时，从 `@/components/ui/pro/tool-call` 导入。
 
 ## 用法
-
-调用方提供状态、工具名称与实际输入输出。Trigger 复用 Accordion 的展开、焦点和键盘行为；Input / Output 复用 CodeBlock 的语法、复制与长内容滚动。不执行工具，也不接入工具调用协议。
 
 <ComponentPreview name="pro/tool-call/basic" />
 
 ## 示例
 
-### 失败与重试
+### 大量调用
 
-失败时保留输入，给出原因和可执行的下一步。重试按钮与状态转换由调用方管理，组件不自动重试或根据状态强制展开。下例用本地定时器模拟重试，点击后会从失败变为运行中，再显示输出。
+一个 ToolCall 对应一段连续工具活动，默认收起。展开阶段只显示紧凑清单，已有正文和公开过程说明应留在原位置；不要把整轮回复中的工具跨正文合并成一个阶段。调用完成时更新原项，不按完成时间重排。
+
+下例包含 80 次调用，正常阅读只需要经过四个摘要。
+
+<ComponentPreview name="pro/tool-call/many-calls" />
+
+### 真实结果与子任务
+
+提供 `renderDetails` 后，单条调用才有详情入口；`hasDetails: false` 可明确关闭某条入口。详细组件只在阶段和该项同时展开时挂载。收起阶段后再打开，保留各项的展开选择，但详情组件会重新挂载。
+
+Shell、结果列表、文件差异和图片可以使用各自的组件；只有结果确实是 JSON 时才指定 JSON 高亮。`actor` 和 `summary` 展示调用方提供的公开子任务线索，不递归推断子 Agent 的内部日志，也不重复计算其内部调用。
+
+`calls[].icon` 指定工具图标，根级 `icon` 指定阶段图标。图标固定在左侧，展开箭头位于右侧；运行和失败状态单独显示，不替换工具身份。
+
+<ComponentPreview name="pro/tool-call/details" />
+
+### 并行、失败与停止
+
+阶段 `status` 由应用提供，各调用的状态数量从 `calls` 派生。运行中、失败与取消可以同时出现；阶段结束不会隐藏失败记录。计数表示已接收的调用，不代表已知的计划总量。
+
+下例用按钮模拟收到运行端事件。停止请求不会立即显示“已取消”，收到确认后才更新状态。展开失败项可以重试；新尝试使用新 id，原失败仍可检查。工具执行、重试和取消均由调用方负责。
 
 <ComponentPreview name="pro/tool-call/retry" />
 
-### 受控展开与取消
+### 受控展开
 
-`open` / `onOpenChange` 由一份状态控制外部入口与内部 Trigger。非受控使用 `defaultOpen`；缺省收起详情。`variant="plain"` 去掉 Accordion 的表面，适合嵌入已有容器；明确材质可使用 `material`。
-
-状态采用现有 Status 的 waiting、running、completed、failed、cancelled。取消不删除输入，也不表示组件执行了外部取消请求。
+`open` 与 `onOpenChange` 控制同一份阶段展开状态。非受控使用 `defaultOpen`，默认 false；状态或新调用到达不会自动展开。`disabled` 仅禁止展开交互，不改变工具执行状态。阶段动作和展开按钮彼此独立。
 
 <ComponentPreview name="pro/tool-call/controlled" />
 
+### 独立调用
+
+需要单独检查一次调用时使用 `ToolCall.Item`。它同样默认收起；没有 children 时显示静态行，不提供空详情按钮。常规 Agent 对话优先使用阶段根。
+
+<ComponentPreview name="pro/tool-call/single" />
+
+### 独立区域的材质
+
+默认直接嵌入正文，不绘制独立表面。`material` 为整个阶段增加一层表面，适合独立检查区域；调用行不叠加材质。
+
+<ComponentPreview name="pro/tool-call/materials" />
+
 ## 参数
 
-Content 可以组合文字、错误说明或调用方动作；Input / Output 接收明确的 `code` 字符串。对象序列化由调用方决定，不在组件里猜测业务数据。完整代码显示能力见 [CodeBlock](/docs/components/code-block)。
+阶段与独立调用保留 Base UI Collapsible 的键盘和展开行为；焦点与交互光标沿用共享机制。动作不要放进展开按钮内。`className`、`style`、`render` 和 ref 均作用于根容器，不能用根 ref 代替触发器 ref。
 
 ### ToolCall
 
 <PropsTable name="tool-call" />
 
-### ToolCall.Trigger
+### ToolCall.Item
 
-<PropsTable name="tool-call-trigger" />
+<PropsTable name="tool-call-item" />
 
-### ToolCall.Content
+### ToolCallData
 
-<PropsTable name="tool-call-content" />
-
-### ToolCall.Input
-
-<PropsTable name="tool-call-input" />
-
-### ToolCall.Output
-
-<PropsTable name="tool-call-output" />
+<PropsTable name="tool-call-data" />

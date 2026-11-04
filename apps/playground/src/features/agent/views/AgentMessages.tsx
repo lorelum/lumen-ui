@@ -1,130 +1,140 @@
-import { AgentQuestion } from "./AgentQuestion";
-import { FileText } from "lucide-react";
-import { Button } from "@lorelum/lumen-ui/components/button";
-import type { AgentInspection } from "../model/inspection";
+import {
+  Conversation,
+  type ConversationPart,
+  type ConversationTurnData,
+} from "@lorelum/lumen-ui/pro/conversation";
+import { Attachment } from "@lorelum/lumen-ui/components/attachment";
 import { Sources } from "@lorelum/lumen-ui/pro/sources";
 import { ToolConfirmation } from "@lorelum/lumen-ui/pro/tool-confirmation";
-import { CodeBlock } from "@lorelum/lumen-ui/components/code-block";
-import { Message } from "@lorelum/lumen-ui/pro/message";
-import { Markdown } from "@lorelum/lumen-ui/components/markdown";
-import { Attachment } from "@lorelum/lumen-ui/components/attachment";
-import type { DemoMessage } from "../model/scenarios";
+import { AgentQuestion } from "./AgentQuestion";
 import { AgentPlan } from "./AgentPlan";
-import { AgentToolCall } from "./AgentToolCall";
+import { agentToolProps } from "./AgentToolCall";
+import type { AgentInspection } from "../model/inspection";
+import type { DemoMessage, DemoPart } from "../model/scenarios";
 
-export function AgentMessages({
-  messages,
-  inspection,
-  onInspect,
-  onConfirm,
-  onAnswerQuestion,
-  onRetryTool,
-}: {
+type AgentMessagesProps = {
   messages: readonly DemoMessage[];
   inspection: AgentInspection | null;
   onInspect: (inspection: AgentInspection) => void;
   onConfirm: (id: string, allow: boolean) => void;
-  onAnswerQuestion: (id: string, value: string) => void;
-  onRetryTool: (messageId: string) => void;
-}) {
-  if (!messages.length) return null;
-  return (
-    <>
-      {messages.map((message) => (
-        <Message key={message.id} from={message.from}>
-          <Message.Header>{message.from === "user" ? "你" : "Lumen"}</Message.Header>
-          <Message.Content variant={message.from === "user" ? "bubble" : "plain"}>
-            {message.attachments && (
-              <div className="mb-3 flex flex-wrap gap-2">
-                {message.attachments.map((attachment) => (
-                  <Attachment key={attachment.name} data={attachment} variant="chip" />
-                ))}
-              </div>
-            )}
-            {message.id === "release-answer" && (
-              <div className="mb-5">
-                <AgentPlan />
-              </div>
-            )}
-            {message.tool && (
-              <AgentToolCall tool={message.tool} onRetry={() => onRetryTool(message.id)} />
-            )}
-            <Markdown>{message.content}</Markdown>
-            {message.artifacts && (
-              <div className="mt-5 flex flex-wrap gap-2">
-                {message.artifacts.map((artifact) => (
-                  <Button
-                    key={artifact.id}
-                    variant="flat"
-                    color="default"
-                    onClick={() => onInspect({ type: "artifact", artifact })}
-                    aria-label={`查看产物 ${artifact.filename}`}
-                  >
-                    <FileText data-icon="inline-start" />
-                    {artifact.filename}
-                  </Button>
-                ))}
-              </div>
-            )}
-            {message.confirmation && (
-              <div className="mt-5">
-                <ToolConfirmation status={message.confirmation.status}>
-                  <ToolConfirmation.Header
-                    title={message.confirmation.title}
-                    description={message.confirmation.description}
-                  />
-                  <ToolConfirmation.Content>
-                    <CodeBlock
-                      code={message.confirmation.input}
-                      language="json"
-                      showHeader={false}
-                      maxLines={6}
-                    />
-                  </ToolConfirmation.Content>
-                  <ToolConfirmation.Actions>
-                    <ToolConfirmation.Allow
-                      onClick={() => onConfirm(message.confirmation!.id, true)}
-                    />
-                    <ToolConfirmation.Deny
-                      onClick={() => onConfirm(message.confirmation!.id, false)}
-                    />
-                  </ToolConfirmation.Actions>
-                </ToolConfirmation>
-              </div>
-            )}
-            {message.question && (
-              <div className="mt-5">
-                <AgentQuestion
-                  question={message.question}
-                  onAnswer={(value) => onAnswerQuestion(message.id, value)}
-                />
-              </div>
-            )}
-            {message.sources && (
-              <div className="mt-5">
-                <p className="mb-2 text-xs text-muted-foreground">参考来源</p>
-                <Sources>
-                  {message.sources.map((source, index) => (
-                    <Sources.Item
-                      key={source.id}
-                      index={index + 1}
-                      title={source.title}
-                      description={source.description}
-                      active={inspection?.type === "source" && inspection.source.id === source.id}
-                      onClick={() => onInspect({ type: "source", source })}
-                    />
-                  ))}
-                </Sources>
-              </div>
-            )}
-          </Message.Content>
-          {message.from === "assistant" && (
-            <Message.Actions>
-              <Message.Copy value={message.content} />
-            </Message.Actions>
-          )}
-        </Message>
-      ))}
-    </>
-  );
+  onAnswerQuestion: (messageId: string, partId: string, value: string) => void;
+  onRetryTool: (messageId: string, partId: string, callId: string) => void;
+};
+export function AgentMessages(props: AgentMessagesProps) {
+  function partView(messageId: string, part: DemoPart): ConversationPart {
+    if (part.type === "text" || part.type === "reasoning") return part;
+    if (part.type === "tools")
+      return {
+        id: part.id,
+        type: "tools",
+        tools: agentToolProps(part, (callId) => props.onRetryTool(messageId, part.id, callId)),
+      };
+    let content;
+    switch (part.type) {
+      case "attachments":
+        content = (
+          <div className="flex flex-wrap gap-2">
+            {part.files.map((file, index) => (
+              <Attachment key={`${file.name}-${index}`} data={file} variant="chip" />
+            ))}
+          </div>
+        );
+        break;
+      case "file":
+        content = (
+          <Attachment
+            data={{ name: part.file.filename, type: part.file.mimeType }}
+            variant="card"
+            onOpen={() => props.onInspect({ type: "artifact", artifact: part.file })}
+          />
+        );
+        break;
+      case "sources":
+        content = (
+          <Sources>
+            {part.sources.map((source, index) => (
+              <Sources.Item
+                key={source.id}
+                index={index + 1}
+                title={source.title}
+                description={source.description}
+                active={
+                  props.inspection?.type === "source" && props.inspection.source.id === source.id
+                }
+                onClick={() => props.onInspect({ type: "source", source })}
+              />
+            ))}
+          </Sources>
+        );
+        break;
+      case "plan":
+        content = <AgentPlan title={part.title} steps={part.steps} />;
+        break;
+      case "question":
+        content = part.question.answer ? (
+          <p className="text-sm text-muted-foreground">
+            {part.question.title} 已选择：
+            {part.question.options.find((option) => option.value === part.question.answer)?.label}
+          </p>
+        ) : (
+          <AgentQuestion
+            question={part.question}
+            onAnswer={(value) => props.onAnswerQuestion(messageId, part.id, value)}
+          />
+        );
+        break;
+      case "confirmation":
+        if (part.status === "allowed" || part.status === "denied") {
+          content = (
+            <p className="text-sm text-muted-foreground">
+              {part.title} · {part.status === "allowed" ? "已允许" : "已拒绝"}
+            </p>
+          );
+          break;
+        }
+        content = (
+          <ToolConfirmation status={part.status}>
+            <ToolConfirmation.Header title={part.title} description={part.description} />
+            <ToolConfirmation.Content>
+              <p className="whitespace-pre-line text-sm text-muted-foreground">{part.input}</p>
+            </ToolConfirmation.Content>
+            <ToolConfirmation.Actions>
+              <ToolConfirmation.Allow onClick={() => props.onConfirm(part.id, true)} />
+              <ToolConfirmation.Deny onClick={() => props.onConfirm(part.id, false)} />
+            </ToolConfirmation.Actions>
+          </ToolConfirmation>
+        );
+        break;
+    }
+    return { id: part.id, type: "custom", content };
+  }
+  const turns: ConversationTurnData[] = [];
+  for (const message of props.messages) {
+    if (message.from === "user" || turns.length === 0)
+      turns.push({ id: message.id, label: `任务 ${turns.length + 1}`, messages: [] });
+    const turn = turns[turns.length - 1];
+    turn.messages = [
+      ...turn.messages,
+      {
+        id: message.id,
+        from: message.from,
+        label: message.from === "assistant" ? "Lumen" : undefined,
+        parts: message.parts.map((part) => partView(message.id, part)),
+      },
+    ];
+  }
+  const updateKey = props.messages
+    .map((message) =>
+      message.parts
+        .map((part) =>
+          part.type === "text"
+            ? part.text.length
+            : part.type === "tools"
+              ? part.calls.map((call) => call.status).join()
+              : part.id,
+        )
+        .join(),
+    )
+    .join();
+  return <Conversation turns={turns} updateKey={updateKey} />;
 }

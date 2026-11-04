@@ -1,75 +1,104 @@
-import { useRef, useState } from "react";
-import { Paperclip } from "lucide-react";
-import { Button } from "@lorelum/lumen-ui/components/button";
+import { useEffect, useRef, useState } from "react";
 import { Attachment } from "@lorelum/lumen-ui/components/attachment";
+import { Button } from "@lorelum/lumen-ui/components/button";
 import { PromptInput } from "@lorelum/lumen-ui/pro/prompt-input";
 
+type DraftFile = { id: string; file: File; previewUrl?: string; failed: boolean };
 export default function PromptInputAttachments() {
-  const input = useRef<HTMLInputElement>(null);
-  const [files, setFiles] = useState<File[]>([]);
   const [draft, setDraft] = useState("");
-  const [sent, setSent] = useState("");
+  const [files, setFiles] = useState<DraftFile[]>([]);
+  const [result, setResult] = useState("");
+  const urls = useRef(new Set<string>());
+  useEffect(
+    () => () => {
+      for (const url of urls.current) URL.revokeObjectURL(url);
+    },
+    [],
+  );
+  const release = (file: DraftFile) => {
+    if (file.previewUrl) {
+      URL.revokeObjectURL(file.previewUrl);
+      urls.current.delete(file.previewUrl);
+    }
+  };
   return (
     <div className="w-full max-w-xl space-y-3">
       <PromptInput
+        submitDisabled={(!draft.trim() && !files.length) || files.some((file) => file.failed)}
+        onFilesSelect={(selected) => {
+          const next = selected.map((file) => {
+            const previewUrl = file.type.startsWith("image/")
+              ? URL.createObjectURL(file)
+              : undefined;
+            if (previewUrl) urls.current.add(previewUrl);
+            return { id: crypto.randomUUID(), file, previewUrl, failed: false };
+          });
+          setFiles((previous) => [...previous, ...next]);
+        }}
         onSubmit={() => {
-          if (!draft.trim() && !files.length) return;
-          setSent(
-            `已提交本地演示：${draft.trim()}${files.length ? `，${files.length} 个附件` : ""}`,
+          setResult(
+            `已接受：${draft || "附件任务"}${files.length ? `（${files.map((item) => item.file.name).join("、")}）` : ""}`,
           );
+          files.forEach(release);
           setFiles([]);
           setDraft("");
         }}
       >
         {files.length > 0 && (
-          <div className="relative z-1 flex flex-wrap gap-2 px-4 pt-3">
-            {files.map((file, index) => (
+          <PromptInput.Attachments>
+            {files.map((item) => (
               <Attachment
-                key={`${file.name}-${index}`}
-                variant="chip"
-                data={{ name: file.name, type: file.type, size: file.size }}
-                onRemove={() => setFiles(files.filter((_, i) => i !== index))}
-              >
-                <Attachment.Name />
-                <Attachment.Remove />
-              </Attachment>
+                key={item.id}
+                data={{
+                  name: item.file.name,
+                  type: item.file.type,
+                  size: item.file.size,
+                  previewUrl: item.previewUrl,
+                }}
+                variant={item.previewUrl ? "thumbnail" : "chip"}
+                size="sm"
+                status={item.failed ? "error" : "ready"}
+                error="示例准备失败，请重试或移除"
+                onRemove={() => {
+                  release(item);
+                  setFiles((previous) => previous.filter((file) => file.id !== item.id));
+                }}
+              />
             ))}
-          </div>
+          </PromptInput.Attachments>
         )}
         <PromptInput.Textarea
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
-          placeholder="附上需要整理的资料…"
+          placeholder="添加图片或文件，也可粘贴、拖入…"
         />
         <PromptInput.Footer>
           <PromptInput.Tools>
-            <input
-              ref={input}
-              className="hidden"
-              type="file"
-              multiple
-              aria-label="选择附件"
-              onChange={(event) => {
-                setFiles([...files, ...Array.from(event.target.files ?? [])]);
-                event.target.value = "";
-              }}
-            />
-            <Button
-              variant="flat"
-              size="icon-sm"
-              aria-label="添加附件"
-              onClick={() => input.current?.click()}
-            >
-              <Paperclip />
-            </Button>
+            <PromptInput.Attach />
+            {files.length > 0 && (
+              <Button
+                variant="clear"
+                color="default"
+                size="sm"
+                onClick={() =>
+                  setFiles((previous) =>
+                    previous.map((file, index) =>
+                      index === 0 ? { ...file, failed: !file.failed } : file,
+                    ),
+                  )
+                }
+              >
+                {files[0].failed ? "重试首个附件" : "模拟准备失败"}
+              </Button>
+            )}
           </PromptInput.Tools>
           <PromptInput.Actions>
-            <PromptInput.Submit disabled={!draft.trim() && !files.length} />
+            <PromptInput.Submit />
           </PromptInput.Actions>
         </PromptInput.Footer>
       </PromptInput>
       <p role="status" className="text-sm text-muted-foreground">
-        {sent || "文件保留在浏览器内存；这个示例不上传文件。"}
+        {result || "文件仅保存在浏览器；此示例不上传。"}
       </p>
     </div>
   );
