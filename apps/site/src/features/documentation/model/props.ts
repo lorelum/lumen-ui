@@ -357,7 +357,7 @@ export const componentProps = {
       name: "summary",
       type: "string",
       defaultValue: "自动活动摘要",
-      description: "可选文字覆盖，状态与调用计数仍然保留。",
+      description: "可选文字覆盖，单行省略；保留运行、失败等状态，不追加调用总数或完成尾缀。",
     },
     {
       name: "icon",

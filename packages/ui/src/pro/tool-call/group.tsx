@@ -69,12 +69,18 @@ export function ToolCallGroup<Call extends ToolCallData>({
       {(state) => {
         const label = (
           <span className="flex min-w-0 flex-1 items-start gap-2">
-            <span className="mt-0.5">
+            <span className="mt-0.5 shrink-0">
               <ToolCallIcon>{icon}</ToolCallIcon>
             </span>
-            <span className="min-w-0 flex-1">
-              <span className="min-w-0 break-words">{labelText}</span>
-              {summary.statusText && <span className="ml-2 text-xs">{summary.statusText}</span>}
+            <span className="flex min-w-0 flex-1 items-baseline gap-2">
+              <span className="min-w-0 flex-1 truncate" title={labelText}>
+                {labelText}
+              </span>
+              {summary.statusText && (
+                <span className="max-w-1/2 shrink-0 truncate text-xs" title={summary.statusText}>
+                  {summary.statusText}
+                </span>
+              )}
             </span>
           </span>
         );

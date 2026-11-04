@@ -106,7 +106,7 @@ test("集成按显式名称聚合，未知工具保留原名而不猜类别", ()
 test("没有成功记录时使用中性活动名，不宣称已执行成功", () => {
   const call = { ...read("stream", ["a.ts"]), status: "input-streaming" as const };
   expect(summarize([call]).text).toBe("读取文件");
-  expect(summarize([call]).statusText).toBe("1 次调用 · 接收参数 1");
+  expect(summarize([call]).statusText).toBe("接收参数 1");
   expect(summarize([]).text).toBe("暂无工具调用");
 });
 
@@ -143,7 +143,7 @@ test("100次调用默认收起，只有一个live region，不挂载详情", () 
   );
   expect(html).toContain('aria-expanded="false"');
   expect(html).toContain("读取了 100 个文件");
-  expect(html).toContain("100 次调用");
+  expect(html).not.toContain("100 次调用");
   expect(html.match(/role="status"/g)).toHaveLength(1);
   expect(html).not.toContain("详细日志");
   expect(renders).toBe(0);
@@ -250,4 +250,13 @@ test("关闭首帧idle以及随后ending持续保留详情，退出完成才释�
   ];
   expect(lifecycle.map(isToolCallContentPresent)).toEqual([false, true, true, true, true, false]);
   expect(isToolCallContentPresent({ open: false, transitionStatus: "starting" })).toBe(true);
+});
+
+test("全部成功时不重复显示调用总数与完成尾缀，失败状态仍保留", () => {
+  const completed = read("done", ["a.ts"]);
+  expect(summarize([completed]).statusText).toBe("");
+  expect(summarize([completed]).total).toBe(1);
+  expect(summarize([completed, { ...read("failed", ["b.ts"]), status: "failed" }]).statusText).toBe(
+    "失败 1",
+  );
 });

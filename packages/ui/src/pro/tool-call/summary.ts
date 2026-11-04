@@ -108,13 +108,7 @@ export function summarizeToolCalls(calls: readonly ResolvedToolCall[]) {
   const states = (["input-streaming", "waiting", "running", "failed", "cancelled"] as const)
     .filter((status) => counts[status] > 0)
     .map((status) => `${toolCallStatusLabels[status]} ${counts[status]}`);
-  const statusText = calls.length
-    ? [
-        `${calls.length} 次调用`,
-        ...states,
-        ...(counts.completed === calls.length ? ["已完成"] : []),
-      ].join(" · ")
-    : "";
+  const statusText = states.join(" · ");
   const indicator = (
     ["running", "input-streaming", "waiting", "failed", "cancelled", "completed"] as const
   ).find((status) => counts[status] > 0);

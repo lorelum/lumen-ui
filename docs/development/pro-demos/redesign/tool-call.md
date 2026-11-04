@@ -17,7 +17,7 @@ ToolCall 接收真实工具名、输入、状态和结果。默认摘要通过�
 宿主送入三条原始记录：两次成功 Read，分别读取 a.ts 和 b.ts；一次成功 Bash，明确执行一个命令。组件显示：
 
 ```text
-[工具图标] 读取了 2 个文件，运行了 1 个命令 · 3 次调用 · 已完成  ›
+[工具图标] 读取了 2 个文件，运行了 1 个命令  ›
 ```
 
 展开后的轻量行来自工具身份与目标：
@@ -96,7 +96,7 @@ export type ToolCallItemProps<Call extends ToolCallData = ToolCallData> = Disclo
 };
 ```
 
-DisclosureProps 继续来自共享 Collapsible 根，包含 open/defaultOpen/onOpenChange、disabled、ref/render、函数 className/style。defaultOpen 为 false；onOpenChange 保留事件详情与取消能力。根 title 被移除，避免旧阶段概述悄悄退化成原生 title 属性；summary 是明确可选覆盖，不能替换状态计数。
+DisclosureProps 继续来自共享 Collapsible 根，包含 open/defaultOpen/onOpenChange、disabled、ref/render、函数 className/style。defaultOpen 为 false；onOpenChange 保留事件详情与取消能力。根 title 被移除，避免旧阶段概述悄悄退化成原生 title 属性；summary 是明确可选覆盖，不能替换运行、失败等状态提示。组摘要保持单行省略，完整文字保留在 title 中；全部成功不显示调用总数与完成尾缀。
 
 input 是宿主提供的类型化参数快照，inputText 可以保留未完成的原始参数文本。组件不尝试修复或解析不完整 JSON，也不通过字段是否存在推断状态。output 保持原始类型；error 是可直接展示的失败说明。ToolCallData<Input,Output> 便于普通单种调用，根的 Call 泛型则保留 toolName 判别联合和应用扩展字段。
 

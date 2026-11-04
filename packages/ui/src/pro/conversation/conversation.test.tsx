@@ -52,7 +52,7 @@ test("完整入口按发生顺序组合正文、Thinking、百次工具和业务
   const markers = ["开始检查", "检查范围", "读取了 100 个文件", "中间结论", "查看来源", "最终答复"];
   for (let index = 1; index < markers.length; index++)
     expect(html.indexOf(markers[index - 1]!)).toBeLessThan(html.indexOf(markers[index]!));
-  expect(html).toContain("100 次调用");
+  expect(html).not.toContain("100 次调用");
   expect(html).toContain('aria-label="检查任务"');
   expect(html.match(/data-variant="bubble"/g)).toHaveLength(1);
   expect(html.match(/aria-label="复制消息"/g)).toHaveLength(1);
