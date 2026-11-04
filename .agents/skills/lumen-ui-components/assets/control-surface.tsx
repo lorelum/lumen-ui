@@ -1,15 +1,10 @@
+import { useSurfaceMaterial } from "./shared/use-surface-material";
 import { Button as Primitive } from "@base-ui/react/button";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import type { ReactElement } from "react";
 import { cn } from "cn";
-import {
-  controlMaterial,
-  useLumenTheme,
-  useMaterial,
-  type MaterialColor,
-  type MaterialInput,
-} from "../themes";
+import { controlMaterial, useLumenTheme, type MaterialColor, type MaterialInput } from "../themes";
 
 // 接线范例：不是要新增第二个 Button。复制所需模式后使用目标组件自己的语义与尺寸。
 export type ControlSurfaceProps = Omit<Primitive.Props, "color"> & {
@@ -39,9 +34,8 @@ function ControlSurfaceView({
     className: materialClass,
     style: materialStyle,
     ...surface
-  } = useMaterial(material ?? controlMaterial(variant, color, theme, mode), {
+  } = useSurfaceMaterial(material ?? controlMaterial(variant, color, theme, mode), {
     color: material ? color : undefined,
-    surface: "control",
     shadow: variant === "flat" ? "none" : "sm",
     interactive: !state.disabled,
   });

@@ -1,12 +1,14 @@
 "use client";
 
+import { useSurfaceMaterial } from "./shared/use-surface-material";
+
 import * as React from "react";
 import { Combobox as Primitive } from "@base-ui/react/combobox";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { CheckIcon, ChevronDownIcon, XIcon } from "lucide-react";
 import { cn } from "cn";
-import { controlMaterial, MaterialFocus, useMaterial, type MaterialInput } from "../themes";
+import { controlMaterial, MaterialFocus, type MaterialInput } from "../themes";
 import { FloatingContent, type FloatingPositionProps } from "./shared/floating-content";
 import { formControlAction, formControlInvalid, formControlLayout } from "./shared/form-control";
 import { useControlFocus } from "./shared/use-control-focus";
@@ -46,8 +48,7 @@ function ControlSurface({
 }) {
   const { className, style, ref, children, ...props } = nativeProps;
   const focus = useControlFocus({ policy: "input", within: true, disabled: state.disabled });
-  const surface = useMaterial(material, {
-    surface: "control",
+  const surface = useSurfaceMaterial(material, {
     interactive: !state.disabled && !state.readOnly,
     shadow: variant === "flat" ? "none" : "sm",
   });

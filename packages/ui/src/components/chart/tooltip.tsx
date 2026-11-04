@@ -1,3 +1,4 @@
+import { useSurfaceMaterial } from "../shared/use-surface-material";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "cn";
 import {
@@ -5,7 +6,7 @@ import {
   type TooltipValueType,
   type DefaultTooltipContentProps,
 } from "recharts";
-import { useMaterial, type MaterialInput } from "../../themes";
+import { type MaterialInput } from "../../themes";
 import { floatingMaterial, floatingSurfaceOptions } from "../shared/floating-material";
 import { useChart, getPayloadKey, getPayloadValue } from "./context";
 
@@ -71,7 +72,7 @@ export function ChartTooltipContent({
     className: materialClass,
     style: materialStyle,
     ...surface
-  } = useMaterial(material, floatingSurfaceOptions);
+  } = useSurfaceMaterial(material, floatingSurfaceOptions);
   const items = payload?.filter((item) => item.type !== "none") ?? [];
   if (itemSorter) {
     const sortValue =

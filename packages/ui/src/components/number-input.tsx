@@ -1,12 +1,14 @@
 "use client";
 
+import { useSurfaceMaterial } from "./shared/use-surface-material";
+
 import * as React from "react";
 import { NumberField as Primitive } from "@base-ui/react/number-field";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { Minus, Plus } from "lucide-react";
 import { cn } from "cn";
-import { controlMaterial, MaterialFocus, useMaterial, type MaterialInput } from "../themes";
+import { controlMaterial, MaterialFocus, type MaterialInput } from "../themes";
 import { formControlInvalid, formControlLayout, formControlStepper } from "./shared/form-control";
 import { useControlFocus } from "./shared/use-control-focus";
 
@@ -53,8 +55,7 @@ function GroupSurface({
   const { className, style, ref, children, ...props } = nativeProps;
   const focus = useControlFocus({ policy: "input", within: true, disabled: state.disabled });
   const invalid = formControlInvalid(state.valid, props["aria-invalid"]);
-  const surface = useMaterial(material, {
-    surface: "control",
+  const surface = useSurfaceMaterial(material, {
     interactive: !state.disabled && !state.readOnly,
     shadow: variant === "flat" ? "none" : "sm",
   });

@@ -5,7 +5,8 @@ import { cn } from "cn";
 import { Button, type ButtonProps } from "../components/button";
 import { TextareaControl, type TextareaControlProps } from "../components/shared/textarea-control";
 import { useControlFocus } from "../components/shared/use-control-focus";
-import { controlMaterial, MaterialFocus, useMaterial, type MaterialInput } from "../themes";
+import { controlMaterial, MaterialFocus, type MaterialInput } from "../themes";
+import { useSurfaceMaterial } from "../components/shared/use-surface-material";
 
 const PromptInputContext = React.createContext({ disabled: false });
 export type PromptInputProps = React.ComponentPropsWithRef<"form"> & {
@@ -32,10 +33,9 @@ function PromptInputRoot({
   ...props
 }: PromptInputProps) {
   const focus = useControlFocus({ policy: "input", within: true, disabled });
-  const surface = useMaterial(material ?? controlMaterial(variant), {
+  const surface = useSurfaceMaterial(material ?? controlMaterial(variant), {
     interactive: !disabled,
     shadow: variant === "flat" ? "none" : "sm",
-    surface: "control",
   });
   return (
     <PromptInputContext.Provider value={{ disabled }}>
@@ -167,7 +167,8 @@ function PromptInputStop({ disabled, children, ...props }: PromptInputStopProps)
   const context = React.useContext(PromptInputContext);
   return (
     <Button
-      variant="flat"
+      variant="glass"
+      color="default"
       size="icon-sm"
       aria-label="停止生成"
       {...props}

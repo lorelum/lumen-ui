@@ -1,11 +1,13 @@
 "use client";
 
+import { useSurfaceMaterial } from "./use-surface-material";
+
 import * as React from "react";
 import type { Combobox } from "@base-ui/react/combobox";
 import { useDirection } from "@base-ui/react/direction-provider";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
-import { useLumenTheme, useMaterial, type MaterialInput } from "../../themes";
+import { useLumenTheme, type MaterialInput } from "../../themes";
 import { floatingMaterial, floatingSurfaceOptions } from "./floating-material";
 
 export type FloatingPositionProps = Pick<
@@ -129,7 +131,7 @@ export function FloatingContent<State>({
     className: surfaceClassName,
     style: surfaceStyle,
     ...surfaceProps
-  } = useMaterial(material, preset.surfaceOptions);
+  } = useSurfaceMaterial(material, preset.surfaceOptions);
 
   return (
     <FloatingPortal portal={portal}>

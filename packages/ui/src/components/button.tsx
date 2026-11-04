@@ -1,9 +1,10 @@
+import { useSurfaceMaterial } from "./shared/use-surface-material";
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 import type { CSSProperties } from "react";
-import { controlMaterial, useLumenTheme, useMaterial, type MaterialInput } from "../themes";
+import { controlMaterial, useLumenTheme, type MaterialInput } from "../themes";
 import { useControlFocus } from "./shared/use-control-focus";
 
 const buttonVariants = cva(
@@ -72,7 +73,7 @@ function Button({
     className: surfaceClassName,
     style: surfaceStyle,
     ...surface
-  } = useMaterial(material ?? controlMaterial(selectedVariant, selectedColor, theme, mode), {
+  } = useSurfaceMaterial(material ?? controlMaterial(selectedVariant, selectedColor, theme, mode), {
     color: material ? selectedColor : undefined,
     interactive: !disabled,
     shadow: selectedVariant === "flat" ? "none" : "sm",

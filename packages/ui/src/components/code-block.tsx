@@ -1,9 +1,10 @@
+import { useSurfaceMaterial } from "./shared/use-surface-material";
 import * as React from "react";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { CheckIcon, CopyIcon } from "lucide-react";
 import { cn } from "cn";
 import type { BundledLanguage, Highlighter } from "shiki/bundle/web";
-import { useMaterial, type MaterialInput } from "../themes";
+import { type MaterialInput } from "../themes";
 import { Button } from "./button";
 import { Separator } from "./separator";
 import { ScrollArea } from "./scroll-area";
@@ -52,14 +53,14 @@ export function CodeBlock({
     className: surfaceClassName,
     style: surfaceStyle,
     ...surface
-  } = useMaterial(
+  } = useSurfaceMaterial(
     material ?? {
       preset: "panel",
       tint: "var(--card)",
       foreground: "var(--card-foreground)",
       edgeTintStrength: 0,
     },
-    { shadow: "sm", interactive: false, surface: "control" },
+    { shadow: "sm", interactive: false },
   );
 
   React.useEffect(() => {

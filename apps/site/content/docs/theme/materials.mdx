@@ -6,15 +6,17 @@ icon: Layers
 
 ## 使用材质
 
-`Button` 自带材质。需要替换时，传入 `material`：
+普通控件自带中性玻璃表面：亮色染白，暗色使用主题灰色。Button 默认用于主要操作，普通操作可显式使用 Glass 与 Default：
 
 ```tsx
 import { Button } from "@lorelum/lumen-ui";
 
-<Button material="clear">Clear</Button>;
+<Button variant="glass" color="default">
+  Glass
+</Button>;
 ```
 
-`Card` 也支持 `material`。圆角、尺寸和布局由组件控制，材质只负责表面与文字颜色。
+需要替换时使用 `material`，Card 等表面组件也支持此属性。预设列表描述可用的材质，不代表所有组件都适合逐一使用；普通输入和选择入口沿用默认 Glass，内容容器沿用默认 Panel。圆角、尺寸和布局由组件控制。
 
 | 预设       | 效果                         |
 | ---------- | ---------------------------- |
@@ -30,7 +32,9 @@ import { Button } from "@lorelum/lumen-ui";
 传入对象，在预设基础上覆盖参数：
 
 ```tsx
-<Button material={{ preset: "clear", blur: 6, highlight: 30 }}>Clear</Button>
+<Button color="default" material={{ preset: "balanced", blur: 12, highlight: 30 }}>
+  Balanced
+</Button>
 ```
 
 | 参数               | 作用                                      | 取值             |
@@ -86,7 +90,15 @@ import { cn } from "cn";
 import { useMaterial } from "@lorelum/lumen-ui/themes";
 
 export function Surface() {
-  const material = useMaterial("balanced", { color: "primary", interactive: false });
+  const material = useMaterial(
+    {
+      preset: "panel",
+      tint: "var(--card)",
+      foreground: "var(--card-foreground)",
+      edgeTintStrength: 0,
+    },
+    { surface: "control", shadow: "md", interactive: false },
+  );
   return (
     <section {...material} className={cn(material.className, "rounded-2xl p-6")}>
       自定义组件
@@ -105,10 +117,10 @@ Button、Input 和 Select 触发器保留跟随光。Dropdown 使用 Button 触�
 
 ```tsx
 import { cn } from "cn";
-import { useMaterial } from "@lorelum/lumen-ui/themes";
+import { controlMaterial, useMaterial } from "@lorelum/lumen-ui/themes";
 
 export function Action() {
-  const surface = useMaterial("balanced");
+  const surface = useMaterial(controlMaterial("glass"), { surface: "control", shadow: "sm" });
   return (
     <button {...surface} className={cn(surface.className, "rounded-control px-5 py-3")}>
       Action
@@ -143,6 +155,7 @@ Table 等大面积表面使用 `colorTone: "subtle"`，把颜色转换为亮色�
 const surface = useMaterial("panel", {
   color: "primary",
   colorTone: "subtle",
+  surface: "control",
   interactive: false,
 });
 ```
@@ -181,7 +194,7 @@ const surface = useMaterial("balanced", { shadow: "sm" });
 | `lg`   | Dialog、Select 弹层、Dropdown 及子菜单            | `--shadow-lg` |
 | `none` | 关闭外部阴影                                      | 无            |
 
-`useMaterial` 的 `surface: "control"` 使用清晰的控件轮廓，并关闭让白色发灰的暗色渐变。Input、Select 和 Tabs 的静止选中块共用此设置；它不改变材质的填充、模糊，也不代表焦点状态。
+`useMaterial` 的 `surface: "control"` 使用清晰的控件轮廓，并关闭让白色发灰的暗色渐变。组件库中的普通控件、内容面板和浮层共用此设置；自定义同类组件时也应传入它。它不改变材质的染色、透射和模糊，也不代表焦点状态。
 
 省略 `shadow` 时，由材质自身的 `shadow` 强度控制。指定大小后，外部阴影由对应主题变量控制；边缘反光仍由材质参数控制。
 

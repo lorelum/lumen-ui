@@ -1,9 +1,10 @@
+import { useSurfaceMaterial } from "./shared/use-surface-material";
 import * as React from "react";
 import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
-import { controlMaterial, useLumenTheme, useMaterial, type MaterialInput } from "../themes";
+import { controlMaterial, useLumenTheme, type MaterialInput } from "../themes";
 import AvatarArtwork from "./avatar/artwork";
 
 const avatarAppearance = cva("", {
@@ -54,7 +55,7 @@ function AvatarRoot({
     className: materialClassName,
     style: materialStyle,
     ...surfaceProps
-  } = useMaterial(material ?? controlMaterial("glass", color, theme, mode), {
+  } = useSurfaceMaterial(material ?? controlMaterial("glass", color, theme, mode), {
     shadow: "sm",
     color: material ? color : undefined,
     interactive: false,

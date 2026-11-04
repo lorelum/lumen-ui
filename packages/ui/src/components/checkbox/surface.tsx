@@ -1,3 +1,4 @@
+import { useSurfaceMaterial } from "../shared/use-surface-material";
 import type { ReactElement } from "react";
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox";
 import { useRender } from "@base-ui/react/use-render";
@@ -7,7 +8,6 @@ import {
   resolveMaterial,
   MaterialFocus,
   useLumenTheme,
-  useMaterial,
   type MaterialColor,
   type MaterialInput,
 } from "../../themes";
@@ -57,11 +57,10 @@ export function CheckboxSurface({
     className: materialClassName,
     style: materialStyle,
     ...surfaceProps
-  } = useMaterial(surfaceMaterial, {
+  } = useSurfaceMaterial(surfaceMaterial, {
     color: emphasized ? activeColor : "default",
     interactive: !state.disabled && !state.readOnly,
     shadow: variant === "flat" ? "none" : "sm",
-    surface: "control",
   });
   return useRender({
     defaultTagName: "span",

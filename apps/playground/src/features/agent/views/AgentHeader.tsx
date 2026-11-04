@@ -20,7 +20,7 @@ export function AgentHeader({
     <PageHeader>
       <PageHeader.Leading>
         <Button
-          variant="clear"
+          variant="glass"
           color="default"
           size="icon-sm"
           aria-label={collapsed ? "展开侧栏" : "收起侧栏"}
@@ -34,7 +34,7 @@ export function AgentHeader({
         <PageHeader.Title>{title}</PageHeader.Title>
       </PageHeader.Content>
       <PageHeader.Actions>
-        <Button variant="clear" color="default" size="sm" onClick={onNewConversation}>
+        <Button variant="glass" color="default" size="sm" onClick={onNewConversation}>
           <Plus data-icon="inline-start" />
           新会话
         </Button>

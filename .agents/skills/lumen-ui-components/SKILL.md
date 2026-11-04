@@ -44,7 +44,7 @@ API 取舍与完整示例见 [实现设计](references/implementation.md)。不�
 
 - 从安装版本的 Primitive 类型确认行为，不靠记忆猜 API。先看最近的一个实现，但判断它的结构是否适合本次用途。
 - 先完成默认使用、主题与材质，再加状态和组合。每增加一个能力，同步一个能实际操作的示例；不等最后才拼文档。
-- 所有有真实表面的控件都接公共材质；布局和文字部件不强加玻璃。颜色、样式和材质不是同一个属性。
+- 普通控件、标签、头像回退、内容面板和浮层统一通过 UI 私有 `shared/use-surface-material.ts` 的 `useSurfaceMaterial` 接入绘制策略；配方仍由 `controlMaterial`、Card 和浮层语义色负责。底层 `useMaterial` 保留给轨道、运动层与裸材质。所有有真实表面的控件都接公共材质；布局和文字部件不强加玻璃。颜色、样式和材质不是同一个属性。
 - 输入与选择类表面的几何复用 `shared/form-control.ts`，同名 size 对齐高度、padding、字号、leading、圆角和图标操作；按 [输入与表单](references/implementation.md#输入与表单) 保留各 Primitive 的 DOM、ref/render 与行为，组合 Input 时用真实表面高度定位操作，不在示例或 transform 中修默认布局。
 - 不因彩色背景、主题名、组件名称添加公共样式特判。共享颜色或边缘问题回到 theme 修复。
 - 动作区域的手形由 `LumenProvider pointer` 与 theme 的共享规则管理。给真实行为节点接内部 `data-lumen-action`，静态容器不接；禁用/只读复用 Primitive 状态，不复制 cursor-pointer、状态或监听器。对照 `docs/development/组件动作区域清单.md` 逐个检查实际动作，包括普通项、搜索项、清除、步进、关闭及直接使用 Primitive 的旁路；共享菜单 className 不会自动接入动作。核对 label、render 组合、子元素命中与 portal（含独立复制主题变量的 portal）；输入 text、拖拽、resize、zoom 保留专用光标，显式 className/style 仍可覆盖。边界见 `docs/development/交互光标统一.md`。

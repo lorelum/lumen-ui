@@ -1,3 +1,4 @@
+import { useSurfaceMaterial } from "./shared/use-surface-material";
 import { Input as InputPrimitive } from "@base-ui/react/input";
 import { useRender } from "@base-ui/react/use-render";
 import { mergeProps } from "@base-ui/react/merge-props";
@@ -5,7 +6,7 @@ import { useRef, type ReactElement, type ComponentPropsWithRef } from "react";
 import { Minus, Plus } from "lucide-react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
-import { controlMaterial, MaterialFocus, useMaterial, type MaterialInput } from "../themes";
+import { controlMaterial, MaterialFocus, type MaterialInput } from "../themes";
 import { formControlInvalid, formControlLayout, formControlStepper } from "./shared/form-control";
 import { useControlFocus } from "./shared/use-control-focus";
 
@@ -64,10 +65,9 @@ function InputSurface({
     if (element.value !== previousValue)
       element.dispatchEvent(new Event("input", { bubbles: true }));
   };
-  const surface = useMaterial(material, {
+  const surface = useSurfaceMaterial(material, {
     interactive: !state.disabled,
     shadow,
-    surface: "control",
   });
   const invalid = formControlInvalid(state.valid, props["aria-invalid"]);
   const invalidOutlineClassName =

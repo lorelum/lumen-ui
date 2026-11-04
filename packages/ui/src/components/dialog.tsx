@@ -1,8 +1,9 @@
+import { useSurfaceMaterial } from "./shared/use-surface-material";
 import * as React from "react";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
-import { useLumenTheme, useMaterial, type MaterialInput, type MaterialColor } from "../themes";
+import { useLumenTheme, type MaterialInput, type MaterialColor } from "../themes";
 
 import { Button } from "./button";
 import {
@@ -87,7 +88,11 @@ function DialogContent({
     className: materialClassName,
     style: materialStyle,
     ...surfaceProps
-  } = useMaterial(material ?? dialogMaterial(color), { color, shadow: "lg", interactive: false });
+  } = useSurfaceMaterial(material ?? dialogMaterial(color), {
+    color,
+    shadow: "lg",
+    interactive: false,
+  });
   const baseClassName = cn(
     "group/dialog pointer-events-auto relative z-50 m-auto flex w-full min-h-0 shrink-0 flex-col gap-5 rounded-2xl p-6 text-sm outline-none transition-[opacity,scale] duration-200 ease-out data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0 motion-reduce:transition-none",
     dialogSizes[size],

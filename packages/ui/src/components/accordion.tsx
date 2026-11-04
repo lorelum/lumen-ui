@@ -1,8 +1,9 @@
+import { useSurfaceMaterial } from "./shared/use-surface-material";
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
 import { ChevronDown } from "lucide-react";
-import { useMaterial, type MaterialInput } from "../themes";
+import { type MaterialInput } from "../themes";
 
 export type AccordionProps<Value = string> = Omit<
   AccordionPrimitive.Root.Props<Value>,
@@ -37,8 +38,7 @@ function AccordionRoot<Value = string>({
     className: surfaceClassName,
     style: surfaceStyle,
     ...surface
-  } = useMaterial(selectedMaterial, {
-    surface: "control",
+  } = useSurfaceMaterial(selectedMaterial, {
     shadow: selectedMaterial ? "sm" : "none",
     interactive: false,
   });

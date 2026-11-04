@@ -1,13 +1,8 @@
+import { useSurfaceMaterial } from "./shared/use-surface-material";
 import type { ComponentProps } from "react";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
-import {
-  controlMaterial,
-  useLumenTheme,
-  useMaterial,
-  type MaterialColor,
-  type MaterialInput,
-} from "../themes";
+import { controlMaterial, useLumenTheme, type MaterialColor, type MaterialInput } from "../themes";
 
 export type EmptyProps = ComponentProps<"div"> & {
   size?: "default" | "sm";
@@ -19,10 +14,9 @@ function EmptyRoot({ className, material, style, size = "default", ...props }: E
     className: materialClassName,
     style: materialStyle,
     ...surfaceProps
-  } = useMaterial(material, {
+  } = useSurfaceMaterial(material, {
     interactive: false,
     shadow: material ? "sm" : "none",
-    surface: "control",
   });
   return (
     <div
@@ -71,11 +65,10 @@ function EmptyMedia({
     className: materialClassName,
     style: materialStyle,
     ...surfaceProps
-  } = useMaterial(effectiveMaterial, {
+  } = useSurfaceMaterial(effectiveMaterial, {
     color,
     interactive: false,
     shadow: effectiveMaterial ? "sm" : "none",
-    surface: "control",
   });
   return (
     <div

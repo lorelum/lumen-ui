@@ -1,12 +1,14 @@
 "use client";
 
+import { useSurfaceMaterial } from "./shared/use-surface-material";
+
 import * as React from "react";
 import { Select as SelectPrimitive } from "@base-ui/react/select";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { cva } from "class-variance-authority";
 import { cn } from "cn";
-import { controlMaterial, MaterialFocus, useMaterial, type MaterialInput } from "../themes";
+import { controlMaterial, MaterialFocus, type MaterialInput } from "../themes";
 import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "lucide-react";
 import { FloatingContent, type FloatingPositionProps } from "./shared/floating-content";
 import { formControlInvalid, formControlLayout } from "./shared/form-control";
@@ -65,8 +67,7 @@ function SelectTriggerSurface({
     className: materialClassName,
     style: materialStyle,
     ...surfaceProps
-  } = useMaterial(material, {
-    surface: "control",
+  } = useSurfaceMaterial(material, {
     interactive: !state.disabled,
     shadow: variant === "flat" ? "none" : "sm",
   });

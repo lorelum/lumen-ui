@@ -69,7 +69,8 @@
 
 - 有默认表面的输入和数据展示组件必须遵守染白规范：亮色模式以共享白色表面为默认值，不直接采用材质预设的灰色或品牌染色。Input、Select.Trigger、Table 等都按这条执行，不需要用户逐个提醒。
 - 染色与材质分开：控件使用 `--surface-control`，数据面板使用 `--card`，弹层使用 `--popover`；这些语义变量在亮色模式统一来自白色 `--surface`。暗色模式使用它们对应的中性表面色，不硬编码白色，不按组件单独猜灰度。
-- 白色变量不等于白色观感。输入与数据展示表面应复用 `useMaterial(..., { surface: "control" })`，去掉共享材质中会让白色发灰的暗色渐变；不能只写 `tint` 就认为已遵守规范。保留玻璃透射、边缘和公共阴影，不用不透明白底掩盖问题，也不复制 Input 的 CSS 到新组件。
+- 白色变量不等于白色观感。组件库内的普通控件、标签、头像回退、面板和浮层统一使用 `shared/use-surface-material.ts` 的 `useSurfaceMaterial`，由它固定 `surface: "control"`，去掉共享材质中会让白色发灰的暗色渐变；不能只写 `tint` 就认为已遵守规范。保留玻璃透射、边缘和公共阴影，不用不透明白底掩盖问题，也不复制 Input 的 CSS 到新组件。
+- 组合组件先沿用普通控件的中性 Glass 默认；附属 Button 显式指定 `color="default"`，避免继承 Primary。Solid 表达强调或实色操作，Flat 用于次要操作或轻量导航，Clear 仅用于有明确透出背景需求的用途，不为“风格化”随手覆盖默认值。Button 的公开默认仍为 Solid + Primary；轨道、按住透明层和无表面的结构部件按原有职责保留。
 - 默认染白只决定默认外观。显式 `material`、实例 `tint`、明确的语义色仍按原有优先级生效；Primary、Danger 等强调状态不强制改白。Label、Field 等没有独立表面的文字和布局部件不为了染白而增加背景。
 - 新组件交付前，实际对照 Input 等已有组件检查默认表面的亮暗表现；白、黑、彩色预览背景只是测试底图，不允许针对底图分支改变样式。
 
@@ -86,7 +87,7 @@
 - 主题以 `.lumen-ui` 为作用域，dark 类控制暗色。React 原生接入使用 `LumenProvider`、`defineTheme` 和 `useMaterial`；应用外层配置一次，普通组件用法不重复包 Provider。
 - 主题变量的 `default` 同时作用于亮暗模式，`light`、`dark` 仅覆盖对应模式。材质定义中两种模式共用的字段直接写在定义上，再由 light / dark 覆盖；组件显式传入的参数最后覆盖。
 - 六个内置材质为 `clear`、`balanced`、`tinted`、`danger`、`panel`、`smoked`，以共享预设列表为准。具名自定义材质通过 extends 和 MaterialRegistry 扩展，不复制渲染实现。
-- clear、balanced、panel、smoked 默认使用中性色阶，tinted 使用品牌色，danger 使用危险色。材质与颜色分开选择：Button 的 color="default" 使用中性来源，Primary、Danger 与自定义颜色按原有共享配方染色。普通表面以 --surface / --surface-foreground 为共同来源，Card 与弹层默认继承它；控件派生色由 theme 的 controlMaterial 统一生成，组件不另调 tint。Input、Select 与静止 Tabs 选中块使用 useMaterial 的 surface: "control"，共用无暗色渐变和清晰轮廓的控件表面；这属于材质表面，不依赖焦点是否存在。普通组件的默认填充独立于材质预设：Input Glass、Select.Trigger 使用 --surface-control，Card 使用 --card，Dialog、Dropdown、Select 弹层使用 --popover。亮色以白色填充；暗色控件跟随玻璃明度，填充更厚的面板与弹层使用深灰。Button Default 与 Input Flat 沿用 controlMaterial 的明度规则。显式 material 采用所选预设，与 color 组合，实例 tint 优先；默认控件填充不能再次覆盖它。
+- clear、balanced、panel、smoked 默认使用中性色阶，tinted 使用品牌色，danger 使用危险色。材质与颜色分开选择：Button 的 color="default" 使用中性来源，Primary、Danger 与自定义颜色按原有共享配方染色。普通表面以 --surface / --surface-foreground 为共同来源，Card 与弹层默认继承它；控件派生色由 theme 的 controlMaterial 统一生成，组件不另调 tint。Input、Select 与静止 Tabs 选中块使用 useMaterial 的 surface: "control"，共用无暗色渐变和清晰轮廓的控件表面；这属于材质表面，不依赖焦点是否存在。普通独立表面通过 UI 私有 `useSurfaceMaterial` 接入，底层 `useMaterial` 保留轨道、运动层和自定义裸材质用途。普通组件的默认填充独立于材质预设：Input Glass、Select.Trigger 使用 --surface-control，Card 使用 --card，Dialog、Dropdown、Select 弹层使用 --popover。亮色以白色填充；暗色控件跟随玻璃明度，填充更厚的面板与弹层使用深灰。Button Default 与 Input Flat 沿用 controlMaterial 的明度规则。显式 material 采用所选预设，与 color 组合，实例 tint 优先；默认控件填充不能再次覆盖它。
 - Tabs.List 默认使用 Clear 玻璃轨道和 sm 阴影；选中块是独立表面，完整使用 controlMaterial("glass") 与 surface: "control"，和 Select 一样自然透出底色，不强制不透明填充。不得为了修改选中块而把默认轨道改成 Flat。亮暗共用填充和动画规则，只更换主题颜色。
 - clear 是低填充、低模糊的通透玻璃，仍有轮廓与反光；balanced 有更明确的填充与雾面感。不能只靠模糊区分两者，纯色背景上也要能看出层级。
 - tinted 与 danger 共用不透明强调材质结构，只改变语义色。预设参数由 theme 统一管理，文档、组件和调参页不能各自维护一套默认值。

@@ -24,7 +24,7 @@ function ModelSelectorTrigger({ children, ...props }: ModelSelectorTriggerProps)
     <Primitive.Trigger
       data-lumen-action=""
       aria-label="选择模型"
-      render={<Button variant="flat" size="sm" />}
+      render={<Button variant="glass" color="default" size="sm" />}
       {...props}
     >
       {children ?? "选择模型"}
@@ -52,7 +52,7 @@ function ModelSelectorSearch({
 }: ModelSelectorSearchProps) {
   return (
     <div className="p-2">
-      <Combobox.Control variant="flat" size="sm">
+      <Combobox.Control size="sm">
         <Search aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
         <Combobox.Input {...props} aria-label={label} placeholder={placeholder} />
       </Combobox.Control>

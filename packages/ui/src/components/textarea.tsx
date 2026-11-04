@@ -1,8 +1,9 @@
+import { useSurfaceMaterial } from "./shared/use-surface-material";
 import { Field as FieldPrimitive } from "@base-ui/react/field";
 import { mergeProps } from "@base-ui/react/merge-props";
 import type { ReactNode } from "react";
 import { cn } from "cn";
-import { controlMaterial, MaterialFocus, useMaterial, type MaterialInput } from "../themes";
+import { controlMaterial, MaterialFocus, type MaterialInput } from "../themes";
 import { useControlFocus } from "./shared/use-control-focus";
 import { TextareaControl, type TextareaControlProps } from "./shared/textarea-control";
 
@@ -27,10 +28,9 @@ function TextareaSurface({
   children: ReactNode;
 }) {
   const focus = useControlFocus({ policy: "input", within: true, disabled: state.disabled });
-  const surface = useMaterial(material, {
+  const surface = useSurfaceMaterial(material, {
     interactive: !state.disabled,
     shadow: variant === "flat" ? "none" : "sm",
-    surface: "control",
   });
   return (
     <span

@@ -1,10 +1,12 @@
 "use client";
 
+import { useSurfaceMaterial } from "./shared/use-surface-material";
+
 import type { ComponentProps } from "react";
 import { Command as Primitive } from "cmdk";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
-import { useMaterial, type MaterialInput } from "../themes";
+import { type MaterialInput } from "../themes";
 import { Input, type InputProps } from "./input";
 import { Separator } from "./separator";
 import { Empty } from "./empty";
@@ -32,7 +34,7 @@ function CommandRoot({ variant = "default", material, className, style, ...props
     className: surfaceClassName,
     style: surfaceStyle,
     ...surfaceProps
-  } = useMaterial(selectedMaterial, {
+  } = useSurfaceMaterial(selectedMaterial, {
     ...floatingSurfaceOptions,
     shadow: selectedMaterial ? "md" : "none",
   });

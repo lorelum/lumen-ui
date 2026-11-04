@@ -1,3 +1,4 @@
+import { useSurfaceMaterial } from "./shared/use-surface-material";
 import {
   useEffect,
   useCallback,
@@ -9,7 +10,7 @@ import {
 } from "react";
 import { ImageOff } from "lucide-react";
 import { cn } from "cn";
-import { useMaterial, type MaterialInput } from "../themes";
+import { type MaterialInput } from "../themes";
 import { Skeleton } from "./skeleton";
 import { imageRequest, imageResult, type ImageLoadState, type ImageStatus } from "./image/loading";
 import { ImagePreview } from "./image/preview";
@@ -89,7 +90,7 @@ function ImageRoot({
     lastNotification.current = notification;
     onStatusChange?.(status);
   }, [source, status, onStatusChange]);
-  const surface = useMaterial(
+  const surface = useSurfaceMaterial(
     status === "loaded"
       ? undefined
       : (material ?? {
@@ -98,7 +99,7 @@ function ImageRoot({
           foreground: "var(--card-foreground)",
           edgeTintStrength: 0,
         }),
-    { surface: "control", shadow: "sm", interactive: false },
+    { shadow: "sm", interactive: false },
   );
   const ratio =
     aspectRatio ?? (Number(width) > 0 && Number(height) > 0 ? `${width} / ${height}` : undefined);

@@ -1,8 +1,9 @@
+import { useSurfaceMaterial } from "./shared/use-surface-material";
 import * as React from "react";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
-import { useMaterial, type MaterialInput } from "../themes";
+import { type MaterialInput } from "../themes";
 
 const cardVariants = cva(
   "group/card flex flex-col gap-(--card-spacing) rounded-2xl py-(--card-spacing) text-sm [--card-spacing:--spacing(6)] has-[>img:first-child]:pt-0 has-[>img:last-child]:pb-0 data-[size=sm]:[--card-spacing:--spacing(4)] [&>img:first-child]:rounded-t-[inherit] [&>img:last-child]:rounded-b-[inherit]",
@@ -55,7 +56,7 @@ function CardRoot({
     className: materialClassName,
     style: materialStyle,
     ...surfaceProps
-  } = useMaterial(effectiveMaterial, {
+  } = useSurfaceMaterial(effectiveMaterial, {
     shadow: effectiveMaterial ? (variant === "soft" ? "sm" : "md") : "none",
     interactive: false,
   });

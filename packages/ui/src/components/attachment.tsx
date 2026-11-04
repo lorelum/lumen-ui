@@ -1,3 +1,4 @@
+import { useSurfaceMaterial } from "./shared/use-surface-material";
 import * as React from "react";
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { mergeProps } from "@base-ui/react/merge-props";
@@ -16,7 +17,6 @@ import {
   controlMaterial,
   resolveMaterial,
   useLumenTheme,
-  useMaterial,
   type MaterialInput,
   type MaterialColor,
 } from "../themes";
@@ -78,9 +78,8 @@ function AttachmentRoot({
   const { theme, mode } = useLumenTheme();
   const selectedMaterial = material ?? controlMaterial("glass", color, theme, mode);
   const imageOwnsSurface = variant === "thumbnail" && Boolean(data.previewUrl);
-  const surface = useMaterial(imageOwnsSurface ? undefined : selectedMaterial, {
+  const surface = useSurfaceMaterial(imageOwnsSurface ? undefined : selectedMaterial, {
     color: material ? color : undefined,
-    surface: "control",
     shadow: "sm",
     interactive: false,
   });

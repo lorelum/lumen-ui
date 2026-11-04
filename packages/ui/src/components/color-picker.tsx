@@ -1,10 +1,12 @@
 "use client";
 
+import { useSurfaceMaterial } from "./shared/use-surface-material";
+
 import * as React from "react";
 import { useColorPickerState } from "@react-stately/color";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
-import { useMaterial, type MaterialInput } from "../themes";
+import { type MaterialInput } from "../themes";
 import { ColorPickerContext, type ColorPickerFormat } from "./color-picker/context";
 import { ColorPickerArea } from "./color-picker/area";
 import { ColorPickerSliders, ColorPickerInput, ColorPickerSwatch } from "./color-picker/controls";
@@ -93,11 +95,10 @@ function ColorPickerRoot({
     if (formatProp === undefined) setUncontrolledFormat(next);
     onFormatChange?.(next);
   };
-  const surface = useMaterial(
+  const surface = useSurfaceMaterial(
     material ?? (variant === "default" ? { preset: "panel", tint: "var(--card)" } : undefined),
     {
       color: "default",
-      surface: "control",
       shadow: "sm",
       interactive: false,
     },

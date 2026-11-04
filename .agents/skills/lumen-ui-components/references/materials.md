@@ -42,12 +42,13 @@
 
 ## 控件配方的两条分支
 
+库内普通组件表面使用 `shared/use-surface-material.ts` 的 `useSurfaceMaterial`，固定去除暗色渐变的绘制策略。它不选配方或重写染色。`useMaterial` 保留给公共自定义材质、轨道和运动层；不要为普通表面另写一套接线。
+
 ```tsx
 const { theme, mode } = useLumenTheme();
 const selectedMaterial = material ?? controlMaterial(variant, color, theme, mode);
-const surface = useMaterial(selectedMaterial, {
+const surface = useSurfaceMaterial(selectedMaterial, {
   color: material ? color : undefined,
-  surface: "control",
   shadow: variant === "flat" ? "none" : "sm",
   interactive: !state.disabled,
 });
@@ -74,10 +75,9 @@ useMaterial({ preset: "panel", tint: "var(--card)" }, { color });
 ```tsx
 const selectedMaterial =
   material ?? (variant === "plain" ? undefined : color === "default" ? neutralPanel : "panel");
-const surface = useMaterial(selectedMaterial, {
+const surface = useSurfaceMaterial(selectedMaterial, {
   color,
   colorTone: "subtle",
-  surface: "control",
   shadow: selectedMaterial ? "sm" : "none",
   interactive: false,
 });
@@ -113,7 +113,7 @@ const surface = useMaterial(selectedMaterial, {
 
 ## 染白为何不只是写一个白色
 
-控件使用 `--surface-control`，面板使用 `--card`，浮层使用 `--popover`；这些变量在亮色来自共享白色表面，暗色由主题映射。`surface: "control"` 去掉让白色发灰的暗渐变，同时保留玻璃透射、边缘与阴影。
+控件使用 `--surface-control`，面板使用 `--card`，浮层使用 `--popover`；这些变量在亮色来自共享白色表面，暗色由主题映射。库内 `useSurfaceMaterial` 固定 `surface: "control"`，去掉让白色发灰的暗渐变，同时保留玻璃透射、边缘与阴影。
 
 不允许：硬编码白/黑、增加不透明背景覆盖材质、读取 Preview 的彩色底图切换参数、在暗色随手改 opacity。白、黑、彩色底图只改变透出的内容，theme mode 由用户主题决定。
 

@@ -10,7 +10,7 @@ export default function PageHeaderLeading() {
       {detail && (
         <PageHeader.Leading>
           <Button
-            variant="clear"
+            variant="glass"
             color="default"
             size="icon-sm"
             aria-label="返回文档列表"

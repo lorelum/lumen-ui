@@ -1,4 +1,4 @@
-import { ChevronRight, Plus, Trash2 } from "lucide-react";
+import { ChevronRight, Plus } from "lucide-react";
 import { Button } from "@lorelum/lumen-ui";
 export default function WithIcons() {
   return (
@@ -7,13 +7,9 @@ export default function WithIcons() {
         <Plus data-icon="inline-start" />
         Add
       </Button>
-      <Button variant="glass" color="default">
+      <Button>
         Next
         <ChevronRight data-icon="inline-end" />
-      </Button>
-      <Button variant="solid" color="danger">
-        <Trash2 data-icon="inline-start" />
-        Delete
       </Button>
     </div>
   );

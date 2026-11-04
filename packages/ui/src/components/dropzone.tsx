@@ -1,8 +1,9 @@
+import { useSurfaceMaterial } from "./shared/use-surface-material";
 import { useId, useRef, useState, type ComponentProps } from "react";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { Upload } from "lucide-react";
 import { cn } from "cn";
-import { controlMaterial, useMaterial, type MaterialInput } from "../themes";
+import { controlMaterial, type MaterialInput } from "../themes";
 import { validateFiles, type DropzoneRejection } from "./dropzone/validate-files";
 
 export type { DropzoneRejection, DropzoneRejectionCode } from "./dropzone/validate-files";
@@ -42,9 +43,8 @@ function DropzoneRoot({
     className: surfaceClassName,
     style: surfaceStyle,
     ...surface
-  } = useMaterial(material ?? controlMaterial("glass"), {
+  } = useSurfaceMaterial(material ?? controlMaterial("glass"), {
     interactive: false,
-    surface: "control",
     shadow: "sm",
   });
   const select = (files: File[]) => {

@@ -1,3 +1,4 @@
+import { useSurfaceMaterial } from "./shared/use-surface-material";
 import { useCallback, useRef, type ComponentProps, type RefCallback } from "react";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
@@ -15,7 +16,7 @@ import {
 import { TableSortButton } from "./table/sort-button";
 import { TableLoading, TableState, TableToolbar } from "./table/feedback";
 import { useTableSelection } from "./table/selection";
-import { useMaterial, type MaterialColor, type MaterialInput } from "../themes";
+import { type MaterialColor, type MaterialInput } from "../themes";
 import { ScrollArea } from "./scroll-area";
 
 export type TableProps = ComponentProps<"table"> &
@@ -63,11 +64,10 @@ function TableRoot({
     className: surfaceClassName,
     style: surfaceStyle,
     ...surfaceProps
-  } = useMaterial(effectiveMaterial, {
+  } = useSurfaceMaterial(effectiveMaterial, {
     color,
     colorTone: "subtle",
     interactive: false,
-    surface: "control",
     shadow: effectiveMaterial ? "sm" : "none",
   });
   const {

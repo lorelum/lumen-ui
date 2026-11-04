@@ -20,9 +20,13 @@ icon: MousePointer2
 
 ### 样式
 
+`variant` 选择完整表面配方。下例固定 `color="default"`，只比较 Solid、Glass、Flat、Clear。未传属性时，Button 默认使用 Solid 与 Primary。
+
 <ComponentPreview name="button" />
 
 ### 颜色
+
+`color` 选择染色，不改变样式；下例固定 Solid。Default 使用中性表面，Primary 用于主要操作，Danger 用于危险操作。
 
 <ComponentPreview name="button-colors" />
 
@@ -31,12 +35,6 @@ icon: MousePointer2
 `color` 接受 CSS 颜色或变量。Solid 使用原色填充；其余样式沿用主题的统一明度与色度上限进行染色。
 
 <ComponentPreview name="button-custom-color" />
-
-### 指定材质
-
-`material` 直接指定按钮表面，覆盖 `variant` 与 `color` 的默认配方。
-
-<ComponentPreview name="button-materials" />
 
 ### 尺寸
 
@@ -54,6 +52,8 @@ icon: MousePointer2
 
 ### 禁用
 
+`disabled` 阻止操作；需要让禁用按钮仍能获得键盘焦点时，配合 `focusableWhenDisabled`。下例只有 Enabled 会增加计数。
+
 <ComponentPreview name="button-disabled" />
 
 ### 自定义渲染
@@ -61,6 +61,14 @@ icon: MousePointer2
 `render` 可以使用自定义元素。本例使用原生按钮切换状态，并在下方显示当前结果。
 
 <ComponentPreview name="button-custom-render" />
+
+### 指定材质
+
+`variant` 选择控件的完整表面配方，`color` 选择染色。传入 `material` 会替换该配方的材质，但不会自动取消 `color`；材质对象中的显式 `tint` 优先于颜色染色，`foreground` 独立指定文字色。
+
+下例固定 `color="default"`，保留所选材质自身的填充：Clear 用于轻量操作，Balanced 用于常规按钮，Tinted 用于强调操作。Custom Tint 在 Tinted 上显式指定填充和文字色。
+
+<ComponentPreview name="button-materials" />
 
 ## 参数
 

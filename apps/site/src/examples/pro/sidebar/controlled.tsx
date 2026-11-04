@@ -38,7 +38,7 @@ export default function SidebarControlled() {
       </Sidebar>
       <div className="min-w-0 flex-1 p-4">
         <Button
-          variant="clear"
+          variant="glass"
           color="default"
           size="icon-sm"
           aria-label={collapsed ? "展开侧栏" : "收起侧栏"}

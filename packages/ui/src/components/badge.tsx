@@ -1,3 +1,4 @@
+import { useSurfaceMaterial } from "./shared/use-surface-material";
 import type { CSSProperties } from "react";
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { mergeProps } from "@base-ui/react/merge-props";
@@ -5,7 +6,7 @@ import { useRender } from "@base-ui/react/use-render";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 import { XIcon } from "lucide-react";
-import { controlMaterial, useLumenTheme, useMaterial, type MaterialInput } from "../themes";
+import { controlMaterial, useLumenTheme, type MaterialInput } from "../themes";
 
 const badgeVariants = cva(
   "group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1.5 rounded-control font-medium whitespace-nowrap tabular-nums [&>svg]:pointer-events-none [&>svg]:size-(--badge-icon-size) [&>svg]:shrink-0 has-data-[slot=badge-remove]:pr-1",
@@ -50,11 +51,14 @@ function BadgeRoot({
   ...props
 }: BadgeProps) {
   const { theme, mode } = useLumenTheme();
-  const surface = useMaterial(material ?? controlMaterial(variant ?? "glass", color, theme, mode), {
-    shadow: "none",
-    color: material ? color : undefined,
-    interactive: false,
-  });
+  const surface = useSurfaceMaterial(
+    material ?? controlMaterial(variant ?? "glass", color, theme, mode),
+    {
+      shadow: "none",
+      color: material ? color : undefined,
+      interactive: false,
+    },
+  );
 
   return useRender({
     defaultTagName: "span",

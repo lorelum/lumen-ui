@@ -3,7 +3,8 @@ import { mergeProps } from "@base-ui/react/merge-props";
 import { Check, Copy } from "lucide-react";
 import { cn } from "cn";
 import { Button, type ButtonProps } from "../components/button";
-import { controlMaterial, useLumenTheme, useMaterial, type MaterialInput } from "../themes";
+import { controlMaterial, useLumenTheme, type MaterialInput } from "../themes";
+import { useSurfaceMaterial } from "../components/shared/use-surface-material";
 
 export type MessageFrom = "user" | "assistant" | "system";
 export type MessageProps = React.ComponentPropsWithRef<"article"> & { from: MessageFrom };
@@ -50,9 +51,9 @@ function MessageContent({
     className: surfaceClass,
     style: surfaceStyle,
     ...surface
-  } = useMaterial(
+  } = useSurfaceMaterial(
     material ?? (bubble ? controlMaterial("flat", "default", theme, mode) : undefined),
-    { interactive: false, shadow: "none", surface: "control" },
+    { interactive: false, shadow: "none" },
   );
   return (
     <div
@@ -100,7 +101,7 @@ function MessageCopy({ value, onClick, children, ...props }: MessageCopyProps) {
   return (
     <>
       <Button
-        variant="clear"
+        variant="glass"
         color="default"
         size="icon-xs"
         aria-label={status === "copied" ? "已复制消息" : "复制消息"}

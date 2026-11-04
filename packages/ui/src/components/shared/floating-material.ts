@@ -9,6 +9,5 @@ export const floatingMaterial = {
 
 export const floatingSurfaceOptions = {
   interactive: false,
-  surface: "control",
   shadow: "md",
 } as const;

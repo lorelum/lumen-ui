@@ -1,5 +1,7 @@
 "use client";
 
+import { useSurfaceMaterial } from "./shared/use-surface-material";
+
 import { useRef, type ComponentProps, type CSSProperties, type Ref } from "react";
 import { mergeProps } from "@base-ui/react/merge-props";
 import {
@@ -16,13 +18,7 @@ import {
   type PropsRangeRequired,
 } from "@daypicker/react";
 import { cn } from "cn";
-import {
-  controlMaterial,
-  MaterialFocus,
-  useLumenTheme,
-  useMaterial,
-  type MaterialInput,
-} from "../themes";
+import { controlMaterial, MaterialFocus, useLumenTheme, type MaterialInput } from "../themes";
 import { Button } from "./button";
 import { Select } from "./select";
 import { MotionMaterialLayers, useMotionMaterialInk } from "./shared/motion-material";
@@ -258,8 +254,7 @@ export function Calendar({
     className: surfaceClassName,
     style: surfaceStyle,
     ...surfaceProps
-  } = useMaterial(material ?? (variant === "plain" ? undefined : calendarMaterial), {
-    surface: "control",
+  } = useSurfaceMaterial(material ?? (variant === "plain" ? undefined : calendarMaterial), {
     interactive: false,
     shadow: variant === "plain" && !material ? "none" : "sm",
   });

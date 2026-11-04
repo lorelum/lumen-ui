@@ -1,10 +1,12 @@
 "use client";
 
+import { useSurfaceMaterial } from "./shared/use-surface-material";
+
 import { useId, useMemo, type ComponentProps, type CSSProperties } from "react";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
 import { ResponsiveContainer } from "recharts";
-import { useLumenTheme, useMaterial, type MaterialInput } from "../themes";
+import { useLumenTheme, type MaterialInput } from "../themes";
 import { ChartContext, type ChartConfig } from "./chart/context";
 import { ChartTooltip, ChartTooltipContent } from "./chart/tooltip";
 import { ChartLegend, ChartLegendContent } from "./chart/legend";
@@ -49,7 +51,7 @@ function ChartRoot({
     className: materialClass,
     style: materialStyle,
     ...surface
-  } = useMaterial(material, { interactive: false, surface: "control", shadow: "sm" });
+  } = useSurfaceMaterial(material, { interactive: false, shadow: "sm" });
   return (
     <ChartContext value={context}>
       <div

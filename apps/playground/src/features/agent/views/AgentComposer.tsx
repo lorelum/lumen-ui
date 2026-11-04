@@ -67,7 +67,8 @@ export function AgentComposer({
               aria-label="选择本地附件"
             />
             <Button
-              variant="flat"
+              variant="glass"
+              color="default"
               size="icon-sm"
               aria-label="添加附件"
               onClick={() => input.current?.click()}

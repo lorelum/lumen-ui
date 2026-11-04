@@ -94,11 +94,6 @@
   --lumen-drop-shadow: 0 0 transparent;
 }
 
-/* 白色实心按钮保留边缘材质，不用暗渐变把白底压灰。 */
-[data-slot="button"][data-variant="solid"][data-color="default"].lumen-material {
-  --lumen-surface-shade: 0;
-}
-
 /* 偏移阴影控制光带向内消退，方向遮罩控制它沿轮廓的明暗变化。 */
 .lumen-material::before {
   content: "";

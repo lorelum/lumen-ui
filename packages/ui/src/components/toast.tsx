@@ -1,11 +1,13 @@
 "use client";
 
+import { useSurfaceMaterial } from "./shared/use-surface-material";
+
 import { Toast as ToastPrimitive } from "@base-ui/react/toast";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
 import { useContext, type ComponentProps, type CSSProperties } from "react";
 import { Check, CircleAlert, Info, TriangleAlert, X } from "lucide-react";
-import { controlMaterial, useLumenTheme, useMaterial } from "../themes";
+import { controlMaterial, useLumenTheme } from "../themes";
 import { Spinner } from "./spinner";
 import { feedbackMaterial } from "./shared/feedback-material";
 import { ToastAppearanceContext } from "./toast/context";
@@ -53,11 +55,10 @@ function ToastRoot({
     className: materialClass,
     style: materialStyle,
     ...surface
-  } = useMaterial(material ?? feedbackMaterial(variant, color, theme, mode), {
+  } = useSurfaceMaterial(material ?? feedbackMaterial(variant, color, theme, mode), {
     color: material ? color : undefined,
     colorTone: "subtle",
     interactive: false,
-    surface: "control",
     shadow: "md",
   });
   const ink =

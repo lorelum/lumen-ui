@@ -1,11 +1,13 @@
 "use client";
 
+import { useSurfaceMaterial } from "./shared/use-surface-material";
+
 import { useEffect, useRef, type CSSProperties } from "react";
 import { useDirection } from "@base-ui/react/direction-provider";
 import { ScrollArea as Primitive } from "@base-ui/react/scroll-area";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
-import { useMaterial, type MaterialInput } from "../themes";
+import { type MaterialInput } from "../themes";
 import styles from "./scroll-area/scroll-area.module.css";
 
 export type ScrollAreaProps = Primitive.Root.Props & {
@@ -37,9 +39,8 @@ function ScrollAreaRoot({
     className: surfaceClass,
     style: surfaceStyle,
     ...surface
-  } = useMaterial(material, {
+  } = useSurfaceMaterial(material, {
     interactive: false,
-    surface: "control",
     shadow: material ? "sm" : "none",
   });
   const rootStyle = {

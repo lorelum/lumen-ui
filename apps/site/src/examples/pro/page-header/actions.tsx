@@ -15,7 +15,7 @@ export default function PageHeaderActions() {
       <PageHeader.Actions>
         <Dropdown>
           <Dropdown.Trigger
-            render={<Button variant="clear" color="default" size="icon-sm" aria-label="更多操作" />}
+            render={<Button variant="glass" color="default" size="icon-sm" aria-label="更多操作" />}
           >
             <Ellipsis aria-hidden="true" />
           </Dropdown.Trigger>

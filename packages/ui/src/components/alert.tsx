@@ -1,15 +1,10 @@
+import { useSurfaceMaterial } from "./shared/use-surface-material";
 import { createContext, useContext, type ComponentProps, type CSSProperties } from "react";
 import { Collapsible } from "@base-ui/react/collapsible";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { CircleCheckIcon, CircleXIcon, InfoIcon, TriangleAlertIcon, XIcon } from "lucide-react";
 import { cn } from "cn";
-import {
-  controlMaterial,
-  useLumenTheme,
-  useMaterial,
-  type MaterialColor,
-  type MaterialInput,
-} from "../themes";
+import { controlMaterial, useLumenTheme, type MaterialColor, type MaterialInput } from "../themes";
 import { feedbackMaterial } from "./shared/feedback-material";
 import styles from "./alert/alert.module.css";
 
@@ -54,10 +49,9 @@ function AlertRoot({
     className: surfaceClassName,
     style: surfaceStyle,
     ...surface
-  } = useMaterial(material ?? feedbackMaterial(variant, color, theme, mode), {
+  } = useSurfaceMaterial(material ?? feedbackMaterial(variant, color, theme, mode), {
     color: material ? color : undefined,
     colorTone: "subtle",
-    surface: "control",
     shadow: banner || variant === "soft" ? "none" : "sm",
     interactive: false,
   });

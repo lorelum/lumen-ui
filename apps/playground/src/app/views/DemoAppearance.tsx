@@ -8,7 +8,7 @@ export function DemoAppearance({ appearance }: { appearance: ReturnType<typeof u
   if (appearance.embedded) return null;
   return (
     <Popup>
-      <Popup.Trigger render={<Button variant="clear" color="default" size="sm" />}>
+      <Popup.Trigger render={<Button variant="glass" color="default" size="sm" />}>
         <SlidersHorizontal data-icon="inline-start" />
         外观
       </Popup.Trigger>

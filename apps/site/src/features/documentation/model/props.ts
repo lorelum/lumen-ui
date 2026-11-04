@@ -609,7 +609,7 @@ export const componentProps = {
     {
       name: "render / ref / disabled",
       type: "Base UI Trigger 属性",
-      defaultValue: "Button flat/sm",
+      defaultValue: "Button glass/default/sm",
       description: "复用按钮行为、禁用和焦点返回；可自定义真实触发元素。",
     },
   ],
@@ -6792,7 +6792,8 @@ export const componentProps = {
       name: "material",
       type: "MaterialInput",
       defaultValue: "按 variant + color 使用对应预设",
-      description: "替换默认材质，可与 color 组合；对象中的 tint、foreground 等显式参数优先。",
+      description:
+        "替换 variant 配方的材质，但仍与 color 组合；显式 tint 优先于颜色染色，foreground 独立指定文字色。",
     },
     {
       name: "variant",
@@ -6806,7 +6807,7 @@ export const componentProps = {
       type: '"default" | "primary" | "danger" | CSSProperties["color"]',
       defaultValue: '"primary"',
       description:
-        "支持 default、primary、danger 语义色或任意 CSS 颜色，包括 hex、oklch()、var()。默认控件配方同时处理表面与文字；显式 material 保留自身文字色，tint 优先于 color。",
+        "支持 default、primary、danger 语义色或任意 CSS 颜色，包括 hex、oklch()、var()。默认控件配方同时处理表面与文字。传 material 不会取消 color 染色；显式 material.tint 优先，foreground 独立。",
     },
     {
       name: "size",
@@ -6819,6 +6820,12 @@ export const componentProps = {
       type: "boolean",
       defaultValue: "false",
       description: "禁用操作；可以配合 focusableWhenDisabled 保留焦点能力。",
+    },
+    {
+      name: "focusableWhenDisabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "与 disabled 配合，让禁用按钮仍能获得焦点，不恢复点击操作。",
     },
     {
       name: "render",

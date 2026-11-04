@@ -2,6 +2,15 @@
 
 这是双 Demo 的唯一进度入口。一次只细化当前组件与下一组件；每个组件完成源码、安装、文档、Agent 实装、本次获准的检查和审查后 commit/push，核对远端并连续研发下一组件，直到整个 Agent Demo 可演示。长期方案见[总览](README.md)。
 
+## 默认表面统一与文档整理
+
+- [x] 普通组件表面统一通过私有 `useSurfaceMaterial` 去除暗色渐变，染色和材质参数仍由主题管理；设计见[默认表面与染色](../默认表面与染色.md)。
+- [x] 补齐 Button、Card、Dialog、Badge、Avatar、Select/Dropdown 弹层遗漏，已有合规表面等效迁移。底层材质、轨道与运动层保留原有职责。
+- [x] ModelSelector、Agent 页头和附属操作使用中性 Glass；保留有用途的轻量导航、消息气泡 Flat 与状态标签。
+- [x] Button 文档分开展示样式与颜色，材质章节说明覆盖顺序；主题文档、ModelSelector 参数、Pro 示例、AGENTS 与 Skill 配方同步。
+- [x] 完整 build、全仓 typecheck、lint、format:check 通过；现有材质解析测试 6 pass。65 个 registry 项的本地导入无缺失，51 项按需带入表面 helper。独立 Sol 代码审查无阻断。
+- [x] 按用户要求未安排浏览器、截图或点击验收；静态检查和构建结果不作为视觉验收。
+
 ## 阶段 0：Playground 基础（已完成）
 
 - [x] 核对现有 Dashboard、外观消息、站点多入口和包构建链。

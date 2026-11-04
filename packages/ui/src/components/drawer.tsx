@@ -1,11 +1,13 @@
 "use client";
 
+import { useSurfaceMaterial } from "./shared/use-surface-material";
+
 import * as React from "react";
 import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
 import { XIcon } from "lucide-react";
-import { useLumenTheme, useMaterial, type MaterialInput, type MaterialColor } from "../themes";
+import { useLumenTheme, type MaterialInput, type MaterialColor } from "../themes";
 
 import { Button } from "./button";
 import { floatingMaterial } from "./shared/floating-material";
@@ -100,10 +102,9 @@ function DrawerContent({
     className: materialClassName,
     style: materialStyle,
     ...surfaceProps
-  } = useMaterial(material ?? (color === "default" ? floatingMaterial : "panel"), {
+  } = useSurfaceMaterial(material ?? (color === "default" ? floatingMaterial : "panel"), {
     color,
     shadow: "lg",
-    surface: "control",
     interactive: false,
   });
   const baseClassName = cn(

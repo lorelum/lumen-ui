@@ -104,6 +104,7 @@ const styles = [
 ];
 
 export const registrySources = [
+  new URL("shared/use-surface-material.ts", componentRoot),
   new URL("shared/textarea-control.tsx", componentRoot),
   new URL("shared/use-control-focus.ts", componentRoot),
   new URL("shared/form-control.ts", componentRoot),
@@ -712,6 +713,26 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
     ],
     css: { '@import "@/lib/lumen/theme.css"': {} },
   };
+  // 仅在组件或组合文件实际引用时纳入表面入口。
+  if (
+    item.files.some(
+      (file) =>
+        file.content.includes('from "./shared/use-surface-material"') ||
+        file.content.includes('from "../shared/use-surface-material"') ||
+        file.content.includes('from "./use-surface-material"'),
+    ) &&
+    !item.files.some((file) => file.path === "components/ui/shared/use-surface-material.ts")
+  ) {
+    item.files.push({
+      path: "components/ui/shared/use-surface-material.ts",
+      type: "registry:ui",
+      target: "@ui/shared/use-surface-material.ts",
+      content: readFileSync(
+        new URL("shared/use-surface-material.ts", componentRoot),
+        "utf8",
+      ).replaceAll('from "../../themes"', 'from "@/lib/lumen"'),
+    });
+  }
   // Composed entries inherit helper files, so derive the dependency from the final closure.
   if (item.files.some((file) => file.path === "components/ui/shared/use-control-focus.ts")) {
     item.dependencies.push("react-aria@3.53.1");

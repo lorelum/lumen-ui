@@ -64,7 +64,7 @@ export default function SidebarModes() {
         </Sidebar>
         <div className="min-w-0 flex-1 p-4" data-sidebar-demo-main="">
           <Button
-            variant="clear"
+            variant="glass"
             color="default"
             size="icon-sm"
             aria-label={collapsed && mode !== "none" ? "恢复侧栏" : "收起侧栏"}

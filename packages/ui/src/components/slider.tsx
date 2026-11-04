@@ -1,3 +1,4 @@
+import { useSurfaceMaterial } from "./shared/use-surface-material";
 import * as React from "react";
 import { Slider as SliderPrimitive } from "@base-ui/react/slider";
 import { mergeProps } from "@base-ui/react/merge-props";
@@ -7,7 +8,6 @@ import {
   controlMaterial,
   MaterialFocus,
   useLumenTheme,
-  useMaterial,
   type MaterialColor,
   type MaterialInput,
 } from "../themes";
@@ -146,10 +146,9 @@ function Surface({
     { material: restMaterial, color: resolvedColor },
     { material: motionMaterial, color: motionColor ?? resolvedColor },
   );
-  const surface = useMaterial(kind === "thumb" ? undefined : restMaterial, {
+  const surface = useSurfaceMaterial(kind === "thumb" ? undefined : restMaterial, {
     color: material ? resolvedColor : undefined,
     interactive: false,
-    surface: "control",
     shadow: kind === "thumb" ? "sm" : "none",
   });
   return useRender({

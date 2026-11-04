@@ -1,7 +1,8 @@
+import { useSurfaceMaterial } from "./shared/use-surface-material";
 import type { ComponentProps } from "react";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
-import { useMaterial, type MaterialColor, type MaterialInput } from "../themes";
+import { type MaterialColor, type MaterialInput } from "../themes";
 
 export type DataSurfaceProps = Omit<ComponentProps<"div">, "color"> & {
   variant?: "default" | "plain";
@@ -30,10 +31,9 @@ export function DataSurface({
     className: materialClass,
     style: materialStyle,
     ...surface
-  } = useMaterial(selectedMaterial, {
+  } = useSurfaceMaterial(selectedMaterial, {
     color,
     colorTone: "subtle",
-    surface: "control",
     shadow: selectedMaterial ? "sm" : "none",
     interactive: false,
   });
