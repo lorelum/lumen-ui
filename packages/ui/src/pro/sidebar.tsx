@@ -4,10 +4,12 @@ import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { cn } from "cn";
 import { Button, type ButtonProps } from "../components/button";
+import { Tooltip } from "../components/tooltip";
 import { ScrollArea } from "../components/scroll-area";
 import { useControlFocus } from "../components/shared/use-control-focus";
 
-type SidebarState = { collapsed: boolean; toggle: () => void };
+export type SidebarCollapseMode = "icon" | "hidden" | "none";
+type SidebarState = { collapsed: boolean; collapseMode: SidebarCollapseMode; toggle: () => void };
 const SidebarContext = React.createContext<SidebarState | null>(null);
 
 function useSidebar() {
@@ -17,6 +19,7 @@ function useSidebar() {
 }
 
 export type SidebarProps = React.ComponentPropsWithRef<"aside"> & {
+  collapseMode?: SidebarCollapseMode;
   collapsed?: boolean;
   defaultCollapsed?: boolean;
   onCollapsedChange?: (collapsed: boolean) => void;
@@ -31,6 +34,7 @@ export type SidebarItemProps = ButtonPrimitive.Props & { icon?: React.ReactNode;
 export type SidebarTriggerProps = ButtonProps;
 
 function SidebarRoot({
+  collapseMode = "icon",
   collapsed: controlledCollapsed,
   defaultCollapsed = false,
   onCollapsedChange,
@@ -39,19 +43,25 @@ function SidebarRoot({
   ...props
 }: SidebarProps) {
   const [internalCollapsed, setInternalCollapsed] = React.useState(defaultCollapsed);
-  const collapsed = controlledCollapsed ?? internalCollapsed;
+  const collapsed = collapseMode !== "none" && (controlledCollapsed ?? internalCollapsed);
+  const hidden = collapsed && collapseMode === "hidden";
   const toggle = () => {
+    if (collapseMode === "none") return;
     if (controlledCollapsed === undefined) setInternalCollapsed(!collapsed);
     onCollapsedChange?.(!collapsed);
   };
   return (
-    <SidebarContext.Provider value={{ collapsed, toggle }}>
+    <SidebarContext.Provider value={{ collapsed, collapseMode, toggle }}>
       <aside
         {...props}
         data-slot="sidebar"
         data-collapsed={collapsed || undefined}
+        data-collapse-mode={collapseMode}
+        data-state={collapsed ? collapseMode : "expanded"}
+        inert={hidden || props.inert || undefined}
+        aria-hidden={hidden || props["aria-hidden"] || undefined}
         className={cn(
-          "group/sidebar flex h-full min-h-0 w-64 shrink-0 flex-col overflow-hidden border-r border-border bg-sidebar text-sidebar-foreground transition-[width] duration-[var(--control-motion-duration)] ease-[var(--control-motion-easing)] data-collapsed:w-16 motion-reduce:transition-none",
+          "group/sidebar relative flex h-full min-h-0 min-w-0 w-(--sidebar-width) shrink-0 flex-col overflow-hidden bg-sidebar text-sidebar-foreground [--sidebar-width:16rem] [--sidebar-icon-width:4rem] [--sidebar-item-size:2.5rem] [--sidebar-padding:calc((var(--sidebar-icon-width)_-_var(--sidebar-item-size))/2)] after:pointer-events-none after:absolute after:inset-y-0 after:right-0 after:w-px after:bg-border transition-[width] duration-[var(--control-motion-duration)] ease-[var(--control-motion-easing)] data-[state=icon]:w-(--sidebar-icon-width) data-[state=hidden]:w-0 data-[state=hidden]:after:hidden motion-reduce:transition-none",
           className,
         )}
       >
@@ -66,7 +76,7 @@ function SidebarHeader({ className, ...props }: SidebarHeaderProps) {
     <div
       {...props}
       data-slot="sidebar-header"
-      className={cn("flex shrink-0 flex-col gap-2 p-3", className)}
+      className={cn("flex shrink-0 flex-col gap-2 px-(--sidebar-padding) py-3", className)}
     />
   );
 }
@@ -76,7 +86,9 @@ function SidebarContent({ className, children, ...props }: SidebarContentProps) 
     <div {...props} data-slot="sidebar-content" className={cn("min-h-0 flex-1", className)}>
       <ScrollArea className="h-full">
         <ScrollArea.Viewport className="h-full">
-          <ScrollArea.Content className="space-y-5 px-3 py-2">{children}</ScrollArea.Content>
+          <ScrollArea.Content className="space-y-5 px-(--sidebar-padding) py-2">
+            {children}
+          </ScrollArea.Content>
         </ScrollArea.Viewport>
         <ScrollArea.Scrollbar />
       </ScrollArea>
@@ -89,13 +101,14 @@ function SidebarFooter({ className, ...props }: SidebarFooterProps) {
     <div
       {...props}
       data-slot="sidebar-footer"
-      className={cn("flex shrink-0 flex-col gap-2 p-3", className)}
+      className={cn("flex shrink-0 flex-col gap-2 px-(--sidebar-padding) py-3", className)}
     />
   );
 }
 
 function SidebarGroup({ label, className, children, ...props }: SidebarGroupProps) {
-  const { collapsed } = useSidebar();
+  const { collapsed, collapseMode } = useSidebar();
+  const iconOnly = collapsed && collapseMode === "icon";
   const labelId = React.useId();
   return (
     <section
@@ -106,10 +119,7 @@ function SidebarGroup({ label, className, children, ...props }: SidebarGroupProp
     >
       <h2
         id={labelId}
-        className={cn(
-          "px-2 pb-1 text-xs font-medium text-muted-foreground",
-          collapsed && "sr-only",
-        )}
+        className={cn("px-2 pb-1 text-xs font-medium text-muted-foreground", iconOnly && "sr-only")}
       >
         {label}
       </h2>
@@ -127,13 +137,18 @@ function SidebarItem({
   disabled = false,
   ...props
 }: SidebarItemProps) {
-  const { collapsed } = useSidebar();
+  const { collapsed, collapseMode } = useSidebar();
+  const iconOnly = collapsed && collapseMode === "icon";
   const focus = useControlFocus({ policy: "button", disabled });
   const itemClass =
-    "relative inline-flex h-9 w-full min-w-0 items-center justify-start gap-2.5 rounded-control px-2 text-left text-sm font-normal text-inherit outline-none transition-colors hover:bg-accent data-active:bg-accent data-active:text-accent-foreground data-focus-visible:ring-2 data-focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0";
-  return (
+    "relative inline-flex h-9 w-full min-w-0 items-center justify-start gap-2 rounded-control text-left text-sm font-normal text-inherit outline-none transition-colors hover:bg-accent data-active:bg-accent data-active:text-accent-foreground data-focus-visible:ring-2 data-focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0";
+  const geometry = iconOnly
+    ? "size-(--sidebar-item-size) shrink-0 justify-center gap-0 p-0"
+    : icon
+      ? "pr-2"
+      : "px-2";
+  const button = (
     <ButtonPrimitive
-      title={collapsed && typeof children === "string" ? children : undefined}
       aria-current={active ? "true" : undefined}
       {...mergeProps<"button">(props, focus.focusProps)}
       style={style}
@@ -144,22 +159,31 @@ function SidebarItem({
       data-active={active || undefined}
       className={
         typeof className === "function"
-          ? (state) => cn(itemClass, className(state))
-          : cn(itemClass, className)
+          ? (state) => cn(itemClass, geometry, className(state))
+          : cn(itemClass, geometry, className)
       }
     >
       {icon && (
-        <span aria-hidden="true" className="flex size-5 shrink-0 items-center justify-center">
+        <span
+          aria-hidden="true"
+          className="flex h-5 w-(--sidebar-item-size) shrink-0 items-center justify-center"
+        >
           {icon}
         </span>
       )}
-      <span className={cn("min-w-0 truncate", collapsed && icon && "sr-only")}>{children}</span>
+      <span className={cn("min-w-0 truncate", iconOnly && icon && "sr-only")}>{children}</span>
     </ButtonPrimitive>
+  );
+  return (
+    <Tooltip disabled={!iconOnly || disabled}>
+      <Tooltip.Trigger render={button} />
+      <Tooltip.Content side="right">{children}</Tooltip.Content>
+    </Tooltip>
   );
 }
 
-function SidebarTrigger({ children, onClick, ...props }: SidebarTriggerProps) {
-  const { collapsed, toggle } = useSidebar();
+function SidebarTrigger({ children, onClick, disabled, className, ...props }: SidebarTriggerProps) {
+  const { collapsed, collapseMode, toggle } = useSidebar();
   const Icon = collapsed ? PanelLeftOpen : PanelLeftClose;
   return (
     <Button
@@ -177,6 +201,12 @@ function SidebarTrigger({ children, onClick, ...props }: SidebarTriggerProps) {
         },
         { onClick },
       )}
+      disabled={disabled || collapseMode === "none"}
+      className={
+        typeof className === "function"
+          ? (state) => cn("size-(--sidebar-item-size) shrink-0 self-start p-0", className(state))
+          : cn("size-(--sidebar-item-size) shrink-0 self-start p-0", className)
+      }
       data-sidebar-trigger=""
     >
       {children ?? <Icon aria-hidden="true" className="size-4" />}

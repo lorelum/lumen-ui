@@ -22,7 +22,12 @@ export default function SidebarBasic() {
             <Sidebar.Item
               icon={<MessageSquare className="size-4" />}
               active={selected === "discussion"}
-              onClick={() => setSelected("discussion")}
+              nativeButton={false}
+              render={<a href="#discussion" />}
+              onClick={(event) => {
+                event.preventDefault();
+                setSelected("discussion");
+              }}
             >
               团队讨论
             </Sidebar.Item>

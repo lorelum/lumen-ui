@@ -20,19 +20,31 @@ icon: PanelLeft
 
 ## 示例
 
-### 受控导航
+### 三种收缩模式
 
-应用持有折叠与当前项。侧栏外的页头按钮直接更新同一份状态，不需要把整个应用放进 Sidebar。`active` 标记当前项，不触发路由；选择与新建由调用方处理。
+默认图标模式中，Header、Content、Footer 的 Item 与 Trigger 共用固定图标列，展开和收起时保持同一竖线；收起后是40px方形操作。每项提供 `icon`，名称通过 Tooltip 在悬停或键盘聚焦时显示。用法示例的讨论项用 `render` 组合链接，并阻止演示跳转。
+
+`icon` 保留图标轨道；`hidden` 将宽度收为零，主区回填，同时通过 inert 与 aria-hidden 移出交互和辅助技术浏览；`none` 始终保持展开，忽略 collapsed，内部 Trigger 禁用。切换模式不会重置调用方的 collapsed 值。
+
+完全隐藏时内部 Trigger 也不可操作，因此需要保留侧栏外的恢复按钮。下例内外按钮更新同一份受控状态，隐藏不卸载导航内容或清空当前项。
+
+<ComponentPreview name="pro/sidebar/modes" />
+
+### 外部控制与宽度
+
+应用持有 `collapsed` 和当前项；侧栏外按钮直接更新同一份状态，不需要把整个应用放进 Sidebar。`active` 只标记当前项，不触发路由；选择与新建由调用方处理。
+
+通过根节点的 CSS 变量调整宽度：`--sidebar-width` 默认 16rem，`--sidebar-icon-width` 默认 4rem。图标操作默认 2.5rem，展开与收起共用这列宽度和两侧间距，轨道剩余空间自动均分，不需要给各项单独补 margin。下例使用 18rem 展开宽度与完全隐藏模式。
 
 <ComponentPreview name="pro/sidebar/controlled" />
 
-### 长列表
+### 长列表与固定头尾
 
-Header 和 Footer 固定，Content 组合 ScrollArea 管理滚动。禁用项保留原生 Button 行为。折叠时有图标的项隐藏文字但保留可访问名称，无图标的项继续显示文字。
+Header 和 Footer 固定，Content 组合 ScrollArea 独立滚动；底部操作与内容项使用一致几何。禁用项保留 Button 行为，收缩后仍禁用。品牌、账户和操作可直接放在 Header 或 Footer。
 
 <ComponentPreview name="pro/sidebar/scroll" />
 
-窄窗口需要抽屉时，按页面需要组合 Drawer；Sidebar 不监听窗口、不持有第二份移动端状态。品牌、账户和操作直接放在 Header 或 Footer，不绑定具体业务。
+Sidebar 不监听窗口或持有另一份移动端状态；需要抽屉时按页面需要组合 Drawer。
 
 ## 参数
 

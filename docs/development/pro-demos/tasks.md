@@ -1,6 +1,6 @@
 # 双 Demo 与 Pro 交付任务
 
-这是双 Demo 的唯一进度入口。一次只细化当前组件与下一组件；每个组件完成源码、安装、文档、Agent 实装、截图交互和审查后 commit/push，核对远端并连续研发下一组件，直到整个 Agent Demo 可演示。长期方案见[总览](README.md)。
+这是双 Demo 的唯一进度入口。一次只细化当前组件与下一组件；每个组件完成源码、安装、文档、Agent 实装、本次获准的检查和审查后 commit/push，核对远端并连续研发下一组件，直到整个 Agent Demo 可演示。长期方案见[总览](README.md)。
 
 ## 阶段 0：Playground 基础（已完成）
 
@@ -266,3 +266,19 @@
 - [x] 追问提交、允许/拒绝、来源原文、产物预览/源码/复制/下载、IME/换行/发送/停止、模型与本地附件的实际操作证据见各组件记录；最终不重复整套视口与主题矩阵。此前未完成的 Textarea 文档页回归没有计为通过。
 - [x] 全仓 typecheck、lint、format:check 与按依赖顺序完整 build 通过；appearance 测试 2 pass。真实 npm/shadcn 消费者 TypeScript 与 Vite/Tailwind build 通过。构建仅有既有模块指令、CSS 与 chunk 警告。
 - [x] 截图、浏览器 JSON、构建日志和消费者均留在临时目录，不入库。最终提交仅包含 Agent 本地重试与本任务记录；提交/push 后核对工作区与远端 main。
+
+## Sidebar 收缩模式与图标几何修正
+
+- 需求：图标轨道中的 Header/Content/Footer 项与 Trigger 使用统一 40×40 几何，在默认64px轨道中左右各12px；分隔线不参与宽度计算。展开与收起共享固定图标列，图标中心X不变；展开保持轻量导航。保留 Item 的名称、ref、render、事件、disabled 和 active。
+- 公开组合：`<Sidebar collapseMode="icon|hidden|none" collapsed={collapsed} onCollapsedChange={setCollapsed}>…</Sidebar>`；默认icon，hidden完全隐藏但保留内容状态，none保持展开且内部Trigger禁用。hidden由侧栏外按钮更新同一状态恢复，不加Provider或另一份状态。
+- 材质与范围：结构沿用 sidebar 语义背景，导航行沿用轻量hover/active，图标名称提示复用Tooltip；不添加逐行玻璃、路由、移动端或持久化。
+- 文档覆盖：最小图标模式展示名称tooltip和方形按钮；三模式实例解释hidden外部恢复与none；长列表展示固定头尾和禁用项；链接render实例阻止实际跳转，参数列出CSS宽度变量与受控规则。
+- 验证：按用户最新要求停止本轮浏览器截图与点击验收，仅做本项types/lint/format与registry闭包静态检查，不重复安装矩阵。实际几何、Tooltip、hidden回填/焦点和none交互不计为已验。
+
+### Sidebar 本次交付检查
+
+- [x] 三模式、固定图标列、统一方形操作、非占宽分隔线、图标Tooltip与hidden保持挂载/inert已实现；Agent显式沿用icon模式和原受控状态。
+- [x] 中文四章文档、真实三模式/外部恢复/长列表/不跳转链接示例、逐部件参数和CSS宽度变量说明同步。
+- [x] UI/site/Playground typecheck、目标lint和format通过；registry生成后22个文件目标唯一，含Tooltip与浮层依赖及主题CSS；实际Markdown含完整示例和参数。
+- [x] Sol窄CR通过；已核对安装版Base UI的Tooltip禁用合同只禁用提示，真实按钮disabled仍由Item属性控制。
+- 本轮浏览器验收按用户要求停止，未报告几何实测、视觉、点击或焦点验收通过；不重新执行安装消费矩阵或全站build。AGENTS与Skill的验收规则同步为本次明确要求才安排Agent浏览器操作，静态检查照常。

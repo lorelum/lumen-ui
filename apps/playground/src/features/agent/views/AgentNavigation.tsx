@@ -14,7 +14,12 @@ export function AgentNavigation({
   onTaskChange: (task: AgentTask) => void;
 }) {
   return (
-    <Sidebar collapsed={collapsed} onCollapsedChange={onCollapsedChange} aria-label="Agent 任务">
+    <Sidebar
+      collapseMode="icon"
+      collapsed={collapsed}
+      onCollapsedChange={onCollapsedChange}
+      aria-label="Agent 任务"
+    >
       <Sidebar.Header>
         <Sidebar.Item
           icon={<Plus className="size-4" />}

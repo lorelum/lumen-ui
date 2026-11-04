@@ -1,4 +1,4 @@
-import { FileText } from "lucide-react";
+import { FileText, Settings } from "lucide-react";
 import { useState } from "react";
 import { Sidebar } from "@lorelum/lumen-ui/pro/sidebar";
 
@@ -26,7 +26,13 @@ export default function SidebarScroll() {
           </Sidebar.Group>
         </Sidebar.Content>
         <Sidebar.Footer>
-          <span className="text-center text-xs text-muted-foreground">20 份记录</span>
+          <Sidebar.Item
+            icon={<Settings className="size-4" />}
+            onClick={() => setSelected(0)}
+            active={selected === 0}
+          >
+            设置
+          </Sidebar.Item>
         </Sidebar.Footer>
       </Sidebar>
     </div>

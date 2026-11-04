@@ -35,7 +35,7 @@ const proComponentDependencies = {
   "prompt-input": ["textarea", "button"],
   plan: ["card", "status", "progress"],
   question: ["form", "card", "status", "button"],
-  sidebar: ["button", "scroll-area"],
+  sidebar: ["button", "scroll-area", "tooltip"],
   sources: ["button"],
   "tool-call": ["accordion", "status", "code-block"],
   "tool-confirmation": ["card", "status", "button"],

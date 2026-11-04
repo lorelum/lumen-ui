@@ -1148,16 +1148,29 @@ export const componentProps = {
   ],
   sidebar: [
     {
+      name: "collapseMode",
+      type: "'icon' | 'hidden' | 'none'",
+      defaultValue: "icon",
+      description: "icon保留图标轨道，hidden宽度归零且inert，none保持展开并禁用Trigger。",
+    },
+    {
+      name: "style",
+      type: "CSSProperties",
+      defaultValue: "—",
+      description:
+        "--sidebar-width默认16rem，--sidebar-icon-width默认4rem；40px图标操作在轨道两侧自动居中。",
+    },
+    {
       name: "collapsed",
       type: "boolean",
       defaultValue: "—",
-      description: "受控折叠状态；宽度在 256px 与 64px 间切换。",
+      description: "受控收缩状态；按 collapseMode 显示图标轨道或完全隐藏，none 时忽略。",
     },
     {
       name: "defaultCollapsed",
       type: "boolean",
       defaultValue: "false",
-      description: "非受控初始折叠状态。",
+      description: "非受控初始收缩状态；none 时保持展开。",
     },
     {
       name: "onCollapsedChange",
@@ -1221,7 +1234,7 @@ export const componentProps = {
       name: "icon",
       type: "ReactNode",
       defaultValue: "—",
-      description: "装饰性图标；有图标的项在折叠时隐藏正文。",
+      description: "装饰性图标；图标模式应为每项提供，收起后隐藏正文并通过Tooltip显示名称。",
     },
     {
       name: "active",
@@ -1265,7 +1278,7 @@ export const componentProps = {
       name: "children",
       type: "ReactNode",
       defaultValue: "折叠方向图标",
-      description: "替换触发器内容；默认有展开/收起的可访问名称。",
+      description: "替换触发器内容；默认有展开/收起的可访问名称，none模式禁用。",
     },
     { name: "disabled", type: "boolean", defaultValue: "false", description: "禁止切换侧栏。" },
     {

@@ -1,5 +1,5 @@
 import { FileText, PanelLeft, Plus } from "lucide-react";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { Button } from "@lorelum/lumen-ui/components/button";
 import { Sidebar } from "@lorelum/lumen-ui/pro/sidebar";
 
@@ -8,7 +8,13 @@ export default function SidebarControlled() {
   const [selected, setSelected] = useState("工作笔记");
   return (
     <div className="flex h-80 w-full max-w-2xl overflow-hidden rounded-xl border border-border">
-      <Sidebar collapsed={collapsed} onCollapsedChange={setCollapsed} aria-label="任务导航">
+      <Sidebar
+        collapseMode="hidden"
+        collapsed={collapsed}
+        onCollapsedChange={setCollapsed}
+        aria-label="任务导航"
+        style={{ "--sidebar-width": "18rem", "--sidebar-icon-width": "4.5rem" } as CSSProperties}
+      >
         <Sidebar.Header>
           <Sidebar.Item
             icon={<Plus className="size-4" />}
