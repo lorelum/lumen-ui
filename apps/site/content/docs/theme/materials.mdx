@@ -179,6 +179,21 @@ const surface = useMaterial(
 
 <ComponentPreview name="theme-materials" />
 
+## 材质边缘
+
+材质填充、背景模糊、边缘高光和外部阴影分别控制。`useMaterial` 的 `edge` 省略或设为 `"all"` 时沿用完整边缘；`edge: "none"` 关闭整圈轮廓、两侧光与内高光，保留填充、背景模糊和所选外部阴影。
+
+```tsx
+const surface = useMaterial("panel", {
+  surface: "control",
+  edge: "none",
+  shadow: "none",
+  interactive: false,
+});
+```
+
+Sidebar、PageHeader 等结构表面使用该组合，保留真实材质但不绘制整圈边缘或投影。`edge` 不改变材质参数，也不影响调用方的 `tint`、`transmission` 或 `blur`。
+
 ## 表面阴影
 
 阴影按 `sm`、`md`、`lg` 从小到大分级，不绑定组件类型。通过 `useMaterial` 的 `shadow` 选项选择大小：

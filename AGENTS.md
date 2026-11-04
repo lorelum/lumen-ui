@@ -26,6 +26,7 @@
 
 - 基于 shadcn 的 Base UI 路线，保留标准组合、交互和类型。按需通过官方 CLI 查 `info`、`docs`、`dry-run`；更新先看 diff，不批量安装、不覆盖已有定制。
 - 多部件组件统一沿用 Dropdown 的点式 API：根组件可直接渲染，使用 `Object.assign(Root, { ...parts })` 暴露子组件（如 `Card.Header`、`Dialog.Content`、`Progress.Circular`）；公开入口不再导出 CardHeader 等旧平铺值，也不保留兼容别名。仅内部实现模块可按需导出部件；Props 类型和独立 Hook/工具函数保持常规命名。包入口、组件子路径、registry、示例、Dashboard、测试与文档必须同步迁移。
+- 材质填充、边缘与外部阴影分开控制：结构表面保留真实材质时通过公共 `edge: "none"` 关闭轮廓和内高光，通过 `shadow: "none"` 关闭投影，不用局部 CSS 或清空材质绕过；Sidebar/PageHeader 不叠整圈边缘或右侧装饰线。
 - 优先组合现有组件。外观通过语义变量、variant、material 表达，不在文档或 playground 用 className、选择器偷偷覆盖组件颜色、字体、圆角。
 - Button 的外观与颜色分开：variant 为 `solid`、`glass`、`clear`、`flat`，color 支持 `default`、`primary`、`danger` 和任意 CSS 颜色（含 CSS 变量），默认 solid + primary。不保留旧的 primary、secondary、danger variant 兼容分支。其他组件的同名 variant 不受此限制；不照搬 shadcn 的变体清单、不为数量添加样式。
 - Button 的 solid 使用实色强调材质，glass 使用 balanced，clear 使用 clear；flat 使用语义色淡填充与同色文字，没有边缘反光与模糊，不使用外部阴影。color 同时作用于材质填充与文字，不能只改文字色；颜色从主题变量和材质预设解析，不在页面复制蓝色、红色值。显式 material 替换 variant 材质，仍与 color 组合；显式 tint 优先于 color，foreground 独立。

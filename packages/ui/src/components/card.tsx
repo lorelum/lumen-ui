@@ -4,7 +4,7 @@ import * as React from "react";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
-import { type MaterialInput } from "../themes";
+import { type MaterialInput, type UseMaterialOptions } from "../themes";
 
 const cardVariants = cva(
   "group/card flex flex-col gap-(--card-spacing) rounded-2xl py-(--card-spacing) text-sm [--card-spacing:--spacing(6)] has-[>img:first-child]:pt-0 has-[>img:last-child]:pb-0 data-[size=sm]:[--card-spacing:--spacing(4)] [&>img:first-child]:rounded-t-[inherit] [&>img:last-child]:rounded-b-[inherit]",
@@ -23,11 +23,13 @@ const cardVariants = cva(
 type CardProps = React.ComponentProps<"div"> & {
   size?: "default" | "sm";
   material?: MaterialInput;
+  shadow?: UseMaterialOptions["shadow"];
 } & VariantProps<typeof cardVariants>;
 
 function CardRoot({
   className,
   material,
+  shadow,
   style,
   size = "default",
   variant = "default",
@@ -39,7 +41,7 @@ function CardRoot({
     style: materialStyle,
     ...surfaceProps
   } = useSurfaceMaterial(effectiveMaterial, {
-    shadow: effectiveMaterial ? (variant === "soft" ? "sm" : "md") : "none",
+    shadow: effectiveMaterial ? (shadow ?? (variant === "soft" ? "sm" : "md")) : "none",
     interactive: false,
   });
   return (

@@ -27,7 +27,11 @@ function PageHeaderRoot({
     className: materialClassName,
     style: materialStyle,
     ...surfaceProps
-  } = useSurfaceMaterial(effectiveMaterial, { interactive: false, shadow: "none" });
+  } = useSurfaceMaterial(effectiveMaterial, {
+    interactive: false,
+    shadow: "none",
+    edge: "none",
+  });
   return (
     <div
       {...mergeProps<"div">(surfaceProps, props)}

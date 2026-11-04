@@ -94,6 +94,14 @@
   --lumen-drop-shadow: 0 0 transparent;
 }
 
+/* 结构表面保留填充与模糊，仅关闭轮廓、侧光和内高光。 */
+.lumen-material[data-material-edge="none"] {
+  box-shadow: var(--lumen-drop-shadow);
+}
+.lumen-material[data-material-edge="none"]::before {
+  display: none;
+}
+
 /* 偏移阴影控制光带向内消退，方向遮罩控制它沿轮廓的明暗变化。 */
 .lumen-material::before {
   content: "";

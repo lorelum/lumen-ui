@@ -6,6 +6,7 @@ import { Badge } from "@lorelum/lumen-ui/components/badge";
 import { ModelSelector } from "@lorelum/lumen-ui/pro/model-selector";
 import { agentModels, type DemoModel } from "../model/models";
 import { PromptInput } from "@lorelum/lumen-ui/pro/prompt-input";
+import { AgentBackdrop } from "./AgentBackdrop";
 
 type AgentComposerProps = {
   model: DemoModel | null;
@@ -31,7 +32,8 @@ export function AgentComposer({
 }: AgentComposerProps) {
   const input = useRef<HTMLInputElement>(null);
   return (
-    <div className="mx-auto w-full max-w-3xl shrink-0 px-6 pb-5 pt-2">
+    <div className="relative mx-auto w-full max-w-3xl shrink-0 px-6 pb-5 pt-2">
+      <AgentBackdrop region="composer" />
       <PromptInput onSubmit={onSend}>
         {files.length > 0 && (
           <div className="relative z-1 flex flex-wrap gap-2 px-4 pt-3">

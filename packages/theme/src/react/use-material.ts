@@ -13,6 +13,8 @@ export interface UseMaterialOptions {
   surface?: "control";
   /** 表面的外部阴影大小；未指定时沿用材质自身的阴影强度。 */
   shadow?: "sm" | "md" | "lg" | "none";
+  /** 独立控制轮廓与内高光，不改变填充、模糊或外部阴影。 */
+  edge?: "all" | "none";
 }
 
 export function useMaterial(material?: MaterialInput, options?: UseMaterialOptions) {
@@ -22,6 +24,7 @@ export function useMaterial(material?: MaterialInput, options?: UseMaterialOptio
   return {
     "data-material-surface": material ? options?.surface : undefined,
     "data-material-shadow": material ? options?.shadow : undefined,
+    "data-material-edge": material ? options?.edge : undefined,
     "data-material": typeof material === "string" ? material : material?.preset,
     className: material ? "lumen-material relative" : undefined,
     style: material

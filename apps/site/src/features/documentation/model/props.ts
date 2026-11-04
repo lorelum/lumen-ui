@@ -1089,7 +1089,7 @@ export const componentProps = {
       type: "MaterialInput",
       defaultValue: "中性Panel（default）",
       description:
-        "替换Root材质，显式tint/foreground优先；plain下显式传入仍添加表面。容器无跟随光和外部阴影。",
+        "替换Root材质，显式tint/foreground优先；plain下显式传入仍添加表面。容器不绘制整圈边缘高光，无跟随光和外部阴影。",
     },
     {
       name: "children",
@@ -1171,7 +1171,7 @@ export const componentProps = {
       type: "MaterialInput",
       defaultValue: "中性Panel（default）",
       description:
-        "替换Root材质，显式tint/foreground优先；plain下显式传入仍添加表面。容器无跟随光和外部阴影。",
+        "替换Root材质，显式tint/foreground优先；plain下显式传入仍添加表面。容器不绘制整圈边缘高光，无跟随光和外部阴影。",
     },
     {
       name: "collapseMode",
@@ -7428,6 +7428,13 @@ export const componentProps = {
       type: "string",
       defaultValue: "—",
       description: "用于宽度、网格与布局，不覆写颜色和字体。",
+    },
+    {
+      name: "shadow",
+      type: "'sm' | 'md' | 'lg' | 'none'",
+      defaultValue: "有材质时 soft: sm；其他: md",
+      description:
+        "覆盖外部投影档位；none保留材质填充和边缘。无材质的plain不会因传shadow创建表面。",
     },
   ],
   "card-action": [

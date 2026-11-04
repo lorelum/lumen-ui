@@ -55,7 +55,11 @@ function SidebarRoot({
     className: materialClassName,
     style: materialStyle,
     ...surfaceProps
-  } = useSurfaceMaterial(effectiveMaterial, { interactive: false, shadow: "none" });
+  } = useSurfaceMaterial(effectiveMaterial, {
+    interactive: false,
+    shadow: "none",
+    edge: "none",
+  });
   const [internalCollapsed, setInternalCollapsed] = React.useState(defaultCollapsed);
   const collapsed = collapseMode !== "none" && (controlledCollapsed ?? internalCollapsed);
   const hidden = collapsed && collapseMode === "hidden";
@@ -78,7 +82,7 @@ function SidebarRoot({
         aria-hidden={hidden || props["aria-hidden"] || undefined}
         className={cn(
           materialClassName,
-          "group/sidebar relative flex h-full min-h-0 min-w-0 w-(--sidebar-width) shrink-0 flex-col overflow-hidden [--sidebar-width:16rem] [--sidebar-icon-width:4rem] [--sidebar-item-size:2.5rem] [--sidebar-padding:calc((var(--sidebar-icon-width)_-_var(--sidebar-item-size))/2)] after:pointer-events-none after:absolute after:inset-y-0 after:right-0 after:w-px after:bg-separator transition-[width] duration-[var(--control-motion-duration)] ease-[var(--control-motion-easing)] data-[state=icon]:w-(--sidebar-icon-width) data-[state=hidden]:w-0 data-[state=hidden]:after:hidden motion-reduce:transition-none",
+          "group/sidebar relative flex h-full min-h-0 min-w-0 w-(--sidebar-width) shrink-0 flex-col overflow-hidden [--sidebar-width:16rem] [--sidebar-icon-width:4rem] [--sidebar-item-size:2.5rem] [--sidebar-padding:calc((var(--sidebar-icon-width)_-_var(--sidebar-item-size))/2)] transition-[width] duration-[var(--control-motion-duration)] ease-[var(--control-motion-easing)] data-[state=icon]:w-(--sidebar-icon-width) data-[state=hidden]:w-0 motion-reduce:transition-none",
           className,
         )}
       >

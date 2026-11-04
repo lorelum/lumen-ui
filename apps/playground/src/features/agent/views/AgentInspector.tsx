@@ -16,6 +16,7 @@ export function AgentInspector({
   const title = inspection.type === "source" ? inspection.source.title : "只读产物";
   return (
     <Card
+      shadow="none"
       role="region"
       className="h-full min-h-0 w-96 max-w-[45vw]"
       aria-label={inspection.type === "source" ? "来源原文" : "产物检查器"}

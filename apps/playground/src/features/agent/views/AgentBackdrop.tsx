@@ -1,13 +1,41 @@
-export function AgentBackdrop() {
+import { cn } from "cn";
+
+const fields = {
+  navigation: [
+    "-left-[35%] top-[12%] h-[65%] w-[170%] from-chart-3 via-chart-3/50",
+    "-left-[45%] -bottom-[12%] h-[55%] w-[180%] from-chart-2 via-chart-2/50",
+  ],
+  header: [
+    "left-[10%] -top-28 h-64 w-[38rem] from-primary via-primary/50",
+    "right-[8%] -top-32 h-72 w-[32rem] from-chart-2 via-chart-2/50",
+  ],
+  conversation: ["-right-40 top-[12%] h-[42rem] w-[40rem] from-primary via-primary/40"],
+  composer: [
+    "-left-[8%] -top-[60%] h-[240%] w-[75%] from-chart-3 via-chart-3/50",
+    "-right-[8%] -top-[40%] h-[220%] w-[75%] from-primary via-primary/50",
+  ],
+  inspector: [
+    "-right-[30%] top-[6%] h-[70%] w-[150%] from-chart-2 via-chart-2/50",
+    "-left-[15%] bottom-[2%] h-[45%] w-[130%] from-primary via-primary/50",
+  ],
+} as const;
+
+export function AgentBackdrop({ region }: { region: keyof typeof fields }) {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden forced-colors:hidden"
+      className={cn(
+        "pointer-events-none absolute inset-0 -z-10 forced-colors:hidden",
+        // 正文没有玻璃填充遮挡，保留更安静的阅读底色。
+        region === "conversation" ? "opacity-15 dark:opacity-25" : "opacity-45 dark:opacity-80",
+      )}
     >
-      <div className="absolute -left-48 top-[8%] h-[42rem] w-[44rem] rotate-12 bg-radial from-chart-3/20 via-chart-3/8 via-30% to-transparent to-70% dark:from-chart-3/16 dark:via-chart-3/6" />
-      <div className="absolute -right-64 -top-48 h-[44rem] w-[52rem] -rotate-12 bg-radial from-primary/20 via-primary/8 via-35% to-transparent to-70% dark:from-primary/16 dark:via-primary/6" />
-      <div className="absolute -bottom-72 left-[8%] h-[38rem] w-[48rem] rotate-12 bg-radial from-chart-3/25 via-chart-3/10 via-30% to-transparent to-70% dark:from-chart-3/18 dark:via-chart-3/6" />
-      <div className="absolute -bottom-64 -right-32 h-[34rem] w-[42rem] -rotate-12 bg-radial from-chart-2/25 via-chart-2/10 via-30% to-transparent to-70% dark:from-chart-2/18 dark:via-chart-2/6" />
+      {fields[region].map((position) => (
+        <div
+          key={position}
+          className={cn("absolute bg-radial via-30% to-transparent to-70%", position)}
+        />
+      ))}
     </div>
   );
 }
