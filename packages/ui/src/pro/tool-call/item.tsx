@@ -1,3 +1,4 @@
+import { Shimmer } from "../../components/shimmer";
 import { Collapsible } from "@base-ui/react/collapsible";
 import { cn } from "cn";
 import type { ReactNode } from "react";
@@ -61,13 +62,22 @@ export function ToolCallItemView<Call extends ToolCallData>({
             </span>
             <span className="min-w-0 flex-1">
               <span className="flex min-w-0 items-center gap-2">
-                <span className="min-w-0 truncate text-foreground" title={call.toolName}>
+                <Shimmer
+                  active={call.status === "running"}
+                  className="min-w-0 truncate"
+                  style={{ color: "var(--foreground)" }}
+                  title={call.toolName}
+                >
                   {metadata.label ?? call.toolName}
-                </span>
+                </Shimmer>
                 {metadata.target && (
-                  <span className="min-w-0 truncate font-mono text-xs" title={metadata.target}>
+                  <Shimmer
+                    active={call.status === "running"}
+                    className="min-w-0 truncate font-mono text-xs"
+                    title={metadata.target}
+                  >
                     {metadata.target}
-                  </span>
+                  </Shimmer>
                 )}
                 {metadata.actor && <span className="shrink-0 text-xs">{metadata.actor}</span>}
               </span>

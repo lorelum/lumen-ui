@@ -1,10 +1,9 @@
 import { Clock3Icon, CircleAlertIcon, CircleSlashIcon, TextCursorInputIcon } from "lucide-react";
 import { cn } from "cn";
-import { Spinner } from "../../components/spinner";
 import type { ToolCallStatus } from "./types";
 import { toolCallStatusLabels } from "./summary";
 export function ToolCallIndicator({ status }: { status: ToolCallStatus }) {
-  if (status === "completed")
+  if (status === "completed" || status === "running")
     return <span className="sr-only">{toolCallStatusLabels[status]}</span>;
   const Icon =
     status === "input-streaming"
@@ -18,18 +17,10 @@ export function ToolCallIndicator({ status }: { status: ToolCallStatus }) {
     <span
       className={cn(
         "inline-flex shrink-0 items-center gap-1 text-xs",
-        status === "failed"
-          ? "text-destructive"
-          : status === "running"
-            ? "text-primary"
-            : "text-muted-foreground",
+        status === "failed" ? "text-destructive" : "text-muted-foreground",
       )}
     >
-      {status === "running" ? (
-        <Spinner label={null} className="size-3.5" />
-      ) : (
-        <Icon aria-hidden="true" className="size-3.5" />
-      )}
+      <Icon aria-hidden="true" className="size-3.5" />
       <span>{toolCallStatusLabels[status]}</span>
     </span>
   );

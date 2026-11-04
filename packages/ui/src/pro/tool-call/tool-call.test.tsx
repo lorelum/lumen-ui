@@ -270,3 +270,24 @@ test("成功状态只保留可访问说明，不添加对勾；失败仍有可�
   expect(failed).toContain("失败");
   expect(failed).toContain("<svg");
 });
+
+test("只有真正执行中的工具与组摘要启用Shimmer，单项不叠加载图标", () => {
+  for (const status of [
+    "input-streaming",
+    "waiting",
+    "running",
+    "completed",
+    "failed",
+    "cancelled",
+  ] as const) {
+    const item = { ...read("a", ["a.ts"]), status, metadata: { target: "a.ts" } };
+    const html = renderToStaticMarkup(<ToolCall.Item call={item} />);
+    expect(html.includes('data-active=""')).toBe(status === "running");
+    expect(html).not.toContain('data-slot="spinner"');
+    const group = renderToStaticMarkup(<ToolCall calls={[item]} />);
+    expect(group.includes('data-active=""')).toBe(status === "running");
+  }
+  const running = renderToStaticMarkup(<ToolCallIndicator status="running" />);
+  expect(running).toContain("执行中");
+  expect(running).not.toContain("<svg");
+});

@@ -20,7 +20,7 @@ npm 包从 `@lorelum/lumen-ui/pro/tool-call` 导入，通过 shadcn 安装时从
 
 ### 参数传入与执行
 
-`input-streaming` 表示仍在接收参数，`waiting` 表示参数完整、等待执行，`running` 才表示已经开始执行。结果分别用 completed、failed、cancelled 表达；组件不根据参数是否存在猜阶段。
+`input-streaming` 表示仍在接收参数，`waiting` 表示参数完整、等待执行，`running` 才表示已经开始执行。执行期间工具名称、目标文本与组摘要使用 Shimmer，结束后停止。结果分别用 completed、failed、cancelled 表达；组件不根据参数是否存在猜阶段。
 
 同一个 id 的流式更新不会增加调用数。只有 completed 记录进入“读取了”“运行了”的成功摘要；尚未成功时显示中性活动名称与阶段计数。`inputText` 可保留未完整的参数文本，组件不尝试解析它。
 

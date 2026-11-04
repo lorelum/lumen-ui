@@ -128,7 +128,7 @@
 - 示例可见文字根据正在展示的属性决定，英文首字母大写：variant 用 Primary、Secondary，尺寸用 Small、Large，材质用 Clear、Balanced 等，禁用用 Disabled。图标或业务交互示例用对应操作文案，不把所有文字都写成 variant。
 - 交互预览、源码展示、每页 Markdown 与 llms 全文共用真实 TSX 源码。AI 读取 Markdown 时必须能看到代码、安装命令与参数，不能只剩 ComponentPreview 等组件标签，也不手工维护第二份示例。
 - 预览中的示例整体居中，内容文字正常左对齐；Reasoning、ToolCall、Message、Plan 等阅读示例限制为 max-w-xl，Conversation 可用 max-w-2xl，不将内容块贴到预览左侧。预览层统一 `min-w-0/max-w-full`，不排除带 data-slot 的组件；阅读示例根使用 `w-full min-w-0` 与合理最大宽度，避免内容变化引起宽度跳变。长代码在自身滚动区处理，不裁剪整个预览隐藏溢出；不通过深层选择器修改组件内部布局。内容组合与整套样式预设分别展示。
-- 共享 Disclosure 触发器自身约束 `w-full min-w-0 max-w-full`，不能只依赖 flex-1：Reasoning 等直接放在普通块容器内时，按钮仍需有确定宽度才能让内部单行文本省略。图标与箭头不收缩，文本区域可收缩；行内图标、文字、状态与独立操作使用 items-center，不混用基线、顶部对齐或 margin 补偿。工具成功后不额外绘制对勾。折叠面板仅在关闭与过渡期间裁剪，完全展开后允许材质外轮廓与阴影显示；不要用预览外框裁切代替组件修复。
+- 共享 Disclosure 触发器自身约束 `w-full min-w-0 max-w-full`，不能只依赖 flex-1：Reasoning 等直接放在普通块容器内时，按钮仍需有确定宽度才能让内部单行文本省略。图标与箭头不收缩，文本区域可收缩；行内图标、文字、状态与独立操作使用 items-center，不混用基线、顶部对齐或 margin 补偿。工具 running 通过名称、目标文本与组摘要的共享 Shimmer 表达，不重复绘制 Spinner 和执行中文字；waiting/input-streaming 不冒充运行，结束停止光效，工具成功后不额外绘制对勾。折叠面板仅在关闭与过渡期间裁剪，完全展开后允许材质外轮廓与阴影显示；不要用预览外框裁切代替组件修复。
 - 预览在上，展开代码在下，代码使用 Fumadocs / Shiki 高亮。控制间距，不在代码末尾额外留空行；源码空行服从 formatter，不手工添加装饰性空白。
 - 预览右上角保留白、黑、彩色背景切换；彩色背景复用 Lumen 的 tahoe-flow.svg。单个预览设置不改变全站主题，不在示例内部重复添加亮暗开关或带背景的外壳。预览外框不裁剪弹层，避免成为错误的定位避让边界；背景用圆角处理，源码区单独裁剪。
 - 复制 Markdown、查看 Markdown、代码复制等使用 Fumadocs 官方组件和惯例，不自造重复控件。

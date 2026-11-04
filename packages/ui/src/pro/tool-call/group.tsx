@@ -1,3 +1,4 @@
+import { Shimmer } from "../../components/shimmer";
 import { Collapsible } from "@base-ui/react/collapsible";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
@@ -73,9 +74,13 @@ export function ToolCallGroup<Call extends ToolCallData>({
               <ToolCallIcon>{icon}</ToolCallIcon>
             </span>
             <span className="flex min-w-0 flex-1 items-center gap-2">
-              <span className="min-w-0 flex-1 truncate" title={labelText}>
+              <Shimmer
+                active={summary.counts.running > 0}
+                className="min-w-0 flex-1 truncate"
+                title={labelText}
+              >
                 {labelText}
-              </span>
+              </Shimmer>
               {summary.statusText && (
                 <span className="max-w-1/2 shrink-0 truncate text-xs" title={summary.statusText}>
                   {summary.statusText}

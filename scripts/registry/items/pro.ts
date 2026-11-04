@@ -41,7 +41,7 @@ const proComponentDependencies = {
   reasoning: ["spinner", "shimmer", "markdown"],
   sidebar: ["button", "scroll-area", "tooltip"],
   sources: ["button"],
-  "tool-call": ["spinner"],
+  "tool-call": ["shimmer"],
   "tool-confirmation": ["card", "status", "button"],
 } as const satisfies Record<RegistryProComponentName, readonly RegistryComponentName[]>;
 
