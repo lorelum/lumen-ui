@@ -127,7 +127,7 @@
 - 安装命令复用 ComponentInstallation，传组件名称即可。只提供命令安装，不恢复 Manual；默认 bun，提供 pnpm、npm、yarn，支持 shadcn CLI 和包安装。公开命令使用配置的正式 registry 地址，不从浏览器 localhost / origin 拼出发布命令。
 - 示例可见文字根据正在展示的属性决定，英文首字母大写：variant 用 Primary、Secondary，尺寸用 Small、Large，材质用 Clear、Balanced 等，禁用用 Disabled。图标或业务交互示例用对应操作文案，不把所有文字都写成 variant。
 - 交互预览、源码展示、每页 Markdown 与 llms 全文共用真实 TSX 源码。AI 读取 Markdown 时必须能看到代码、安装命令与参数，不能只剩 ComponentPreview 等组件标签，也不手工维护第二份示例。
-- 预览按用途显式对齐：按钮等紧凑控件默认居中；Reasoning、ToolCall、Conversation、Message、Plan 等阅读内容在 MDX 使用 `ComponentPreview align="start"` 左对齐。预览层统一 `min-w-0/max-w-full`，不排除带 data-slot 的组件；阅读示例根使用 `w-full min-w-0` 与合理最大宽度，避免内容变化引起宽度跳变。长代码在自身滚动区处理，不裁剪整个预览隐藏溢出；不通过深层选择器修改组件内部布局。内容组合与整套样式预设分别展示。
+- 预览中的示例整体居中，内容文字正常左对齐；Reasoning、ToolCall、Message、Plan 等阅读示例限制为 max-w-xl，Conversation 可用 max-w-2xl，不将内容块贴到预览左侧。预览层统一 `min-w-0/max-w-full`，不排除带 data-slot 的组件；阅读示例根使用 `w-full min-w-0` 与合理最大宽度，避免内容变化引起宽度跳变。长代码在自身滚动区处理，不裁剪整个预览隐藏溢出；不通过深层选择器修改组件内部布局。内容组合与整套样式预设分别展示。
 - 共享 Disclosure 触发器自身约束 `w-full min-w-0 max-w-full`，不能只依赖 flex-1：Reasoning 等直接放在普通块容器内时，按钮仍需有确定宽度才能让内部单行文本省略。图标与箭头不收缩，文本区域可收缩；不要用预览外框裁切代替组件修复。
 - 预览在上，展开代码在下，代码使用 Fumadocs / Shiki 高亮。控制间距，不在代码末尾额外留空行；源码空行服从 formatter，不手工添加装饰性空白。
 - 预览右上角保留白、黑、彩色背景切换；彩色背景复用 Lumen 的 tahoe-flow.svg。单个预览设置不改变全站主题，不在示例内部重复添加亮暗开关或带背景的外壳。预览外框不裁剪弹层，避免成为错误的定位避让边界；背景用圆角处理，源码区单独裁剪。

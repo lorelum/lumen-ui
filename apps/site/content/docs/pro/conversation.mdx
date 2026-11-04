@@ -16,7 +16,7 @@ icon: MessageSquare
 
 传入 `turns`，按 `parts` 的顺序展示正文、Thinking 和工具调用。连续工具自动分组。
 
-<ComponentPreview align="start" name="pro/conversation/basic" />
+<ComponentPreview name="pro/conversation/basic" />
 
 ## 示例
 
@@ -26,7 +26,7 @@ icon: MessageSquare
 
 下例始终使用同一份数据。隐藏 Thinking 后，导航和页头的两次读取可以合并，输入区的读取仍被中间正文隔开。`toolDisplay="individual"` 则逐项显示每次调用。
 
-<ComponentPreview align="start" name="pro/conversation/display" />
+<ComponentPreview name="pro/conversation/display" />
 
 模型一次请求可以返回一批独立工具调用，应用按它们的顺序提供多个 `tool` 段。每个调用保留自己的输入、结果、状态和单项 `metadata.activity`，显示分组只改变阅读方式。
 
@@ -34,7 +34,7 @@ icon: MessageSquare
 
 一轮可以包含几十至上百次调用。下面有四批、共 100 次本地示例调用，默认自动生成每组摘要；展开组后可以查看各次读取的源码。中间判断和 Thinking 保留原位置。
 
-<ComponentPreview align="start" name="pro/conversation/long-task" />
+<ComponentPreview name="pro/conversation/long-task" />
 
 `toolCallProps.getMetadata` 将实际调用映射为展示信息，`renderDetails` 直接收到原始类型的调用对象。文件路径等数据由宿主提供，组件不解析工具名称来猜读取了多少文件。调用后来完成时更新原项，不把它搬到新的内容位置。
 
@@ -42,7 +42,7 @@ icon: MessageSquare
 
 在底部时，新内容继续跟随。向上滚动或主动展开旧内容后，更新不会把读者拉回底部；点击“回到最新”恢复跟随。`updateKey` 在正文、调用结果或状态变化时更新，让按钮显示“有新进展”；只切换显示方式或主题时不更新它。
 
-<ComponentPreview align="start" name="pro/conversation/append" />
+<ComponentPreview name="pro/conversation/append" />
 
 ### 上下文压缩
 
@@ -50,7 +50,7 @@ icon: MessageSquare
 
 下面的按钮仅更新本地示例状态，不执行模型或上下文压缩。应用应根据真实事件更新同一段的状态；组件不删除已有消息。
 
-<ComponentPreview align="start" name="pro/conversation/compaction" />
+<ComponentPreview name="pro/conversation/compaction" />
 
 已有自定义布局可以直接使用 `Conversation.Compaction`，无须提供整份任务数据。
 
@@ -58,13 +58,13 @@ icon: MessageSquare
 
 `history` 提供加载状态和请求入口，Conversation 保留插入前的可见位置。请求、分页和去重由应用处理。此例第一次本地加载演示失败，点击重试后插入较早记录；失败不会清空已有内容。
 
-<ComponentPreview align="start" name="pro/conversation/history" />
+<ComponentPreview name="pro/conversation/history" />
 
 ### 从头阅读记录
 
 `initialScroll="preserve"` 在初次挂载时不主动滚到底，适合从开头阅读已有记录。它不保存或恢复任务位置。已有自定义 renderer 可以使用 Content、Turn 和 ScrollButton；`children` 与 `turns` 入口互斥。
 
-<ComponentPreview align="start" name="pro/conversation/preserve" />
+<ComponentPreview name="pro/conversation/preserve" />
 
 ### 接入其他内容
 

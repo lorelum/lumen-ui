@@ -14,7 +14,7 @@ npm 包从 `@lorelum/lumen-ui/pro/plan` 导入，shadcn 安装从 `@/components/
 
 ## 用法
 
-<ComponentPreview align="start" name="pro/plan/basic" />
+<ComponentPreview name="pro/plan/basic" />
 
 ## 示例
 
@@ -24,7 +24,7 @@ npm 包从 `@lorelum/lumen-ui/pro/plan` 导入，shadcn 安装从 `@/components/
 
 步骤数量不是耗时百分比。Plan 只显示实际完成计数，失败与取消单独保留；全部步骤完成也不代表整轮 Agent 任务已经成功。下例切换调用方提供的快照，不运行任何任务。
 
-<ComponentPreview align="start" name="pro/plan/states" />
+<ComponentPreview name="pro/plan/states" />
 
 ### 调整计划
 
@@ -32,19 +32,19 @@ npm 包从 `@lorelum/lumen-ui/pro/plan` 导入，shadcn 安装从 `@/components/
 
 下例仅调整待开始步骤并可选增加一项检查，已完成和执行中的步骤保留。Dialog、Input 与 Button 使用已有公共组件，编辑入口位于摘要按钮旁边。
 
-<ComponentPreview align="start" name="pro/plan/editable" />
+<ComponentPreview name="pro/plan/editable" />
 
 ### 受控展开
 
 open 与 onOpenChange 控制同一份展开状态，非受控使用 defaultOpen，默认 false。步骤变化或全部完成时，不强制改变用户的展开选择。disabled 只禁止展开，运行状态和独立动作仍由调用方负责。
 
-<ComponentPreview align="start" name="pro/plan/controlled" />
+<ComponentPreview name="pro/plan/controlled" />
 
 ### 独立区域的材质
 
 默认无独立表面，适合穿插在 Agent 正文中。material 只为整个计划增加一层表面，步骤不重复铺卡片或玻璃标签。
 
-<ComponentPreview align="start" name="pro/plan/materials" />
+<ComponentPreview name="pro/plan/materials" />
 
 ## 参数
 

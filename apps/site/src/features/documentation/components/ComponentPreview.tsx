@@ -49,13 +49,7 @@ function LiveExample({ Example }: { Example: ComponentType<ExampleProps> }) {
   const portal = usePreviewPortal();
   return <Example portalContainer={portal} />;
 }
-export function ComponentPreview({
-  name,
-  align = "center",
-}: {
-  name: string;
-  align?: "center" | "start";
-}) {
+export function ComponentPreview({ name }: { name: string }) {
   const Demo = components[`../../../examples/${name}.tsx`];
   const [expanded, setExpanded] = useState(false);
   const [background, setBackground] = useState<"white" | "black" | "color">("white");
@@ -102,11 +96,9 @@ export function ComponentPreview({
           background={background}
         >
           <div
-            data-preview-align={align}
             className={cn(
               styles.example,
-              "flex w-full min-w-0 max-w-full flex-col gap-6",
-              align === "start" ? "items-start text-start" : "items-center",
+              "flex w-full min-w-0 max-w-full flex-col items-center gap-6 text-start",
             )}
           >
             <Suspense
