@@ -14,7 +14,7 @@ npm 包从 `@lorelum/lumen-ui/pro/tool-call` 导入，通过 shadcn 安装时从
 
 ## 用法
 
-<ComponentPreview name="pro/tool-call/basic" />
+<ComponentPreview align="start" name="pro/tool-call/basic" />
 
 ## 示例
 
@@ -24,7 +24,7 @@ npm 包从 `@lorelum/lumen-ui/pro/tool-call` 导入，通过 shadcn 安装时从
 
 同一个 id 的流式更新不会增加调用数。只有 completed 记录进入“读取了”“运行了”的成功摘要；尚未成功时显示中性活动名称与阶段计数。`inputText` 可保留未完整的参数文本，组件不尝试解析它。
 
-<ComponentPreview name="pro/tool-call/streaming" />
+<ComponentPreview align="start" name="pro/tool-call/streaming" />
 
 ### 原始结果
 
@@ -34,7 +34,7 @@ Read 可以展示文本，Edit 可以展示真实 unified diff，网页搜索可
 
 只有提供详情时才有单项展开入口，`metadata.hasDetails=false` 可明确关闭。详情按需挂载，并在退出动画完成后卸载；阶段关闭再打开会保留单项的展开选择，详情内容会重新挂载。
 
-<ComponentPreview name="pro/tool-call/details" />
+<ComponentPreview align="start" name="pro/tool-call/details" />
 
 ### 集成与计数单位
 
@@ -44,7 +44,7 @@ Read 可以展示文本，Edit 可以展示真实 unified diff，网页搜索可
 
 集成按显式名称汇总，未知工具保留原名。下面两次 Context7 调用只列一次集成名称，读取 a.ts、b.ts 后再次读取 a.ts 仍统计为两个文件。
 
-<ComponentPreview name="pro/tool-call/integrations" />
+<ComponentPreview align="start" name="pro/tool-call/integrations" />
 
 ### 大量调用
 
@@ -52,13 +52,13 @@ Read 可以展示文本，Edit 可以展示真实 unified diff，网页搜索可
 
 一次模型请求批量返回多个工具调用时，每条仍有独立 id、状态、输入和结果，不合并成一个 Shell 调用。会话分段和顺序由 Conversation 或应用负责。
 
-<ComponentPreview name="pro/tool-call/many-calls" />
+<ComponentPreview align="start" name="pro/tool-call/many-calls" />
 
 ### 失败与停止
 
 失败原因保存在 error，原始输出仍可查看。下例按钮模拟运行端事件；点击停止不立即变成取消，收到确认才更新为 cancelled。失败和取消不计入成功活动数量，也不会隐藏已经成功的调用。
 
-<ComponentPreview name="pro/tool-call/retry" />
+<ComponentPreview align="start" name="pro/tool-call/retry" />
 
 ### 受控与摘要覆盖
 
@@ -66,19 +66,19 @@ open/onOpenChange 控制展开，非受控使用 defaultOpen，默认 false。�
 
 `summary` 可显式替换自动摘要文字，阶段计数仍然显示。它不是必填字段，也不需要调用模型生成。
 
-<ComponentPreview name="pro/tool-call/controlled" />
+<ComponentPreview align="start" name="pro/tool-call/controlled" />
 
 ### 独立调用
 
 ToolCall.Item 用于可选的单次检查，同样默认紧凑。它的泛型、metadata 适配和 renderDetails 与组内调用一致。
 
-<ComponentPreview name="pro/tool-call/single" />
+<ComponentPreview align="start" name="pro/tool-call/single" />
 
 ### 独立区域的材质
 
 默认无独立表面，左侧保留工具图标，右侧展开箭头保持轻量。material 只为整个组添加一层表面，不给调用行重复铺卡片。
 
-<ComponentPreview name="pro/tool-call/materials" />
+<ComponentPreview align="start" name="pro/tool-call/materials" />
 
 ## 参数
 

@@ -21,7 +21,7 @@ export function PreviewSurface({
   return (
     <LumenProvider
       className={cn(
-        "not-prose flex items-center justify-center bg-background p-8 text-foreground [&>*:not([data-slot])]:max-w-full",
+        "not-prose flex min-w-0 max-w-full items-center justify-center bg-background p-8 text-foreground [&>*]:min-w-0 [&>*]:max-w-full",
         "data-[background=white]:bg-white data-[background=black]:bg-black",
         className,
       )}

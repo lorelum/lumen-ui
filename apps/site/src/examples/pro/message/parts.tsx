@@ -6,7 +6,7 @@ import { CodeBlock } from "@lorelum/lumen-ui/components/code-block";
 const source = "const title = currentTask.title;";
 export default function MessageParts() {
   return (
-    <Message from="assistant" className="w-full max-w-xl">
+    <Message from="assistant" className="w-full min-w-0 max-w-xl">
       <Message.Header>助手</Message.Header>
       <Message.Body>
         <Message.Content>先核对导航和标题是否共享任务状态。</Message.Content>

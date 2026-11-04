@@ -67,7 +67,7 @@ export default function ConversationLongTask() {
     <Conversation
       turns={turns}
       initialScroll="preserve"
-      className="h-[32rem] w-full max-w-2xl flex-none"
+      className="h-[32rem] w-full min-w-0 max-w-2xl flex-none"
       toolCallProps={{
         getMetadata: (call) => ({
           target: call.path,

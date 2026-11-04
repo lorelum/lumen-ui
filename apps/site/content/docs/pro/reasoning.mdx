@@ -16,7 +16,7 @@ icon: MessageSquare
 
 `type="raw"` 接收宿主提供的原始 reasoning 文本。工作中默认显示 Thinking 与 Shimmer，点击展开完整内容。组件直接展示收到的数据，不生成或改写推理。以下文本与状态均为本地示例。
 
-<ComponentPreview name="pro/reasoning/basic" />
+<ComponentPreview align="start" name="pro/reasoning/basic" />
 
 ## 示例
 
@@ -24,13 +24,13 @@ icon: MessageSquare
 
 `preview="text"` 在工作中显示原文的单行省略预览；省略只影响布局，不截断实际字符串。展开后用 Markdown 阅读完整原文。还没有正文时继续显示 Thinking，不创建空展开按钮。
 
-<ComponentPreview name="pro/reasoning/preview" />
+<ComponentPreview align="start" name="pro/reasoning/preview" />
 
 ### 模型摘要
 
 `type="summary"` 使用模型实际返回的 `title`。运行中标题使用 Shimmer；只有标题、没有 `text` 时是普通信息行，没有展开按钮或箭头。带有正文时才可展开。
 
-<ComponentPreview name="pro/reasoning/summary" />
+<ComponentPreview align="start" name="pro/reasoning/summary" />
 
 完成后显示“思考了 x 秒”，同时保留模型摘要标题；未知耗时显示“思考完成”。组件不通过标题里的 Waiting、Running 等词猜状态。
 
@@ -38,19 +38,19 @@ icon: MessageSquare
 
 `streaming` 表示内容仍在到达，启用 Markdown 流式解析；`running` 只表示阶段正在运行，不推断还有文本流。两者都显示 Shimmer。下例逐段添加原文，最后改为完成；已经展开的内容不会突然收起。显示的耗时来自示例记录，不是按钮点击间隔。
 
-<ComponentPreview name="pro/reasoning/streaming" />
+<ComponentPreview align="start" name="pro/reasoning/streaming" />
 
 ### 受控展开
 
 用 `open` 与 `onOpenChange` 接入外部状态；非受控时使用 `defaultOpen`。展开状态独立于运行状态，完成、失败或取消都不会删除已有内容或自动收起。
 
-<ComponentPreview name="pro/reasoning/controlled" />
+<ComponentPreview align="start" name="pro/reasoning/controlled" />
 
 ### 状态和耗时
 
 `waiting` 表示尚未开始或阶段正在等待，不显示工作动效。`failed`、`cancelled` 必须来自宿主的真实结果；点击停止不等于已经取消。三种状态都保留已有内容供回看。
 
-<ComponentPreview name="pro/reasoning/states" />
+<ComponentPreview align="start" name="pro/reasoning/states" />
 
 `durationMs` 由宿主提供真实耗时，零是有效值；未知时省略。组件按秒显示，不内置计时器，也不从 token 数或挂载时间估算。
 

@@ -3,7 +3,7 @@ import { Message } from "@lorelum/lumen-ui/pro/message";
 
 export default function ConversationPreserve() {
   return (
-    <Conversation initialScroll="preserve" className="h-72 w-full max-w-xl flex-none">
+    <Conversation initialScroll="preserve" className="h-72 w-full min-w-0 max-w-xl flex-none">
       <Conversation.Content viewportProps={{ "aria-label": "从头阅读记录" }}>
         {Array.from({ length: 8 }, (_, index) => (
           <Message key={index} from="assistant">

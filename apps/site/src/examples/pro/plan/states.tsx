@@ -28,7 +28,7 @@ export default function PlanStates() {
     description: situation.descriptions?.[index],
   }));
   return (
-    <div className="max-w-xl space-y-3">
+    <div className="w-full min-w-0 max-w-xl space-y-3">
       <div className="flex flex-wrap gap-2">
         {situations.map(({ label }, index) => (
           <Button

@@ -28,6 +28,7 @@ export default function EditablePlan() {
       }}
     >
       <Plan
+        className="w-full min-w-0 max-w-xl"
         title="整理发布说明"
         steps={steps}
         updateNote={updateNote}

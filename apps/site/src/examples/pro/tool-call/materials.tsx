@@ -9,7 +9,7 @@ const calls: ToolCallData[] = [
 ];
 export default function ToolCallMaterials() {
   return (
-    <div className="space-y-4">
+    <div className="w-full min-w-0 max-w-xl space-y-4">
       <div>
         <p className="mb-2 text-xs text-muted-foreground">默认：嵌入正文</p>
         <ToolCall calls={calls} />

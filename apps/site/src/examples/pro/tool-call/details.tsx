@@ -46,6 +46,7 @@ const calls: Call[] = [
 export default function ToolCallDetails() {
   return (
     <ToolCall
+      className="w-full min-w-0 max-w-xl"
       calls={calls}
       getMetadata={(call) => {
         if (call.toolName === "Read" || call.toolName === "Edit")

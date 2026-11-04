@@ -9,7 +9,7 @@ export default function ReasoningPreview() {
       text={text}
       preview="text"
       status="streaming"
-      className="w-full max-w-xl"
+      className="w-full min-w-0 max-w-xl"
     />
   );
 }

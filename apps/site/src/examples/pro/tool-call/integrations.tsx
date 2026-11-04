@@ -31,5 +31,5 @@ const calls: ToolCallData[] = [
   { id: "unknown", toolName: "custom_transform", status: "completed" },
 ];
 export default function ToolCallIntegrations() {
-  return <ToolCall calls={calls} />;
+  return <ToolCall className="w-full min-w-0 max-w-xl" calls={calls} />;
 }

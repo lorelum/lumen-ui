@@ -5,7 +5,7 @@ import { Message } from "@lorelum/lumen-ui/pro/message";
 export default function MessageStatus() {
   const [retried, setRetried] = useState(false);
   return (
-    <Message from="assistant" className="w-full max-w-xl">
+    <Message from="assistant" className="w-full min-w-0 max-w-xl">
       <Message.Header>Lumen · {retried ? "已完成" : "需要重试"}</Message.Header>
       <Message.Content>
         {retried

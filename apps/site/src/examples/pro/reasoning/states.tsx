@@ -10,7 +10,7 @@ const states: ReasoningStatus[] = [
 ];
 export default function ReasoningStates() {
   return (
-    <div className="w-full max-w-xl space-y-2">
+    <div className="w-full min-w-0 max-w-xl space-y-2">
       {states.map((status) => (
         <Reasoning
           key={status}

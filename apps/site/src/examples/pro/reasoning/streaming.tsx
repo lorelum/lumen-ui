@@ -11,7 +11,7 @@ export default function ReasoningStreaming() {
   const [count, setCount] = useState(1);
   const completed = count === notes.length;
   return (
-    <div className="w-full max-w-xl space-y-3">
+    <div className="w-full min-w-0 max-w-xl space-y-3">
       <Button size="sm" disabled={completed} onClick={() => setCount((value) => value + 1)}>
         追加原文
       </Button>

@@ -28,7 +28,7 @@ export default function ConversationCompaction() {
     },
   ];
   return (
-    <div className="w-full max-w-2xl space-y-3">
+    <div className="w-full min-w-0 max-w-2xl space-y-3">
       <Button size="sm" disabled={status === "completed"} onClick={() => setStatus("completed")}>
         标记本地压缩完成
       </Button>

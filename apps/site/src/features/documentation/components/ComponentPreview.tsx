@@ -49,7 +49,13 @@ function LiveExample({ Example }: { Example: ComponentType<ExampleProps> }) {
   const portal = usePreviewPortal();
   return <Example portalContainer={portal} />;
 }
-export function ComponentPreview({ name }: { name: string }) {
+export function ComponentPreview({
+  name,
+  align = "center",
+}: {
+  name: string;
+  align?: "center" | "start";
+}) {
   const Demo = components[`../../../examples/${name}.tsx`];
   const [expanded, setExpanded] = useState(false);
   const [background, setBackground] = useState<"white" | "black" | "color">("white");
@@ -57,8 +63,8 @@ export function ComponentPreview({ name }: { name: string }) {
   const backgroundId = useId();
   if (!Demo) throw new Error(`示例不存在：${name}`);
   return (
-    <div className="not-prose my-6 rounded-2xl border border-border">
-      <div className="relative">
+    <div className="not-prose my-6 min-w-0 max-w-full rounded-2xl border border-border">
+      <div className="relative min-w-0">
         <div
           className="absolute top-3 right-3 z-10 flex gap-1 rounded-full border border-[var(--color-fd-border)] bg-[var(--color-fd-background)] p-1"
           role="group"
@@ -95,16 +101,25 @@ export function ComponentPreview({ name }: { name: string }) {
           className="min-h-[300px] flex-col gap-6 rounded-t-2xl py-12"
           background={background}
         >
-          <Suspense
-            fallback={<p className="m-0 p-7 text-[13px] text-muted-foreground">正在载入示例…</p>}
+          <div
+            data-preview-align={align}
+            className={cn(
+              styles.example,
+              "flex w-full min-w-0 max-w-full flex-col gap-6",
+              align === "start" ? "items-start text-start" : "items-center",
+            )}
           >
-            <LiveExample Example={Demo} />
-          </Suspense>
+            <Suspense
+              fallback={<p className="m-0 p-7 text-[13px] text-muted-foreground">正在载入示例…</p>}
+            >
+              <LiveExample Example={Demo} />
+            </Suspense>
+          </div>
         </PreviewSurface>
       </div>
       <div
         className={cn(
-          "relative overflow-hidden rounded-b-2xl border-t border-border bg-[var(--color-fd-card)]",
+          "relative min-w-0 max-w-full overflow-hidden rounded-b-2xl border-t border-border bg-[var(--color-fd-card)]",
           expanded && "pb-4",
         )}
       >

@@ -51,7 +51,7 @@ export default function ConversationBasic() {
     <Conversation
       turns={turns}
       initialScroll="preserve"
-      className="h-96 w-full max-w-2xl flex-none"
+      className="h-96 w-full min-w-0 max-w-2xl flex-none"
       toolCallProps={{
         getMetadata: (call) => ({
           target: call.path,

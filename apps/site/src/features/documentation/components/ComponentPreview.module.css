@@ -1,3 +1,11 @@
+/* Defaults stay below utilities so an example can choose a smaller maximum width. */
+@layer components {
+  .example > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
 .codeViewport {
   max-height: 144px;
   overflow: hidden;

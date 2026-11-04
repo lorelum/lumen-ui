@@ -2,7 +2,7 @@ import { Reasoning } from "@lorelum/lumen-ui/pro/reasoning";
 
 export default function ReasoningSummary() {
   return (
-    <div className="w-full max-w-xl space-y-3">
+    <div className="w-full min-w-0 max-w-xl space-y-3">
       <Reasoning type="summary" title="Running final source lint" status="running" />
       <Reasoning
         type="summary"

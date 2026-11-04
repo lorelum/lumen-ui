@@ -49,7 +49,7 @@ export default function ConversationAppend() {
     },
   ];
   return (
-    <div className="w-full max-w-2xl space-y-3">
+    <div className="w-full min-w-0 max-w-2xl space-y-3">
       <Button size="sm" onClick={() => setRevision((value) => value + 1)}>
         追加进展
       </Button>

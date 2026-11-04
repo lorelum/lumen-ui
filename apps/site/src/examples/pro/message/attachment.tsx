@@ -3,7 +3,7 @@ import { Message } from "@lorelum/lumen-ui/pro/message";
 
 export default function MessageAttachment() {
   return (
-    <Message from="user" className="w-full max-w-xl">
+    <Message from="user" className="w-full min-w-0 max-w-xl">
       <Message.Header>你</Message.Header>
       <Message.Content variant="bubble">
         <div className="mb-2">

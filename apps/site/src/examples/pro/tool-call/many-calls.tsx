@@ -21,7 +21,7 @@ const batches: Call[][] = Array.from({ length: 4 }, (_, batch) =>
 );
 export default function ToolCallManyCalls() {
   return (
-    <div className="max-w-xl space-y-3">
+    <div className="w-full min-w-0 max-w-xl space-y-3">
       <p className="text-sm">以下四段共包含 80 次独立工具调用，摘要由记录生成。</p>
       {batches.map((calls, index) => (
         <ToolCall

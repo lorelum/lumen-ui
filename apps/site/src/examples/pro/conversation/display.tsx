@@ -68,7 +68,7 @@ export default function ConversationDisplay() {
   const [hideReasoning, setHideReasoning] = useState(false);
   const [individual, setIndividual] = useState(false);
   return (
-    <div className="w-full max-w-2xl space-y-3">
+    <div className="w-full min-w-0 max-w-2xl space-y-3">
       <div className="flex flex-wrap gap-2">
         <Button
           size="sm"

@@ -33,7 +33,7 @@ export default function ToolCallRetry() {
     setStopping(false);
   }
   return (
-    <div className="max-w-xl space-y-3">
+    <div className="w-full min-w-0 max-w-xl space-y-3">
       <ToolCall
         calls={calls}
         getMetadata={(call) => ({

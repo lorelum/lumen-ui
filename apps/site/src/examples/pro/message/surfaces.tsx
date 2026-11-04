@@ -2,7 +2,7 @@ import { Message } from "@lorelum/lumen-ui/pro/message";
 
 export default function MessageSurfaces() {
   return (
-    <div className="w-full max-w-xl space-y-5">
+    <div className="w-full min-w-0 max-w-xl space-y-5">
       <Message from="assistant">
         <Message.Content>Plain：普通正文没有独立表面。</Message.Content>
       </Message>

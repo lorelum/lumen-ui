@@ -27,6 +27,7 @@ const calls: Call[] = [
 export default function ToolCallBasic() {
   return (
     <ToolCall
+      className="w-full min-w-0 max-w-xl"
       calls={calls}
       getMetadata={(call) => {
         // Explicit host mapping: the component never guesses categories from tool names.

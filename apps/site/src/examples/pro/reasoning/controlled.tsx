@@ -5,7 +5,7 @@ import { Reasoning } from "@lorelum/lumen-ui/pro/reasoning";
 export default function ReasoningControlled() {
   const [open, setOpen] = useState(false);
   return (
-    <div className="w-full max-w-xl space-y-3">
+    <div className="w-full min-w-0 max-w-xl space-y-3">
       <Button variant="flat" color="default" size="sm" onClick={() => setOpen((value) => !value)}>
         {open ? "收起内容" : "展开内容"}
       </Button>

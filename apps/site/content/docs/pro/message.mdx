@@ -16,7 +16,7 @@ icon: MessageSquare
 
 ## 用法
 
-<ComponentPreview name="pro/message/basic" />
+<ComponentPreview align="start" name="pro/message/basic" />
 
 ## 示例
 
@@ -24,25 +24,25 @@ icon: MessageSquare
 
 `from` 只控制消息身份与对齐。Content 默认 plain，无独立表面；显式使用 bubble 时复用中性 Flat 配方。它接收真实节点，可以组合 Attachment、图片或普通文字；组件不上传文件、不推测模型是否读取内容。
 
-<ComponentPreview name="pro/message/attachment" />
+<ComponentPreview align="start" name="pro/message/attachment" />
 
 ### 正文表面
 
 `material` 替换气泡的共享材质，并显式启用表面；普通助手正文保留 plain，避免每条消息变成卡片。
 
-<ComponentPreview name="pro/message/surfaces" />
+<ComponentPreview align="start" name="pro/message/surfaces" />
 
 ### 有序内容
 
 同一条助手消息可以交替出现正文、公开摘要和工具阶段。用 Body 管理内容间距，多次 Content 保留各段正文的位置。需要直接接入有序数据与完整阅读行为时，使用 [Conversation](/docs/pro/conversation) 的 `turns` 入口。
 
-<ComponentPreview name="pro/message/parts" />
+<ComponentPreview align="start" name="pro/message/parts" />
 
 ### 状态与动作
 
 状态、编辑与重试属于调用方。Header 可以组合 Status，Actions 放实际操作；Message 不发请求、不保存会话或管理重试策略。
 
-<ComponentPreview name="pro/message/status" />
+<ComponentPreview align="start" name="pro/message/status" />
 
 Copy 复制明确传入的 `value`，成功后短暂显示“已复制消息”，失败显示可重试提示。内容变更后不会沿用旧内容的成功状态。复制需要浏览器允许剪贴板写入。
 

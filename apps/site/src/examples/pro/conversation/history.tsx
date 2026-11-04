@@ -43,7 +43,7 @@ export default function ConversationHistory() {
       turns={turns}
       initialScroll="preserve"
       history={{ state, onLoad: () => setState("loading") }}
-      className="h-80 w-full max-w-2xl flex-none"
+      className="h-80 w-full min-w-0 max-w-2xl flex-none"
     />
   );
 }

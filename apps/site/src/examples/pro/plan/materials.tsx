@@ -5,7 +5,7 @@ const steps = [
 ];
 export default function PlanMaterials() {
   return (
-    <div className="space-y-4">
+    <div className="w-full min-w-0 max-w-xl space-y-4">
       <Plan title="默认：嵌入正文" steps={steps} />
       <Plan title="Panel：独立计划区域" steps={steps} material="panel" />
     </div>

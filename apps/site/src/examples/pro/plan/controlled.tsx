@@ -9,7 +9,7 @@ export default function PlanControlled() {
   const [open, setOpen] = useState(false);
   const [disabled, setDisabled] = useState(false);
   return (
-    <div className="space-y-3">
+    <div className="w-full min-w-0 max-w-xl space-y-3">
       <div className="flex flex-wrap gap-2">
         <Button
           size="sm"

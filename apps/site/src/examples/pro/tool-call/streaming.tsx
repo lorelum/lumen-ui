@@ -20,7 +20,7 @@ const labels = ["接收参数片段", "参数完整", "开始执行", "返回结
 export default function ToolCallStreaming() {
   const [phase, setPhase] = useState(0);
   return (
-    <div className="max-w-xl space-y-3">
+    <div className="w-full min-w-0 max-w-xl space-y-3">
       <div className="flex flex-wrap gap-2">
         {labels.map((label, index) => (
           <Button
