@@ -5,6 +5,9 @@ import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { cn } from "cn";
 import { Button, type ButtonProps } from "../components/button";
 import { Tooltip } from "../components/tooltip";
+import { useSurfaceMaterial } from "../components/shared/use-surface-material";
+import { panelMaterials } from "../components/shared/panel-material";
+import type { MaterialInput } from "../themes";
 import { ScrollArea } from "../components/scroll-area";
 import { useControlFocus } from "../components/shared/use-control-focus";
 
@@ -19,6 +22,8 @@ function useSidebar() {
 }
 
 export type SidebarProps = React.ComponentPropsWithRef<"aside"> & {
+  variant?: "default" | "plain";
+  material?: MaterialInput;
   collapseMode?: SidebarCollapseMode;
   collapsed?: boolean;
   defaultCollapsed?: boolean;
@@ -34,6 +39,9 @@ export type SidebarItemProps = ButtonPrimitive.Props & { icon?: React.ReactNode;
 export type SidebarTriggerProps = ButtonProps;
 
 function SidebarRoot({
+  variant = "default",
+  material,
+  style,
   collapseMode = "icon",
   collapsed: controlledCollapsed,
   defaultCollapsed = false,
@@ -42,6 +50,12 @@ function SidebarRoot({
   children,
   ...props
 }: SidebarProps) {
+  const effectiveMaterial = material ?? panelMaterials[variant];
+  const {
+    className: materialClassName,
+    style: materialStyle,
+    ...surfaceProps
+  } = useSurfaceMaterial(effectiveMaterial, { interactive: false, shadow: "none" });
   const [internalCollapsed, setInternalCollapsed] = React.useState(defaultCollapsed);
   const collapsed = collapseMode !== "none" && (controlledCollapsed ?? internalCollapsed);
   const hidden = collapsed && collapseMode === "hidden";
@@ -53,15 +67,18 @@ function SidebarRoot({
   return (
     <SidebarContext.Provider value={{ collapsed, collapseMode, toggle }}>
       <aside
-        {...props}
+        {...mergeProps<"aside">(surfaceProps, props)}
         data-slot="sidebar"
+        data-variant={variant}
+        style={{ ...materialStyle, ...style }}
         data-collapsed={collapsed || undefined}
         data-collapse-mode={collapseMode}
         data-state={collapsed ? collapseMode : "expanded"}
         inert={hidden || props.inert || undefined}
         aria-hidden={hidden || props["aria-hidden"] || undefined}
         className={cn(
-          "group/sidebar relative flex h-full min-h-0 min-w-0 w-(--sidebar-width) shrink-0 flex-col overflow-hidden bg-sidebar text-sidebar-foreground [--sidebar-width:16rem] [--sidebar-icon-width:4rem] [--sidebar-item-size:2.5rem] [--sidebar-padding:calc((var(--sidebar-icon-width)_-_var(--sidebar-item-size))/2)] after:pointer-events-none after:absolute after:inset-y-0 after:right-0 after:w-px after:bg-border transition-[width] duration-[var(--control-motion-duration)] ease-[var(--control-motion-easing)] data-[state=icon]:w-(--sidebar-icon-width) data-[state=hidden]:w-0 data-[state=hidden]:after:hidden motion-reduce:transition-none",
+          materialClassName,
+          "group/sidebar relative flex h-full min-h-0 min-w-0 w-(--sidebar-width) shrink-0 flex-col overflow-hidden [--sidebar-width:16rem] [--sidebar-icon-width:4rem] [--sidebar-item-size:2.5rem] [--sidebar-padding:calc((var(--sidebar-icon-width)_-_var(--sidebar-item-size))/2)] after:pointer-events-none after:absolute after:inset-y-0 after:right-0 after:w-px after:bg-separator transition-[width] duration-[var(--control-motion-duration)] ease-[var(--control-motion-easing)] data-[state=icon]:w-(--sidebar-icon-width) data-[state=hidden]:w-0 data-[state=hidden]:after:hidden motion-reduce:transition-none",
           className,
         )}
       >

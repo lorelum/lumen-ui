@@ -105,6 +105,7 @@ const styles = [
 
 export const registrySources = [
   new URL("shared/use-surface-material.ts", componentRoot),
+  new URL("shared/panel-material.ts", componentRoot),
   new URL("shared/textarea-control.tsx", componentRoot),
   new URL("shared/use-control-focus.ts", componentRoot),
   new URL("shared/form-control.ts", componentRoot),
@@ -182,6 +183,58 @@ export const registrySources = [
   new URL("tabs/motion.ts", componentRoot),
   ...[...sharedFiles, ...styles].map((path) => new URL(path, themeRoot)),
 ].map((url) => fileURLToPath(url));
+
+export const themeRegistryCss = { '@import "@/lib/lumen/theme.css"': {} };
+
+export function createThemeRegistryFiles(): RegistryFile[] {
+  return [
+    {
+      path: "lib/lumen/index.ts",
+      type: "registry:lib",
+      target: "@lib/lumen/index.ts",
+      content:
+        'export * from "./materials/types";\nexport { resolveMaterial, resolveMaterialColor } from "./materials/resolve";\nexport { controlMaterial, controlMotionMaterial } from "./materials/control";\nexport type { ControlSurface } from "./materials/control";\nexport * from "./react";\n',
+    },
+    ...sharedFiles.map((path): RegistryFile => ({
+      path: `lib/lumen/${path}`,
+      type: "registry:lib",
+      target: `@lib/lumen/${path}`,
+      content:
+        (path.startsWith("react/") ? '"use client";\n\n' : "") +
+        readFileSync(new URL(path, themeRoot), "utf8"),
+    })),
+    {
+      path: "lib/lumen/theme.css",
+      type: "registry:lib",
+      target: "@lib/lumen/theme.css",
+      content:
+        '@import "tw-animate-css";\n\n' +
+        styles.map((path) => readFileSync(new URL(path, themeRoot), "utf8")).join("\n"),
+    },
+  ];
+}
+
+export function appendSurfaceHelpers(files: RegistryFile[]) {
+  for (const helper of ["use-surface-material", "panel-material"]) {
+    const path = `components/ui/shared/${helper}.ts`;
+    const referenced = files.some((file) =>
+      [`./shared/${helper}`, `../shared/${helper}`, `./${helper}`].some((source) =>
+        file.content.includes(`from "${source}"`),
+      ),
+    );
+    if (referenced && !files.some((file) => file.path === path)) {
+      files.push({
+        path,
+        type: "registry:ui",
+        target: `@ui/shared/${helper}.ts`,
+        content: readFileSync(new URL(`shared/${helper}.ts`, componentRoot), "utf8").replaceAll(
+          'from "../../themes"',
+          'from "@/lib/lumen"',
+        ),
+      });
+    }
+  }
+}
 
 export function createComponentRegistry(name: RegistryComponentName): RegistryItem {
   const componentSource = new URL(`${name}.tsx`, componentRoot);
@@ -687,52 +740,11 @@ export function createComponentRegistry(name: RegistryComponentName): RegistryIt
                 .replace('from "../themes"', 'from "@/lib/lumen"'),
           }))
         : []),
-      {
-        path: "lib/lumen/index.ts",
-        type: "registry:lib",
-        target: "@lib/lumen/index.ts",
-        content:
-          'export * from "./materials/types";\nexport { resolveMaterial, resolveMaterialColor } from "./materials/resolve";\nexport { controlMaterial, controlMotionMaterial } from "./materials/control";\nexport type { ControlSurface } from "./materials/control";\nexport * from "./react";\n',
-      },
-      ...sharedFiles.map((path): RegistryFile => ({
-        path: `lib/lumen/${path}`,
-        type: "registry:lib",
-        target: `@lib/lumen/${path}`,
-        content:
-          (path.startsWith("react/") ? '"use client";\n\n' : "") +
-          readFileSync(new URL(path, themeRoot), "utf8"),
-      })),
-      {
-        path: "lib/lumen/theme.css",
-        type: "registry:lib",
-        target: "@lib/lumen/theme.css",
-        content:
-          '@import "tw-animate-css";\n\n' +
-          styles.map((path) => readFileSync(new URL(path, themeRoot), "utf8")).join("\n"),
-      },
+      ...createThemeRegistryFiles(),
     ],
-    css: { '@import "@/lib/lumen/theme.css"': {} },
+    css: themeRegistryCss,
   };
-  // 仅在组件或组合文件实际引用时纳入表面入口。
-  if (
-    item.files.some(
-      (file) =>
-        file.content.includes('from "./shared/use-surface-material"') ||
-        file.content.includes('from "../shared/use-surface-material"') ||
-        file.content.includes('from "./use-surface-material"'),
-    ) &&
-    !item.files.some((file) => file.path === "components/ui/shared/use-surface-material.ts")
-  ) {
-    item.files.push({
-      path: "components/ui/shared/use-surface-material.ts",
-      type: "registry:ui",
-      target: "@ui/shared/use-surface-material.ts",
-      content: readFileSync(
-        new URL("shared/use-surface-material.ts", componentRoot),
-        "utf8",
-      ).replaceAll('from "../../themes"', 'from "@/lib/lumen"'),
-    });
-  }
+  appendSurfaceHelpers(item.files);
   // Composed entries inherit helper files, so derive the dependency from the final closure.
   if (item.files.some((file) => file.path === "components/ui/shared/use-control-focus.ts")) {
     item.dependencies.push("react-aria@3.53.1");

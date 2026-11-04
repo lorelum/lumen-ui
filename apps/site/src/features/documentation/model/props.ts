@@ -1079,6 +1079,19 @@ export const componentProps = {
   ],
   "page-header": [
     {
+      name: "variant",
+      type: "'default' | 'plain'",
+      defaultValue: "default",
+      description: "default使用中性Panel表面；plain用于嵌入已有表面，不绘制默认材质。",
+    },
+    {
+      name: "material",
+      type: "MaterialInput",
+      defaultValue: "中性Panel（default）",
+      description:
+        "替换Root材质，显式tint/foreground优先；plain下显式传入仍添加表面。容器无跟随光和外部阴影。",
+    },
+    {
       name: "children",
       type: "ReactNode",
       defaultValue: "—",
@@ -1147,6 +1160,19 @@ export const componentProps = {
     },
   ],
   sidebar: [
+    {
+      name: "variant",
+      type: "'default' | 'plain'",
+      defaultValue: "default",
+      description: "default使用中性Panel表面；plain用于嵌入已有表面，不绘制默认材质。",
+    },
+    {
+      name: "material",
+      type: "MaterialInput",
+      defaultValue: "中性Panel（default）",
+      description:
+        "替换Root材质，显式tint/foreground优先；plain下显式传入仍添加表面。容器无跟随光和外部阴影。",
+    },
     {
       name: "collapseMode",
       type: "'icon' | 'hidden' | 'none'",

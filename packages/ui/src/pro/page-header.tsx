@@ -1,19 +1,44 @@
 import type { ComponentPropsWithRef } from "react";
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useSurfaceMaterial } from "../components/shared/use-surface-material";
+import { panelMaterials } from "../components/shared/panel-material";
+import type { MaterialInput } from "../themes";
 import { cn } from "cn";
 
-export type PageHeaderProps = ComponentPropsWithRef<"div">;
+export type PageHeaderProps = ComponentPropsWithRef<"div"> & {
+  variant?: "default" | "plain";
+  material?: MaterialInput;
+};
 export type PageHeaderLeadingProps = ComponentPropsWithRef<"div">;
 export type PageHeaderContentProps = ComponentPropsWithRef<"div">;
 export type PageHeaderTitleProps = ComponentPropsWithRef<"h1">;
 export type PageHeaderDescriptionProps = ComponentPropsWithRef<"p">;
 export type PageHeaderActionsProps = ComponentPropsWithRef<"div">;
 
-function PageHeaderRoot({ className, ...props }: PageHeaderProps) {
+function PageHeaderRoot({
+  variant = "default",
+  material,
+  className,
+  style,
+  ...props
+}: PageHeaderProps) {
+  const effectiveMaterial = material ?? panelMaterials[variant];
+  const {
+    className: materialClassName,
+    style: materialStyle,
+    ...surfaceProps
+  } = useSurfaceMaterial(effectiveMaterial, { interactive: false, shadow: "none" });
   return (
     <div
-      {...props}
+      {...mergeProps<"div">(surfaceProps, props)}
       data-slot="page-header"
-      className={cn("flex min-w-0 flex-wrap items-center gap-x-4 gap-y-3 px-6 py-4", className)}
+      data-variant={variant}
+      className={cn(
+        materialClassName,
+        "flex min-w-0 flex-wrap items-center gap-x-4 gap-y-3 px-6 py-4",
+        className,
+      )}
+      style={{ ...materialStyle, ...style }}
     />
   );
 }
@@ -41,7 +66,7 @@ function PageHeaderTitle({ className, ...props }: PageHeaderTitleProps) {
       {...props}
       data-slot="page-header-title"
       className={cn(
-        "text-base leading-6 font-medium tracking-tight text-foreground [overflow-wrap:anywhere]",
+        "text-base leading-6 font-medium tracking-tight text-inherit [overflow-wrap:anywhere]",
         className,
       )}
     />

@@ -32,9 +32,17 @@ Actions 空间不足时自然换行。次要动作通过 Dropdown 显式收纳�
 
 <ComponentPreview name="pro/page-header/actions" />
 
+### 表面与嵌入
+
+Root 默认使用中性 Panel 表面，关闭容器跟随光与外部阴影。Leading、Content、Actions 等部件只组织内容，不重复绘制材质。
+
+放入已有 Card 等表面时使用 `variant="plain"`，让标题沿用外层表面。`material` 可替换 Root 材质；即使设置 plain，显式 material 仍会添加表面。
+
+<ComponentPreview name="pro/page-header/surface" />
+
 ## 参数
 
-各部件保留对应 DOM 的属性、ref、事件、className 与 style。标题和描述不自动从路由读取；动作与状态属于调用方。结构层不添加材质。
+各部件保留对应 DOM 的属性、ref、事件、className 与 style。标题和描述不自动从路由读取；动作与状态属于调用方。Root 持有唯一表面，内部结构部件不添加材质。
 
 ### PageHeader
 

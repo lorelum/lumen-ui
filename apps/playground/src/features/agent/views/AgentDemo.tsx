@@ -25,7 +25,8 @@ export function AgentDemo({ appearanceControl }: { appearanceControl: ReactNode 
   };
   const title = agentTasks.find((item) => item.id === task)?.title ?? "新会话";
   return (
-    <AppShell>
+    <AppShell className="relative isolate">
+      <AgentBackdrop />
       <AppShell.Navigation>
         <AgentNavigation
           collapsed={collapsed}
@@ -43,8 +44,7 @@ export function AgentDemo({ appearanceControl }: { appearanceControl: ReactNode 
           appearanceControl={appearanceControl}
         />
       </AppShell.Header>
-      <AppShell.Main scroll="panels" className="relative isolate">
-        <AgentBackdrop />
+      <AppShell.Main scroll="panels">
         <Conversation key={task}>
           <Conversation.Content>
             <AgentMessages
@@ -71,7 +71,7 @@ export function AgentDemo({ appearanceControl }: { appearanceControl: ReactNode 
         />
       </AppShell.Main>
       {inspection && (
-        <AppShell.Aside>
+        <AppShell.Aside className="p-3 pl-0">
           <AgentInspector inspection={inspection} onClose={() => setInspection(null)} />
         </AppShell.Aside>
       )}

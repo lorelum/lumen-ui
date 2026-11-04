@@ -4,6 +4,7 @@
 
 ## 默认表面统一与文档整理
 
+- [x] 按实际区域补查未接材质的 Pro：Sidebar 移除不透明底色，PageHeader 增加默认中性 Panel，两者提供 plain/material；Card 配方提取共享，内部结构不重复绘制。Agent 右侧阅读区组合 Card，渐变移到 AppShell 共同底层。完整类型、lint、格式与构建通过，65 个 registry 文件闭包核对通过，未做浏览器验收。
 - [x] Agent 主区加入局部静态渐变底层，使用主题品牌色与派生色；侧栏和组件材质保持原有配置。无动画、额外模糊滤镜或点击区域。Playground 类型检查、lint 与构建通过，未做视觉验收。
 - [x] 普通组件表面统一通过私有 `useSurfaceMaterial` 去除暗色渐变，染色和材质参数仍由主题管理；设计见[默认表面与染色](../默认表面与染色.md)。
 - [x] 补齐 Button、Card、Dialog、Badge、Avatar、Select/Dropdown 弹层遗漏，已有合规表面等效迁移。底层材质、轨道与运动层保留原有职责。

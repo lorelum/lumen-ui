@@ -46,6 +46,14 @@ Header 和 Footer 固定，Content 组合 ScrollArea 独立滚动；底部操作
 
 Sidebar 不监听窗口或持有另一份移动端状态；需要抽屉时按页面需要组合 Drawer。
 
+### 表面与嵌入
+
+Root 默认使用中性 Panel 表面，没有容器跟随光或外部阴影；导航项继续使用轻量悬停和当前项背景，不逐行叠加玻璃。右侧分隔线不占用布局宽度。
+
+嵌入已有 Card 等表面时使用 `variant="plain"`。`material` 替换 Root 的材质；plain 下显式传入 material 仍会添加表面。下例左侧与 Card 共用一层表面，右侧显式使用 Balanced。
+
+<ComponentPreview name="pro/sidebar/surface" />
+
 ## 参数
 
 结构部件保留对应 DOM 属性、ref、className 与 style。Item 沿用 Base UI Button 的 render、ref、禁用与事件；导航项使用轻量的悬停和当前项背景。Trigger 组合 Button，保留其表面属性；`preventBaseUIHandler()` 可阻止默认切换，`preventDefault()` 同样阻止切换。

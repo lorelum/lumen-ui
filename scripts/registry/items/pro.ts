@@ -2,6 +2,9 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import {
   createComponentRegistry,
+  createThemeRegistryFiles,
+  themeRegistryCss,
+  appendSurfaceHelpers,
   type RegistryComponentName,
   type RegistryFile,
   type RegistryItem,
@@ -62,6 +65,7 @@ export function createProRegistry(name: RegistryProComponentName): RegistryItem 
   const dependencyItems = proComponentDependencies[name].map(createComponentRegistry);
   const files = [
     ...dependencyItems.flatMap((item) => item.files),
+    ...(name === "page-header" ? createThemeRegistryFiles() : []),
     {
       path: `components/ui/pro/${name}.tsx`,
       type: "registry:ui" as const,
@@ -69,6 +73,8 @@ export function createProRegistry(name: RegistryProComponentName): RegistryItem 
       content: rewriteProImports(readFileSync(componentSource, "utf8")),
     },
   ];
+
+  appendSurfaceHelpers(files);
 
   return {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
@@ -78,12 +84,17 @@ export function createProRegistry(name: RegistryProComponentName): RegistryItem 
     dependencies: [
       ...new Set([
         "cn@0.5.0",
+        ...(name === "page-header" ? ["@base-ui/react@1.9.0", "tw-animate-css@1.4.0"] : []),
         ...dependencyItems.flatMap((item) => item.dependencies),
         ...(proExternalDependencies[name] ?? []),
       ]),
     ],
     files: uniqueFiles(files),
-    css: Object.assign({}, ...dependencyItems.map((item) => item.css)),
+    css: Object.assign(
+      {},
+      name === "page-header" ? themeRegistryCss : {},
+      ...dependencyItems.map((item) => item.css),
+    ),
   };
 }
 

@@ -1,3 +1,4 @@
+import { panelMaterials } from "./shared/panel-material";
 import { useSurfaceMaterial } from "./shared/use-surface-material";
 import * as React from "react";
 import { mergeProps } from "@base-ui/react/merge-props";
@@ -19,25 +20,6 @@ const cardVariants = cva(
   },
 );
 
-const cardMaterials = {
-  default: {
-    preset: "panel",
-    tint: "var(--card)",
-    edgeTintStrength: 0,
-    foreground: "var(--card-foreground)",
-  },
-  soft: {
-    preset: "balanced",
-    tint: "var(--card)",
-    edgeTintStrength: 0,
-    foreground: "var(--card-foreground)",
-  },
-  plain: undefined,
-} satisfies Record<
-  NonNullable<VariantProps<typeof cardVariants>["variant"]>,
-  MaterialInput | undefined
->;
-
 type CardProps = React.ComponentProps<"div"> & {
   size?: "default" | "sm";
   material?: MaterialInput;
@@ -51,7 +33,7 @@ function CardRoot({
   variant = "default",
   ...props
 }: CardProps) {
-  const effectiveMaterial = material ?? cardMaterials[variant ?? "default"];
+  const effectiveMaterial = material ?? panelMaterials[variant ?? "default"];
   const {
     className: materialClassName,
     style: materialStyle,

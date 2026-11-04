@@ -113,6 +113,8 @@ const surface = useSurfaceMaterial(selectedMaterial, {
 
 ## 染白为何不只是写一个白色
 
+自查先列出页面里的真实表面，再追踪对应 DOM。只搜索 `useMaterial` 或 `useSurfaceMaterial` 会遗漏尚未接入材质、直接使用不透明底色的组件。Sidebar 和独立 PageHeader 默认使用共享中性 Panel；内部 Header、Content、导航行不重复绘制。AppShell 保持布局用途，已在面板内的 PageHeader 使用 plain。背景装饰需要位于这些表面的共同底层，单独放在 Main 内不能供侧栏或页头透出。
+
 控件使用 `--surface-control`，面板使用 `--card`，浮层使用 `--popover`；这些变量在亮色来自共享白色表面，暗色由主题映射。库内 `useSurfaceMaterial` 固定 `surface: "control"`，去掉让白色发灰的暗渐变，同时保留玻璃透射、边缘与阴影。
 
 不允许：硬编码白/黑、增加不透明背景覆盖材质、读取 Preview 的彩色底图切换参数、在暗色随手改 opacity。白、黑、彩色底图只改变透出的内容，theme mode 由用户主题决定。
