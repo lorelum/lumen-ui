@@ -10,6 +10,7 @@ import { AgentInspector } from "./AgentInspector";
 import { AgentComposer } from "./AgentComposer";
 import { useAgentConversation } from "../hooks/useAgentConversation";
 import { AgentMessages } from "./AgentMessages";
+import { AgentBackdrop } from "./AgentBackdrop";
 
 export function AgentDemo({ appearanceControl }: { appearanceControl: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
@@ -42,7 +43,8 @@ export function AgentDemo({ appearanceControl }: { appearanceControl: ReactNode 
           appearanceControl={appearanceControl}
         />
       </AppShell.Header>
-      <AppShell.Main scroll="panels">
+      <AppShell.Main scroll="panels" className="relative isolate">
+        <AgentBackdrop />
         <Conversation key={task}>
           <Conversation.Content>
             <AgentMessages

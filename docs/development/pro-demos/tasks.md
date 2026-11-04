@@ -4,6 +4,7 @@
 
 ## 默认表面统一与文档整理
 
+- [x] Agent 主区加入局部静态渐变底层，使用主题品牌色与派生色；侧栏和组件材质保持原有配置。无动画、额外模糊滤镜或点击区域。Playground 类型检查、lint 与构建通过，未做视觉验收。
 - [x] 普通组件表面统一通过私有 `useSurfaceMaterial` 去除暗色渐变，染色和材质参数仍由主题管理；设计见[默认表面与染色](../默认表面与染色.md)。
 - [x] 补齐 Button、Card、Dialog、Badge、Avatar、Select/Dropdown 弹层遗漏，已有合规表面等效迁移。底层材质、轨道与运动层保留原有职责。
 - [x] ModelSelector、Agent 页头和附属操作使用中性 Glass；保留有用途的轻量导航、消息气泡 Flat 与状态标签。
