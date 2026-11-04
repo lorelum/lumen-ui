@@ -1,9 +1,23 @@
 import { useState } from "react";
 import { Button } from "@lorelum/lumen-ui/components/button";
-import { Conversation, type ConversationTurnData } from "@lorelum/lumen-ui/pro/conversation";
+import {
+  Conversation,
+  type ConversationPart,
+  type ConversationTurnData,
+} from "@lorelum/lumen-ui/pro/conversation";
 
 export default function ConversationAppend() {
   const [revision, setRevision] = useState(1);
+  const calls: ConversationPart[] = Array.from({ length: revision }, (_, index) => ({
+    id: `read-${index}`,
+    type: "tool",
+    call: {
+      id: `call-${index}`,
+      toolName: "read_file",
+      status: "completed",
+      metadata: { activity: { kind: "read", resources: [`docs/check-${index + 1}.md`] } },
+    },
+  }));
   const turns: ConversationTurnData[] = [
     {
       id: "reading",
@@ -23,19 +37,7 @@ export default function ConversationAppend() {
                   (_, index) => `核对 ${index + 1}：保留原始依据，记录对应行为。`,
                 ).join("\n\n"),
             },
-            {
-              id: "checks",
-              type: "tools",
-              tools: {
-                title: "核对资料",
-                status: "completed",
-                calls: Array.from({ length: revision }, (_, index) => ({
-                  id: `check-${index}`,
-                  title: `读取第 ${index + 1} 份资料`,
-                  status: "completed" as const,
-                })),
-              },
-            },
+            ...calls,
             {
               id: "result",
               type: "text",

@@ -1,25 +1,45 @@
 import { ToolCall, type ToolCallData } from "@lorelum/lumen-ui/pro/tool-call";
-const stages = ["检查实现", "核对依赖", "整理示例", "执行验证"];
-const calls = stages.map((_, stage) =>
-  Array.from({ length: 20 }, (_, index): ToolCallData => ({
-    id: `${stage}-${index}`,
-    title: `${["读取文件", "搜索引用", "核对类型", "检查导出"][index % 4]} ${index + 1}`,
-    status: "completed",
-    summary: index === 19 ? "本阶段检查结束" : undefined,
-  })),
+type Call = ToolCallData<{ path?: string; command?: string }, string>;
+const batches: Call[][] = Array.from({ length: 4 }, (_, batch) =>
+  Array.from({ length: 20 }, (_, index) =>
+    index % 4 === 0
+      ? {
+          id: `${batch}-${index}`,
+          toolName: "Bash",
+          status: "completed",
+          input: { command: `bun run check:${batch}-${index}` },
+          output: "Check completed",
+        }
+      : {
+          id: `${batch}-${index}`,
+          toolName: "Read",
+          status: "completed",
+          input: { path: `src/module-${batch}-${index}.ts` },
+          output: "export {};",
+        },
+  ),
 );
 export default function ToolCallManyCalls() {
   return (
-    <div className="w-full space-y-3">
-      <p className="text-sm">先核对现有实现和依赖。</p>
-      {stages.slice(0, 2).map((title, index) => (
-        <ToolCall key={title} title={title} status="completed" calls={calls[index]!} />
+    <div className="max-w-xl space-y-3">
+      <p className="text-sm">以下四段共包含 80 次独立工具调用，摘要由记录生成。</p>
+      {batches.map((calls, index) => (
+        <ToolCall
+          key={index}
+          calls={calls}
+          getMetadata={(call) =>
+            call.toolName === "Read"
+              ? {
+                  target: call.input?.path,
+                  activity: {
+                    kind: "read",
+                    resources: call.input?.path ? [call.input.path] : undefined,
+                  },
+                }
+              : { target: call.input?.command, activity: { kind: "command", count: 1 } }
+          }
+        />
       ))}
-      <p className="text-sm">入口已确认，继续补充示例与验证。</p>
-      {stages.slice(2).map((title, index) => (
-        <ToolCall key={title} title={title} status="completed" calls={calls[index + 2]!} />
-      ))}
-      <p className="text-sm">80 次调用已完成；需要核对时再展开对应阶段。</p>
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import type { ReasoningProps } from "@lorelum/lumen-ui/pro/reasoning";
 import type { ToolConfirmationStatus } from "@lorelum/lumen-ui/pro/tool-confirmation";
 import type { StatusState } from "@lorelum/lumen-ui/components/status";
 import type { MessageFrom } from "@lorelum/lumen-ui/pro/message";
@@ -38,8 +39,9 @@ export interface DemoPlanStep {
 }
 export type DemoPart =
   | { id: string; type: "text"; text: string; streaming?: boolean }
-  | { id: string; type: "reasoning"; title: string; summary: string; status: StatusState }
-  | { id: string; type: "tools"; title: string; status: StatusState; calls: DemoTool[] }
+  | { id: string; type: "reasoning"; reasoning: ReasoningProps }
+  | { id: string; type: "tool"; call: DemoTool }
+  | { id: string; type: "compaction"; status: "running" | "completed" | "failed" }
   | { id: string; type: "attachments"; files: AttachmentData[] }
   | { id: string; type: "file"; file: DemoArtifact }
   | { id: string; type: "sources"; sources: DemoSource[] }
@@ -109,49 +111,35 @@ export const taskMessages: Record<AgentTask, DemoMessage[]> = {
             { id: "verify", title: "核对类型与安装文件", status: "completed" },
           ],
         },
-        {
-          id: "inspect",
-          type: "tools",
-          title: "检查实现与文档",
-          status: "completed",
-          calls: inspectionCalls,
-        },
+        ...inspectionCalls.map((call): DemoPart => ({ id: call.id, type: "tool", call })),
         {
           id: "reason",
           type: "reasoning",
-          title: "确定表面调整范围",
-          status: "completed",
-          summary:
-            "默认染色和材质参数分别管理。沿用公共配方，避免在每个组件中添加独立颜色；正文和布局容器不重复铺设表面。",
+          reasoning: {
+            type: "summary",
+            title: "确定表面调整范围",
+            status: "completed",
+            durationMs: 2300,
+            text: "默认染色和材质参数分别管理。沿用公共配方，避免在每个组件中添加独立颜色；正文和布局容器不重复铺设表面。",
+          },
         },
         {
           id: "update-note",
           type: "text",
           text: "问题集中在公共表面的接线。按共享规则修改，组件自己的几何和交互保持原样。",
         },
-        {
-          id: "update",
-          type: "tools",
-          title: "调整组件并核对示例",
-          status: "completed",
-          calls: implementationCalls,
-        },
+        ...implementationCalls.map((call): DemoPart => ({ id: call.id, type: "tool", call })),
         {
           id: "verify-note",
           type: "text",
           text: "实现与示例已整理，接下来核对类型和各组件的安装文件。",
         },
-        {
-          id: "verify",
-          type: "tools",
-          title: "核对类型与安装入口",
-          status: "completed",
-          calls: verificationCalls,
-        },
+        { id: "compaction", type: "compaction", status: "completed" },
+        ...verificationCalls.map((call): DemoPart => ({ id: call.id, type: "tool", call })),
         {
           id: "result",
           type: "text",
-          text: "已整理这批组件的默认表面和文档。完整改动说明保存在下方文件中，可打开阅读或下载。\n\n这轮展示包含 **80 次调用、三个连续阶段**；展开阶段可逐项查看记录。所有内容都是本地演示数据。",
+          text: "已整理这批组件的默认表面和文档。完整改动说明保存在下方文件中，可打开阅读或下载。\n\n这轮展示包含 **80 次调用、三个连续阶段**；展开工具段可逐项查看原始参数与结果。所有内容都是本地演示数据。",
         },
         { id: "result-file", type: "file", file: releaseFile },
         {
@@ -178,13 +166,7 @@ export const taskMessages: Record<AgentTask, DemoMessage[]> = {
       from: "assistant",
       parts: [
         { id: "intro", type: "text", text: "我会先读取现有约定，再核对正文与输入区的边界。" },
-        {
-          id: "research-tools",
-          type: "tools",
-          title: "读取资料并检索补充信息",
-          status: "completed",
-          calls: researchCalls,
-        },
+        ...researchCalls.map((call): DemoPart => ({ id: call.id, type: "tool", call })),
         {
           id: "result",
           type: "text",

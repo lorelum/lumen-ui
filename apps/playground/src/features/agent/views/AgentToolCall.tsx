@@ -1,57 +1,79 @@
-import { Bot, FileText, Files, Layers, Terminal } from "lucide-react";
+import { FileText, Globe, Pencil, Terminal, Wrench } from "lucide-react";
 import { Button } from "@lorelum/lumen-ui/components/button";
 import { CodeBlock } from "@lorelum/lumen-ui/components/code-block";
 import type { ToolCallProps } from "@lorelum/lumen-ui/pro/tool-call";
-import type { DemoPart } from "../model/scenarios";
+import type { DemoTool } from "../model/tool-records";
 
-type ToolPart = Extract<DemoPart, { type: "tools" }>;
-export function agentToolProps(part: ToolPart, onRetry: (callId: string) => void): ToolCallProps {
+export function agentToolProps(
+  onRetry: (call: DemoTool) => void,
+): Omit<ToolCallProps<DemoTool>, "calls"> {
   return {
-    title: part.title,
-    icon: <Layers />,
-    status: part.status,
-    calls: part.calls.map((call) => ({
-      ...call,
-      icon: call.actor ? (
-        <Bot />
-      ) : call.detail.kind === "shell" ? (
-        <Terminal />
-      ) : call.detail.kind === "files" ? (
-        <Files />
-      ) : (
-        <FileText />
-      ),
-    })),
-    renderDetails: (call) => {
-      const detail = part.calls.find((item) => item.id === call.id)?.detail;
-      if (!detail) return null;
-      return (
-        <>
-          {detail.kind === "shell" ? (
-            <CodeBlock
-              language="sh"
-              code={`$ ${detail.command}\n${detail.output}`}
-              showHeader={false}
-              maxLines={10}
-            />
-          ) : detail.kind === "files" ? (
-            <ul className="space-y-1 text-xs">
-              {detail.files.map((file) => (
-                <li key={file} className="break-all font-mono">
-                  {file}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="text-sm leading-relaxed">{detail.text}</p>
-          )}
-          {call.status === "failed" && (
-            <Button variant="flat" color="default" size="sm" onClick={() => onRetry(call.id)}>
-              重试此项
-            </Button>
-          )}
-        </>
-      );
-    },
+    getMetadata: (call) => ({
+      ...call.metadata,
+      icon:
+        call.toolName === "Shell" ? (
+          <Terminal />
+        ) : call.toolName === "Read" ? (
+          <FileText />
+        ) : call.toolName === "apply_patch" ? (
+          <Pencil />
+        ) : call.toolName === "web_search" ? (
+          <Globe />
+        ) : (
+          <Wrench />
+        ),
+    }),
+    renderDetails: (call) => (
+      <div className="space-y-3">
+        <CodeBlock
+          language="json"
+          code={call.inputText ?? JSON.stringify(call.input ?? {}, null, 2)}
+          showHeader={false}
+          maxLines={10}
+        />
+        {call.detail?.kind === "shell" ? (
+          <CodeBlock
+            language="sh"
+            code={`$ ${call.detail.command}\n${call.detail.output}`}
+            showHeader={false}
+            maxLines={12}
+          />
+        ) : call.detail?.kind === "code" ? (
+          <CodeBlock
+            language={call.detail.language}
+            code={call.detail.code}
+            showHeader={false}
+            maxLines={12}
+          />
+        ) : call.detail?.kind === "links" ? (
+          <ul className="space-y-1 text-sm">
+            {call.detail.links.map((link) => (
+              <li key={link.url}>
+                <a href={link.url} target="_blank" rel="noreferrer">
+                  {link.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : call.output !== undefined ? (
+          <CodeBlock
+            language="json"
+            code={JSON.stringify(call.output, null, 2)}
+            showHeader={false}
+            maxLines={12}
+          />
+        ) : null}
+        {call.error && (
+          <p className="text-sm">
+            {typeof call.error === "string" ? call.error : JSON.stringify(call.error)}
+          </p>
+        )}
+        {call.status === "failed" && (
+          <Button variant="flat" color="default" size="sm" onClick={() => onRetry(call)}>
+            重试此项
+          </Button>
+        )}
+      </div>
+    ),
   };
 }

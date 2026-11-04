@@ -1,6 +1,6 @@
 ---
 title: Conversation 对话
-description: 按发生顺序阅读正文、公开摘要和工具阶段，支持长任务回看与追加跟随。
+description: 按顺序阅读正文、Thinking 和工具调用，支持分组、长任务回看与上下文压缩标记。
 icon: MessageSquare
 ---
 
@@ -14,25 +14,45 @@ icon: MessageSquare
 
 ## 用法
 
-传入 `turns` 即可展示完整任务流。每轮包含 `messages`，每条消息的 `parts` 按数组顺序展示正文、公开摘要与工具阶段；用户消息默认气泡，助手正文保持普通排版。每轮、消息和内容段都使用稳定 `id`。
+传入 `turns`，按 `parts` 的顺序展示正文、Thinking 和工具调用。连续工具自动分组。
 
 <ComponentPreview name="pro/conversation/basic" />
 
 ## 示例
 
+### 显示 Thinking 与工具
+
+`reasoningDisplay` 默认为 `visible`，保留 Thinking、工具和正文的原顺序。设为 `hidden` 后，先隐藏 Thinking，再把因此相邻的工具合并；不会跨过正文、custom 内容或压缩标记，也不会跨消息分组。
+
+下例始终使用同一份数据。隐藏 Thinking 后，导航和页头的两次读取可以合并，输入区的读取仍被中间正文隔开。`toolDisplay="individual"` 则逐项显示每次调用。
+
+<ComponentPreview name="pro/conversation/display" />
+
+模型一次请求可以返回一批独立工具调用，应用按它们的顺序提供多个 `tool` 段。每个调用保留自己的输入、结果、状态和单项 `metadata.activity`，显示分组只改变阅读方式。
+
 ### 长任务
 
-一轮可以包含几十至上百次调用。工具阶段默认收起，展开阶段后再查看某次调用；中间正文和公开摘要保留在原位置，不把所有工具集中到正文前。下面包含四个阶段、100 次本地示例调用。
+一轮可以包含几十至上百次调用。下面有四批、共 100 次本地示例调用，默认自动生成每组摘要；展开组后可以查看各次读取的源码。中间判断和 Thinking 保留原位置。
 
 <ComponentPreview name="pro/conversation/long-task" />
 
-每个 `tools` 段复用 [ToolCall](/docs/pro/tool-call) 的完整属性。调用后来完成时更新原来的调用，不移动到新段。公开摘要使用 [Reasoning](/docs/pro/reasoning)，只展示来源已经提供的内容。
+`toolCallProps.getMetadata` 将实际调用映射为展示信息，`renderDetails` 直接收到原始类型的调用对象。文件路径等数据由宿主提供，组件不解析工具名称来猜读取了多少文件。调用后来完成时更新原项，不把它搬到新的内容位置。
 
 ### 追加与回看
 
-在底部时，新内容继续跟随。向上滚动或主动展开旧内容后，更新不会把读者拉回底部；点击“回到最新”恢复跟随。`updateKey` 在正文、调用结果或状态变化时更新，让按钮显示“有新进展”；展开状态和主题变化不更新它。
+在底部时，新内容继续跟随。向上滚动或主动展开旧内容后，更新不会把读者拉回底部；点击“回到最新”恢复跟随。`updateKey` 在正文、调用结果或状态变化时更新，让按钮显示“有新进展”；只切换显示方式或主题时不更新它。
 
 <ComponentPreview name="pro/conversation/append" />
+
+### 上下文压缩
+
+`compaction` 段在实际发生的位置显示上下文压缩状态。`running` 显示正在压缩，`completed` 显示上下文已压缩，`failed` 保留失败标记；它会隔开前后的工具组。
+
+下面的按钮仅更新本地示例状态，不执行模型或上下文压缩。应用应根据真实事件更新同一段的状态；组件不删除已有消息。
+
+<ComponentPreview name="pro/conversation/compaction" />
+
+已有自定义布局可以直接使用 `Conversation.Compaction`，无须提供整份任务数据。
 
 ### 加载较早记录
 
@@ -48,13 +68,13 @@ icon: MessageSquare
 
 ### 接入其他内容
 
-`text` 段使用 Markdown；`reasoning` 段展示公开摘要；`tools` 段接收 ToolCall 属性。`custom` 段用 `content` 接收 ReactNode，可以在原位置放 Attachment、来源、确认请求或业务文件入口。这些是界面展示数据，可以包含节点与回调，不是后端消息协议或存储格式。
+`text` 段使用 Markdown；`reasoning` 段的 `reasoning` 属性接收 [Reasoning](/docs/pro/reasoning) 输入，支持实际原文或模型摘要标题；`tool` 段的 `call` 接收一次 [ToolCall](/docs/pro/tool-call) 调用。`custom` 段用 `content` 接收 ReactNode，可以原位放附件、来源、确认请求或业务文件入口。
 
-默认助手操作只复制该消息的 `text` 段，段间用空行连接，不复制工具日志、公开摘要或 custom 内容。`actions` 可替换动作区；设为 `null` 隐藏。
+这些是界面展示数据，可以包含节点与回调，不是后端消息协议或存储格式。默认助手操作只复制该消息的 `text` 段，段间用空行连接，不复制 Thinking、工具日志、压缩标记或 custom 内容。`actions` 可以替换动作区，设为 `null` 隐藏。
 
 ## 参数
 
-给 Conversation 提供确定的可用高度；放入 AppShell.Main 时使用 panels，避免 main 与 Conversation 同时滚动。Content 有唯一 viewport，`ref` 指向正文，`viewportProps.ref` 指向滚动节点，不要再包 ScrollArea。组件不请求模型、不保存消息、不推断工具执行结果。
+给 Conversation 提供确定的可用高度；放入 AppShell.Main 时使用 panels，避免 main 与 Conversation 同时滚动。Content 有唯一 viewport，`ref` 指向正文，`viewportProps.ref` 指向滚动节点，不要再包 ScrollArea。组件不请求模型、不保存消息、不推断工具执行或压缩结果。
 
 ### Conversation
 
@@ -71,6 +91,10 @@ icon: MessageSquare
 ### Conversation.History
 
 <PropsTable name="conversation-history" />
+
+### Conversation.Compaction
+
+<PropsTable name="conversation-compaction" />
 
 ### Conversation.ScrollButton
 

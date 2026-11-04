@@ -6,10 +6,13 @@ import { cn } from "cn";
 import { useStickToBottom, type StickToBottomInstance } from "use-stick-to-bottom";
 import { Button, type ButtonProps } from "../components/button";
 import { ConversationReadingContext } from "./shared/reading-context";
+import type { ToolCallData } from "./tool-call";
+import { ConversationCompaction } from "./conversation/compaction";
 import { ConversationMessages } from "./conversation/render-messages";
 import { useReadingPosition } from "./conversation/use-reading-position";
 import type { ConversationProps, ConversationHistoryOptions } from "./conversation/types";
 export type * from "./conversation/types";
+export type { ConversationCompactionProps } from "./conversation/compaction";
 
 type ConversationContextValue = {
   instance: StickToBottomInstance;
@@ -35,15 +38,18 @@ export type ConversationTurnProps = React.ComponentPropsWithRef<"section"> & {
 export type ConversationHistoryProps = Omit<React.ComponentPropsWithRef<"div">, "children"> &
   ConversationHistoryOptions;
 
-function ConversationRoot({
+function ConversationRoot<Call extends ToolCallData>({
   initialScroll = "end",
   updateKey,
   turns,
   history,
+  toolDisplay,
+  reasoningDisplay,
+  toolCallProps,
   children,
   className,
   ...props
-}: ConversationProps) {
+}: ConversationProps<Call>) {
   const instance = useStickToBottom({
     initial: initialScroll === "end" ? "instant" : false,
     resize: "instant",
@@ -76,7 +82,12 @@ function ConversationRoot({
                 {history && <ConversationHistory {...history} />}
                 {turns.map((turn) => (
                   <ConversationTurn key={turn.id} id={turn.id} label={turn.label}>
-                    <ConversationMessages messages={turn.messages} />
+                    <ConversationMessages
+                      messages={turn.messages}
+                      toolDisplay={toolDisplay}
+                      reasoningDisplay={reasoningDisplay}
+                      toolCallProps={toolCallProps}
+                    />
                   </ConversationTurn>
                 ))}
               </ConversationContent>
@@ -229,4 +240,5 @@ export const Conversation = Object.assign(ConversationRoot, {
   ScrollButton: ConversationScrollButton,
   Turn: ConversationTurn,
   History: ConversationHistory,
+  Compaction: ConversationCompaction,
 });

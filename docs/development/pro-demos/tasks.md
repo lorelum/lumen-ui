@@ -31,6 +31,21 @@
 - 六篇实际 Markdown 路由均返回 200，含 4–9 段完整 TSX 及参数，没有残留 ComponentPreview 标签。源码、预览与 Markdown 同源。
 - 没有执行浏览器、截图或点击验收；默认视觉、动画和真实键盘操作仍需按用户明确要求验收，静态和隔离检查不替代这些证据。
 
+## Agent 事件呈现修正（2026-11-04）
+
+本节取代上轮“手工阶段标题”和“只展示公开摘要”的模型限制；保留上轮输入器、模型选择、计划与阅读位置修复。
+
+- [x] Reasoning 区分 raw 原文与 summary 标题；默认 Thinking/单行原文预览、无正文静态标题、Shimmer、真实耗时与六种状态。完成不替用户收起内容。
+- [x] ToolCall 接收原始 toolName/input/inputText/output/error；metadata 分类与明确资源/数量生成摘要。同 ID 快照原位替换，batch 中每个调用独立；typed renderDetails 直接读取原始载荷。单项图标在左，箭头在右。
+- [x] Conversation 改为逐条 tool 事件，自动聚合；reasoningDisplay 显隐决定是否保留 Thinking 分界。隐藏只影响呈现，不跨正文/custom/compaction/消息聚合；组 key 保持首条 ID。
+- [x] 上下文压缩作为独立 compaction 事件与 Conversation.Compaction 部件，展示正在压缩、完成和失败，不改写历史数据。
+- [x] Demo 保留 80 次工具调用，迁移实际输入/代码/diff/命令/链接展示；本地发送按顺序演示参数流入、等待、运行与结果，停止保留草稿和队列，重试保留原失败并追加记录。
+- [x] 中文文档提供同一数据的两种呈现、工具参数流、类型化详情、压缩、百次调用与阅读示例；AGENTS、Skill、设计和路线图同步。
+- [x] Pro 测试 38 项、175 个断言通过；全仓 typecheck/lint、完整 build、registry 闭包通过；独立 npm tar 与 registry 源码消费者 TypeScript 通过。
+- [x] 最终全仓格式检查通过；Conversation、Reasoning、ToolCall 实际 Markdown 路由均返回 200，分别包含 7、6、9 个完整 TSX 示例与参数表，无残留预览占位标签。
+- [x] Sol 窄代码审查未发现阻断，核对状态、统计、分组、退出挂载、阅读锁与 Demo 停止/重试。
+- 未执行浏览器、截图或点击验收；不将以上静态结果视为视觉、动画或真实滚动验收。
+
 ## 默认表面统一与文档整理
 
 - [x] 按实际区域补查未接材质的 Pro：Sidebar 移除不透明底色，PageHeader 增加默认中性 Panel，两者提供 plain/material；Card 配方提取共享，内部结构不重复绘制。Agent 右侧阅读区组合 Card，渐变移到 AppShell 共同底层。完整类型、lint、格式与构建通过，65 个 registry 文件闭包核对通过，未做浏览器验收。

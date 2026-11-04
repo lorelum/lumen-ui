@@ -1,38 +1,46 @@
-import { isToolCallContentPresent } from "./presence";
 import { Collapsible } from "@base-ui/react/collapsible";
 import { cn } from "cn";
 import type { ReactNode } from "react";
-import { ToolCallIndicator } from "./indicator";
-import { ToolCallIcon } from "./icon";
 import {
   Disclosure,
   DisclosureTrigger,
   disclosurePanelClassName,
   type DisclosureProps,
 } from "../shared/disclosure";
-import { toolCallStatusLabels, type ToolCallData } from "./summary";
-export type ToolCallItemProps = DisclosureProps & {
-  call: ToolCallData;
+import { isToolCallContentPresent } from "./presence";
+import { ToolCallIndicator } from "./indicator";
+import { ToolCallIcon } from "./icon";
+import { resolveToolMetadata } from "./metadata";
+import type { ToolCallData, ToolCallMetadata, ToolCallMetadataResolver } from "./types";
+
+export type ToolCallItemProps<Call extends ToolCallData = ToolCallData> = DisclosureProps & {
+  call: Call;
+  getMetadata?: ToolCallMetadataResolver<Call>;
+  renderDetails?: (call: Call) => ReactNode;
   children?: ReactNode;
   actions?: ReactNode;
 };
-type InternalItemProps = ToolCallItemProps & {
+type InternalItemProps<Call extends ToolCallData> = ToolCallItemProps<Call> & {
   groupVisible?: boolean;
-  renderDetails?: (call: ToolCallData) => ReactNode;
+  resolvedMetadata?: ToolCallMetadata;
 };
-export function ToolCallItem({ children, ...props }: ToolCallItemProps) {
-  return <ToolCallItemView {...props}>{children}</ToolCallItemView>;
+export function ToolCallItem<Call extends ToolCallData>(props: ToolCallItemProps<Call>) {
+  return <ToolCallItemView {...props} />;
 }
-export function ToolCallItemView({
+export function ToolCallItemView<Call extends ToolCallData>({
   call,
+  getMetadata,
+  resolvedMetadata,
   children,
   actions,
   groupVisible = true,
   renderDetails,
   className,
   ...props
-}: InternalItemProps) {
-  const hasDetails = call.hasDetails !== false && (renderDetails !== undefined || children != null);
+}: InternalItemProps<Call>) {
+  const metadata = resolvedMetadata ?? resolveToolMetadata(call, getMetadata);
+  const hasDetails =
+    metadata.hasDetails !== false && (renderDetails !== undefined || children != null);
   return (
     <Disclosure
       {...props}
@@ -47,22 +55,29 @@ export function ToolCallItemView({
     >
       {(state) => {
         const label = (
-          <span className="flex min-w-0 flex-1 items-center gap-2">
-            <ToolCallIcon>{call.icon}</ToolCallIcon>
-            <span className="min-w-0 truncate text-foreground" title={call.title}>
-              {call.title}
+          <span className="flex min-w-0 flex-1 items-start gap-2">
+            <span className="mt-0.5">
+              <ToolCallIcon metadata={metadata} />
             </span>
-            {call.actor && <span className="shrink-0 text-xs">{call.actor}</span>}
-            {call.summary && (
-              <span className="min-w-0 flex-1 truncate text-xs" title={call.summary}>
-                {call.summary}
+            <span className="min-w-0 flex-1">
+              <span className="flex min-w-0 items-baseline gap-2">
+                <span className="min-w-0 truncate text-foreground" title={call.toolName}>
+                  {metadata.label ?? call.toolName}
+                </span>
+                {metadata.target && (
+                  <span className="min-w-0 truncate font-mono text-xs" title={metadata.target}>
+                    {metadata.target}
+                  </span>
+                )}
+                {metadata.actor && <span className="shrink-0 text-xs">{metadata.actor}</span>}
               </span>
-            )}
-            {call.status === "completed" ? (
-              <span className="sr-only">{toolCallStatusLabels[call.status]}</span>
-            ) : (
-              <ToolCallIndicator status={call.status} />
-            )}
+              {call.error && (
+                <span className="mt-0.5 block truncate text-xs text-destructive" title={call.error}>
+                  {call.error}
+                </span>
+              )}
+            </span>
+            <ToolCallIndicator status={call.status} />
           </span>
         );
         return (

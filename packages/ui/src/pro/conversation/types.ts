@@ -1,46 +1,59 @@
 import type * as React from "react";
-import type { ToolCallProps } from "../tool-call";
-import type { StatusState } from "../../components/status";
+import type { ToolCallData, ToolCallProps } from "../tool-call";
+import type { ReasoningProps } from "../reasoning";
+import type { ConversationCompactionProps } from "./compaction";
 import type { MessageFrom } from "../message";
 
 /** Presentation data; custom content and tool callbacks are not a persistence format. */
-export type ConversationPart =
+export type ConversationPart<Call extends ToolCallData = ToolCallData> =
   | { id: string; type: "text"; text: string; streaming?: boolean }
-  | {
-      id: string;
-      type: "reasoning";
-      title: string;
-      summary: string;
-      status: StatusState;
-      durationMs?: number;
-    }
-  | { id: string; type: "tools"; tools: ToolCallProps }
+  | { id: string; type: "reasoning"; reasoning: ReasoningProps }
+  | { id: string; type: "tool"; call: Call }
+  | { id: string; type: "compaction"; status: ConversationCompactionProps["status"] }
   | { id: string; type: "custom"; content: React.ReactNode };
-export type ConversationMessageData = {
+export type ConversationMessageData<Call extends ToolCallData = ToolCallData> = {
   id: string;
   from: MessageFrom;
   label?: string;
-  parts: readonly ConversationPart[];
+  parts: readonly ConversationPart<Call>[];
   actions?: React.ReactNode;
 };
-export type ConversationTurnData = {
+export type ConversationTurnData<Call extends ToolCallData = ToolCallData> = {
   id: string;
   label: string;
-  messages: readonly ConversationMessageData[];
+  messages: readonly ConversationMessageData<Call>[];
+};
+export type ConversationToolOptions<Call extends ToolCallData = ToolCallData> = {
+  toolDisplay?: "grouped" | "individual";
+  reasoningDisplay?: "visible" | "hidden";
+  toolCallProps?: Omit<ToolCallProps<Call>, "calls">;
 };
 export type ConversationHistoryState = "available" | "loading" | "error" | "complete";
 export type ConversationHistoryOptions = {
   state: ConversationHistoryState;
   onLoad: () => void;
 };
-export type ConversationProps = Omit<React.ComponentPropsWithRef<"div">, "children"> & {
+export type ConversationProps<Call extends ToolCallData = ToolCallData> = Omit<
+  React.ComponentPropsWithRef<"div">,
+  "children"
+> & {
   initialScroll?: "end" | "preserve";
   updateKey?: string | number;
 } & (
     | {
-        turns: readonly ConversationTurnData[];
+        turns: readonly ConversationTurnData<Call>[];
         history?: ConversationHistoryOptions;
+        toolDisplay?: ConversationToolOptions<Call>["toolDisplay"];
+        reasoningDisplay?: ConversationToolOptions<Call>["reasoningDisplay"];
+        toolCallProps?: ConversationToolOptions<Call>["toolCallProps"];
         children?: never;
       }
-    | { turns?: never; history?: never; children: React.ReactNode }
+    | {
+        turns?: never;
+        history?: never;
+        reasoningDisplay?: never;
+        toolDisplay?: never;
+        toolCallProps?: never;
+        children: React.ReactNode;
+      }
   );

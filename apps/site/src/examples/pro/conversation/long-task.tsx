@@ -1,65 +1,61 @@
-import { Conversation, type ConversationTurnData } from "@lorelum/lumen-ui/pro/conversation";
+import {
+  Conversation,
+  type ConversationPart,
+  type ConversationTurnData,
+} from "@lorelum/lumen-ui/pro/conversation";
+import type { ToolCallData } from "@lorelum/lumen-ui/pro/tool-call";
 import { CodeBlock } from "@lorelum/lumen-ui/components/code-block";
 
-const stages = ["读取源码", "核对契约", "运行检查", "复查结果"];
-const turns: ConversationTurnData[] = [
+type ReadCall = ToolCallData & { path: string; code: string };
+const sections = ["navigation", "messages", "composer", "inspector"];
+const parts: ConversationPart<ReadCall>[] = sections.flatMap((section, batch) => [
   {
-    id: "layout-check",
-    label: "完整布局检查",
+    id: `thinking-${section}`,
+    type: "reasoning",
+    reasoning: {
+      type: "summary",
+      title: `Reviewing ${section} source files`,
+      status: "completed",
+      durationMs: 1800 + batch * 200,
+    },
+  },
+  ...Array.from({ length: 25 }, (_, index): ConversationPart<ReadCall> => ({
+    id: `${section}-${index}`,
+    type: "tool",
+    call: {
+      id: `call-${section}-${index}`,
+      toolName: "read_file",
+      status: "completed",
+      path: `src/${section}/item-${index + 1}.ts`,
+      code: `export const section = "${section}";\nexport const item = ${index + 1};`,
+    },
+  })),
+  {
+    id: `finding-${section}`,
+    type: "text",
+    text: `${section} 的示例源码已读取，继续检查下一部分。`,
+  },
+]);
+const turns: ConversationTurnData<ReadCall>[] = [
+  {
+    id: "source-review",
+    label: "完整源码检查",
     messages: [
       {
         id: "request",
         from: "user",
-        parts: [{ id: "request-text", type: "text", text: "检查布局、核对契约，并整理验证结论。" }],
+        parts: [{ id: "request-text", type: "text", text: "检查导航、消息、输入与检查器的实现。" }],
       },
       {
-        id: "response",
+        id: "answer",
         from: "assistant",
         parts: [
-          {
-            id: "opening",
-            type: "text",
-            text: "这份本地示例包含四个阶段、一百次调用。工具阶段可以分别展开，正文保留在对应判断的位置。",
-          },
-          ...stages.flatMap((title, stage) => [
-            {
-              id: `summary-${stage}`,
-              type: "reasoning" as const,
-              title: `${title}的检查范围`,
-              status: "completed" as const,
-              summary: `本阶段聚焦${title}，将可核对的结果保留在具体调用中。`,
-            },
-            {
-              id: `tools-${stage}`,
-              type: "tools" as const,
-              tools: {
-                title,
-                status: "completed" as const,
-                calls: Array.from({ length: 25 }, (_, index) => ({
-                  id: `${stage}-${index}`,
-                  title: `${title} ${index + 1}`,
-                  status: "completed" as const,
-                  summary: "记录已核对，可展开查看本地示例结果",
-                })),
-                renderDetails: (call: { id: string; title: string }) => (
-                  <CodeBlock
-                    code={JSON.stringify({ check: call.title, result: "符合约定" }, null, 2)}
-                    language="json"
-                    showHeader={false}
-                  />
-                ),
-              },
-            },
-            {
-              id: `finding-${stage}`,
-              type: "text" as const,
-              text: `${title}已完成。下一阶段继续沿用这些依据，不移动已经发生的调用记录。`,
-            },
-          ]),
+          { id: "start", type: "text", text: "这份本地记录包含四批调用，每批读取 25 个示例文件。" },
+          ...parts,
           {
             id: "result",
             type: "text",
-            text: "**检查完成。** 这轮任务共包含 100 次调用；展开记录只影响阅读，不改写任务结果。",
+            text: "**检查完成。** 共 100 次独立调用；展开记录可以查看各自读取的源码。",
           },
         ],
       },
@@ -72,6 +68,15 @@ export default function ConversationLongTask() {
       turns={turns}
       initialScroll="preserve"
       className="h-[32rem] w-full max-w-2xl flex-none"
+      toolCallProps={{
+        getMetadata: (call) => ({
+          target: call.path,
+          activity: { kind: "read", resources: [call.path] },
+        }),
+        renderDetails: (call) => (
+          <CodeBlock code={call.code} language="typescript" showHeader={false} />
+        ),
+      }}
     />
   );
 }

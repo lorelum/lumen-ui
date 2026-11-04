@@ -29,43 +29,24 @@ export function useAgentConversation(task: AgentTask, settings: DemoSettings) {
   const start = useCallback((prompt: QueuedPrompt) => {
     const id = prompt.id;
     activeId.current = id;
-    const response = `已整理「${prompt.text || "附件任务"}」的处理方向。\n\n这次输入使用 **${prompt.settings.model.name}**${prompt.settings.reasoning ? `（${prompt.settings.model.reasoning?.options.find((option) => option.value === prompt.settings.reasoning)?.label}）` : ""}，${prompt.settings.permission === "ask" ? "操作前确认" : "工作区操作"}。\n\n这是本地演示，不会读取附件内容或执行命令。你可以继续输入下一条任务、加入队列，或停止当前展示。`;
+    const response = `已整理「${prompt.text || "附件任务"}」的输入。使用 **${prompt.settings.model.name}**，附件 ${prompt.files.length} 个。\n\n这是本地演示；展示的工具参数与返回值不会发送到外部服务，也不会读取附件内容。`;
     const chunks = response.match(/.{1,5}|\n/g) ?? [];
     let position = 0;
+    const input = {
+      text: prompt.text,
+      files: prompt.files.map((file) => file.name),
+      model: prompt.settings.model.id,
+    };
+    const inputText = JSON.stringify(input, null, 2);
     const assistant: DemoMessage = {
       id,
       from: "assistant",
       parts: [
-        { id: "intro", type: "text", text: "先确认输入内容和选定配置，再整理结果。" },
         {
           id: "reason",
           type: "reasoning",
-          title: "整理任务范围",
-          summary: "沿用发送时的配置快照，后续修改只影响下一条输入。",
-          status: "running",
+          reasoning: { type: "raw", text: "", status: "streaming", preview: "text" },
         },
-        {
-          id: "tools",
-          type: "tools",
-          title: "核对输入与上下文",
-          status: "running",
-          calls: [
-            {
-              id: `${id}-input`,
-              title: "读取任务说明",
-              status: "completed",
-              detail: { kind: "text", text: prompt.text || "仅附件输入" },
-            },
-            {
-              id: `${id}-settings`,
-              title: "核对模型配置",
-              status: "running",
-              summary: prompt.settings.model.name,
-              detail: { kind: "text", text: "本次发送保留模型、推理档位与权限配置的快照。" },
-            },
-          ],
-        },
-        { id: "answer", type: "text", text: "", streaming: true },
       ],
     };
     setMessages((previous) => [
@@ -95,27 +76,124 @@ export function useAgentConversation(task: AgentTask, settings: DemoSettings) {
     setGenerating(true);
     timer.current = setInterval(() => {
       position += 1;
-      const done = position >= chunks.length;
+      const done = position >= 15 + chunks.length;
       setMessages((previous) =>
-        previous.map((message) =>
-          message.id !== id
-            ? message
-            : {
-                ...message,
-                parts: message.parts.map((part): DemoPart => {
-                  if (part.id === "answer" && part.type === "text")
-                    return { ...part, text: chunks.slice(0, position).join(""), streaming: !done };
-                  if (done && part.type === "reasoning") return { ...part, status: "completed" };
-                  if (done && part.type === "tools")
-                    return {
-                      ...part,
-                      status: "completed",
-                      calls: part.calls.map((call) => ({ ...call, status: "completed" })),
-                    };
-                  return part;
-                }),
+        previous.map((message) => {
+          if (message.id !== id) return message;
+          let parts = message.parts;
+          if (position <= 3)
+            parts = parts.map((part) =>
+              part.id === "reason" && part.type === "reasoning"
+                ? {
+                    ...part,
+                    reasoning: {
+                      type: "raw",
+                      preview: "text",
+                      text: [
+                        "先读取",
+                        "先读取本次输入，",
+                        "先读取本次输入，再核对附件名称与模型配置。",
+                      ][position - 1],
+                      status: position === 3 ? "completed" : "streaming",
+                      durationMs: position === 3 ? 540 : undefined,
+                    },
+                  }
+                : part,
+            );
+          if (position === 4)
+            parts = [
+              ...parts,
+              { id: "intro", type: "text", text: "已收到任务。先核对本次输入的参数。" },
+            ];
+          if (position === 5)
+            parts = [
+              ...parts,
+              {
+                id: "input",
+                type: "tool",
+                call: {
+                  id: `${id}-input`,
+                  toolName: "inspect_input",
+                  status: "input-streaming",
+                  inputText: inputText.slice(0, Math.ceil(inputText.length / 2)),
+                },
               },
-        ),
+            ];
+          if (position >= 6 && position <= 9)
+            parts = parts.map((part): DemoPart =>
+              part.id === "input" && part.type === "tool"
+                ? {
+                    ...part,
+                    call: {
+                      ...part.call,
+                      inputText,
+                      input,
+                      status:
+                        position === 6
+                          ? "input-streaming"
+                          : position === 7
+                            ? "waiting"
+                            : position === 8
+                              ? "running"
+                              : "completed",
+                      ...(position === 9
+                        ? {
+                            output: {
+                              textLength: prompt.text.length,
+                              attachments: prompt.files.map((file) => ({
+                                name: file.name,
+                                bytes: file.size,
+                              })),
+                              model: prompt.settings.model.name,
+                            },
+                          }
+                        : {}),
+                    },
+                  }
+                : part,
+            );
+          if (position === 10)
+            parts = [
+              ...parts,
+              {
+                id: "checked",
+                type: "text",
+                text: `参数已返回，附件共 ${prompt.files.length} 个。接下来整理回复。`,
+              },
+            ];
+          if (position === 11)
+            parts = [
+              ...parts,
+              {
+                id: "summary",
+                type: "reasoning",
+                reasoning: {
+                  type: "summary",
+                  title: "整理输入核对结果",
+                  status: "running",
+                  text: "按本次发送的配置快照生成回复。",
+                },
+              },
+            ];
+          if (position === 14)
+            parts = parts.map((part): DemoPart =>
+              part.id === "summary" && part.type === "reasoning"
+                ? {
+                    ...part,
+                    reasoning: { ...part.reasoning, status: "completed", durationMs: 540 },
+                  }
+                : part,
+            );
+          if (position === 15)
+            parts = [...parts, { id: "answer", type: "text", text: "", streaming: true }];
+          if (position > 15)
+            parts = parts.map((part): DemoPart =>
+              part.id === "answer" && part.type === "text"
+                ? { ...part, text: chunks.slice(0, position - 15).join(""), streaming: !done }
+                : part,
+            );
+          return { ...message, parts };
+        }),
       );
       if (done) {
         if (timer.current) clearInterval(timer.current);
@@ -123,7 +201,7 @@ export function useAgentConversation(task: AgentTask, settings: DemoSettings) {
         activeId.current = null;
         setGenerating(false);
       }
-    }, 65);
+    }, 180);
   }, []);
 
   useEffect(() => {
@@ -147,31 +225,35 @@ export function useAgentConversation(task: AgentTask, settings: DemoSettings) {
     setFiles([]);
   };
   const stop = () => {
-    if (timer.current) clearInterval(timer.current);
-    timer.current = null;
+    clearTimers();
     const id = activeId.current;
     activeId.current = null;
     setQueuePaused(true);
     setGenerating(false);
     setMessages((previous) =>
       previous.map((message) =>
-        message.id !== id
+        message.id !== id &&
+        !message.parts.some(
+          (part) =>
+            part.type === "tool" &&
+            ["input-streaming", "waiting", "running"].includes(part.call.status),
+        )
           ? message
           : {
               ...message,
               parts: [
                 ...message.parts.map((part): DemoPart => {
                   if (part.type === "text") return { ...part, streaming: false };
-                  if (part.type === "reasoning" && part.status === "running")
-                    return { ...part, status: "cancelled" };
-                  if (part.type === "tools")
-                    return {
-                      ...part,
-                      status: "cancelled",
-                      calls: part.calls.map((call) =>
-                        call.status === "running" ? { ...call, status: "cancelled" } : call,
-                      ),
-                    };
+                  if (
+                    part.type === "reasoning" &&
+                    ["waiting", "running", "streaming"].includes(part.reasoning.status)
+                  )
+                    return { ...part, reasoning: { ...part.reasoning, status: "cancelled" } };
+                  if (
+                    part.type === "tool" &&
+                    ["input-streaming", "waiting", "running"].includes(part.call.status)
+                  )
+                    return { ...part, call: { ...part.call, status: "cancelled" } };
                   return part;
                 }),
                 { id: "stopped", type: "text", text: "已停止。草稿和待发任务保留。" },
@@ -255,53 +337,52 @@ export function useAgentConversation(task: AgentTask, settings: DemoSettings) {
     const part = messages
       .find((message) => message.id === messageId)
       ?.parts.find((item) => item.id === partId);
-    if (part?.type !== "tools") return;
-    const call = part.calls.find((item) => item.id === callId);
-    if (call?.status !== "failed") return;
+    if (part?.type !== "tool" || part.call.id !== callId || part.call.status !== "failed") return;
     const newId = crypto.randomUUID();
-    const update = (transform: (part: Extract<DemoPart, { type: "tools" }>) => DemoPart) =>
+    const { error: _error, output: _output, detail: _detail, ...call } = part.call;
+    setMessages((previous) =>
+      previous.map((message) =>
+        message.id !== messageId
+          ? message
+          : {
+              ...message,
+              parts: [
+                ...message.parts,
+                { id: newId, type: "tool", call: { ...call, id: newId, status: "running" } },
+              ],
+            },
+      ),
+    );
+    retryTimer.current = setTimeout(() => {
+      retryTimer.current = null;
+      const links = [
+        {
+          title: "CSS scroll anchoring",
+          url: "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll_anchoring",
+        },
+      ];
       setMessages((previous) =>
         previous.map((message) =>
           message.id !== messageId
             ? message
             : {
                 ...message,
-                parts: message.parts.map((item) =>
-                  item.id === partId && item.type === "tools" ? transform(item) : item,
+                parts: message.parts.map((item): DemoPart =>
+                  item.id === newId && item.type === "tool"
+                    ? {
+                        ...item,
+                        call: {
+                          ...item.call,
+                          status: "completed",
+                          output: links,
+                          detail: { kind: "links", links },
+                        },
+                      }
+                    : item,
                 ),
               },
         ),
       );
-    update((group) => ({
-      ...group,
-      status: "running",
-      calls: [
-        ...group.calls,
-        {
-          ...call,
-          id: newId,
-          title: `重试：${call.title}`,
-          status: "running",
-          summary: "正在执行本地重试演示",
-        },
-      ],
-    }));
-    retryTimer.current = setTimeout(() => {
-      retryTimer.current = null;
-      update((group) => ({
-        ...group,
-        status: "completed",
-        calls: group.calls.map((item) =>
-          item.id === newId
-            ? {
-                ...item,
-                status: "completed",
-                summary: "补充检索恢复",
-                detail: { kind: "text", text: "补充资料已返回。原失败记录保留，可对照检查。" },
-              }
-            : item,
-        ),
-      }));
     }, 800);
   };
   const removeQueued = (id: string) =>

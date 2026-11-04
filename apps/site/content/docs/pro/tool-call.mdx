@@ -1,6 +1,6 @@
 ---
 title: ToolCall 工具调用
-description: 先阅读连续工具阶段的摘要，再按需检查单次调用。
+description: 从工具记录生成紧凑摘要，按需查看真实参数和结果。
 icon: Code
 ---
 
@@ -10,7 +10,7 @@ icon: Code
 
 首次使用请先完成 [安装配置](/docs/installation)。
 
-使用 npm 包时从 `@lorelum/lumen-ui/pro/tool-call` 导入。通过 shadcn 安装时，从 `@/components/ui/pro/tool-call` 导入。
+npm 包从 `@lorelum/lumen-ui/pro/tool-call` 导入，通过 shadcn 安装时从 `@/components/ui/pro/tool-call` 导入。
 
 ## 用法
 
@@ -18,53 +18,71 @@ icon: Code
 
 ## 示例
 
-### 大量调用
+### 参数传入与执行
 
-一个 ToolCall 对应一段连续工具活动，默认收起。展开阶段只显示紧凑清单，已有正文和公开过程说明应留在原位置；不要把整轮回复中的工具跨正文合并成一个阶段。调用完成时更新原项，不按完成时间重排。
+`input-streaming` 表示仍在接收参数，`waiting` 表示参数完整、等待执行，`running` 才表示已经开始执行。结果分别用 completed、failed、cancelled 表达；组件不根据参数是否存在猜阶段。
 
-下例包含 80 次调用，正常阅读只需要经过四个摘要。
+同一个 id 的流式更新不会增加调用数。只有 completed 记录进入“读取了”“运行了”的成功摘要；尚未成功时显示中性活动名称与阶段计数。`inputText` 可保留未完整的参数文本，组件不尝试解析它。
 
-<ComponentPreview name="pro/tool-call/many-calls" />
+<ComponentPreview name="pro/tool-call/streaming" />
 
-### 真实结果与子任务
+### 原始结果
 
-提供 `renderDetails` 后，单条调用才有详情入口；`hasDetails: false` 可明确关闭某条入口。详细组件只在阶段和该项同时展开时挂载。收起阶段后再打开，保留各项的展开选择，但详情组件会重新挂载。
+工具行展示原始 `toolName` 和可选目标。`renderDetails` 直接接收完整且类型不丢失的调用，不需要拿 id 查找另一份列表。
 
-Shell、结果列表、文件差异和图片可以使用各自的组件；只有结果确实是 JSON 时才指定 JSON 高亮。`actor` 和 `summary` 展示调用方提供的公开子任务线索，不递归推断子 Agent 的内部日志，也不重复计算其内部调用。
+Read 可以展示文本，Edit 可以展示真实 unified diff，网页搜索可以展示网站图标、标题和链接。下例用现有 CodeBlock 的 diff 高亮显示补丁；需要专用差异视图时可在同一个回调组合应用使用的 Diff 组件。ToolCall 不把对象、网页或图片统一序列化为 JSON。
 
-`calls[].icon` 指定工具图标，根级 `icon` 指定阶段图标。图标固定在左侧，展开箭头位于右侧；运行和失败状态单独显示，不替换工具身份。
+只有提供详情时才有单项展开入口，`metadata.hasDetails=false` 可明确关闭。详情按需挂载，并在退出动画完成后卸载；阶段关闭再打开会保留单项的展开选择，详情内容会重新挂载。
 
 <ComponentPreview name="pro/tool-call/details" />
 
-### 并行、失败与停止
+### 集成与计数单位
 
-阶段 `status` 由应用提供，各调用的状态数量从 `calls` 派生。运行中、失败与取消可以同时出现；阶段结束不会隐藏失败记录。计数表示已接收的调用，不代表已知的计划总量。
+工具类别来自调用的 `metadata` 或显式 `getMetadata` 适配，不靠工具名或 Shell 命令猜测。适配回调返回的对象优先；返回 undefined 时使用调用自带 metadata。
 
-下例用按钮模拟收到运行端事件。停止请求不会立即显示“已取消”，收到确认后才更新状态。展开失败项可以重试；新尝试使用新 id，原失败仍可检查。工具执行、重试和取消均由调用方负责。
+读取、修改文件的 `resources` 是已确认的资源标识，成功记录跨调用去重后才显示文件数。命令和搜索的 `count` 是宿主确认的实际数量；一个调用可能批量处理多个对象。缺少可靠数量时退回“完成 N 次读取/命令调用”，不会把一次调用算成一个文件或命令。
+
+集成按显式名称汇总，未知工具保留原名。下面两次 Context7 调用只列一次集成名称，读取 a.ts、b.ts 后再次读取 a.ts 仍统计为两个文件。
+
+<ComponentPreview name="pro/tool-call/integrations" />
+
+### 大量调用
+
+默认只显示摘要。展开后是轻量调用清单，再按需展开单项详情。输入数组若包含同 id 的多个快照，最后一份替换前一份，位置仍沿用首次出现的位置；重试应使用新 id，保留原失败记录。
+
+一次模型请求批量返回多个工具调用时，每条仍有独立 id、状态、输入和结果，不合并成一个 Shell 调用。会话分段和顺序由 Conversation 或应用负责。
+
+<ComponentPreview name="pro/tool-call/many-calls" />
+
+### 失败与停止
+
+失败原因保存在 error，原始输出仍可查看。下例按钮模拟运行端事件；点击停止不立即变成取消，收到确认才更新为 cancelled。失败和取消不计入成功活动数量，也不会隐藏已经成功的调用。
 
 <ComponentPreview name="pro/tool-call/retry" />
 
-### 受控展开
+### 受控与摘要覆盖
 
-`open` 与 `onOpenChange` 控制同一份阶段展开状态。非受控使用 `defaultOpen`，默认 false；状态或新调用到达不会自动展开。`disabled` 仅禁止展开交互，不改变工具执行状态。阶段动作和展开按钮彼此独立。
+open/onOpenChange 控制展开，非受控使用 defaultOpen，默认 false。状态与流式参数更新不强制改变展开选择；disabled 只禁止展开，不取消执行或禁用独立动作。
+
+`summary` 可显式替换自动摘要文字，阶段计数仍然显示。它不是必填字段，也不需要调用模型生成。
 
 <ComponentPreview name="pro/tool-call/controlled" />
 
 ### 独立调用
 
-需要单独检查一次调用时使用 `ToolCall.Item`。它同样默认收起；没有 children 时显示静态行，不提供空详情按钮。常规 Agent 对话优先使用阶段根。
+ToolCall.Item 用于可选的单次检查，同样默认紧凑。它的泛型、metadata 适配和 renderDetails 与组内调用一致。
 
 <ComponentPreview name="pro/tool-call/single" />
 
 ### 独立区域的材质
 
-默认直接嵌入正文，不绘制独立表面。`material` 为整个阶段增加一层表面，适合独立检查区域；调用行不叠加材质。
+默认无独立表面，左侧保留工具图标，右侧展开箭头保持轻量。material 只为整个组添加一层表面，不给调用行重复铺卡片。
 
 <ComponentPreview name="pro/tool-call/materials" />
 
 ## 参数
 
-阶段与独立调用保留 Base UI Collapsible 的键盘和展开行为；焦点与交互光标沿用共享机制。动作不要放进展开按钮内。`className`、`style`、`render` 和 ref 均作用于根容器，不能用根 ref 代替触发器 ref。
+根与 Item 保留 Base UI Collapsible 的展开、键盘和事件取消能力。ref、render、className 和 style 均作用于根容器，函数样式读取真实展开状态；动作位于展开按钮旁边，不嵌在按钮里。
 
 ### ToolCall
 
@@ -77,3 +95,11 @@ Shell、结果列表、文件差异和图片可以使用各自的组件；只有
 ### ToolCallData
 
 <PropsTable name="tool-call-data" />
+
+### ToolCallMetadata
+
+<PropsTable name="tool-call-metadata" />
+
+### ToolActivity
+
+<PropsTable name="tool-call-activity" />

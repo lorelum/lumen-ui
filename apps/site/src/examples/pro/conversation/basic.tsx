@@ -1,55 +1,46 @@
 import { Conversation, type ConversationTurnData } from "@lorelum/lumen-ui/pro/conversation";
+import type { ToolCallData } from "@lorelum/lumen-ui/pro/tool-call";
+import { CodeBlock } from "@lorelum/lumen-ui/components/code-block";
 
-const turns: ConversationTurnData[] = [
+type ReadCall = ToolCallData & { path: string; code: string };
+const turns: ConversationTurnData<ReadCall>[] = [
   {
-    id: "review-navigation",
-    label: "核对导航行为",
+    id: "navigation",
+    label: "核对导航状态",
     messages: [
       {
         id: "request",
         from: "user",
-        parts: [{ id: "request-text", type: "text", text: "核对任务切换后的导航行为。" }],
+        parts: [{ id: "request-text", type: "text", text: "核对任务导航和页头标题。" }],
       },
       {
         id: "answer",
         from: "assistant",
         parts: [
-          { id: "opening", type: "text", text: "先核对选中项和页头标题，再检查切换后的阅读位置。" },
+          { id: "start", type: "text", text: "先读取两个组件，检查它们是否使用同一份任务状态。" },
           {
-            id: "summary",
-            type: "reasoning",
-            title: "检查范围",
-            status: "completed",
-            summary: "以同一份任务标识核对侧栏与页头，避免两个区域各自保存选中状态。",
-          },
-          {
-            id: "inspection",
-            type: "tools",
-            tools: {
-              title: "读取导航与页头",
+            id: "read-navigation",
+            type: "tool",
+            call: {
+              id: "navigation-call",
+              toolName: "read_file",
               status: "completed",
-              calls: [
-                {
-                  id: "navigation",
-                  title: "读取 AgentNavigation.tsx",
-                  status: "completed",
-                  summary: "选中项来自当前任务",
-                },
-                {
-                  id: "header",
-                  title: "读取 AgentHeader.tsx",
-                  status: "completed",
-                  summary: "标题来自同一任务",
-                },
-              ],
-              renderDetails: (call) => <p>{call.summary}</p>,
+              path: "AgentNavigation.tsx",
+              code: "<Sidebar.Item active={task.id === currentTaskId}>\n  {task.title}\n</Sidebar.Item>",
             },
           },
           {
-            id: "result",
-            type: "text",
-            text: "导航和标题共享任务状态。接下来应核对较早记录插入时是否保留阅读位置。",
+            id: "read-header",
+            type: "tool",
+            call: {
+              id: "header-call",
+              toolName: "read_file",
+              status: "completed",
+              path: "AgentHeader.tsx",
+              code: "<PageHeader.Title>{currentTask.title}</PageHeader.Title>",
+            },
           },
+          { id: "result", type: "text", text: "导航和页头均读取当前任务，切换时应一起更新。" },
         ],
       },
     ],
@@ -61,6 +52,13 @@ export default function ConversationBasic() {
       turns={turns}
       initialScroll="preserve"
       className="h-96 w-full max-w-2xl flex-none"
+      toolCallProps={{
+        getMetadata: (call) => ({
+          target: call.path,
+          activity: { kind: "read", resources: [call.path] },
+        }),
+        renderDetails: (call) => <CodeBlock code={call.code} language="tsx" showHeader={false} />,
+      }}
     />
   );
 }

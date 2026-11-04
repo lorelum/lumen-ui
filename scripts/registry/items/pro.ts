@@ -31,17 +31,17 @@ export type RegistryProComponentName = keyof typeof registryProComponents;
 
 const proComponentDependencies = {
   "app-shell": [],
-  conversation: ["button", "markdown"],
+  conversation: ["button", "markdown", "separator", "shimmer"],
   message: ["button"],
   "model-selector": ["combobox", "button", "spinner"],
   "page-header": [],
   "prompt-input": ["textarea", "button", "form", "scroll-area", "spinner"],
   plan: ["spinner", "status"],
   question: ["form", "card", "status", "button"],
-  reasoning: ["spinner", "status"],
+  reasoning: ["spinner", "shimmer", "markdown"],
   sidebar: ["button", "scroll-area", "tooltip"],
   sources: ["button"],
-  "tool-call": ["spinner", "status"],
+  "tool-call": ["spinner"],
   "tool-confirmation": ["card", "status", "button"],
 } as const satisfies Record<RegistryProComponentName, readonly RegistryComponentName[]>;
 

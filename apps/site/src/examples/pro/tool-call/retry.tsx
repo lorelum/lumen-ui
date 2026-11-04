@@ -2,33 +2,22 @@ import { useState } from "react";
 import { ToolCall, type ToolCallData } from "@lorelum/lumen-ui/pro/tool-call";
 import { Button } from "@lorelum/lumen-ui/components/button";
 import { CodeBlock } from "@lorelum/lumen-ui/components/code-block";
-const initial: ToolCallData[] = [
-  { id: "types", title: "检查类型", status: "completed", hasDetails: false },
-  { id: "build", title: "构建文档", status: "failed", summary: "示例引用不存在" },
+type Call = ToolCallData<{ command: string }, string>;
+const initial: Call[] = [
   {
-    id: "agent",
-    title: "检查安装入口",
-    status: "running",
-    actor: "Agent：安装检查",
-    hasDetails: false,
+    id: "build-1",
+    toolName: "Bash",
+    status: "failed",
+    input: { command: "bun run build" },
+    output: "Error: missing example reference",
+    error: "示例引用不存在",
   },
+  { id: "types-1", toolName: "Bash", status: "running", input: { command: "bun run typecheck" } },
 ];
 export default function ToolCallRetry() {
   const [calls, setCalls] = useState(initial);
   const [stopping, setStopping] = useState(false);
   const active = calls.some((call) => call.status === "running");
-  function retry() {
-    setCalls((current) => [
-      ...current,
-      {
-        id: `build-${current.length}`,
-        title: "重新构建文档",
-        status: "running",
-        summary: "已补全示例引用",
-        hasDetails: false,
-      },
-    ]);
-  }
   function finish(cancelled: boolean) {
     setCalls((current) =>
       current.map((call) =>
@@ -36,7 +25,7 @@ export default function ToolCallRetry() {
           ? {
               ...call,
               status: cancelled ? "cancelled" : "completed",
-              summary: cancelled ? "保留已产生的输出" : "检查通过",
+              output: cancelled ? "Execution cancelled" : "Completed without errors",
             }
           : call,
       ),
@@ -44,18 +33,13 @@ export default function ToolCallRetry() {
     setStopping(false);
   }
   return (
-    <div className="w-full space-y-3">
+    <div className="max-w-xl space-y-3">
       <ToolCall
-        title="验证组件交付"
-        status={
-          active
-            ? "running"
-            : calls.some((call) => call.status === "cancelled")
-              ? "cancelled"
-              : "completed"
-        }
         calls={calls}
-        activity={stopping ? "正在停止，等待运行端确认" : undefined}
+        getMetadata={(call) => ({
+          target: call.input?.command,
+          activity: { kind: "command", count: 1 },
+        })}
         actions={
           active && (
             <Button
@@ -65,26 +49,40 @@ export default function ToolCallRetry() {
               disabled={stopping}
               onClick={() => setStopping(true)}
             >
-              停止
+              {stopping ? "等待取消确认" : "停止"}
             </Button>
           )
         }
-        renderDetails={() => (
+        renderDetails={(call) => (
           <>
-            <CodeBlock
-              filename="构建输出"
-              language="text"
-              code="Error: example pro/tool-call/details was not found."
-            />
-            <Button
-              size="sm"
-              variant="flat"
-              color="default"
-              disabled={active && calls.length > initial.length}
-              onClick={retry}
-            >
-              补全引用并重试
-            </Button>
+            <CodeBlock filename="Shell" language="bash" code={call.input?.command ?? ""} />
+            {call.output !== undefined && (
+              <CodeBlock filename="输出" language="text" code={call.output} />
+            )}
+            {call.status === "failed" && (
+              <Button
+                size="sm"
+                variant="flat"
+                color="default"
+                disabled={
+                  stopping ||
+                  calls.some((entry) => entry.id.startsWith("retry-") && entry.status === "running")
+                }
+                onClick={() =>
+                  setCalls((current) => [
+                    ...current,
+                    {
+                      id: `retry-${current.length}`,
+                      toolName: call.toolName,
+                      status: "running",
+                      input: call.input,
+                    },
+                  ])
+                }
+              >
+                模拟重试开始
+              </Button>
+            )}
           </>
         )}
       />
@@ -96,7 +94,7 @@ export default function ToolCallRetry() {
           disabled={!active || stopping}
           onClick={() => finish(false)}
         >
-          模拟检查完成
+          模拟执行完成
         </Button>
         <Button
           size="sm"

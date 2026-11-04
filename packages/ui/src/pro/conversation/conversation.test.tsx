@@ -1,6 +1,10 @@
 import { expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { Conversation, type ConversationTurnData } from "../conversation";
+import {
+  Conversation,
+  type ConversationTurnData,
+  type ConversationMessageData,
+} from "../conversation";
 import { Reasoning } from "../reasoning";
 
 const turns: ConversationTurnData[] = [
@@ -17,23 +21,23 @@ const turns: ConversationTurnData[] = [
           {
             id: "summary",
             type: "reasoning",
-            title: "公开范围",
-            status: "completed",
-            summary: "只核对相关文件",
-          },
-          {
-            id: "tools",
-            type: "tools",
-            tools: {
-              title: "检查实现",
+            reasoning: {
+              type: "summary",
+              title: "检查范围",
               status: "completed",
-              calls: Array.from({ length: 100 }, (_, index) => ({
-                id: `call-${index}`,
-                title: `读取文件 ${index}`,
-                status: "completed",
-              })),
+              text: "只核对相关文件",
             },
           },
+          ...Array.from({ length: 100 }, (_, index) => ({
+            id: `tool-${index}`,
+            type: "tool" as const,
+            call: {
+              id: `call-${index}`,
+              toolName: "read_file",
+              status: "completed" as const,
+              metadata: { activity: { kind: "read" as const, resources: [`file-${index}.tsx`] } },
+            },
+          })),
           { id: "middle", type: "text", text: "中间结论" },
           { id: "custom", type: "custom", content: <button type="button">查看来源</button> },
           { id: "end", type: "text", text: "最终答复" },
@@ -43,9 +47,9 @@ const turns: ConversationTurnData[] = [
   },
 ];
 
-test("完整入口按发生顺序组合正文、公开摘要、百次工具和业务内容", () => {
+test("完整入口按发生顺序组合正文、Thinking、百次工具和业务内容", () => {
   const html = renderToStaticMarkup(<Conversation turns={turns} />);
-  const markers = ["开始检查", "公开范围", "检查实现", "中间结论", "查看来源", "最终答复"];
+  const markers = ["开始检查", "检查范围", "读取了 100 个文件", "中间结论", "查看来源", "最终答复"];
   for (let index = 1; index < markers.length; index++)
     expect(html.indexOf(markers[index - 1]!)).toBeLessThan(html.indexOf(markers[index]!));
   expect(html).toContain("100 次调用");
@@ -83,19 +87,52 @@ test("custom-only 消息没有伪造正文复制，null 可显式隐藏默认动
 });
 
 test("Reasoning 默认收起，受控展开与结束状态独立，零耗时有效", () => {
-  const closed = renderToStaticMarkup(
-    <Reasoning title="公开摘要" status="running">
-      公开内容
-    </Reasoning>,
-  );
+  const closed = renderToStaticMarkup(<Reasoning type="raw" text="公开内容" status="running" />);
   expect(closed).toContain('aria-expanded="false"');
   expect(closed).not.toContain('data-slot="badge"');
   const open = renderToStaticMarkup(
-    <Reasoning title="公开摘要" status="completed" open durationMs={0}>
-      公开内容
-    </Reasoning>,
+    <Reasoning type="raw" text="公开内容" status="completed" open durationMs={0} />,
   );
   expect(open).toContain('aria-expanded="true"');
   expect(open).toContain("公开内容");
-  expect(open).toContain("0 毫秒");
+  expect(open).toContain("思考了 0 秒");
+});
+
+test("隐藏Thinking保留正文与压缩事件，单项模式不出现重复快照", () => {
+  const call = { id: "read", toolName: "Read", status: "running" as const };
+  const messages: ConversationMessageData[] = [
+    {
+      id: "assistant",
+      from: "assistant" as const,
+      parts: [
+        {
+          id: "think",
+          type: "reasoning" as const,
+          reasoning: { type: "summary" as const, title: "不可见标题", status: "running" as const },
+        },
+        { id: "first", type: "tool" as const, call },
+        { id: "update", type: "tool" as const, call: { ...call, status: "completed" as const } },
+        { id: "compact", type: "compaction" as const, status: "running" as const },
+        { id: "answer", type: "text" as const, text: "正文仍然保留" },
+      ],
+    },
+  ];
+  const html = renderToStaticMarkup(
+    <Conversation
+      turns={[{ id: "turn", label: "压缩过程", messages }]}
+      reasoningDisplay="hidden"
+      toolDisplay="individual"
+    />,
+  );
+  expect(html).not.toContain("不可见标题");
+  expect(html).toContain("正在压缩…");
+  expect(html).toContain("正文仍然保留");
+  expect(html.match(/data-slot="tool-call-item"/g)).toHaveLength(1);
+  expect(html).toContain('data-status="completed"');
+  expect(renderToStaticMarkup(<Conversation.Compaction status="completed" />)).toContain(
+    "上下文已压缩",
+  );
+  expect(renderToStaticMarkup(<Conversation.Compaction status="failed" />)).toContain(
+    "上下文压缩失败",
+  );
 });

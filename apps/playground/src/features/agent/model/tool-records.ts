@@ -2,10 +2,12 @@ import type { ToolCallData } from "@lorelum/lumen-ui/pro/tool-call";
 
 export type DemoToolDetail =
   | { kind: "shell"; command: string; output: string }
-  | { kind: "text"; text: string }
-  | { kind: "files"; files: readonly string[] };
-export type DemoTool = ToolCallData & { detail: DemoToolDetail };
-
+  | { kind: "code"; language: string; code: string }
+  | { kind: "links"; links: readonly { title: string; url: string }[] };
+export type DemoTool = ToolCallData & {
+  detail?: DemoToolDetail;
+  context?: { messageId: string; partId: string };
+};
 const components = [
   "button",
   "input",
@@ -21,103 +23,142 @@ const components = [
   "scroll-area",
 ];
 
-// 三段共 80 条演示记录；用不同组件和工作内容展示规模，不生成运行请求。
-export const inspectionCalls: DemoTool[] = components.flatMap((name) => [
-  {
-    id: `read-${name}`,
-    title: `读取 ${name} 实现`,
-    status: "completed" as const,
-    summary: `核对公开属性与默认表面`,
-    detail: { kind: "files" as const, files: [`packages/ui/src/components/${name}.tsx`] },
-  },
-  {
-    id: `read-docs-${name}`,
-    title: `核对 ${name} 文档`,
-    status: "completed" as const,
-    detail: {
-      kind: "text" as const,
-      text: `已对照 ${name} 的安装、用法、示例和参数；后续修改保留已有交互。`,
-    },
-  },
-]);
-export const implementationCalls: DemoTool[] = [
-  ...components.flatMap((name) => [
+// Fictional local fixtures: 80 individual calls, with host-supplied activities.
+export const inspectionCalls: DemoTool[] = components.flatMap((name) => {
+  const path = `packages/ui/src/components/${name}.tsx`;
+  const docs = `apps/site/content/docs/components/${name}.mdx`;
+  const code = `const surface = useSurfaceMaterial(material, { interactive: true });\nreturn <Primitive {...props} style={surface.style} />;`;
+  return [
     {
-      id: `update-${name}`,
-      title: `更新 ${name} 表面接线`,
-      status: "completed" as const,
-      summary: "复用公共材质与语义色",
+      id: `read-${name}`,
+      toolName: "Shell",
+      status: "completed",
+      input: { command: `sed -n '1,120p' ${path}` },
+      output: code,
+      metadata: { target: path, activity: { kind: "read", resources: [path] } },
+      detail: { kind: "code", language: "tsx", code },
+    },
+    {
+      id: `read-docs-${name}`,
+      toolName: "Shell",
+      status: "completed",
+      input: { command: `rg -n 'material|color|variant' ${docs}` },
+      output: "18: material — 表面材质\n19: color — 语义颜色",
+      metadata: { target: docs, activity: { kind: "search", count: 1 } },
       detail: {
-        kind: "text" as const,
-        text: `${name} 继续使用共享材质入口；未添加页面专属颜色覆盖。`,
+        kind: "shell",
+        command: `rg -n 'material|color|variant' ${docs}`,
+        output: "18: material — 表面材质\n19: color — 语义颜色",
       },
     },
-    {
-      id: `example-${name}`,
-      title: `更新 ${name} 示例`,
-      status: "completed" as const,
-      detail: { kind: "files" as const, files: [`apps/site/src/examples/${name}/basic.tsx`] },
-    },
-  ]),
-  ...[
-    "主题变量",
-    "安装闭包",
-    "表单关联",
-    "焦点状态",
-    "文件导出",
-    "默认文案",
-    "错误提示",
-    "动作光标",
-  ].map((name, index) => ({
-    id: `review-${index}`,
-    title: `核对${name}`,
-    status: "completed" as const,
-    actor: index < 4 ? "组件检查" : "文档检查",
-    detail: {
-      kind: "text" as const,
-      text: `${name}的检查结果已汇总到交付记录。此处展示子任务的公开结果，不执行后台任务。`,
-    },
-  })),
+  ];
+});
+export const implementationCalls: DemoTool[] = [
+  ...components.flatMap((name): DemoTool[] => {
+    const path = `packages/ui/src/components/${name}.tsx`;
+    const example = `apps/site/src/examples/${name}/basic.tsx`;
+    const diff = `--- a/${path}\n+++ b/${path}\n@@ -1,2 +1,2 @@\n-const surface = useMaterial(material);\n+const surface = useSurfaceMaterial(material, { interactive: true });`;
+    return [
+      {
+        id: `update-${name}`,
+        toolName: "apply_patch",
+        status: "completed",
+        input: { patch: diff },
+        output: { updated: [path] },
+        metadata: { target: path, activity: { kind: "edit", resources: [path] } },
+        detail: { kind: "code", language: "diff", code: diff },
+      },
+      {
+        id: `example-${name}`,
+        toolName: "Read",
+        status: "completed",
+        input: { path: example },
+        output: '<Example material="glass" color="default" />',
+        metadata: { target: example, activity: { kind: "read", resources: [example] } },
+        detail: {
+          kind: "code",
+          language: "tsx",
+          code: '<Example material="glass" color="default" />',
+        },
+      },
+    ];
+  }),
+  ...["theme", "registry", "form", "focus", "exports", "copy", "errors", "actions"].map(
+    (scope): DemoTool => ({
+      id: `review-${scope}`,
+      toolName: "Shell",
+      status: "completed",
+      input: { command: `bun test ${scope}` },
+      output: { exitCode: 0, passed: 4, failed: 0 },
+      metadata: { activity: { kind: "command", count: 1 } },
+      detail: {
+        kind: "shell",
+        command: `bun test ${scope}`,
+        output: "4 pass\n0 fail\n[local demo fixture]",
+      },
+    }),
+  ),
 ];
-export const verificationCalls: DemoTool[] = components.flatMap((name) => [
+export const verificationCalls: DemoTool[] = components.flatMap((name): DemoTool[] => [
   {
     id: `verify-${name}`,
-    title: `检查 ${name} 类型`,
-    status: "completed" as const,
+    toolName: "Shell",
+    status: "completed",
+    input: { command: `bun test ${name}` },
+    output: { exitCode: 0, passed: 3 },
+    metadata: { activity: { kind: "command", count: 1 } },
     detail: {
-      kind: "shell" as const,
-      command: `bun run typecheck`,
-      output: `${name}: 类型检查通过（演示记录）`,
+      kind: "shell",
+      command: `bun test ${name}`,
+      output: "3 pass\n0 fail\n[local demo fixture]",
     },
   },
   {
     id: `registry-${name}`,
-    title: `检查 ${name} 安装文件`,
-    status: "completed" as const,
-    detail: { kind: "text" as const, text: `${name} 的源码与依赖文件已包含在安装清单中。` },
+    toolName: "Read",
+    status: "completed",
+    input: { path: `registry/${name}.json` },
+    output: { name, files: [`components/${name}.tsx`] },
+    metadata: {
+      target: `registry/${name}.json`,
+      activity: { kind: "read", resources: [`registry/${name}.json`] },
+    },
   },
 ]);
 export const researchCalls: DemoTool[] = [
   {
     id: "read-layout",
-    title: "读取布局约定",
+    toolName: "Read",
     status: "completed",
-    detail: { kind: "text", text: "侧栏、正文与阅读区分别承担导航、对话和文件检查。" },
+    input: { path: "layout-notes.md" },
+    output: "# 布局约定\n输入器固定于正文滚动区域之外。",
+    metadata: {
+      target: "layout-notes.md",
+      activity: { kind: "read", resources: ["layout-notes.md"] },
+    },
+    detail: {
+      kind: "code",
+      language: "markdown",
+      code: "# 布局约定\n输入器固定于正文滚动区域之外。",
+    },
   },
   {
     id: "read-delivery",
-    title: "读取交付记录",
+    toolName: "Read",
     status: "completed",
-    detail: { kind: "files", files: ["layout-notes.md", "delivery-checklist.md"] },
+    input: { path: "delivery-checklist.md" },
+    output: "# 交付核对\n- 保留用户阅读位置\n- 显式回到最新消息",
+    metadata: {
+      target: "delivery-checklist.md",
+      activity: { kind: "read", resources: ["delivery-checklist.md"] },
+    },
   },
   {
     id: "search-more",
-    title: "检索补充资料",
+    toolName: "web_search",
     status: "failed",
-    summary: "补充索引暂不可用；已读取的资料保留",
-    detail: {
-      kind: "text",
-      text: "本地失败场景：补充检索没有返回结果。可重试此项，已有资料不受影响。",
-    },
+    input: { query: "CSS scroll anchoring overflow-anchor" },
+    error: "Search service unavailable (demo)",
+    metadata: { activity: { kind: "web-search", count: 1 } },
   },
 ];

@@ -10,7 +10,7 @@ import { AgentQuestion } from "./AgentQuestion";
 import { AgentPlan } from "./AgentPlan";
 import { agentToolProps } from "./AgentToolCall";
 import type { AgentInspection } from "../model/inspection";
-import type { DemoMessage, DemoPart } from "../model/scenarios";
+import type { DemoMessage, DemoPart, DemoTool } from "../model/scenarios";
 
 type AgentMessagesProps = {
   messages: readonly DemoMessage[];
@@ -21,14 +21,11 @@ type AgentMessagesProps = {
   onRetryTool: (messageId: string, partId: string, callId: string) => void;
 };
 export function AgentMessages(props: AgentMessagesProps) {
-  function partView(messageId: string, part: DemoPart): ConversationPart {
-    if (part.type === "text" || part.type === "reasoning") return part;
-    if (part.type === "tools")
-      return {
-        id: part.id,
-        type: "tools",
-        tools: agentToolProps(part, (callId) => props.onRetryTool(messageId, part.id, callId)),
-      };
+  function partView(messageId: string, part: DemoPart): ConversationPart<DemoTool> {
+    if (part.type === "text" || part.type === "reasoning" || part.type === "compaction")
+      return part;
+    if (part.type === "tool")
+      return { ...part, call: { ...part.call, context: { messageId, partId: part.id } } };
     let content;
     switch (part.type) {
       case "attachments":
@@ -108,7 +105,7 @@ export function AgentMessages(props: AgentMessagesProps) {
     }
     return { id: part.id, type: "custom", content };
   }
-  const turns: ConversationTurnData[] = [];
+  const turns: ConversationTurnData<DemoTool>[] = [];
   for (const message of props.messages) {
     if (message.from === "user" || turns.length === 0)
       turns.push({ id: message.id, label: `任务 ${turns.length + 1}`, messages: [] });
@@ -129,12 +126,22 @@ export function AgentMessages(props: AgentMessagesProps) {
         .map((part) =>
           part.type === "text"
             ? part.text.length
-            : part.type === "tools"
-              ? part.calls.map((call) => call.status).join()
-              : part.id,
+            : part.type === "tool"
+              ? `${part.call.status}:${part.call.inputText?.length ?? 0}`
+              : part.type === "reasoning"
+                ? `${part.reasoning.status}:${part.reasoning.text?.length ?? 0}`
+                : part.id,
         )
         .join(),
     )
     .join();
-  return <Conversation turns={turns} updateKey={updateKey} />;
+  return (
+    <Conversation
+      turns={turns}
+      updateKey={updateKey}
+      toolCallProps={agentToolProps((call) => {
+        if (call.context) props.onRetryTool(call.context.messageId, call.context.partId, call.id);
+      })}
+    />
+  );
 }

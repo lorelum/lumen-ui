@@ -341,108 +341,115 @@ export const componentProps = {
 
   "tool-call": [
     {
+      name: "calls",
+      type: "readonly Call[]",
+      defaultValue: "必填",
+      description:
+        "原始调用快照；Call extends ToolCallData。相同 id 最后快照覆盖前者，保留首次位置。",
+    },
+    {
+      name: "getMetadata",
+      type: "(call: Call) => ToolCallMetadata | undefined",
+      defaultValue: "—",
+      description: "显式宿主适配，返回对象优先，undefined 使用 call.metadata；不按工具名猜类别。",
+    },
+    {
+      name: "summary",
+      type: "string",
+      defaultValue: "自动活动摘要",
+      description: "可选文字覆盖，状态与调用计数仍然保留。",
+    },
+    {
       name: "icon",
       type: "ReactNode",
-      defaultValue: "Wrench",
-      description: "左侧阶段图标，展开箭头独立位于右侧。",
-    },
-    {
-      name: "title",
-      type: "string",
-      defaultValue: "必填",
-      description: "阶段的可读标题，由调用方提供，不自动从工具名称生成。",
-    },
-    {
-      name: "status",
-      type: "StatusState",
-      defaultValue: "必填",
-      description: "阶段状态：waiting、running、completed、failed、cancelled；不从单项终态猜测。",
-    },
-    {
-      name: "calls",
-      type: "readonly ToolCallData[]",
-      defaultValue: "必填",
-      description: "按首次出现顺序排列的调用；id 必须唯一且稳定。空数组不显示展开入口。",
-    },
-    {
-      name: "activity",
-      type: "string",
-      defaultValue: "—",
-      description: "可选公开活动说明，不用于推断进度或总量。",
+      defaultValue: "工具图标",
+      description: "替换组左侧图标，展开箭头仍在右侧。",
     },
     {
       name: "renderDetails",
-      type: "(call: ToolCallData) => ReactNode",
+      type: "(call: Call) => ReactNode",
       defaultValue: "—",
-      description: "提供单次详情；缺省没有详情入口。仅阶段和该项同时展开时执行渲染。",
+      description: "拿到完整类型化输入输出；按需渲染文本、Diff、网页、图片等。",
     },
     {
       name: "actions",
       type: "ReactNode",
       defaultValue: "—",
-      description: "阶段取消等动作，位于摘要按钮旁边；调用方负责执行。",
+      description: "摘要旁的独立动作，执行、重试和取消由调用方负责。",
     },
     {
       name: "open",
       type: "boolean",
       defaultValue: "—",
-      description: "受控的阶段展开值。",
+      description: "受控展开值。",
     },
     {
       name: "defaultOpen",
       type: "boolean",
       defaultValue: "false",
-      description: "非受控初始展开值，不随运行状态改变。",
+      description: "非受控初始值，不随流式参数或执行状态变化。",
     },
     {
       name: "onOpenChange",
       type: "(open, eventDetails) => void",
       defaultValue: "—",
-      description: "沿用 Base UI 事件详情，可取消展开变更。",
+      description: "沿用 Base UI Collapsible 事件详情与取消能力。",
     },
     {
       name: "disabled",
       type: "boolean",
       defaultValue: "false",
-      description: "禁用展开交互，不取消执行、不禁用独立动作。",
+      description: "禁止组及内部详情的展开，不取消工具执行或禁用独立动作。",
     },
     {
       name: "material",
       type: "MaterialInput",
       defaultValue: "无独立表面",
-      description: "替换整个阶段的表面；调用行保持无独立材质。",
+      description: "根只绘制一层表面，单项不叠加材质。",
     },
     {
       name: "ref / render",
       type: "Collapsible.Root.Props",
       defaultValue: "—",
-      description: "作用于真实根容器，保留 Primitive 渲染组合。",
+      description: "作用于真实根容器，不代替触发器 ref。",
     },
     {
       name: "className / style",
       type: "Collapsible.Root.Props",
       defaultValue: "—",
-      description: "作用于根容器，接受基于真实展开状态的函数。",
+      description: "作用于根容器，可读取 Primitive 实际展开状态。",
     },
   ],
   "tool-call-item": [
     {
       name: "call",
-      type: "ToolCallData",
+      type: "Call extends ToolCallData",
       defaultValue: "必填",
-      description: "单次调用的可读标题、实际状态与可选摘要。",
+      description: "独立单次调用，使用真实工具标识与状态。",
+    },
+    {
+      name: "getMetadata",
+      type: "(call: Call) => ToolCallMetadata | undefined",
+      defaultValue: "—",
+      description: "与组使用相同的显式适配规则。",
+    },
+    {
+      name: "renderDetails",
+      type: "(call: Call) => ReactNode",
+      defaultValue: "—",
+      description: "保留完整 payload 类型，优先于 children。",
     },
     {
       name: "children",
       type: "ReactNode",
       defaultValue: "—",
-      description: "单次详情；未提供或 hasDetails=false 时显示静态行。",
+      description: "单次详情的组合内容；没有内容或 metadata.hasDetails=false 时不提供空按钮。",
     },
     {
       name: "actions",
       type: "ReactNode",
       defaultValue: "—",
-      description: "独立调用的动作，和展开按钮为兄弟元素。",
+      description: "与展开按钮并列的独立动作。",
     },
     {
       name: "open",
@@ -460,63 +467,135 @@ export const componentProps = {
       name: "onOpenChange",
       type: "(open, eventDetails) => void",
       defaultValue: "—",
-      description: "沿用 Base UI 的展开变更与取消语义。",
+      description: "保留 Primitive 展开与取消语义。",
     },
     {
       name: "disabled",
       type: "boolean",
       defaultValue: "false",
-      description: "禁用展开，不改变调用状态。",
+      description: "禁用详情展开，不改变调用状态。",
     },
     {
       name: "ref / render / className / style",
       type: "Collapsible.Root.Props",
       defaultValue: "—",
-      description: "作用于单次调用的根容器，保留函数样式与渲染组合。",
+      description: "作用于单次根容器，保留函数样式与渲染组合。",
     },
   ],
   "tool-call-data": [
     {
-      name: "icon",
-      type: "ReactNode",
-      defaultValue: "Wrench",
-      description: "工具身份图标，如命令、文件、搜索或子任务；不随运行状态变化。",
-    },
-    {
       name: "id",
       type: "string",
       defaultValue: "必填",
-      description: "组内唯一且稳定的标识；重试用新 id 保留原调用。",
+      description: "稳定调用标识；流更新保留 id，重试使用新 id。",
     },
     {
-      name: "title",
+      name: "toolName",
       type: "string",
       defaultValue: "必填",
-      description: "可读动作，如“检查类型”，不是必须暴露的协议名称。",
+      description: "原始工具名称；未知工具保留此名称，不推断分类。",
     },
     {
       name: "status",
-      type: "StatusState",
+      type: "ToolCallStatus",
       defaultValue: "必填",
-      description: "调用的实际状态，由应用更新。",
+      description:
+        "input-streaming 接收参数；waiting 参数完整待执行；running 执行中；completed/failed/cancelled 为结果。",
     },
     {
-      name: "summary",
+      name: "input",
+      type: "Input",
+      defaultValue: "—",
+      description: "类型化参数快照，不自动解析或从存在性推断状态。",
+    },
+    {
+      name: "inputText",
       type: "string",
       defaultValue: "—",
-      description: "公开的短结果或失败原因，不从输出自动截取。",
+      description: "参数仍在传入时的原始文本，可以是不完整 JSON。",
+    },
+    {
+      name: "output",
+      type: "Output",
+      defaultValue: "—",
+      description: "保留原始结果类型，组件不默认 JSON 序列化。",
+    },
+    {
+      name: "error",
+      type: "string",
+      defaultValue: "—",
+      description: "可直接展示的失败说明；输出仍保留。",
+    },
+    {
+      name: "metadata",
+      type: "ToolCallMetadata",
+      defaultValue: "—",
+      description: "宿主提供的展示与分类事实，可通过 getMetadata 适配。",
+    },
+  ],
+  "tool-call-metadata": [
+    {
+      name: "label",
+      type: "string",
+      defaultValue: "toolName",
+      description: "显式工具显示名，不作为自动分类依据。",
+    },
+    {
+      name: "target",
+      type: "string",
+      defaultValue: "—",
+      description: "真实目标，例如文件路径、命令或搜索词；行内可截断，title 保留完整内容。",
+    },
+    {
+      name: "icon",
+      type: "ReactNode",
+      defaultValue: "已知类别图标或通用工具图标",
+      description: "工具身份图标，位于行左侧；不代替右侧状态与展开箭头。",
     },
     {
       name: "actor",
       type: "string",
       defaultValue: "—",
-      description: "可选执行者标签，例如“Agent：安装检查”。",
+      description: "公开执行者标签，例如子 Agent 名称。",
     },
     {
       name: "hasDetails",
       type: "boolean",
-      defaultValue: "有 renderDetails 或 children 时可展开",
-      description: "false 明确禁止该项详情；true 不会凭空生成详情内容。",
+      defaultValue: "有 renderDetails/children 时可展开",
+      description: "false 明确禁用详情入口；true 不会凭空生成内容。",
+    },
+    {
+      name: "integration",
+      type: "string",
+      defaultValue: "—",
+      description: "显式集成名称；成功记录按名称去重汇总。",
+    },
+    {
+      name: "activity",
+      type: "ToolActivity",
+      defaultValue: "—",
+      description: "单次工具活动的显式分类与可靠数量；不解析 Shell 或工具名猜测。",
+    },
+  ],
+  "tool-call-activity": [
+    {
+      name: "kind",
+      type: "'read' | 'edit' | 'command' | 'web-search' | 'search'",
+      defaultValue: "必填",
+      description: "宿主确认的类别。仅 completed 记录进入过去式成功摘要。",
+    },
+    {
+      name: "resources",
+      type: "readonly string[]",
+      defaultValue: "—",
+      description: "read/edit 的确认资源标识，跨成功调用按精确字符串去重。缺失时退回成功调用次数。",
+    },
+    {
+      name: "count",
+      type: "number",
+      defaultValue: "—",
+      description:
+        "command/web-search/search 的确认操作数，必须是非负安全整数。缺失或无效时退回调用次数，不默认等于 1。",
     },
   ],
 
@@ -1108,17 +1187,36 @@ export const componentProps = {
   conversation: [
     {
       name: "turns",
-      type: "readonly ConversationTurnData[]",
+      type: "readonly ConversationTurnData<Call>[]",
       defaultValue: "—",
       description:
-        "完整任务流入口。每轮提供 id/label/messages；消息提供 id/from/parts，可选 label/actions。与 children 互斥。",
+        "完整任务流入口。每轮提供 id/label/messages；消息提供 id/from/parts，可选 label/actions。保留调用的泛型类型，与 children 互斥。",
     },
     {
       name: "turns[].messages[].parts",
-      type: "readonly ConversationPart[]",
+      type: "readonly ConversationPart<Call>[]",
       defaultValue: "—",
       description:
-        "消息内按顺序提供 text、reasoning、tools 或 custom 段，每段有稳定 id。text 接收 text/streaming；reasoning 接收 title/summary/status/durationMs；tools 接收 ToolCallProps；custom 接收 content。",
+        "有序 text/reasoning/tool/compaction/custom 段。reasoning 接收 ReasoningProps；tool 的 call 是一次独立调用；compaction 接收真实压缩 status；custom 接收 content。",
+    },
+    {
+      name: "toolDisplay",
+      type: "'grouped' | 'individual'",
+      defaultValue: "grouped",
+      description: "同一条消息内连续工具自动分组或逐项展示，不跨正文、custom 内容和压缩标记。",
+    },
+    {
+      name: "reasoningDisplay",
+      type: "'visible' | 'hidden'",
+      defaultValue: "visible",
+      description: "保留或隐藏 Thinking；隐藏后再聚合相邻工具，保留原调用数据和顺序。",
+    },
+    {
+      name: "toolCallProps",
+      type: "Omit<ToolCallProps<Call>, 'calls'>",
+      defaultValue: "—",
+      description:
+        "配置工具 metadata 解析、详情和展示属性。getMetadata/renderDetails 直接接收 Call，不需要按 ID 反查；calls 由有序 tool 段生成。",
     },
     {
       name: "history",
@@ -1130,7 +1228,8 @@ export const componentProps = {
       name: "updateKey",
       type: "string | number",
       defaultValue: "—",
-      description: "可见内容或状态变化时更新；回看期间显示有新进展，不按 token 计算未读数量。",
+      description:
+        "可见内容或真实状态变化时更新；回看期间提示新进展，不按 token 计算未读数量。显示偏好变化不更新它。",
     },
     {
       name: "initialScroll",
@@ -1142,13 +1241,35 @@ export const componentProps = {
       name: "children",
       type: "ReactNode",
       defaultValue: "—",
-      description: "自定义组合 Content、Turn、History 和 ScrollButton；与 turns 互斥。",
+      description:
+        "自定义组合 Content、Turn、History、Compaction 和 ScrollButton；与 turns 数据入口互斥。",
     },
     {
       name: "ref / className / style",
       type: "原生 div 属性",
       defaultValue: "—",
       description: "作用于根布局容器；ref 不是滚动节点。",
+    },
+  ],
+  "conversation-compaction": [
+    {
+      name: "status",
+      type: "'running' | 'completed' | 'failed'",
+      defaultValue: "—",
+      description:
+        "必填，显示正在压缩、上下文已压缩或压缩失败。由宿主真实事件更新，不执行压缩或删除消息。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      defaultValue: "按 status 显示的文字",
+      description: "可替换状态文案，保留分隔结构和状态图标。",
+    },
+    {
+      name: "ref / className / style",
+      type: "原生 div 属性",
+      defaultValue: "—",
+      description: "作用于压缩状态容器，可独立使用。",
     },
   ],
   "conversation-turn": [
@@ -1193,43 +1314,68 @@ export const componentProps = {
     },
   ],
   reasoning: [
-    { name: "title", type: "string", defaultValue: "—", description: "必填，公开摘要的具体标题。" },
+    {
+      name: "type",
+      type: "'raw' | 'summary'",
+      defaultValue: "—",
+      description:
+        "必填。raw 接收实际原文；summary 接收模型实际摘要标题和可选正文，不按模型品牌判断。",
+    },
+    {
+      name: "text",
+      type: "string",
+      defaultValue: "raw 必填 / summary 可选",
+      description:
+        "实际完整内容，内部使用 Markdown；允许初始为空，非空白正文到达后才显示展开入口。",
+    },
+    {
+      name: "title",
+      type: "string",
+      defaultValue: "summary 必填",
+      description: "仅 summary 使用的模型实际标题；运行时带 Shimmer，完成后仍作为次要信息保留。",
+    },
+    {
+      name: "preview",
+      type: "'label' | 'text'",
+      defaultValue: "label",
+      description: "仅 raw 使用。工作中显示 Thinking 或原文单行省略预览，不截断全文。",
+    },
     {
       name: "status",
-      type: "StatusState",
+      type: "ReasoningStatus",
       defaultValue: "—",
-      description: "来源提供的 waiting/running/completed/failed/cancelled，不控制展开状态。",
-    },
-    { name: "open", type: "boolean", defaultValue: "—", description: "受控展开状态。" },
-    {
-      name: "defaultOpen",
-      type: "boolean",
-      defaultValue: "false",
-      description: "非受控初始展开状态；结束后不自动收起。",
-    },
-    {
-      name: "onOpenChange",
-      type: "(open: boolean, details: ReasoningChangeDetails) => void",
-      defaultValue: "—",
-      description: "展开变化请求，保留 Collapsible 的事件来源及取消能力。",
+      description:
+        "必填，waiting/running/streaming/completed/failed/cancelled。running 确认运行，streaming 还启用正文流式解析；状态不控制展开选择。",
     },
     {
       name: "durationMs",
       type: "number",
       defaultValue: "—",
-      description: "来源提供的非负有限耗时，零有效；未知时省略，不内置计时器。",
+      description: "宿主提供的实际非负有限耗时。完成时按秒显示，未知不估计，零有效。",
     },
     {
-      name: "children",
-      type: "ReactNode",
+      name: "open",
+      type: "boolean",
       defaultValue: "—",
-      description: "来源提供的公开过程说明，可组合 Markdown；不会生成内部推理。",
+      description: "受控展开状态；没有实际正文时不产生空按钮或面板。",
+    },
+    {
+      name: "defaultOpen",
+      type: "boolean",
+      defaultValue: "false",
+      description: "非受控初始展开状态；内容追加或阶段结束不会自动修改。",
+    },
+    {
+      name: "onOpenChange",
+      type: "(open: boolean, details: ReasoningChangeDetails) => void",
+      defaultValue: "—",
+      description: "展开变化请求，保留 Collapsible 事件来源和取消能力。",
     },
     {
       name: "disabled",
       type: "boolean",
       defaultValue: "false",
-      description: "阻止用户切换展开，不表示停止运行或取消任务。",
+      description: "阻止用户切换展开，不表示停止推理或取消任务。",
     },
     {
       name: "render",
@@ -1239,9 +1385,9 @@ export const componentProps = {
     },
     {
       name: "ref / className / style",
-      type: "原生 div 属性",
+      type: "Collapsible.Root.Props",
       defaultValue: "—",
-      description: "指向并定制根容器。",
+      description: "作用于根容器；className/style 可读取 Primitive 的实际展开状态。",
     },
   ],
   "message-body": [

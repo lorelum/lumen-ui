@@ -1,11 +1,7 @@
 import { Reasoning } from "@lorelum/lumen-ui/pro/reasoning";
-import { Markdown } from "@lorelum/lumen-ui/components/markdown";
+
+const text =
+  "先检查导航与页头如何读取当前任务。两处应该来自同一个任务标识，再沿消息列表核对历史加载的滚动位置。";
 export default function ReasoningBasic() {
-  return (
-    <Reasoning title="核对阅读行为" status="completed" className="w-full max-w-xl">
-      <Markdown>
-        {"先检查列表的滚动边界，再核对较早记录插入时的阅读位置。这里只展示来源提供的公开摘要。"}
-      </Markdown>
-    </Reasoning>
-  );
+  return <Reasoning type="raw" text={text} status="streaming" className="w-full max-w-xl" />;
 }

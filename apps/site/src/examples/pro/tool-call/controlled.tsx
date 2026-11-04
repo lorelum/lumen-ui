@@ -5,7 +5,7 @@ export default function ToolCallControlled() {
   const [open, setOpen] = useState(false);
   const [disabled, setDisabled] = useState(false);
   return (
-    <div className="w-full space-y-3">
+    <div className="space-y-3">
       <div className="flex flex-wrap gap-2">
         <Button
           size="sm"
@@ -14,27 +14,26 @@ export default function ToolCallControlled() {
           disabled={disabled}
           onClick={() => setOpen(!open)}
         >
-          {open ? "收起阶段" : "展开阶段"}
+          {open ? "收起调用" : "展开调用"}
         </Button>
         <Button size="sm" variant="flat" color="default" onClick={() => setDisabled(!disabled)}>
           {disabled ? "允许展开" : "禁用展开"}
         </Button>
       </div>
       <ToolCall
-        title="检查命名约定"
-        status="completed"
+        summary="查看这组工具的原始记录"
         open={open}
         onOpenChange={setOpen}
         disabled={disabled}
         calls={[
           {
-            id: "names",
-            title: "检查组件导出",
+            id: "custom-1",
+            toolName: "check_package_exports",
             status: "completed",
-            summary: "公开值采用点式 API",
+            output: "All package exports resolved",
           },
         ]}
-        renderDetails={() => <p>保留可调用根和 Item，删除旧平铺部件。</p>}
+        renderDetails={(call) => <p>{call.output}</p>}
       />
     </div>
   );
