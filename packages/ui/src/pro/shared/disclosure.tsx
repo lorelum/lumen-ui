@@ -59,7 +59,7 @@ export function DisclosureTrigger({
       data-slot="disclosure-trigger"
       data-focus-managed=""
       data-lumen-action=""
-      className="flex min-w-0 flex-1 items-start gap-2 rounded-sm py-1.5 text-start text-sm outline-none transition-colors duration-(--control-motion-duration) ease-(--control-motion-easing) hover:text-foreground data-focus-visible:ring-2 data-focus-visible:ring-ring/50 data-disabled:opacity-50 motion-reduce:transition-none"
+      className="flex w-full min-w-0 max-w-full flex-1 items-start gap-2 rounded-sm py-1.5 text-start text-sm outline-none transition-colors duration-(--control-motion-duration) ease-(--control-motion-easing) hover:text-foreground data-focus-visible:ring-2 data-focus-visible:ring-ring/50 data-disabled:opacity-50 motion-reduce:transition-none"
     >
       {children}
       <ChevronRight
