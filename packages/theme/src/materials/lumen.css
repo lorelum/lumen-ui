@@ -13,7 +13,9 @@
 
 /* 材质负责表面与光效。形状、排版与操作行为由组件拥有。 */
 .lumen-material {
-  --lumen-edge-width: 0.5px;
+  --lumen-edge-width: 1px;
+  /* 柔化只作用于窄轮廓，不把高光扩展成面内光带。 */
+  --lumen-edge-blur: clamp(0.2px, calc(var(--lumen-edge-softness) * 0.12), 1.2px);
   --lumen-edge-contour-color: rgb(0 0 0 / calc(var(--lumen-highlight) * 0.17));
   --lumen-edge-side-color: color-mix(
     in srgb,
@@ -27,7 +29,7 @@
     white
   );
   --lumen-edge-emphasis: 1;
-  --lumen-drop-shadow: 0 8px 15px rgb(0 0 0 / calc(var(--lumen-shadow) * 0.08));
+  --lumen-drop-shadow: 0 8px 15px rgb(0 0 0 / calc(var(--lumen-shadow) * 0.04));
   --muted-foreground: color-mix(in srgb, var(--lumen-ink) 65%, transparent);
   --separator: color-mix(
     in srgb,
@@ -65,15 +67,14 @@
   /* 细外沿与横向偏移的轮廓在弧面交汇，避免用内暗边堆出厚重凸面。 */
   box-shadow:
     0 0 0 var(--lumen-edge-width) var(--lumen-edge-contour-color),
-    -1.25px 0 calc(var(--lumen-edge-softness) * 0.08) -0.75px var(--lumen-edge-side-color),
-    1.25px 0 calc(var(--lumen-edge-softness) * 0.08) -0.75px var(--lumen-edge-side-color),
+    -0.5px 0 var(--lumen-edge-blur) -0.25px var(--lumen-edge-side-color),
+    0.5px 0 var(--lumen-edge-blur) -0.25px var(--lumen-edge-side-color),
     var(--lumen-drop-shadow);
 }
 
 /* 控件表面独立于焦点状态；输入、选择与静止选中块共用。 */
 .lumen-material[data-material-surface="control"],
 .lumen-material:has(> .lumen-material-focus) {
-  --lumen-edge-width: 1px;
   --lumen-surface-shade: 0;
 }
 
@@ -102,22 +103,19 @@
   display: none;
 }
 
-/* 偏移阴影控制光带向内消退，方向遮罩控制它沿轮廓的明暗变化。 */
+/* 贴边反射与细轮廓形成厚度；方向遮罩保留沿弧面的明暗变化。 */
 .lumen-material::before {
   content: "";
   position: absolute;
-  inset: 0.5px;
+  inset: 0;
   border-radius: inherit;
   pointer-events: none;
   box-shadow:
-    inset 0 1.3px calc(0.2px + var(--lumen-edge-softness) * 0.15) -0.25px
-      color-mix(in srgb, var(--lumen-edge-reflection-color) 72%, transparent),
-    inset 0 3px calc(2px + var(--lumen-edge-softness) * 0.65) -1px
-      color-mix(in srgb, var(--lumen-edge-reflection-color) 38%, transparent),
-    inset 0 -1px calc(0.3px + var(--lumen-edge-softness) * 0.15) -0.25px
-      color-mix(in srgb, var(--lumen-edge-reflection-color) 38%, transparent),
-    inset 0 -2.5px calc(2px + var(--lumen-edge-softness) * 0.7) -1px
-      color-mix(in srgb, var(--lumen-edge-reflection-color) 14%, transparent);
+    inset 0 0 0 0.5px color-mix(in srgb, var(--lumen-edge-reflection-color) 12%, transparent),
+    inset 0 1px var(--lumen-edge-blur) -0.35px
+      color-mix(in srgb, var(--lumen-edge-reflection-color) 60%, transparent),
+    inset 0 -0.75px var(--lumen-edge-blur) -0.25px
+      color-mix(in srgb, var(--lumen-edge-reflection-color) 32%, transparent);
   mask-image: linear-gradient(
     125deg,
     rgb(0 0 0 / 0.12),

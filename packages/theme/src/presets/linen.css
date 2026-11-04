@@ -90,9 +90,9 @@
   );
   --sidebar: var(--neutral-50);
   --sidebar-foreground: var(--neutral-500);
-  --shadow-md: 0 2px 12px #00000014, 0 8px 24px -4px #0000000f;
-  --shadow-lg: 0 4px 24px #00000014, 0 16px 48px -8px #0000000f;
-  --shadow-sm: 0 1px 4px #0000000a, 0 2px 8px -2px #00000008;
+  --shadow-md: 0 2px 12px #0000000a, 0 8px 24px -4px #00000007;
+  --shadow-lg: 0 4px 24px #0000000a, 0 16px 48px -8px #00000007;
+  --shadow-sm: 0 1px 4px #00000006, 0 2px 8px -2px #00000004;
 }
 
 /* 暗色是此主题的配套设计，不是参考网站提供的配色。 */
@@ -143,7 +143,7 @@
   --chart-chroma: 0.13;
   --sidebar: var(--neutral-900);
   --sidebar-foreground: var(--neutral-400);
-  --shadow-md: 0 2px 12px #ffffff14, 0 8px 24px -4px #ffffff0f;
-  --shadow-lg: 0 4px 24px #ffffff14, 0 16px 48px -8px #ffffff0f;
-  --shadow-sm: 0 1px 4px #ffffff0a, 0 2px 8px -2px #ffffff08;
+  --shadow-md: 0 2px 12px #ffffff0a, 0 8px 24px -4px #ffffff07;
+  --shadow-lg: 0 4px 24px #ffffff0a, 0 16px 48px -8px #ffffff07;
+  --shadow-sm: 0 1px 4px #ffffff06, 0 2px 8px -2px #ffffff04;
 }
