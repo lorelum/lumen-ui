@@ -527,6 +527,13 @@ export const componentProps = {
       description: "可直接展示的失败说明；输出仍保留。",
     },
     {
+      name: "durationMs",
+      type: "number",
+      defaultValue: "—",
+      description:
+        "宿主提供的实际执行耗时（毫秒）。运行中显示已运行时间，终态显示用时；未知省略，组件不自行计时。",
+    },
+    {
       name: "metadata",
       type: "ToolCallMetadata",
       defaultValue: "—",

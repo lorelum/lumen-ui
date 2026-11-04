@@ -76,13 +76,13 @@ export function ToolCallGroup<Call extends ToolCallData>({
             <span className="flex min-w-0 flex-1 items-center gap-2">
               <Shimmer
                 active={summary.counts.running > 0}
-                className="min-w-0 flex-1 truncate"
+                className="min-w-0 truncate"
                 title={labelText}
               >
                 {labelText}
               </Shimmer>
               {summary.statusText && (
-                <span className="max-w-1/2 shrink-0 truncate text-xs" title={summary.statusText}>
+                <span className="max-w-1/2 shrink-0 truncate" title={summary.statusText}>
                   {summary.statusText}
                 </span>
               )}

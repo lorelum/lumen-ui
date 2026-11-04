@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+import { toolCallLabel } from "./label";
 import { ToolCallIndicator } from "./indicator";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ToolCall, type ToolCallData } from "../tool-call";
@@ -290,4 +291,31 @@ test("只有真正执行中的工具与组摘要启用Shimmer，单项不叠加�
   const running = renderToStaticMarkup(<ToolCallIndicator status="running" />);
   expect(running).toContain("执行中");
   expect(running).not.toContain("<svg");
+});
+
+test("名称与长命令共用一条Shimmer，完整文本保留供展开和标题使用", () => {
+  const command =
+    "bun run typecheck --filter @lorelum/lumen-ui --filter @lumen-ui/playground --filter @lumen-ui/site --pretty false --noErrorTruncation";
+  const html = renderToStaticMarkup(
+    <ToolCall.Item
+      call={{ id: "long", toolName: "Bash", status: "running", metadata: { target: command } }}
+      renderDetails={() => <pre>{command}</pre>}
+      defaultOpen
+    />,
+  );
+  expect(html.match(/data-slot="shimmer"/g)).toHaveLength(1);
+  expect(html).toContain(`Bash\u2002${command}`);
+  expect(html).toContain(`<pre>${command}</pre>`);
+});
+
+test("耗时来自宿主，运行和结束更新同一条说明，未知和等待不推测时间", () => {
+  const call = { id: "sleep", toolName: "Bash", status: "running" as const, durationMs: 8000 };
+  expect(toolCallLabel(call, { target: "sleep 10s" })).toBe("Bash\u2002sleep 10s\u2002已运行 8 秒");
+  expect(toolCallLabel({ ...call, status: "completed", durationMs: 10000 }, {})).toBe(
+    "Bash\u2002用时 10 秒",
+  );
+  for (const durationMs of [undefined, -1, NaN, Infinity])
+    expect(toolCallLabel({ ...call, durationMs }, {})).toBe("Bash");
+  expect(toolCallLabel({ ...call, durationMs: 0 }, {})).toContain("已运行 0 秒");
+  expect(toolCallLabel({ ...call, status: "waiting" }, {})).toBe("Bash");
 });

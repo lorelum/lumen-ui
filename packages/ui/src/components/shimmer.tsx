@@ -42,7 +42,7 @@ export function Shimmer({
       data-active={active ? "" : undefined}
       data-paused={paused ? "" : undefined}
       data-direction={direction}
-      className={cn("inline-block max-w-full align-baseline", styles.root, className)}
+      className={cn("inline-block w-fit min-w-0 max-w-full align-baseline", styles.root, className)}
       style={shimmerStyle}
     >
       {children}

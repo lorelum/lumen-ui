@@ -16,7 +16,7 @@ export function ToolCallIndicator({ status }: { status: ToolCallStatus }) {
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center gap-1 text-xs",
+        "inline-flex shrink-0 items-center gap-1",
         status === "failed" ? "text-destructive" : "text-muted-foreground",
       )}
     >

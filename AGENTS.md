@@ -18,7 +18,7 @@
 - 文件树与差异展示优先使用成熟外部能力，文件树优先评估 Pierre 的 `@pierre/trees`，差异优先评估 `@pierre/diffs`；按场景核对功能、许可证和扩展能力，必要时适配主题，不包一层缩水 API。不独立排期自研 Tree 或 Diff；权限树、结构化数据和运行层级分别选择合适内核，不假定文件树可直接替代，也不限定只能使用某个供应方。
 - Cascader 组合 Input、Popup、ScrollArea 与 Base UI ToggleGroup 的分列选择。输入区保持单一表面，尾部内嵌箭头与清除；菜单行复用 shared/menu-item 的 Dropdown 配方，分列零 gap、6px 内边距与结构分隔，公共控件时序驱动列宽和新列过渡。默认叶级提交，changeOnSelect 允许中间级；hover 只浏览。searchable 只搜索已加载完整路径；isLeaf=false/onExpand/option.loading 让应用按需供数，组件不请求业务接口。禁用不提交，只读可焦点不可开；name 提交符合策略的 JSON 路径，必填走 Field/Form。ref/render 留在真实 input，不引入第二套浮层或树引擎。
 - TokenCounter 展示调用方提供的非负安全整数计数；估算必须显式标记，未知上限不显示伪预算，零上限是零预算。默认小圆环与比例，text/bar 分别提供文字与完整预算布局；数值文字无独立材质，提示复用 Tooltip，轨道和圆环复用 Progress/Progress.Circular。超限保留真实数值与比例，只限制轨道填充；可选明细只展示不累加。不按字符数伪算 token，不内置 tokenizer 或费用引擎。
-- Shimmer 对短文本施加 CSS 光感，无独立材质；默认基色与峰值使用主题次要文字和正文，显式色通过共享解析器及文字明度规则派生。active 开关效果，paused 保留相位暂停恢复，speed 为正数倍速，direction 控制光带方向。原生 span 默认不播报，role=status 显式启用；减少动态效果和强制颜色显示普通文字。不使用计时推断进度或结果。
+- Shimmer 对短文本施加 CSS 光感，无独立材质；光效元素按内容宽度布局，不用 flex-1 拉伸到整行空白。工具名称与目标合为一条同字号文本，以间距分隔，共用单一 Shimmer 和整行省略，文档保留长命令示例；默认基色与峰值使用主题次要文字和正文，显式色通过共享解析器及文字明度规则派生。active 开关效果，paused 保留相位暂停恢复，speed 为正数倍速，direction 控制光带方向。原生 span 默认不播报，role=status 显式启用；减少动态效果和强制颜色显示普通文字。不使用计时推断进度或结果。
 
 - 有独立移动表面或按住反馈的控件遵循 [控件运动规范](docs/development/控件运动规范.md)：时序使用主题 `--control-motion-duration/easing`，默认活动材质复用 `controlMotionMaterial`（Clear、transmission=100、blur=0），位置、形变、材质同时启动，按住保持、松手立即恢复，不加 delay。静止/选中/按住材质切换组合 `shared/motion-material.tsx`，按住标记用 `shared/use-press-motion.ts`，已有 Primitive 拖动状态直接复用。轨道与移动块独立，文字不缩放；Radio 只做局部按压，Switch/Slider 仅滑块进入活动态；不复制 Tabs 几何到其他语义控件。显式 motionMaterial 优先，motionColor 省略时跟随部件 color，实例 tint 优先。减少动态效果关闭过渡与形变，保留状态和焦点。
 

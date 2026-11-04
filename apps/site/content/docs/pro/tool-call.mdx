@@ -20,11 +20,23 @@ npm 包从 `@lorelum/lumen-ui/pro/tool-call` 导入，通过 shadcn 安装时从
 
 ### 参数传入与执行
 
-`input-streaming` 表示仍在接收参数，`waiting` 表示参数完整、等待执行，`running` 才表示已经开始执行。执行期间工具名称、目标文本与组摘要使用 Shimmer，结束后停止。结果分别用 completed、failed、cancelled 表达；组件不根据参数是否存在猜阶段。
+`input-streaming` 表示仍在接收参数，`waiting` 表示参数完整、等待执行，`running` 才表示已经开始执行。执行期间工具名称与目标文本共用一条 Shimmer，组摘要也使用 Shimmer，结束后停止。结果分别用 completed、failed、cancelled 表达；组件不根据参数是否存在猜阶段。
 
 同一个 id 的流式更新不会增加调用数。只有 completed 记录进入“读取了”“运行了”的成功摘要；尚未成功时显示中性活动名称与阶段计数。`inputText` 可保留未完整的参数文本，组件不尝试解析它。
 
 <ComponentPreview name="pro/tool-call/streaming" />
+
+### 长时间运行
+
+`durationMs` 由宿主提供。执行时显示已运行时间，结束后保留最终用时；更新同一条调用，不追加重复记录。下面仅模拟 10 秒运行过程，不执行 Shell 命令。
+
+<ComponentPreview name="pro/tool-call/duration" />
+
+### 长命令
+
+名称与命令使用相同字号，以间距分隔；整行超出时显示省略号。展开后可读取和复制完整命令。
+
+<ComponentPreview name="pro/tool-call/long-command" />
 
 ### 原始结果
 

@@ -30,6 +30,7 @@ export interface ToolCallData<Input = unknown, Output = unknown> {
   inputText?: string;
   output?: Output;
   error?: string;
+  durationMs?: number;
   metadata?: ToolCallMetadata;
 }
 

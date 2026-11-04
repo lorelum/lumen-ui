@@ -11,6 +11,7 @@ import {
 import { isToolCallContentPresent } from "./presence";
 import { ToolCallIndicator } from "./indicator";
 import { ToolCallIcon } from "./icon";
+import { toolCallLabel } from "./label";
 import { resolveToolMetadata } from "./metadata";
 import type { ToolCallData, ToolCallMetadata, ToolCallMetadataResolver } from "./types";
 
@@ -40,6 +41,7 @@ export function ToolCallItemView<Call extends ToolCallData>({
   ...props
 }: InternalItemProps<Call>) {
   const metadata = resolvedMetadata ?? resolveToolMetadata(call, getMetadata);
+  const labelText = toolCallLabel(call, metadata);
   const hasDetails =
     metadata.hasDetails !== false && (renderDetails !== undefined || children != null);
   return (
@@ -66,23 +68,14 @@ export function ToolCallItemView<Call extends ToolCallData>({
                   active={call.status === "running"}
                   className="min-w-0 truncate"
                   style={{ color: "var(--foreground)" }}
-                  title={call.toolName}
+                  title={labelText}
                 >
-                  {metadata.label ?? call.toolName}
+                  {labelText}
                 </Shimmer>
-                {metadata.target && (
-                  <Shimmer
-                    active={call.status === "running"}
-                    className="min-w-0 truncate font-mono text-xs"
-                    title={metadata.target}
-                  >
-                    {metadata.target}
-                  </Shimmer>
-                )}
-                {metadata.actor && <span className="shrink-0 text-xs">{metadata.actor}</span>}
+                {metadata.actor && <span className="shrink-0">{metadata.actor}</span>}
               </span>
               {call.error && (
-                <span className="mt-0.5 block truncate text-xs text-destructive" title={call.error}>
+                <span className="mt-0.5 block truncate text-destructive" title={call.error}>
                   {call.error}
                 </span>
               )}
