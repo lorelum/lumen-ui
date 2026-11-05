@@ -126,6 +126,8 @@ HoverCard、Popup、Tooltip 分别使用 PreviewCard、Popover、Tooltip 内核�
 
 ## AI 与 Pro
 
+工具展示预设位于独立扩展包 `@lorelum/lumen-ui-tool-presets`，消费者显式安装 `@pierre/diffs`；主包与 shadcn 闭包不引入它。Read 在调用行显示文件名、提示完整路径，详情只显示内容；Edit 使用真实 diff 与解析后的增删统计；命令行已有输入时详情只展示输出。宿主显式适配 payload，不猜工具名称、不统一堆输入/输出 JSON。主包 renderLabel 提供完整默认 Shimmer 节点，扩展在外组合提示和静态统计，不复制运行光效或 Disclosure。
+
 基础组件解决通用能力，Pro 组合完整交互；具体依赖看 roadmap，不在实现时另建同功能原子组件。核心通过数据、回调和 slot 接入，不强制 AI SDK、Next.js 或厂商协议。
 
 Agent Pro 先按真实工作量规划，再决定 API：一轮几十到上百次工具调用按连续阶段默认收起，阶段展开后看紧凑调用行，再按需挂载单次结果。正文、宿主提供的 raw Thinking 或 summary 与工具按原序交替；显式隐藏 Thinking 后可合并因此相邻的工具，但不能跨正文、压缩标记或自定义内容；并行完成只更新原记录，Agent 再次调用保留原失败并使用新 ID。ToolCall 是执行记录，不提供人类手动重试或取消单个工具的默认入口；错误后的再次调用由 Agent 决定，复制和查看记录仍可组合，整轮停止由 PromptInput 承担。单次完整工具展示是可选用法，不作为整个会话的默认结构。

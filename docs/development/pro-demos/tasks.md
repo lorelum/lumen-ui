@@ -350,3 +350,13 @@
 - [x] Card 提供 shadow 覆盖，既有默认值不变；Agent 检查器关闭外部投影，仍保留材质边缘。相关中文文档、参数与 AGENTS 规则同步。
 - [x] 渐变按侧栏、页头、输入区和检查器定位，颜色来自主题，暗色提高底层强度；正文使用较弱背景，不修改组件填充来掩盖底图问题。
 - 验证范围：类型、lint、格式、构建与 registry 静态闭包。视觉依据来自用户反馈，未安排浏览器、截图或点击验收，未将静态结果视为视觉通过。
+
+## ToolCall 展示预设扩展（2026-11-05）
+
+- [x] 独立 `@lorelum/lumen-ui-tool-presets` 提供 Read、Edit、Command 和 custom 适配；主包只新增 renderLabel，Group、Item 和 Conversation 共用。主包与 shadcn 闭包没有 Pierre 依赖。
+- [x] Read 行内文件名、完整路径提示和可访问文本，详情只显示内容；Edit 使用 Pierre FileDiff，多文件和 before/after 共用解析统计；Command 不重复输入 JSON。保留工具原始状态与宿主自定义。
+- [x] Agent Demo、文档真实 TSX、参数与扩展安装说明同步；规范写入 AGENTS 与组件 Skill，设计见 [tool-presets](redesign/tool-presets.md)。
+- [x] 56 项 Pro/扩展测试、全仓类型、lint、格式、完整顺序构建和 6 个 Pro registry 闭包检查通过。Markdown HTTP 返回完整示例与参数。
+- [x] 独立 tgz 经 npm 安装到隔离消费者，TypeScript 与 Vite/Tailwind 构建通过。Bun 对未发布 peer 的本地 tgz 组合尝试 registry 解析而报 404，因此隔离安装验证使用 npm；未执行发布。
+- [x] Sol 审查发现的截断 Git 文件头误算零增删已修复并回归，合法改名和 mode-only 保留。完整路径进入可访问文本；Tooltip 仍是悬停入口。
+- 验证限制：未操作浏览器、截图或点击，未报告视觉、动画或实际辅助技术朗读通过。构建有既有 CSS、module directive 与 chunk 大小警告。

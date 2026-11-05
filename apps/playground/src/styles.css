@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @import "@lorelum/lumen-ui-theme/styles.css";
 @source "../../../packages/ui/src";
+@source "../../../packages/tool-presets/src";
 @source "./";
 
 body {

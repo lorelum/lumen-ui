@@ -8,7 +8,7 @@ import { Sources } from "@lorelum/lumen-ui/pro/sources";
 import { ToolConfirmation } from "@lorelum/lumen-ui/pro/tool-confirmation";
 import { AgentQuestion } from "./AgentQuestion";
 import { AgentPlan } from "./AgentPlan";
-import { agentToolProps } from "./AgentToolCall";
+import { useAgentToolProps } from "./AgentToolCall";
 import type { AgentInspection } from "../model/inspection";
 import type { DemoMessage, DemoPart, DemoTool } from "../model/scenarios";
 
@@ -20,6 +20,11 @@ type AgentMessagesProps = {
   onAnswerQuestion: (messageId: string, partId: string, value: string) => void;
 };
 export function AgentMessages(props: AgentMessagesProps) {
+  const toolProps = useAgentToolProps(
+    props.messages.flatMap((message) =>
+      message.parts.flatMap((part) => (part.type === "tool" ? [part.call] : [])),
+    ),
+  );
   function partView(messageId: string, part: DemoPart): ConversationPart<DemoTool> {
     if (part.type === "text" || part.type === "reasoning" || part.type === "compaction")
       return part;
@@ -133,5 +138,5 @@ export function AgentMessages(props: AgentMessagesProps) {
         .join(),
     )
     .join();
-  return <Conversation turns={turns} updateKey={updateKey} toolCallProps={agentToolProps()} />;
+  return <Conversation turns={turns} updateKey={updateKey} toolCallProps={toolProps} />;
 }

@@ -372,6 +372,12 @@ export const componentProps = {
       description: "拿到完整类型化输入输出；按需渲染文本、Diff、网页、图片等。",
     },
     {
+      name: "renderLabel",
+      type: "(call: Call, defaultLabel: ReactNode) => ReactNode",
+      defaultValue: "—",
+      description: "替换摘要内容并保留完整默认 Shimmer 节点；可在外部组合 Tooltip。",
+    },
+    {
       name: "actions",
       type: "ReactNode",
       defaultValue: "—",
@@ -440,6 +446,12 @@ export const componentProps = {
       description: "保留完整 payload 类型，优先于 children。",
     },
     {
+      name: "renderLabel",
+      type: "(call: Call, defaultLabel: ReactNode) => ReactNode",
+      defaultValue: "—",
+      description: "替换摘要内容并保留完整默认 Shimmer 节点；可在外部组合 Tooltip。",
+    },
+    {
       name: "children",
       type: "ReactNode",
       defaultValue: "—",
@@ -480,6 +492,38 @@ export const componentProps = {
       type: "Collapsible.Root.Props",
       defaultValue: "—",
       description: "作用于单次根容器，保留函数样式与渲染组合。",
+    },
+  ],
+  "tool-call-preset-options": [
+    {
+      name: "calls",
+      type: "readonly Call[]",
+      defaultValue: "必填",
+      description: "宿主提供的有序调用快照；相同 id 使用最后一份记录派生预设。",
+    },
+    {
+      name: "getPreset",
+      type: "(call: Call) => ToolPreset | undefined",
+      defaultValue: "必填",
+      description: "显式把宿主的类型化调用适配为 Read、Edit、Command 或 custom 预设；不执行工具。",
+    },
+    {
+      name: "renderLabel",
+      type: "(call: Call, preset: ToolPreset, defaultLabel: ReactNode) => ReactNode",
+      defaultValue: "—",
+      description: "局部包装预设摘要；defaultLabel 保留 ToolCall 的 Shimmer，可直接组合 Tooltip。",
+    },
+    {
+      name: "renderDetails",
+      type: "(call: Call, preset: ToolPreset, defaultDetails: ReactNode) => ReactNode",
+      defaultValue: "—",
+      description: "局部包装预设详情；保留默认 Read、Edit、Command 渲染作为参数。",
+    },
+    {
+      name: "diffOptions",
+      type: "FileDiffOptions<undefined, undefined>",
+      defaultValue: "—",
+      description: "传给 Pierre FileDiff 的选项，类型来自 @pierre/diffs/react。",
     },
   ],
   "tool-call-data": [

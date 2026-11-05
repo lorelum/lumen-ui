@@ -19,6 +19,7 @@ export type ToolCallItemProps<Call extends ToolCallData = ToolCallData> = Disclo
   call: Call;
   getMetadata?: ToolCallMetadataResolver<Call>;
   renderDetails?: (call: Call) => ReactNode;
+  renderLabel?: (call: Call, defaultLabel: ReactNode) => ReactNode;
   children?: ReactNode;
   actions?: ReactNode;
 };
@@ -37,6 +38,7 @@ export function ToolCallItemView<Call extends ToolCallData>({
   actions,
   groupVisible = true,
   renderDetails,
+  renderLabel,
   className,
   ...props
 }: InternalItemProps<Call>) {
@@ -44,6 +46,16 @@ export function ToolCallItemView<Call extends ToolCallData>({
   const labelText = toolCallLabel(call, metadata);
   const hasDetails =
     metadata.hasDetails !== false && (renderDetails !== undefined || children != null);
+  const defaultLabel = (
+    <Shimmer
+      active={call.status === "running"}
+      className="min-w-0 truncate"
+      style={{ color: "var(--foreground)" }}
+      title={labelText}
+    >
+      {labelText}
+    </Shimmer>
+  );
   return (
     <Disclosure
       {...props}
@@ -64,14 +76,7 @@ export function ToolCallItemView<Call extends ToolCallData>({
             </span>
             <span className="min-w-0 flex-1">
               <span className="flex min-w-0 items-center gap-2">
-                <Shimmer
-                  active={call.status === "running"}
-                  className="min-w-0 truncate"
-                  style={{ color: "var(--foreground)" }}
-                  title={labelText}
-                >
-                  {labelText}
-                </Shimmer>
+                {renderLabel ? renderLabel(call, defaultLabel) : defaultLabel}
                 {metadata.actor && <span className="shrink-0">{metadata.actor}</span>}
               </span>
               {call.error && (

@@ -18,6 +18,9 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
+      "@lorelum/lumen-ui-tool-presets": fileURLToPath(
+        new URL("../../packages/tool-presets/src/index.ts", import.meta.url),
+      ),
       "@lorelum/lumen-ui-theme/styles.css": fileURLToPath(
         new URL("../../packages/theme/src/theme.css", import.meta.url),
       ),

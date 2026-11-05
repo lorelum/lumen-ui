@@ -1,0 +1,38 @@
+{
+  "name": "@lorelum/lumen-ui-tool-presets",
+  "version": "0.0.1-alpha.0",
+  "description": "LumenUI 工具调用展示预设",
+  "license": "UNLICENSED",
+  "files": [
+    "dist",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@lorelum/lumen-ui": "workspace:*",
+    "@pierre/diffs": "1.6.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vite": "8.3.4"
+  },
+  "peerDependencies": {
+    "@lorelum/lumen-ui": "0.0.1-alpha.0",
+    "@pierre/diffs": "^1.6.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

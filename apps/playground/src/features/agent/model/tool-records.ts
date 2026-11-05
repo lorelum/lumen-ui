@@ -34,7 +34,7 @@ export const inspectionCalls: DemoTool[] = components.flatMap((name) => {
       status: "completed",
       input: { command: `sed -n '1,120p' ${path}` },
       output: code,
-      metadata: { target: path, activity: { kind: "read", resources: [path] } },
+      metadata: { activity: { kind: "read", resources: [path] } },
       detail: { kind: "code", language: "tsx", code },
     },
     {
@@ -43,7 +43,7 @@ export const inspectionCalls: DemoTool[] = components.flatMap((name) => {
       status: "completed",
       input: { command: `rg -n 'material|color|variant' ${docs}` },
       output: "18: material — 表面材质\n19: color — 语义颜色",
-      metadata: { target: docs, activity: { kind: "search", count: 1 } },
+      metadata: { activity: { kind: "search", count: 1 } },
       detail: {
         kind: "shell",
         command: `rg -n 'material|color|variant' ${docs}`,
@@ -56,7 +56,7 @@ export const implementationCalls: DemoTool[] = [
   ...components.flatMap((name): DemoTool[] => {
     const path = `packages/ui/src/components/${name}.tsx`;
     const example = `apps/site/src/examples/${name}/basic.tsx`;
-    const diff = `--- a/${path}\n+++ b/${path}\n@@ -1,2 +1,2 @@\n-const surface = useMaterial(material);\n+const surface = useSurfaceMaterial(material, { interactive: true });`;
+    const diff = `--- a/${path}\n+++ b/${path}\n@@ -1 +1 @@\n-const surface = useMaterial(material);\n+const surface = useSurfaceMaterial(material, { interactive: true });`;
     return [
       {
         id: `update-${name}`,
@@ -64,7 +64,7 @@ export const implementationCalls: DemoTool[] = [
         status: "completed",
         input: { patch: diff },
         output: { updated: [path] },
-        metadata: { target: path, activity: { kind: "edit", resources: [path] } },
+        metadata: { activity: { kind: "edit", resources: [path] } },
         detail: { kind: "code", language: "diff", code: diff },
       },
       {
@@ -73,7 +73,7 @@ export const implementationCalls: DemoTool[] = [
         status: "completed",
         input: { path: example },
         output: '<Example material="glass" color="default" />',
-        metadata: { target: example, activity: { kind: "read", resources: [example] } },
+        metadata: { activity: { kind: "read", resources: [example] } },
         detail: {
           kind: "code",
           language: "tsx",
@@ -119,7 +119,6 @@ export const verificationCalls: DemoTool[] = components.flatMap((name): DemoTool
     input: { path: `registry/${name}.json` },
     output: { name, files: [`components/${name}.tsx`] },
     metadata: {
-      target: `registry/${name}.json`,
       activity: { kind: "read", resources: [`registry/${name}.json`] },
     },
   },
@@ -132,7 +131,6 @@ export const researchCalls: DemoTool[] = [
     input: { path: "layout-notes.md" },
     output: "# 布局约定\n输入器固定于正文滚动区域之外。",
     metadata: {
-      target: "layout-notes.md",
       activity: { kind: "read", resources: ["layout-notes.md"] },
     },
     detail: {
@@ -148,7 +146,6 @@ export const researchCalls: DemoTool[] = [
     input: { path: "delivery-checklist.md" },
     output: "# 交付核对\n- 保留用户阅读位置\n- 显式回到最新消息",
     metadata: {
-      target: "delivery-checklist.md",
       activity: { kind: "read", resources: ["delivery-checklist.md"] },
     },
   },

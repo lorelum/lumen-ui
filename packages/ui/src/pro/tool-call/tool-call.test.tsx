@@ -319,3 +319,22 @@ test("耗时来自宿主，运行和结束更新同一条说明，未知和等�
   expect(toolCallLabel({ ...call, durationMs: 0 }, {})).toContain("已运行 0 秒");
   expect(toolCallLabel({ ...call, status: "waiting" }, {})).toBe("Bash");
 });
+
+test("label slot preserves typed payload and wraps one default shimmer", () => {
+  const call = { ...read("label"), status: "running" as const, input: { path: "app.ts" } };
+  const renderLabel = (value: typeof call, label: React.ReactNode) => (
+    <span data-path={value.input.path}>
+      {label}
+      <span>+2 −1</span>
+    </span>
+  );
+  const item = renderToStaticMarkup(<ToolCall.Item call={call} renderLabel={renderLabel} />);
+  expect(item).toContain('data-path="app.ts"');
+  expect(item).toContain("+2 −1");
+  expect(item.match(/data-slot="shimmer"/g)).toHaveLength(1);
+  const group = renderToStaticMarkup(
+    <ToolCall defaultOpen calls={[call]} renderLabel={renderLabel} />,
+  );
+  expect(group).toContain('data-path="app.ts"');
+  expect(group).not.toContain("renderLabel");
+});

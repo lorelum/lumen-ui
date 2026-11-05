@@ -136,3 +136,33 @@ test("隐藏Thinking保留正文与压缩事件，单项模式不出现重复快
     "上下文压缩失败",
   );
 });
+
+test("individual tools receive the shared label slot", () => {
+  const html = renderToStaticMarkup(
+    <Conversation
+      turns={[
+        {
+          id: "t",
+          label: "任务",
+          messages: [
+            {
+              id: "m",
+              from: "assistant",
+              parts: [
+                {
+                  id: "p",
+                  type: "tool",
+                  call: { id: "c", toolName: "Read", status: "running" },
+                },
+              ],
+            },
+          ],
+        },
+      ]}
+      toolDisplay="individual"
+      toolCallProps={{ renderLabel: (call, label) => <span data-call={call.id}>{label}</span> }}
+    />,
+  );
+  expect(html).toContain('data-call="c"');
+  expect(html.match(/data-slot="shimmer"/g)).toHaveLength(1);
+});

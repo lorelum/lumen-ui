@@ -28,6 +28,7 @@ export type ToolCallProps<Call extends ToolCallData = ToolCallData> = Omit<
   icon?: ReactNode;
   actions?: ReactNode;
   renderDetails?: (call: Call) => ReactNode;
+  renderLabel?: (call: Call, defaultLabel: ReactNode) => ReactNode;
   material?: MaterialInput;
 };
 export function ToolCallGroup<Call extends ToolCallData>({
@@ -37,6 +38,7 @@ export function ToolCallGroup<Call extends ToolCallData>({
   icon,
   actions,
   renderDetails,
+  renderLabel,
   material,
   className,
   style,
@@ -115,6 +117,7 @@ export function ToolCallGroup<Call extends ToolCallData>({
                       disabled={state.disabled}
                       groupVisible={isToolCallContentPresent(state)}
                       renderDetails={renderDetails}
+                      renderLabel={renderLabel}
                     />
                   </li>
                 ))}

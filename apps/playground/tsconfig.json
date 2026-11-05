@@ -6,7 +6,8 @@
       "@/*": ["./src/*"],
       "@lorelum/lumen-ui-theme": ["../../packages/theme/src/index.ts"],
       "@lorelum/lumen-ui-theme/react": ["../../packages/theme/src/react/index.ts"],
-      "@lorelum/lumen-ui": ["../../packages/ui/src/index.ts"]
+      "@lorelum/lumen-ui": ["../../packages/ui/src/index.ts"],
+      "@lorelum/lumen-ui-tool-presets": ["../../packages/tool-presets/src/index.ts"]
     }
   },
   "include": ["src", "vite.config.ts"]

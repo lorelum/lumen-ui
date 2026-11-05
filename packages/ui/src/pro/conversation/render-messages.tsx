@@ -58,6 +58,7 @@ function ConversationMessageView<Call extends ToolCallData>({
                     call={call}
                     getMetadata={toolCallProps?.getMetadata}
                     renderDetails={toolCallProps?.renderDetails}
+                    renderLabel={toolCallProps?.renderLabel}
                   />
                 ))}
               </div>

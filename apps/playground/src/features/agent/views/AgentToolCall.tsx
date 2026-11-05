@@ -1,71 +1,53 @@
-import { FileText, Globe, Pencil, Terminal, Wrench } from "lucide-react";
-import { CodeBlock } from "@lorelum/lumen-ui/components/code-block";
-import type { ToolCallProps } from "@lorelum/lumen-ui/pro/tool-call";
+import { Globe } from "lucide-react";
+import { useToolPresetProps, type ToolPreset } from "@lorelum/lumen-ui-tool-presets";
 import type { DemoTool } from "../model/tool-records";
 
-export function agentToolProps(): Omit<ToolCallProps<DemoTool>, "calls"> {
-  return {
-    getMetadata: (call) => ({
-      ...call.metadata,
-      icon:
-        call.toolName === "Shell" ? (
-          <Terminal />
-        ) : call.toolName === "Read" ? (
-          <FileText />
-        ) : call.toolName === "apply_patch" ? (
-          <Pencil />
-        ) : call.toolName === "web_search" ? (
-          <Globe />
-        ) : (
-          <Wrench />
-        ),
-    }),
-    renderDetails: (call) => (
-      <div className="space-y-3">
-        <CodeBlock
-          language="json"
-          code={call.inputText ?? JSON.stringify(call.input ?? {}, null, 2)}
-          showHeader={false}
-          maxLines={10}
-        />
-        {call.detail?.kind === "shell" ? (
-          <CodeBlock
-            language="sh"
-            code={`$ ${call.detail.command}\n${call.detail.output}`}
-            showHeader={false}
-            maxLines={12}
-          />
-        ) : call.detail?.kind === "code" ? (
-          <CodeBlock
-            language={call.detail.language}
-            code={call.detail.code}
-            showHeader={false}
-            maxLines={12}
-          />
-        ) : call.detail?.kind === "links" ? (
-          <ul className="space-y-1 text-sm">
-            {call.detail.links.map((link) => (
-              <li key={link.url}>
-                <a href={link.url} target="_blank" rel="noreferrer">
-                  {link.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        ) : call.output !== undefined ? (
-          <CodeBlock
-            language="json"
-            code={JSON.stringify(call.output, null, 2)}
-            showHeader={false}
-            maxLines={12}
-          />
-        ) : null}
-        {call.error && (
-          <p className="text-sm">
-            {typeof call.error === "string" ? call.error : JSON.stringify(call.error)}
-          </p>
-        )}
-      </div>
-    ),
-  };
+function getPreset(call: DemoTool): ToolPreset | undefined {
+  const detail = call.detail;
+  if (detail?.kind === "code" && detail.language === "diff")
+    return { kind: "edit", source: { kind: "patch", patch: detail.code } };
+  if (call.metadata?.activity?.kind === "read" || call.toolName === "Read") {
+    const path =
+      call.metadata?.activity?.kind === "read" ? call.metadata.activity.resources?.[0] : undefined;
+    return {
+      kind: "read",
+      path: path ?? call.metadata?.target ?? "",
+      content:
+        detail?.kind === "code"
+          ? detail.code
+          : typeof call.output === "string"
+            ? call.output
+            : call.output === undefined
+              ? undefined
+              : JSON.stringify(call.output, null, 2),
+      language: detail?.kind === "code" ? detail.language : undefined,
+    };
+  }
+  if (detail?.kind === "shell")
+    return { kind: "command", command: detail.command, output: detail.output };
+  if (detail?.kind === "links")
+    return {
+      kind: "custom",
+      metadata: { icon: <Globe /> },
+      details: (
+        <ul className="m-0 list-none space-y-2 p-0">
+          {detail.links.map((link) => (
+            <li key={link.url}>
+              <a
+                className="underline-offset-4 hover:underline"
+                href={link.url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {link.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ),
+    };
+  return undefined;
+}
+export function useAgentToolProps(calls: readonly DemoTool[]) {
+  return useToolPresetProps(calls, { getPreset });
 }
