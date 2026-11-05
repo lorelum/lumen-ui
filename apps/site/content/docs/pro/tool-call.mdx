@@ -66,7 +66,7 @@ npm 包从 `@lorelum/lumen-ui/pro/tool-call` 导入，通过 shadcn 安装时从
 
 ### 失败记录
 
-失败原因保存在 `error`，输出仍可查看。Agent 决定再次调用时提供新 id，原失败记录保留；ToolCall 不提供手动重试或取消单个工具的入口。
+失败调用保持单行，不在标题下追加错误说明。`error` 保留在数据中，可由 `renderDetails` 按需展示。Agent 决定再次调用时提供新 id，原失败记录保留；ToolCall 不提供手动重试或取消单个工具的入口。
 
 下例展示一次失败和 Agent 随后的调用，两者拥有独立状态。
 

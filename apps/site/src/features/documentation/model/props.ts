@@ -694,7 +694,7 @@ export const componentProps = {
       name: "error",
       type: "string",
       defaultValue: "—",
-      description: "可直接展示的失败说明；输出仍保留。",
+      description: "失败说明数据；不自动添加第二行，可在 renderDetails 中按需展示。",
     },
     {
       name: "durationMs",

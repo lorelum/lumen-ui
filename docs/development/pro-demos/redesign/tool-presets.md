@@ -68,7 +68,7 @@ function ToolRecords({ calls }: { calls: readonly HostCall[] }) {
 
 `src/types.ts` 拥有展示联合；`src/presentation.ts` 派生轻量 header、metadata 与 Edit 文件统计；`src/use-tool-preset-props.tsx` 负责泛型适配与覆盖优先级；`src/read.tsx`、`command.tsx` 组合主包 CodeBlock；`src/edit.tsx` 组合 Pierre。`src/index.ts` 只导出 hook 与公开类型。没有执行状态、时钟、网络客户端或工具名分派表。
 
-Read 只渲染 content，空字符串显示“文件内容为空”，undefined 不生成空详情。Command 的 command 已在行内，不再重复命令输入块；输出空字符串可表达“无输出”，undefined 保留尚无输出的事实。失败原因继续由主组件行内展示；部分结果仍可展开，组件不改写 status。
+Read 只渲染 content，空字符串显示“文件内容为空”，undefined 不生成空详情。Command 的 command 已在行内，不再重复命令输入块；输出空字符串可表达“无输出”，undefined 保留尚无输出的事实。失败调用保持单行，不自动追加错误说明；error 保留在数据中供宿主按需用于详情，部分结果仍可展开，组件不改写 status。
 
 Edit 的 patch 使用 `parsePatchFiles` 解析、`FileDiff` 展示；before/after 使用 `parseDiffFromFile` 后同样交给 `FileDiff`。统计读取同一份解析后的 hunk 数据，不用逐行前缀正则猜测，也不把 patch 回显冒充 diff。多文件逐文件展示，行内显示首个文件名及其余文件数，统计为本次总和；仅改名或无文本增删允许 `+0 −0`。不完整或非法 patch 显示“差异数据不完整”及原始 patch 的只读文本，不能显示伪造统计或修改工具执行结果。Pierre 的具体 props、文件元数据和取消/挂载清理由安装版本的官方类型确认；此边界保留其完整类型与公开 options，不另造缩水 Diff API。
 

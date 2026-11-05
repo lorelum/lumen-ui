@@ -151,7 +151,7 @@ test("100次调用默认收起，只有一个live region，不挂载详情", () 
   expect(renders).toBe(0);
 });
 
-test("展开阶段只显示紧凑工具行，真实目标与错误仍可读", () => {
+test("失败调用保持单行，不自动追加错误说明", () => {
   let renders = 0;
   const html = renderToStaticMarkup(
     <ToolCall
@@ -172,7 +172,7 @@ test("展开阶段只显示紧凑工具行，真实目标与错误仍可读", ()
   );
   expect(html).toContain("Read");
   expect(html).toContain("a.ts");
-  expect(html).toContain("文件不存在");
+  expect(html).not.toContain("文件不存在");
   expect(html).toContain("失败 1");
   expect(renders).toBe(0);
 });

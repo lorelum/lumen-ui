@@ -74,16 +74,9 @@ export function ToolCallItemView<Call extends ToolCallData>({
             <span className="inline-flex shrink-0 items-center justify-center">
               <ToolCallIcon metadata={metadata} />
             </span>
-            <span className="min-w-0 flex-1">
-              <span className="flex min-w-0 items-center gap-2">
-                {renderLabel ? renderLabel(call, defaultLabel) : defaultLabel}
-                {metadata.actor && <span className="shrink-0">{metadata.actor}</span>}
-              </span>
-              {call.error && (
-                <span className="mt-0.5 block truncate text-destructive" title={call.error}>
-                  {call.error}
-                </span>
-              )}
+            <span className="flex min-w-0 flex-1 items-center gap-2">
+              {renderLabel ? renderLabel(call, defaultLabel) : defaultLabel}
+              {metadata.actor && <span className="shrink-0">{metadata.actor}</span>}
             </span>
             <ToolCallIndicator status={call.status} />
           </span>
