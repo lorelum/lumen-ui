@@ -152,7 +152,12 @@ test("individual tools receive the shared label slot", () => {
                 {
                   id: "p",
                   type: "tool",
-                  call: { id: "c", toolName: "Read", status: "running" },
+                  call: {
+                    id: "c",
+                    toolName: "Read",
+                    status: "running",
+                    metadata: { target: "app.ts" },
+                  },
                 },
               ],
             },
@@ -160,9 +165,13 @@ test("individual tools receive the shared label slot", () => {
         },
       ]}
       toolDisplay="individual"
-      toolCallProps={{ renderLabel: (call, label) => <span data-call={call.id}>{label}</span> }}
+      toolCallProps={{
+        renderLabel: (call, label) => <span data-call={call.id}>{label}</span>,
+        renderTarget: (_call, target) => <span data-target>{target}</span>,
+      }}
     />,
   );
   expect(html).toContain('data-call="c"');
+  expect(html).toContain('<span data-target="true">app.ts</span>');
   expect(html.match(/data-slot="shimmer"/g)).toHaveLength(1);
 });

@@ -96,7 +96,7 @@ ToolCall.Item 用于可选的单次检查，同样默认紧凑。它的泛型、
 
 根与 Item 保留 Base UI Collapsible 的展开、键盘和事件取消能力。ref、render、className 和 style 均作用于根容器，函数样式读取真实展开状态；动作位于展开按钮旁边，不嵌在按钮里。
 
-`renderLabel` 的 `defaultLabel` 是 ToolCall 完整的默认 Shimmer 节点；需要 Tooltip 时直接包装这个 ReactNode，不要再创建第二条 Shimmer。
+`renderTarget` 只定制文件名等目标文本，名称和耗时保持不变。`renderLabel` 接收完整的默认 Shimmer 节点，用于附加统计或替换标签。两者都不需要再创建 Shimmer；使用自定义标签时不添加原生 `title`。
 
 ### ToolCall
 

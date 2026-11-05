@@ -126,7 +126,7 @@ HoverCard、Popup、Tooltip 分别使用 PreviewCard、Popover、Tooltip 内核�
 
 ## AI 与 Pro
 
-工具展示预设位于独立扩展包 `@lorelum/lumen-ui-tool-presets`，消费者显式安装 `@pierre/diffs`；主包与 shadcn 闭包不引入它。Read 在调用行显示文件名、提示完整路径，详情只显示内容；Edit 使用真实 diff 与解析后的增删统计；命令行已有输入时详情只展示输出。宿主显式适配 payload，不猜工具名称、不统一堆输入/输出 JSON。主包 renderLabel 提供完整默认 Shimmer 节点，扩展在外组合提示和静态统计，不复制运行光效或 Disclosure。
+工具展示预设位于独立扩展包 `@lorelum/lumen-ui-tool-presets`，消费者显式安装 `@pierre/diffs`；主包与 shadcn 闭包不引入它。Read 在调用行显示文件名、提示完整路径，详情只显示内容；Edit 使用真实 diff 与解析后的增删统计；命令行已有输入时详情只展示输出。宿主显式适配 payload，不猜工具名称、不统一堆输入/输出 JSON。主包 renderTarget 只定制文件名等目标内容，名称和耗时保持普通文本；renderLabel 在完整默认 Shimmer 外组合静态统计。路径 Tooltip 与下划线只作用于目标，使用自定义标签时不附加原生 title，避免双提示；名称与目标仍共用单一 Shimmer，不复制光效或 Disclosure。
 
 基础组件解决通用能力，Pro 组合完整交互；具体依赖看 roadmap，不在实现时另建同功能原子组件。核心通过数据、回调和 slot 接入，不强制 AI SDK、Next.js 或厂商协议。
 

@@ -1,10 +1,10 @@
-import type { ComponentProps, CSSProperties } from "react";
+import type { ComponentProps, CSSProperties, ReactNode } from "react";
 import { cn } from "cn";
 import { resolveMaterialColor, useLumenTheme, type MaterialColor } from "../themes";
 import styles from "./shimmer/shimmer.module.css";
 
 export type ShimmerProps = Omit<ComponentProps<"span">, "children" | "color"> & {
-  children: string;
+  children: ReactNode;
   active?: boolean;
   paused?: boolean;
   speed?: number;

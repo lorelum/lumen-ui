@@ -11,7 +11,7 @@ import {
 import { isToolCallContentPresent } from "./presence";
 import { ToolCallIndicator } from "./indicator";
 import { ToolCallIcon } from "./icon";
-import { toolCallLabel } from "./label";
+import { toolCallLabel, toolCallLabelParts } from "./label";
 import { resolveToolMetadata } from "./metadata";
 import type { ToolCallData, ToolCallMetadata, ToolCallMetadataResolver } from "./types";
 
@@ -20,6 +20,7 @@ export type ToolCallItemProps<Call extends ToolCallData = ToolCallData> = Disclo
   getMetadata?: ToolCallMetadataResolver<Call>;
   renderDetails?: (call: Call) => ReactNode;
   renderLabel?: (call: Call, defaultLabel: ReactNode) => ReactNode;
+  renderTarget?: (call: Call, target: string) => ReactNode;
   children?: ReactNode;
   actions?: ReactNode;
 };
@@ -39,11 +40,13 @@ export function ToolCallItemView<Call extends ToolCallData>({
   groupVisible = true,
   renderDetails,
   renderLabel,
+  renderTarget,
   className,
   ...props
 }: InternalItemProps<Call>) {
   const metadata = resolvedMetadata ?? resolveToolMetadata(call, getMetadata);
   const labelText = toolCallLabel(call, metadata);
+  const { name, target, elapsed } = toolCallLabelParts(call, metadata);
   const hasDetails =
     metadata.hasDetails !== false && (renderDetails !== undefined || children != null);
   const defaultLabel = (
@@ -51,9 +54,27 @@ export function ToolCallItemView<Call extends ToolCallData>({
       active={call.status === "running"}
       className="min-w-0 truncate"
       style={{ color: "var(--foreground)" }}
-      title={labelText}
+      title={renderLabel || renderTarget ? undefined : labelText}
     >
-      {labelText}
+      {renderTarget ? (
+        <>
+          {name}
+          {target && (
+            <>
+              {name ? "\u2002" : ""}
+              {renderTarget(call, target)}
+            </>
+          )}
+          {elapsed && (
+            <>
+              {name || target ? "\u2002" : ""}
+              {elapsed}
+            </>
+          )}
+        </>
+      ) : (
+        labelText
+      )}
     </Shimmer>
   );
   return (

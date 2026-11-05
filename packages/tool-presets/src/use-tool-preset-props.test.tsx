@@ -26,6 +26,11 @@ test("callbacks share one derivation and keep typed custom content", () => {
   expect(html).toContain('data-path="src/app.ts"');
   expect(html).toContain('<span class="sr-only">（src/app.ts）</span>');
   expect(html.match(/data-slot="shimmer"/g)).toHaveLength(1);
+  const trigger = html.match(/<span[^>]*data-slot="tooltip-trigger"[^>]*>([\s\S]*?)<\/span>/)?.[1];
+  expect(trigger).toContain("app.ts");
+  expect(trigger).not.toContain("Read");
+  expect(html).not.toMatch(/\stitle=/);
+
   expect(html).not.toMatch(/<button[^>]*>[\s\S]*<button/);
 });
 

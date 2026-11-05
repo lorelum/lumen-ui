@@ -338,3 +338,18 @@ test("label slot preserves typed payload and wraps one default shimmer", () => {
   expect(group).toContain('data-path="app.ts"');
   expect(group).not.toContain("renderLabel");
 });
+
+test("target slot only decorates target, forwards through group, and disables native title", () => {
+  const call = { ...read("target"), durationMs: 1000, metadata: { target: "app.ts" } };
+  const renderTarget = (_call: typeof call, target: string) => <span data-target>{target}</span>;
+  const item = renderToStaticMarkup(<ToolCall.Item call={call} renderTarget={renderTarget} />);
+  expect(item).toContain('<span data-target="true">app.ts</span>');
+  expect(item).toContain("Read");
+  expect(item).toContain("用时 1 秒");
+  expect(item).not.toMatch(/\stitle=/);
+  expect(item.match(/data-slot="shimmer"/g)).toHaveLength(1);
+  const group = renderToStaticMarkup(
+    <ToolCall calls={[call]} defaultOpen renderTarget={renderTarget} />,
+  );
+  expect(group).toContain('<span data-target="true">app.ts</span>');
+});

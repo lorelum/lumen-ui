@@ -375,7 +375,14 @@ export const componentProps = {
       name: "renderLabel",
       type: "(call: Call, defaultLabel: ReactNode) => ReactNode",
       defaultValue: "—",
-      description: "替换摘要内容并保留完整默认 Shimmer 节点；可在外部组合 Tooltip。",
+      description: "包装完整默认 Shimmer 内容；文件路径提示使用 renderTarget。",
+    },
+    {
+      name: "renderTarget",
+      type: "(call: Call, target: string) => ReactNode",
+      defaultValue: "—",
+      description:
+        "只定制目标文本，保留名称与耗时；可为文件名组合 Tooltip，自定义标签时不附加原生 title。",
     },
     {
       name: "actions",
@@ -449,7 +456,14 @@ export const componentProps = {
       name: "renderLabel",
       type: "(call: Call, defaultLabel: ReactNode) => ReactNode",
       defaultValue: "—",
-      description: "替换摘要内容并保留完整默认 Shimmer 节点；可在外部组合 Tooltip。",
+      description: "包装完整默认 Shimmer 内容；文件路径提示使用 renderTarget。",
+    },
+    {
+      name: "renderTarget",
+      type: "(call: Call, target: string) => ReactNode",
+      defaultValue: "—",
+      description:
+        "只定制目标文本，保留名称与耗时；可为文件名组合 Tooltip，自定义标签时不附加原生 title。",
     },
     {
       name: "children",
@@ -2454,7 +2468,7 @@ export const componentProps = {
     {
       defaultValue: "—",
       name: "children",
-      type: "string",
+      type: "ReactNode",
       description: "需要显示光感的短文本。字号与字重继承周围内容。",
     },
     {

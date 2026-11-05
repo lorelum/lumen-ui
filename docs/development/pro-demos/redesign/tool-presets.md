@@ -32,7 +32,7 @@ function useToolPresetProps<Call extends ToolCallData>(
     renderLabel?: (call: Call, preset: ToolPreset, defaultLabel: ReactNode) => ReactNode;
     renderDetails?: (call: Call, preset: ToolPreset, defaultDetails: ReactNode) => ReactNode;
   },
-): Pick<ToolCallProps<Call>, "getMetadata" | "renderLabel" | "renderDetails">;
+): Pick<ToolCallProps<Call>, "getMetadata" | "renderLabel" | "renderTarget" | "renderDetails">;
 ```
 
 ```tsx
@@ -64,7 +64,7 @@ function ToolRecords({ calls }: { calls: readonly HostCall[] }) {
 
 ## 主包的最小扩展与包内责任
 
-主包仅新增 typed `renderLabel?: (call: Call, defaultLabel: ReactNode) => ReactNode`，同时接入 Group 和 Item。defaultLabel 是主包已经组成名称、target、耗时的完整 Shimmer 节点；slot 位于 Shimmer 外侧，只替换文字区域的内容，不替换图标、actor、错误、状态、箭头或触发器。扩展包用 Tooltip 的非交互 span 触发器包住 defaultLabel，提示完整路径；Edit 在其后添加静态增删统计，不扩大 Shimmer 的字符串 children API，也不在 disclosure button 内嵌另一个按钮。名称、文件名和耗时仍共用主包的一个 Shimmer；扩展包不复制光效、计时文本、行高或第二条工具行。省略 slot 时完全沿用原渲染。
+主包提供 typed renderTarget 与 renderLabel，并接入 Group、Item、Conversation。renderTarget 只替换目标文本，扩展在此为文件名组合 Tooltip；名称与耗时不加提示或下划线。名称、目标、耗时仍处于同一 Shimmer 内，Shimmer 接受文本和行内 ReactNode。renderLabel 接收完整默认 Shimmer 节点，在其外追加静态增删统计或自定义标签。自定义标签不附加原生 title，避免原生提示与 Tooltip 重叠。不在 disclosure button 内嵌按钮，也不复制运行光效或展开机制。
 
 `src/types.ts` 拥有展示联合；`src/presentation.ts` 派生轻量 header、metadata 与 Edit 文件统计；`src/use-tool-preset-props.tsx` 负责泛型适配与覆盖优先级；`src/read.tsx`、`command.tsx` 组合主包 CodeBlock；`src/edit.tsx` 组合 Pierre。`src/index.ts` 只导出 hook 与公开类型。没有执行状态、时钟、网络客户端或工具名分派表。
 

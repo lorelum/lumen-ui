@@ -10,28 +10,11 @@ import { EditDetails } from "./edit";
 import type { ToolPresetOptions } from "./types";
 
 function presetLabel(presentation: PresetPresentation, defaultLabel: ReactNode) {
-  const { preset, paths, edit } = presentation;
+  const { preset, edit } = presentation;
   if (preset?.kind === "custom") return preset.header ?? defaultLabel;
-  const label = paths?.length ? (
-    <Tooltip>
-      <Tooltip.Trigger
-        render={<span />}
-        className="flex min-w-0 underline decoration-dotted decoration-muted-foreground/40 underline-offset-4"
-        tabIndex={-1}
-      >
-        {defaultLabel}
-        <span className="sr-only">（{paths.join("，")}）</span>
-      </Tooltip.Trigger>
-      <Tooltip.Content>
-        <span className="whitespace-pre-wrap break-all">{paths.join("\n")}</span>
-      </Tooltip.Content>
-    </Tooltip>
-  ) : (
-    defaultLabel
-  );
   return (
     <>
-      {label}
+      {defaultLabel}
       {edit?.valid && (
         <span
           className="ml-auto inline-flex shrink-0 gap-1.5 tabular-nums"
@@ -48,13 +31,32 @@ function presetLabel(presentation: PresetPresentation, defaultLabel: ReactNode) 
 export function useToolPresetProps<Call extends ToolCallData>(
   calls: readonly Call[],
   options: ToolPresetOptions<Call>,
-): Pick<ToolCallProps<Call>, "getMetadata" | "renderLabel" | "renderDetails"> {
+): Pick<ToolCallProps<Call>, "getMetadata" | "renderLabel" | "renderTarget" | "renderDetails"> {
   const { getPreset, renderLabel, renderDetails, diffOptions } = options;
   const presentations = useMemo(() => derivePresentations(calls, getPreset), [calls, getPreset]);
   return useMemo(
     () => ({
       getMetadata(call: Call) {
         return presentations.get(call.id)?.metadata ?? { hasDetails: false, ...call.metadata };
+      },
+      renderTarget(call: Call, target: string) {
+        const paths = presentations.get(call.id)?.paths;
+        if (!paths?.length) return target;
+        return (
+          <Tooltip>
+            <Tooltip.Trigger
+              render={<span />}
+              className="underline decoration-dotted decoration-muted-foreground/40 underline-offset-4"
+              tabIndex={-1}
+            >
+              {target}
+              <span className="sr-only">（{paths.join("，")}）</span>
+            </Tooltip.Trigger>
+            <Tooltip.Content>
+              <span className="whitespace-pre-wrap break-all">{paths.join("\n")}</span>
+            </Tooltip.Content>
+          </Tooltip>
+        );
       },
       renderLabel(call: Call, defaultLabel: ReactNode) {
         const presentation = presentations.get(call.id);
