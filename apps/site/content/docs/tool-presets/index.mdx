@@ -1,0 +1,51 @@
+---
+title: 工具预设接入
+description: 把宿主工具调用映射为文件、命令和自定义详情。
+icon: Blocks
+---
+
+## 安装
+
+`@lorelum/lumen-ui-tool-presets` 是独立 npm 扩展，配合 `@lorelum/lumen-ui` 的 ToolCall 使用。扩展只通过 npm 安装，不提供 shadcn 源码；使用预设时安装扩展及其 peers：
+
+```bash
+bun add @lorelum/lumen-ui @lorelum/lumen-ui-tool-presets @pierre/diffs
+```
+
+首次使用请先完成 [安装配置](/docs/installation)。
+
+Tailwind CSS v4 消费者需要扫描扩展包的构建产物。将下面的路径加入导入 Tailwind 的 CSS 文件，并按 CSS 文件的位置调整相对路径：
+
+```css
+@source "../node_modules/@lorelum/lumen-ui-tool-presets/dist";
+```
+
+## 用法
+
+<ComponentPreview name="tool-presets/read/basic" />
+
+## 示例
+
+### 自定义网页结果
+
+`kind: "custom"` 可保留宿主结果类型，并用 `ReactNode` 组合链接、图标或其他专用视图。示例中的 `count: 1` 表示一次搜索调用，不随返回结果链接数量变化。预览中的链接不跳转。
+
+<ComponentPreview name="tool-presets/custom" />
+
+### 选择预设
+
+- [Command 命令输出](/docs/tool-presets/command)：已记录的命令、输出和退出码。
+- [Edit 文件差异](/docs/tool-presets/edit)：unified patch 或多个文件的变更前后快照。
+- [Read 文件内容](/docs/tool-presets/read)：读取内容、空文件与详情展开行为。
+
+## 参数
+
+### useToolPresetProps
+
+`getPreset` 显式适配宿主的类型化调用；未知工具返回 `undefined`。hook 返回的 props 可展开传给 `ToolCall` 或 `ToolCall.Item`。它只整理现有调用快照，不执行工具，也不读取文件。调用自带的 `metadata` 优先于预设默认值。
+
+<PropsTable name="tool-presets-options" />
+
+### ToolPreset.custom
+
+<PropsTable name="tool-presets-custom" />

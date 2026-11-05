@@ -1,0 +1,37 @@
+---
+title: Edit 文件差异
+description: 用真实文件差异展示工具记录中的修改。
+icon: FilePenLine
+---
+
+## 安装
+
+按 [工具预设接入](/docs/tool-presets) 安装 npm 扩展并配置 Tailwind 扫描。
+
+## 用法
+
+<ComponentPreview name="tool-presets/edit/patch" />
+
+## 示例
+
+### 多文件前后快照
+
+宿主若提供文件修改前后的完整文本，可用 `kind: "files"` 一次传入多个路径。扩展按文件展示差异，并从同一份差异数据计算增删行数。
+
+<ComponentPreview name="tool-presets/edit/files" />
+
+## 参数
+
+### ToolPreset.edit
+
+<PropsTable name="tool-presets-edit" />
+
+### EditSource.patch
+
+<PropsTable name="tool-presets-edit-patch" />
+
+### EditSource.files
+
+<PropsTable name="tool-presets-edit-files" />
+
+`diffOptions` 可在 [接入页](/docs/tool-presets#参数) 中配置，类型沿用 Pierre `FileDiffOptions<undefined, undefined>`；默认亮暗模式跟随 `LumenProvider`。

@@ -1,0 +1,5 @@
+{
+  "title": "工具预设",
+  "pages": ["index", "command", "edit", "read"],
+  "icon": "Blocks"
+}

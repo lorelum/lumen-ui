@@ -12,18 +12,6 @@ icon: Code
 
 npm 包从 `@lorelum/lumen-ui/pro/tool-call` 导入，通过 shadcn 安装时从 `@/components/ui/pro/tool-call` 导入。
 
-Read、Edit 和 Command 的展示预设由独立 npm 扩展提供。主包不包含扩展或 Pierre diff viewer；shadcn 复制 ToolCall 源码也不会安装它们。预设配合 npm 包中的 ToolCall 使用，单独安装：
-
-```bash
-bun add @lorelum/lumen-ui @lorelum/lumen-ui-tool-presets @pierre/diffs
-```
-
-Tailwind CSS v4 消费者还需扫描扩展包的构建产物；把下面的路径加到导入 Tailwind 的 CSS 文件中，并按该 CSS 文件的位置调整相对路径：
-
-```css
-@source "../node_modules/@lorelum/lumen-ui-tool-presets/dist";
-```
-
 ## 用法
 
 <ComponentPreview name="pro/tool-call/basic" />
@@ -50,11 +38,9 @@ Tailwind CSS v4 消费者还需扫描扩展包的构建产物；把下面的路�
 
 <ComponentPreview name="pro/tool-call/long-command" />
 
-### 按用途展示详情
+### 自定义详情
 
-`useToolPresetProps` 把宿主已有的类型化调用映射为 Read、Edit、Command 或 custom 展示，不执行工具，也不读取文件。Read 详情只显示内容；Edit 可传 unified patch，或传多个文件的 `before` / `after` 快照；Command 显示已有输出和退出码。示例同时包含单文件 patch 与两个文件的前后快照，展开后使用真实文件差异视图。
-
-网页搜索等其他结果用 `kind: "custom"` 保留宿主定义的数据类型，并把真实链接作为 `ReactNode` 详情渲染。示例的 `renderLabel` 用 Tooltip 包装默认标签，保留 ToolCall 提供的完整 Shimmer，不另建一条 Shimmer。
+`renderDetails` 直接接收完整类型化调用，可组合 CodeBlock、链接或应用自己的结果视图；ToolCall 不猜工具类别，也不把结果统一序列化为 JSON。需要按 Read、Edit、Command 用途适配的独立扩展见[工具预设](/docs/tool-presets)。
 
 只有提供详情时才有单项展开入口，`metadata.hasDetails=false` 可明确关闭。详情按需挂载，并在退出动画完成后卸载；阶段关闭再打开会保留单项的展开选择，详情内容会重新挂载。
 
@@ -110,7 +96,7 @@ ToolCall.Item 用于可选的单次检查，同样默认紧凑。它的泛型、
 
 根与 Item 保留 Base UI Collapsible 的展开、键盘和事件取消能力。ref、render、className 和 style 均作用于根容器，函数样式读取真实展开状态；动作位于展开按钮旁边，不嵌在按钮里。
 
-`renderLabel` 的 `defaultLabel` 是 ToolCall 完整的默认 Shimmer 节点；需要 Tooltip 时直接包装这个 ReactNode。扩展包的 `useToolPresetProps` 可将默认摘要和详情局部包装；`diffOptions` 使用 `@pierre/diffs/react` 导出的 `FileDiffOptions<undefined, undefined>`。
+`renderLabel` 的 `defaultLabel` 是 ToolCall 完整的默认 Shimmer 节点；需要 Tooltip 时直接包装这个 ReactNode，不要再创建第二条 Shimmer。
 
 ### ToolCall
 
@@ -119,30 +105,6 @@ ToolCall.Item 用于可选的单次检查，同样默认紧凑。它的泛型、
 ### ToolCall.Item
 
 <PropsTable name="tool-call-item" />
-
-### useToolPresetProps
-
-<PropsTable name="tool-call-preset-options" />
-
-### ToolPreset
-
-| kind      | 字段                                                                        | 行为                                                                         |
-| --------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| `read`    | `path: string`、`content?: string`、`language?: string`                     | 文件名作为目标，完整路径可悬停查看；未返回内容时不展开，空字符串表示空文件。 |
-| `edit`    | `source: EditSource`                                                        | 从真实差异生成文件名、增删统计和详情。                                       |
-| `command` | `command: string`、`output?: string`、`exitCode?: number`、`count?: number` | 命令在调用行显示；详情只有输出和显式退出码。count 是宿主确认的命令数量。     |
-| `custom`  | `header?: ReactNode`、`details?: ReactNode`、`metadata?: ToolCallMetadata`  | 自定义标签、详情与活动分类。                                                 |
-
-调用自带的 `metadata` 优先于预设默认值。未知工具返回 `undefined`，保留普通调用行，不生成 JSON 详情。
-
-### EditSource
-
-| kind    | 字段                                                                                                      |
-| ------- | --------------------------------------------------------------------------------------------------------- |
-| `patch` | `patch: string`，支持含多个文件的 unified patch。                                                         |
-| `files` | `files: readonly { path: string; before: string; after: string }[]`，每项提供同一文件变更前后的完整内容。 |
-
-不完整的 patch 展示提示和原文，不显示推测的增删统计。`diffOptions` 原样传给 Pierre；默认亮暗模式跟随 LumenProvider。
 
 ### ToolCallData
 

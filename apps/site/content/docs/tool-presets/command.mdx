@@ -1,0 +1,27 @@
+---
+title: Command 命令输出
+description: 展示宿主已记录的命令、输出和退出码。
+icon: Terminal
+---
+
+## 安装
+
+按 [工具预设接入](/docs/tool-presets) 安装 npm 扩展并配置 Tailwind 扫描。
+
+## 用法
+
+<ComponentPreview name="tool-presets/command/output" />
+
+## 示例
+
+### 失败输出
+
+输出可以是空字符串；是否成功由 ToolCall 的 `status` 表示，`exitCode` 则展示宿主返回的实际退出码。扩展只呈现这些记录，不重跑命令。
+
+<ComponentPreview name="tool-presets/command/failure" />
+
+## 参数
+
+### ToolPreset.command
+
+<PropsTable name="tool-presets-command" />

@@ -1,4 +1,4 @@
 {
   "title": "文档",
-  "pages": ["index", "installation", "roadmap", "theme", "components", "pro"]
+  "pages": ["index", "installation", "roadmap", "theme", "components", "pro", "tool-presets"]
 }

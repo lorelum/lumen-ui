@@ -494,7 +494,7 @@ export const componentProps = {
       description: "作用于单次根容器，保留函数样式与渲染组合。",
     },
   ],
-  "tool-call-preset-options": [
+  "tool-presets-options": [
     {
       name: "calls",
       type: "readonly Call[]",
@@ -524,6 +524,132 @@ export const componentProps = {
       type: "FileDiffOptions<undefined, undefined>",
       defaultValue: "—",
       description: "传给 Pierre FileDiff 的选项，类型来自 @pierre/diffs/react。",
+    },
+  ],
+  "tool-presets-read": [
+    {
+      name: "kind",
+      type: '"read"',
+      defaultValue: "必填",
+      description: "选择 Read 文件内容预设。",
+    },
+    {
+      name: "path",
+      type: "string",
+      defaultValue: "必填",
+      description: "宿主确认的文件路径；行内显示文件名，悬停可查看完整路径。",
+    },
+    {
+      name: "content",
+      type: "string",
+      defaultValue: "—",
+      description: "已读取的文本；空字符串显示空文件，undefined 不提供详情入口。",
+    },
+    {
+      name: "language",
+      type: "string",
+      defaultValue: "—",
+      description: "CodeBlock 使用的语言标识。",
+    },
+  ],
+  "tool-presets-edit": [
+    {
+      name: "kind",
+      type: '"edit"',
+      defaultValue: "必填",
+      description: "选择 Edit 文件差异预设。",
+    },
+    {
+      name: "source",
+      type: "EditSource",
+      defaultValue: "必填",
+      description: "传入 unified patch 或每个文件的 before/after 快照。",
+    },
+  ],
+  "tool-presets-edit-patch": [
+    {
+      name: "kind",
+      type: '"patch"',
+      defaultValue: "必填",
+      description: "选择 unified patch 输入。",
+    },
+    {
+      name: "patch",
+      type: "string",
+      defaultValue: "必填",
+      description: "可包含多个文件的 unified patch；解析失败时只读显示原文。",
+    },
+  ],
+  "tool-presets-edit-files": [
+    {
+      name: "kind",
+      type: '"files"',
+      defaultValue: "必填",
+      description: "选择 before/after 文件快照输入。",
+    },
+    {
+      name: "files",
+      type: "readonly { path: string; before: string; after: string }[]",
+      defaultValue: "必填",
+      description: "每个文件提供路径、变更前和变更后的完整文本。",
+    },
+  ],
+  "tool-presets-command": [
+    {
+      name: "kind",
+      type: '"command"',
+      defaultValue: "必填",
+      description: "选择 Command 命令结果预设。",
+    },
+    {
+      name: "command",
+      type: "string",
+      defaultValue: "必填",
+      description: "宿主已记录的命令，在调用行显示；扩展不会执行它。",
+    },
+    {
+      name: "output",
+      type: "string",
+      defaultValue: "—",
+      description: "已返回的标准输出；空字符串表示无输出，undefined 表示暂无结果。",
+    },
+    {
+      name: "exitCode",
+      type: "number",
+      defaultValue: "—",
+      description: "宿主返回的退出码，在详情中显示。",
+    },
+    {
+      name: "count",
+      type: "number",
+      defaultValue: "—",
+      description: "宿主确认的命令数量；未提供时由 ToolCall 按调用数汇总。",
+    },
+  ],
+  "tool-presets-custom": [
+    {
+      name: "kind",
+      type: '"custom"',
+      defaultValue: "必填",
+      description: "选择自定义展示预设。",
+    },
+    {
+      name: "header",
+      type: "ReactNode",
+      defaultValue: "ToolCall 默认标签",
+      description: "替换默认摘要内容；省略时保留默认 Shimmer 标签。",
+    },
+    {
+      name: "details",
+      type: "ReactNode",
+      defaultValue: "—",
+      description: "自定义详情，例如保留类型的链接、图片或领域专用输出。",
+    },
+    {
+      name: "metadata",
+      type: "ToolCallMetadata",
+      defaultValue: "—",
+      description: "覆盖预设默认分类或目标；调用自身 metadata 最后优先。",
     },
   ],
   "tool-call-data": [

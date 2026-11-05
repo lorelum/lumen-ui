@@ -360,3 +360,9 @@
 - [x] 独立 tgz 经 npm 安装到隔离消费者，TypeScript 与 Vite/Tailwind 构建通过。Bun 对未发布 peer 的本地 tgz 组合尝试 registry 解析而报 404，因此隔离安装验证使用 npm；未执行发布。
 - [x] Sol 审查发现的截断 Git 文件头误算零增删已修复并回归，合法改名和 mode-only 保留。完整路径进入可访问文本；Tooltip 仍是悬停入口。
 - 验证限制：未操作浏览器、截图或点击，未报告视觉、动画或实际辅助技术朗读通过。构建有既有 CSS、module directive 与 chunk 大小警告。
+
+### 工具预设文档专区
+
+- [x] 独立侧栏分区包含接入、Command、Edit、Read；扩展安装、Tailwind 扫描与 Hook 参数集中在接入页，ToolCall 保留通用插槽说明和专区链接。
+- [x] 7 个真实 TSX 示例分别展示内容、空结果、patch、多文件快照、命令结果、失败记录和自定义输出；各页保持四章与专属参数表。
+- [x] 站点类型与构建、全仓 lint/格式通过；4 个 Markdown 地址返回 200 并展开完整 TSX 和参数。Sol 静态复核通过，未进行浏览器验收。

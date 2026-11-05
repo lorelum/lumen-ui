@@ -52,6 +52,8 @@ import {
   Table2,
   Tag,
   TextCursorInput,
+  Terminal,
+  FilePenLine,
 } from "lucide-react";
 
 const documentIcons = {
@@ -102,6 +104,8 @@ const documentIcons = {
   Table2,
   Tag,
   TextCursorInput,
+  Terminal,
+  FilePenLine,
 };
 
 const docs = defineDocs({ dir: "content/docs", docs: { async: true } });

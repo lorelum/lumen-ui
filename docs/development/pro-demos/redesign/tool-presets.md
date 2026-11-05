@@ -80,6 +80,10 @@ Vite 为扩展包显式配置 index 入口；声明构建使用主包已生成�
 
 `scripts/pack.ts` 增加扩展包独立 staging 与 tgz，不套用主包 registry 文件清单。扩展包名称只发布 scoped 形式，主包 scoped/unscoped 打包继续共用源码；扩展包明确依赖 scoped 主包，不隐式混装两份。构建、pack 与隔离安装属于验证，不执行公开发布。
 
+## 文档分区
+
+“工具预设”独立于 Pro 组件目录。接入页集中说明扩展安装、扫描配置、适配 Hook 和自定义结果；Command、Edit、Read 各自展示真实输入输出形态和专属参数。ToolCall 保留列表、状态、展开和通用插槽用法，通过链接进入预设专区。示例仍使用真实 TSX，同时供交互预览、源码和 Markdown 消费。
+
 ## 实施与验收
 
 先补主包 slot 和类型，再实现扩展包及三种预设，随后把 Agent Demo 的通用输入/输出 CodeBlock 分支切换为一次 typed 适配，并以真实 unified patch 替换 diff 高亮。Web 链接等专用详情使用 custom；移除这次被替代的详情分派，不保留两个默认 renderer。
