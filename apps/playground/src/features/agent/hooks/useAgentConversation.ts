@@ -16,13 +16,10 @@ export function useAgentConversation(task: AgentTask, settings: DemoSettings) {
   const [queue, setQueue] = useState<QueuedPrompt[]>([]);
   const [queuePaused, setQueuePaused] = useState(false);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
-  const retryTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const activeId = useRef<string | null>(null);
   const clearTimers = useCallback(() => {
     if (timer.current) clearInterval(timer.current);
-    if (retryTimer.current) clearTimeout(retryTimer.current);
     timer.current = null;
-    retryTimer.current = null;
   }, []);
   useEffect(() => clearTimers, [clearTimers]);
 
@@ -232,12 +229,7 @@ export function useAgentConversation(task: AgentTask, settings: DemoSettings) {
     setGenerating(false);
     setMessages((previous) =>
       previous.map((message) =>
-        message.id !== id &&
-        !message.parts.some(
-          (part) =>
-            part.type === "tool" &&
-            ["input-streaming", "waiting", "running"].includes(part.call.status),
-        )
+        message.id !== id
           ? message
           : {
               ...message,
@@ -332,59 +324,6 @@ export function useAgentConversation(task: AgentTask, settings: DemoSettings) {
         },
       ];
     });
-  const retryTool = (messageId: string, partId: string, callId: string) => {
-    if (retryTimer.current) return;
-    const part = messages
-      .find((message) => message.id === messageId)
-      ?.parts.find((item) => item.id === partId);
-    if (part?.type !== "tool" || part.call.id !== callId || part.call.status !== "failed") return;
-    const newId = crypto.randomUUID();
-    const { error: _error, output: _output, detail: _detail, ...call } = part.call;
-    setMessages((previous) =>
-      previous.map((message) =>
-        message.id !== messageId
-          ? message
-          : {
-              ...message,
-              parts: [
-                ...message.parts,
-                { id: newId, type: "tool", call: { ...call, id: newId, status: "running" } },
-              ],
-            },
-      ),
-    );
-    retryTimer.current = setTimeout(() => {
-      retryTimer.current = null;
-      const links = [
-        {
-          title: "CSS scroll anchoring",
-          url: "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll_anchoring",
-        },
-      ];
-      setMessages((previous) =>
-        previous.map((message) =>
-          message.id !== messageId
-            ? message
-            : {
-                ...message,
-                parts: message.parts.map((item): DemoPart =>
-                  item.id === newId && item.type === "tool"
-                    ? {
-                        ...item,
-                        call: {
-                          ...item.call,
-                          status: "completed",
-                          output: links,
-                          detail: { kind: "links", links },
-                        },
-                      }
-                    : item,
-                ),
-              },
-        ),
-      );
-    }, 800);
-  };
   const removeQueued = (id: string) =>
     setQueue((previous) => previous.filter((item) => item.id !== id));
   const editQueued = (id: string) => {
@@ -408,7 +347,6 @@ export function useAgentConversation(task: AgentTask, settings: DemoSettings) {
     reset,
     confirm,
     answerQuestion,
-    retryTool,
     queue,
     queuePaused,
     removeQueued,

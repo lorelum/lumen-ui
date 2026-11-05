@@ -128,7 +128,7 @@ input 是宿主提供的类型化参数快照，inputText 可以保留未完成�
 
 传入列表先按 id 去重：同 id 最后一份快照覆盖前一份，首次出现的位置保持不变。摘要与渲染都消费这一份归一结果，不能一处计数去重、另一处仍渲染两行。组件只处理本次输入快照，不保存会话事件历史、不判断到达顺序之外的版本新旧。
 
-重试采用新 id，原失败保留；同 id 从 input-streaming 更新到 running 再 completed 只计一次调用。参数更新不改变 open，不自动移动焦点或滚动。取消请求本身不改变状态，收到宿主确认后才显示 cancelled；停止等待可由 actions 内的按钮文字表达。
+Agent 自行再次调用时采用新 id，原失败保留；同 id 从 input-streaming 更新到 running 再 completed 只计一次调用。参数更新不改变 open，不自动移动焦点或滚动。取消请求本身不改变状态，收到宿主确认后才显示 cancelled；ToolCall 不提供人工重试或取消单个工具的入口；actions 仅用于复制、查看记录等内容操作，整轮停止由 PromptInput 承担。
 
 参数流阶段的 inputText 可增长，完整参数可进入 input；output 可以在运行中出现部分内容。状态由宿主事件决定，出现 output 不能自动改为 completed。组不再要求独立 status，摘要只报告收到的调用事实，不宣布未来不会再追加调用。
 

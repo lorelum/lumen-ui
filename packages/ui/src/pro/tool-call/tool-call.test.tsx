@@ -233,12 +233,12 @@ test("默认行不引入Badge，禁用只作用于展开", () => {
     <ToolCall
       calls={[{ ...read("a"), status: "running" }]}
       disabled
-      actions={<button type="button">取消</button>}
+      actions={<button type="button">复制记录</button>}
     />,
   );
   expect(html).toContain('disabled=""');
   expect(html).not.toContain('data-slot="badge"');
-  expect(html).toContain('<button type="button">取消</button>');
+  expect(html).toContain('<button type="button">复制记录</button>');
 });
 
 test("关闭首帧idle以及随后ending持续保留详情，退出完成才释放", () => {

@@ -6,7 +6,6 @@ export type DemoToolDetail =
   | { kind: "links"; links: readonly { title: string; url: string }[] };
 export type DemoTool = ToolCallData & {
   detail?: DemoToolDetail;
-  context?: { messageId: string; partId: string };
 };
 const components = [
   "button",
@@ -160,5 +159,27 @@ export const researchCalls: DemoTool[] = [
     input: { query: "CSS scroll anchoring overflow-anchor" },
     error: "Search service unavailable (demo)",
     metadata: { activity: { kind: "web-search", count: 1 } },
+  },
+  {
+    id: "search-more-attempt-2",
+    toolName: "web_search",
+    status: "completed",
+    input: { query: "CSS scroll anchoring overflow-anchor" },
+    output: [
+      {
+        title: "CSS scroll anchoring",
+        url: "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll_anchoring",
+      },
+    ],
+    metadata: { activity: { kind: "web-search", count: 1 } },
+    detail: {
+      kind: "links",
+      links: [
+        {
+          title: "CSS scroll anchoring",
+          url: "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll_anchoring",
+        },
+      ],
+    },
   },
 ];

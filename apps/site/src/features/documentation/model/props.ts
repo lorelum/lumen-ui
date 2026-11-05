@@ -375,7 +375,7 @@ export const componentProps = {
       name: "actions",
       type: "ReactNode",
       defaultValue: "—",
-      description: "摘要旁的独立动作，执行、重试和取消由调用方负责。",
+      description: "摘要旁的复制、查看日志等内容操作，不用于手动重试或调度工具。",
     },
     {
       name: "open",
@@ -487,7 +487,7 @@ export const componentProps = {
       name: "id",
       type: "string",
       defaultValue: "必填",
-      description: "稳定调用标识；流更新保留 id，重试使用新 id。",
+      description: "稳定调用标识；流更新保留 id，Agent 再次调用使用新 id。",
     },
     {
       name: "toolName",

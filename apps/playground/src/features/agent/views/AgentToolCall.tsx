@@ -1,12 +1,9 @@
 import { FileText, Globe, Pencil, Terminal, Wrench } from "lucide-react";
-import { Button } from "@lorelum/lumen-ui/components/button";
 import { CodeBlock } from "@lorelum/lumen-ui/components/code-block";
 import type { ToolCallProps } from "@lorelum/lumen-ui/pro/tool-call";
 import type { DemoTool } from "../model/tool-records";
 
-export function agentToolProps(
-  onRetry: (call: DemoTool) => void,
-): Omit<ToolCallProps<DemoTool>, "calls"> {
+export function agentToolProps(): Omit<ToolCallProps<DemoTool>, "calls"> {
   return {
     getMetadata: (call) => ({
       ...call.metadata,
@@ -67,11 +64,6 @@ export function agentToolProps(
           <p className="text-sm">
             {typeof call.error === "string" ? call.error : JSON.stringify(call.error)}
           </p>
-        )}
-        {call.status === "failed" && (
-          <Button variant="flat" color="default" size="sm" onClick={() => onRetry(call)}>
-            重试此项
-          </Button>
         )}
       </div>
     ),

@@ -18,14 +18,12 @@ type AgentMessagesProps = {
   onInspect: (inspection: AgentInspection) => void;
   onConfirm: (id: string, allow: boolean) => void;
   onAnswerQuestion: (messageId: string, partId: string, value: string) => void;
-  onRetryTool: (messageId: string, partId: string, callId: string) => void;
 };
 export function AgentMessages(props: AgentMessagesProps) {
   function partView(messageId: string, part: DemoPart): ConversationPart<DemoTool> {
     if (part.type === "text" || part.type === "reasoning" || part.type === "compaction")
       return part;
-    if (part.type === "tool")
-      return { ...part, call: { ...part.call, context: { messageId, partId: part.id } } };
+    if (part.type === "tool") return part;
     let content;
     switch (part.type) {
       case "attachments":
@@ -135,13 +133,5 @@ export function AgentMessages(props: AgentMessagesProps) {
         .join(),
     )
     .join();
-  return (
-    <Conversation
-      turns={turns}
-      updateKey={updateKey}
-      toolCallProps={agentToolProps((call) => {
-        if (call.context) props.onRetryTool(call.context.messageId, call.context.partId, call.id);
-      })}
-    />
-  );
+  return <Conversation turns={turns} updateKey={updateKey} toolCallProps={agentToolProps()} />;
 }
