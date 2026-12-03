@@ -62,6 +62,7 @@ function createDocuments() {
       if (!frontmatter) throw new Error(`文档缺少 frontmatter：${path}`);
       const metadata = parse(frontmatter[1]) as { title: string; description?: string };
       const slug = path
+        .replaceAll("\\", "/")
         .replace(/\.mdx$/, "")
         .replace(/(^|\/)index$/, "")
         .replace(/\/$/, "");

@@ -93,7 +93,7 @@ function EmptyTitle({ className, ...props }: ComponentProps<"div">) {
       {...props}
       data-slot="empty-title"
       className={cn(
-        "text-base leading-snug font-medium tracking-tight group-data-[size=sm]/empty:text-sm",
+        "max-w-full text-base leading-snug font-medium tracking-tight [overflow-wrap:anywhere] group-data-[size=sm]/empty:text-sm",
         className,
       )}
     />
@@ -106,7 +106,7 @@ function EmptyDescription({ className, ...props }: ComponentProps<"p">) {
       {...props}
       data-slot="empty-description"
       className={cn(
-        "m-0 text-sm/relaxed text-muted-foreground [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-foreground",
+        "m-0 max-w-full text-sm/relaxed text-muted-foreground [overflow-wrap:anywhere] [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-foreground",
         className,
       )}
     />
