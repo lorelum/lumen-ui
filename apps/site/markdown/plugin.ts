@@ -11,6 +11,7 @@ import {
 import { localePath, locales, type SiteLocale } from "../src/features/i18n/locale.ts";
 import { scanDocuments, splitMarkdownFences } from "./documents.ts";
 
+const SITE_ORIGIN = "https://ui.lorelum.com";
 const exampleRoot = fileURLToPath(new URL("../src/examples/", import.meta.url));
 
 function codeBlock(language: string, code: string) {
@@ -69,10 +70,19 @@ function expandComponents(text: string, locale: SiteLocale) {
 function createDocuments() {
   const documents = scanDocuments();
   const assets = new Map<string, string>();
+  const sitemapUrls = new Set<string>([
+    "/",
+    "/en",
+    "/lumen",
+    "/en/lumen",
+    "/examples/dashboard/",
+    "/examples/agent/",
+  ]);
   for (const locale of locales) {
     const links: string[] = [];
     const pages: string[] = [];
     for (const { url, title, markdown } of documents[locale]) {
+      sitemapUrls.add(url);
       const markdownUrl = `${url}.md`;
       const text = splitMarkdownFences(markdown)
         .map((part, index) => (index % 2 ? part : expandComponents(part, locale)))
@@ -88,6 +98,14 @@ function createDocuments() {
     assets.set(localePath(locale, "/llms.txt"), `# LumenUI\n\n${intro}\n\n${links.join("\n")}\n`);
     assets.set(localePath(locale, "/llms-full.txt"), pages.join("\n---\n\n"));
   }
+  const sitemapEntries = [...sitemapUrls]
+    .sort()
+    .map((path) => `  <url><loc>${SITE_ORIGIN}${path}</loc></url>`)
+    .join("\n");
+  assets.set(
+    "/sitemap.xml",
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries}\n</urlset>\n`,
+  );
   return assets;
 }
 
@@ -97,16 +115,25 @@ export function lumenMarkdown(): Plugin {
     configureServer(server) {
       server.middlewares.use((request, response, next) => {
         const path = request.url?.split("?")[0];
-        if (!path || !/^\/(?:en\/)?(?:llms(?:-full)?\.txt|docs(?:\/.*)?\.md)$/.test(path))
+        if (
+          !path ||
+          (path !== "/sitemap.xml" &&
+            !/^\/(?:en\/)?(?:llms(?:-full)?\.txt|docs(?:\/.*)?\.md)$/.test(path))
+        )
           return next();
         try {
           const text = createDocuments().get(path);
           if (!text) {
             response.statusCode = 404;
-            response.end("没有找到文档");
+            response.end("Not found");
             return;
           }
-          response.setHeader("Content-Type", "text/markdown; charset=utf-8");
+          response.setHeader(
+            "Content-Type",
+            path === "/sitemap.xml"
+              ? "application/xml; charset=utf-8"
+              : "text/markdown; charset=utf-8",
+          );
           response.end(text);
         } catch (error) {
           next(error);

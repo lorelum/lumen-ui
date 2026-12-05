@@ -14,7 +14,7 @@ bun run --cwd apps/site typecheck
 
 开发入口为 http://127.0.0.1:5179，文档入口为 `/docs`。Agent 与 Dashboard 分别使用同源 `/examples/agent/`、`/examples/dashboard/`，各自 HTML 入口调用 Playground 的同一个 mount，不需要第二个开发服务。
 
-构建产物位于 `apps/site/dist`。可用 Vite preview 直接查看实际产物：
+构建产物位于 `apps/site/dist`（生产域名：`https://ui.lorelum.com`，构建时同时生成 `robots.txt`、`sitemap.xml`、`llms.txt` 与 `en/llms.txt`）。可用 Vite preview 直接查看实际产物：
 
 ```sh
 bun run --cwd apps/site vite preview --host 127.0.0.1 --port 5180

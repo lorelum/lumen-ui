@@ -2,6 +2,8 @@
 
 Open-source React UI component library built on **Base UI** and **Tailwind CSS v4** — featuring 52 base components, 13 AI workbench Pro components, and the **Linen** optical glass material system.
 
+Documentation & live examples: **[https://ui.lorelum.com](https://ui.lorelum.com)**
+
 ## Installation
 
 Requires React 19, React DOM 19, and Tailwind CSS v4.
@@ -96,4 +98,4 @@ For diff, file-read, and terminal output adapters inside `ToolCall`, see the opt
 
 ## License
 
-MIT — see [LICENSE](../../LICENSE) and [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
+MIT — see [LICENSE](https://github.com/lorelum/lumen-ui/blob/main/LICENSE) and [THIRD_PARTY_NOTICES.md](https://github.com/lorelum/lumen-ui/blob/main/packages/ui/THIRD_PARTY_NOTICES.md).

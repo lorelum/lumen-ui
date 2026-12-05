@@ -1,6 +1,6 @@
 # LumenUI
 
-[English](README.md) · [简体中文](README.zh-CN.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [Docs](https://ui.lorelum.com/en) · [Material Studio](https://ui.lorelum.com/en/lumen) · [llms.txt](https://ui.lorelum.com/en/llms.txt)
 
 ![LumenUI Workbench Showcase](apps/site/public/images/og-preview.png)
 
@@ -46,7 +46,7 @@ export function App() {
 }
 ```
 
-For full setup guides (bun/pnpm/yarn commands, Vite configuration, theming, and Tool Presets), see [Installation](apps/site/content/docs/installation.en.mdx) or [中文安装文档](apps/site/content/docs/installation.mdx).
+For full setup guides (bun/pnpm/yarn commands, Vite configuration, theming, and Tool Presets), visit **[ui.lorelum.com/en/docs/installation](https://ui.lorelum.com/en/docs/installation)** (or [中文安装文档](https://ui.lorelum.com/docs/installation)).
 
 ## Monorepo Layout
 

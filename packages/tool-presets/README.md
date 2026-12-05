@@ -2,6 +2,8 @@
 
 Optional presentation presets (`read`, `edit`, `command`, and `custom`) for LumenUI's `ToolCall` and `Conversation` components. Maps host tool snapshots into structured file views, unified diffs (via `@pierre/diffs`), and terminal output without executing tools.
 
+Documentation: **[https://ui.lorelum.com/en/docs/tool-presets](https://ui.lorelum.com/en/docs/tool-presets)**
+
 ## Installation
 
 ```sh
@@ -56,4 +58,4 @@ export function Example() {
 
 ## License
 
-MIT — see [LICENSE](../../LICENSE) and [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
+MIT — see [LICENSE](https://github.com/lorelum/lumen-ui/blob/main/LICENSE) and [THIRD_PARTY_NOTICES.md](https://github.com/lorelum/lumen-ui/blob/main/packages/tool-presets/THIRD_PARTY_NOTICES.md).

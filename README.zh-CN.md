@@ -1,6 +1,6 @@
 # LumenUI
 
-[English](README.md) · [简体中文](README.zh-CN.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [在线文档](https://ui.lorelum.com/) · [材质调参](https://ui.lorelum.com/lumen) · [llms.txt](https://ui.lorelum.com/llms.txt)
 
 ![LumenUI 工作台组件展示](apps/site/public/images/og-preview.png)
 
@@ -46,7 +46,7 @@ export function App() {
 }
 ```
 
-完整的 bun / pnpm / yarn 命令、Vite 配置、主题定制和扩展包用法见 [安装文档](apps/site/content/docs/installation.mdx)。
+完整的 bun / pnpm / yarn 命令、Vite 配置、主题定制和扩展包用法见 **[ui.lorelum.com/docs/installation](https://ui.lorelum.com/docs/installation)**。
 
 ## 仓库目录
 
