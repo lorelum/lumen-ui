@@ -13,8 +13,9 @@ export function dialogMaterial(color: MaterialColor): MaterialInput {
     ? {
         preset: "panel",
         tint: "var(--popover)",
+        blur: 14,
         edgeTintStrength: 0,
         foreground: "var(--popover-foreground)",
       }
-    : "panel";
+    : { preset: "panel", blur: 14 };
 }

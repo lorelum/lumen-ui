@@ -3,6 +3,7 @@ import { useEffect } from "react";
 type ScrollActivity = {
   timer: ReturnType<typeof setTimeout>;
   frame?: number;
+  fading: boolean;
 };
 
 function milliseconds(value: string) {
@@ -14,11 +15,19 @@ function milliseconds(value: string) {
 
 type ThumbHover = { x: number; y: number; frame?: number };
 
+/** Fast check that skips ordinary text/card nodes before any layout measurement. */
+function mayHaveNativeScrollbar(element: HTMLElement) {
+  const gapX = element.offsetWidth - element.clientWidth;
+  const gapY = element.offsetHeight - element.clientHeight;
+  if (gapX < 6 && gapY < 6) return false;
+  return element.scrollWidth > element.clientWidth || element.scrollHeight > element.clientHeight;
+}
+
 /** Match the fixed custom track and its explicit 24px minimum thumb. */
 function thumbAt(element: HTMLElement, clientX: number, clientY: number) {
-  if (element.scrollWidth <= element.clientWidth && element.scrollHeight <= element.clientHeight)
-    return { x: 0, y: 0 };
+  if (!mayHaveNativeScrollbar(element)) return { x: 0, y: 0 };
   const rect = element.getBoundingClientRect();
+  if (rect.width <= 0 || rect.height <= 0) return { x: 0, y: 0 };
   const styles = getComputedStyle(element);
   const x = (clientX - rect.left) * (element.offsetWidth / rect.width);
   const y = (clientY - rect.top) * (element.offsetHeight / rect.height);
@@ -30,56 +39,88 @@ function thumbAt(element: HTMLElement, clientX: number, clientY: number) {
   const height = element.offsetHeight - element.clientHeight - element.clientTop - borderBottom;
   const left = rtl ? borderLeft : element.clientLeft + element.clientWidth;
   const top = element.clientTop + element.clientHeight;
-  const thumbHeight = Math.min(
-    element.clientHeight,
-    Math.max(24, element.clientHeight ** 2 / element.scrollHeight),
-  );
-  const thumbWidth = Math.min(
-    element.clientWidth,
-    Math.max(24, element.clientWidth ** 2 / element.scrollWidth),
-  );
+  const thumbHeight =
+    element.scrollHeight > element.clientHeight
+      ? Math.min(
+          element.clientHeight,
+          Math.max(24, element.clientHeight ** 2 / element.scrollHeight),
+        )
+      : 0;
+  const thumbWidth =
+    element.scrollWidth > element.clientWidth
+      ? Math.min(element.clientWidth, Math.max(24, element.clientWidth ** 2 / element.scrollWidth))
+      : 0;
+  const maxScrollTop = Math.max(1, element.scrollHeight - element.clientHeight);
+  const maxScrollLeft = Math.max(1, element.scrollWidth - element.clientWidth);
   const thumbTop =
-    element.clientTop +
-    ((element.clientHeight - thumbHeight) * element.scrollTop) /
-      (element.scrollHeight - element.clientHeight);
+    element.clientTop + ((element.clientHeight - thumbHeight) * element.scrollTop) / maxScrollTop;
   const scrollLeft = rtl
     ? element.scrollWidth - element.clientWidth + element.scrollLeft
     : element.scrollLeft;
   const thumbLeft =
-    element.clientLeft +
-    ((element.clientWidth - thumbWidth) * scrollLeft) / (element.scrollWidth - element.clientWidth);
+    element.clientLeft + ((element.clientWidth - thumbWidth) * scrollLeft) / maxScrollLeft;
   return {
     x:
-      height > 0 && y >= top && y < top + height && x >= thumbLeft && x <= thumbLeft + thumbWidth
+      height > 0 &&
+      thumbWidth > 0 &&
+      y >= top &&
+      y < top + height &&
+      x >= thumbLeft &&
+      x <= thumbLeft + thumbWidth
         ? 1
         : 0,
     y:
-      width > 0 && x >= left && x < left + width && y >= thumbTop && y <= thumbTop + thumbHeight
+      width > 0 &&
+      thumbHeight > 0 &&
+      x >= left &&
+      x < left + width &&
+      y >= thumbTop &&
+      y <= thumbTop + thumbHeight
         ? 1
         : 0,
   };
+}
+
+/** Walk up to the owning [data-lumen-scrollbars] root without running selector matching on every ancestor. */
+function ownsScrollbarScope(element: HTMLElement, root: HTMLElement) {
+  let current: HTMLElement | null = element;
+  while (current) {
+    if (current.hasAttribute("data-lumen-scrollbars")) return current === root;
+    current = current.parentElement;
+  }
+  return false;
 }
 
 /** Observe native scrolling without intercepting input or owning scroll position. */
 export function useScrollbarActivity(root: HTMLElement | null) {
   useEffect(() => {
     if (!root) return;
+    const scopeRoot = root;
     const active = new Map<HTMLElement, ScrollActivity>();
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const supportsWebkitScrollbar = CSS.supports("selector(::-webkit-scrollbar)");
     root.setAttribute("data-lumen-scrollbars", "");
+
+    // Read theme timing tokens once from root instead of calling getComputedStyle on every scroll/move tick.
+    const rootStyles = getComputedStyle(root);
+    const hideDelay = milliseconds(rootStyles.getPropertyValue("--scrollbar-hide-delay")) || 1000;
+    const fadeDuration =
+      milliseconds(rootStyles.getPropertyValue("--scrollbar-fade-duration")) || 180;
+    const hoverDuration =
+      milliseconds(rootStyles.getPropertyValue("--scrollbar-hover-duration")) || 180;
+
     const hover = new Map<HTMLElement, ThumbHover>();
     let hovered: HTMLElement | null = null;
     let hoveredAxes = { x: 0, y: 0 };
-    let pointer: { x: number; y: number } | null = null;
+    let pointer: { x: number; y: number; target: HTMLElement | null } | null = null;
+    let pointerFrame: number | undefined;
 
     function animateHover(element: HTMLElement, target: { x: number; y: number }) {
       const state = hover.get(element) ?? { x: 0, y: 0 };
       if (state.frame !== undefined) cancelAnimationFrame(state.frame);
       hover.set(element, state);
       const from = { x: state.x, y: state.y };
-      const duration = reducedMotion.matches
-        ? 0
-        : milliseconds(getComputedStyle(element).getPropertyValue("--scrollbar-hover-duration"));
+      const duration = reducedMotion.matches ? 0 : hoverDuration;
       const start = performance.now();
       const update = (now: number) => {
         const progress = duration ? Math.min(1, (now - start) / duration) : 1;
@@ -106,17 +147,21 @@ export function useScrollbarActivity(root: HTMLElement | null) {
       if (element) animateHover(element, axes);
     }
 
-    function onPointerMove(event: PointerEvent) {
-      if (event.pointerType === "touch" || !CSS.supports("selector(::-webkit-scrollbar)")) return;
-      pointer = { x: event.clientX, y: event.clientY };
-      let element = event.target instanceof HTMLElement ? event.target : null;
-      while (element && element.closest("[data-lumen-scrollbars]") === root) {
-        const axes = element.hasAttribute("data-lumen-custom-scrollbar")
-          ? { x: 0, y: 0 }
-          : thumbAt(element, event.clientX, event.clientY);
-        if (axes.x || axes.y) {
-          setHovered(element, axes);
+    function inspectPointer() {
+      pointerFrame = undefined;
+      if (!pointer || !pointer.target) return;
+      let element: HTMLElement | null = pointer.target;
+      while (element) {
+        if (element !== root && element.hasAttribute("data-lumen-scrollbars")) {
+          setHovered(null);
           return;
+        }
+        if (!element.hasAttribute("data-lumen-custom-scrollbar")) {
+          const axes = thumbAt(element, pointer.x, pointer.y);
+          if (axes.x || axes.y) {
+            setHovered(element, axes);
+            return;
+          }
         }
         if (element === root) break;
         element = element.parentElement;
@@ -124,8 +169,24 @@ export function useScrollbarActivity(root: HTMLElement | null) {
       setHovered(null);
     }
 
+    function onPointerMove(event: PointerEvent) {
+      if (event.pointerType === "touch" || !supportsWebkitScrollbar || event.buttons !== 0) return;
+      pointer = {
+        x: event.clientX,
+        y: event.clientY,
+        target: event.target instanceof HTMLElement ? event.target : null,
+      };
+      if (pointerFrame === undefined) {
+        pointerFrame = requestAnimationFrame(inspectPointer);
+      }
+    }
+
     function onPointerLeave() {
       pointer = null;
+      if (pointerFrame !== undefined) {
+        cancelAnimationFrame(pointerFrame);
+        pointerFrame = undefined;
+      }
       setHovered(null);
     }
 
@@ -136,43 +197,57 @@ export function useScrollbarActivity(root: HTMLElement | null) {
       active.delete(element);
     }
 
+    function scheduleFade(element: HTMLElement, activity: ScrollActivity) {
+      const duration = reducedMotion.matches ? 0 : fadeDuration;
+      activity.timer = setTimeout(() => {
+        if (!duration) {
+          clear(element, activity);
+          return;
+        }
+        activity.fading = true;
+        const start = performance.now();
+        const fade = (now: number) => {
+          const opacity = Math.max(0, 1 - (now - start) / duration);
+          element.style.setProperty("--lumen-scrollbar-opacity", String(opacity));
+          if (opacity > 0) activity.frame = requestAnimationFrame(fade);
+          else clear(element, activity);
+        };
+        activity.frame = requestAnimationFrame(fade);
+      }, hideDelay);
+    }
+
     function onScroll(event: Event) {
       const element = event.target;
       if (
         !(element instanceof HTMLElement) ||
         element.hasAttribute("data-lumen-custom-scrollbar") ||
-        element.closest("[data-lumen-scrollbars]") !== root
+        !ownsScrollbarScope(element, scopeRoot)
       )
         return;
-      if (pointer) {
-        const axes = thumbAt(element, pointer.x, pointer.y);
-        if (axes.x || axes.y) setHovered(element, axes);
-        else if (hovered === element) setHovered(null);
-      }
+
       const previous = active.get(element);
-      if (previous) clear(element, previous);
+      if (previous && !previous.fading) {
+        // Already visible at opacity 1: simply re-arm hide timer with zero DOM/style writes.
+        clearTimeout(previous.timer);
+        scheduleFade(element, previous);
+        return;
+      }
+      if (previous) {
+        clearTimeout(previous.timer);
+        if (previous.frame !== undefined) cancelAnimationFrame(previous.frame);
+        previous.frame = undefined;
+        previous.fading = false;
+        element.style.setProperty("--lumen-scrollbar-opacity", "1");
+        scheduleFade(element, previous);
+        return;
+      }
+
       element.style.setProperty("--lumen-scrollbar-opacity", "1");
-      const styles = getComputedStyle(element);
-      const delay = milliseconds(styles.getPropertyValue("--scrollbar-hide-delay"));
-      const duration = reducedMotion.matches
-        ? 0
-        : milliseconds(styles.getPropertyValue("--scrollbar-fade-duration"));
       const activity: ScrollActivity = {
-        timer: setTimeout(() => {
-          if (!duration) {
-            clear(element, activity);
-            return;
-          }
-          const start = performance.now();
-          const fade = (now: number) => {
-            const opacity = Math.max(0, 1 - (now - start) / duration);
-            element.style.setProperty("--lumen-scrollbar-opacity", String(opacity));
-            if (opacity > 0) activity.frame = requestAnimationFrame(fade);
-            else clear(element, activity);
-          };
-          activity.frame = requestAnimationFrame(fade);
-        }, delay),
+        timer: undefined as unknown as ReturnType<typeof setTimeout>,
+        fading: false,
       };
+      scheduleFade(element, activity);
       active.set(element, activity);
     }
 
@@ -182,6 +257,7 @@ export function useScrollbarActivity(root: HTMLElement | null) {
     return () => {
       root.removeEventListener("pointermove", onPointerMove, true);
       root.removeEventListener("pointerleave", onPointerLeave);
+      if (pointerFrame !== undefined) cancelAnimationFrame(pointerFrame);
       for (const [element, state] of hover) {
         if (state.frame !== undefined) cancelAnimationFrame(state.frame);
         element.style.removeProperty("--lumen-scrollbar-hover-x");

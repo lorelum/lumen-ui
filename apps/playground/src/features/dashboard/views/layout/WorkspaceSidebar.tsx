@@ -30,7 +30,7 @@ export function WorkspaceSidebar({
   return (
     <aside
       className={cn(
-        "flex h-full min-h-0 flex-col overflow-hidden border-r border-black/[0.06] bg-white/58 backdrop-blur-2xl @max-[860px]:hidden dark:border-white/[0.08] dark:bg-zinc-950/58",
+        "flex h-full min-h-0 flex-col overflow-hidden border-r border-black/[0.06] bg-white/62 backdrop-blur-lg @max-[860px]:hidden dark:border-white/[0.08] dark:bg-zinc-950/62",
         embedded && "rounded-tl-[20px]",
       )}
       id="workspace-sidebar"

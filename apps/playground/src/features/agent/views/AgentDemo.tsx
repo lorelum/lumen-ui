@@ -43,7 +43,7 @@ export function AgentDemo({
       {!embedded && <AgentBackdrop region="shell" colorScheme={colorScheme} />}
       <AppShell.Navigation
         className={cn(
-          "relative border-r border-black/[0.06] bg-white/58 backdrop-blur-2xl dark:border-white/[0.08] dark:bg-zinc-950/58",
+          "relative border-r border-black/[0.06] bg-white/62 backdrop-blur-lg dark:border-white/[0.08] dark:bg-zinc-950/62",
           embedded && "rounded-tl-[20px]",
         )}
       >

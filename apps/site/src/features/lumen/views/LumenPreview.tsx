@@ -53,7 +53,7 @@ export function LumenPreview({ model }: { model: LumenModel }) {
         <div
           role="tablist"
           aria-label={isZh ? "选择预览样板" : "Select specimen target"}
-          className="inline-flex items-center gap-1 rounded-full border border-black/[0.08] bg-white/75 p-1 shadow-[0_8px_28px_-12px_rgba(0,0,0,0.18)] backdrop-blur-xl dark:border-white/12 dark:bg-zinc-900/75"
+          className="inline-flex items-center gap-1 rounded-full border border-black/[0.08] bg-white/80 p-1 shadow-[0_8px_28px_-12px_rgba(0,0,0,0.18)] backdrop-blur-md dark:border-white/12 dark:bg-zinc-900/80"
         >
           {materialTargets.map((target) => {
             const active = model.selectedTarget === target.id;
@@ -91,10 +91,10 @@ export function LumenPreview({ model }: { model: LumenModel }) {
                 onPointerDownCapture={() => model.selectTarget(target.id)}
                 onFocusCapture={() => model.selectTarget(target.id)}
                 className={cn(
-                  "flex w-full justify-center rounded-[36px] p-2 transition-all duration-200",
+                  "flex w-full justify-center rounded-[36px] p-2 transition-[box-shadow] duration-200",
                   active
                     ? "ring-2 ring-white/80 ring-offset-2 ring-offset-transparent dark:ring-white/45"
-                    : "opacity-88 hover:opacity-100",
+                    : "ring-1 ring-transparent hover:ring-white/40 dark:hover:ring-white/20",
                 )}
               >
                 {target.id === "button" && (
@@ -114,7 +114,7 @@ export function LumenPreview({ model }: { model: LumenModel }) {
 
       {/* Floating Background Switcher Dock (Bottom) */}
       <div className="relative z-10 flex justify-center px-4 pb-5">
-        <div className="inline-flex items-center gap-1 rounded-full border border-black/[0.08] bg-white/75 p-1 shadow-[0_8px_28px_-12px_rgba(0,0,0,0.18)] backdrop-blur-xl dark:border-white/12 dark:bg-zinc-900/75">
+        <div className="inline-flex items-center gap-1 rounded-full border border-black/[0.08] bg-white/80 p-1 shadow-[0_8px_28px_-12px_rgba(0,0,0,0.18)] backdrop-blur-md dark:border-white/12 dark:bg-zinc-900/80">
           {backgrounds.map((bg) => {
             const active = model.background === bg.value;
             return (

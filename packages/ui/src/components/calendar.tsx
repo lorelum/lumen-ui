@@ -36,6 +36,8 @@ export type CalendarProps = Omit<PropsBase, "mode" | "required"> &
 const calendarMaterial = {
   preset: "panel",
   tint: "var(--card)",
+  transmission: 0,
+  blur: 0,
   foreground: "var(--card-foreground)",
   edgeTintStrength: 0,
 } satisfies MaterialInput;

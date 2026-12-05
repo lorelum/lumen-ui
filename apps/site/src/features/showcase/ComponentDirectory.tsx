@@ -93,7 +93,7 @@ export function ComponentDirectory() {
     <section
       id="components"
       aria-labelledby="directory-title"
-      className="scroll-mt-20 py-14 sm:py-20"
+      className="scroll-mt-20 py-14 [contain-intrinsic-size:auto_420px] [content-visibility:auto] sm:py-20"
     >
       <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div>

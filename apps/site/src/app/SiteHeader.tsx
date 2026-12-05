@@ -217,7 +217,7 @@ export function SiteHeader({ fullWidth = false }: { fullWidth?: boolean }) {
   const { t } = useTranslation();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/88 backdrop-blur-md">
       <div
         className={cn(
           "mx-auto flex h-15 w-full items-center justify-between gap-4 px-5 sm:px-8",

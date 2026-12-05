@@ -22,6 +22,10 @@
   animation-direction: alternate-reverse;
 }
 
+.lumen-avatar-artwork:not([data-paused]) > g > g {
+  will-change: transform;
+}
+
 .lumen-avatar-artwork[data-paused] > g > g {
   animation-play-state: paused;
 }

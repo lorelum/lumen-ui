@@ -25,7 +25,7 @@ const LazyAgentDemo = lazy(() =>
 function ShowcaseLoadingFallback() {
   return (
     <div className="grid h-full grid-cols-[14rem_minmax(0,1fr)] max-[900px]:grid-cols-1">
-      <div className="flex flex-col gap-3 border-r border-black/[0.06] bg-white/58 p-4 backdrop-blur-2xl max-[900px]:hidden dark:border-white/[0.08] dark:bg-zinc-950/58">
+      <div className="flex flex-col gap-3 border-r border-black/[0.06] bg-white/62 p-4 backdrop-blur-lg max-[900px]:hidden dark:border-white/[0.08] dark:bg-zinc-950/62">
         <div className="flex items-center gap-3 py-2">
           <Skeleton className="size-9 rounded-full" />
           <div className="flex-1 space-y-1.5">
@@ -105,7 +105,7 @@ export function TemplateShowcase() {
           <div
             role="tablist"
             aria-label={t("showcase.demoSelectLabel")}
-            className="inline-flex items-center gap-1 rounded-full border border-black/[0.06] bg-white/80 p-1 shadow-[0_6px_24px_-12px_rgba(15,23,42,0.16)] backdrop-blur-xl dark:border-white/10 dark:bg-zinc-900/75"
+            className="inline-flex items-center gap-1 rounded-full border border-black/[0.06] bg-white/85 p-1 shadow-[0_6px_24px_-12px_rgba(15,23,42,0.16)] backdrop-blur-md dark:border-white/10 dark:bg-zinc-900/80"
           >
             {(["dashboard", "agent"] as const).map((key) => {
               const active = demo === key;
@@ -140,7 +140,7 @@ export function TemplateShowcase() {
           </div>
 
           {/* Quiet floating appearance capsule */}
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.06] bg-white/75 px-2 py-1 backdrop-blur-xl dark:border-white/10 dark:bg-zinc-900/70">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.06] bg-white/80 px-2 py-1 backdrop-blur-md dark:border-white/10 dark:bg-zinc-900/75">
             <button
               type="button"
               data-lumen-action=""

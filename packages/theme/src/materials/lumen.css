@@ -45,6 +45,30 @@
     var(--lumen-tint) calc(var(--lumen-fill) * 100%),
     transparent
   );
+  background-image: linear-gradient(
+    180deg,
+    rgb(0 0 0 / var(--lumen-surface-shade, calc(var(--lumen-highlight) * 0.1))),
+    transparent 78%
+  );
+  -webkit-backdrop-filter: var(--lumen-backdrop-filter, blur(var(--lumen-blur)) saturate(1.08));
+  backdrop-filter: var(--lumen-backdrop-filter, blur(var(--lumen-blur)) saturate(1.08));
+  /* 细外沿与横向偏移的轮廓在弧面交汇，避免用内暗边堆出厚重凸面。 */
+  box-shadow:
+    0 0 0 var(--lumen-edge-width) var(--lumen-edge-contour-color),
+    -0.5px 0 var(--lumen-edge-blur) -0.25px var(--lumen-edge-side-color),
+    0.5px 0 var(--lumen-edge-blur) -0.25px var(--lumen-edge-side-color),
+    var(--lumen-drop-shadow);
+}
+
+/* 控件表面独立于焦点状态；输入、选择与静止选中块共用。 */
+.lumen-material[data-material-surface="control"],
+.lumen-material:has(> .lumen-material-focus) {
+  --lumen-surface-shade: 0;
+  background-image: none;
+}
+
+/* 只有可交互材质在需要时绘制悬停柔光与按压提亮，静态容器不额外绘制多层渐变。 */
+.lumen-material[data-material-interactive] {
   background-image:
     linear-gradient(
       rgb(255 255 255 / var(--lumen-press-light)),
@@ -62,20 +86,6 @@
       rgb(0 0 0 / var(--lumen-surface-shade, calc(var(--lumen-highlight) * 0.1))),
       transparent 78%
     );
-  -webkit-backdrop-filter: var(--lumen-backdrop-filter, blur(var(--lumen-blur)) saturate(1.08));
-  backdrop-filter: var(--lumen-backdrop-filter, blur(var(--lumen-blur)) saturate(1.08));
-  /* 细外沿与横向偏移的轮廓在弧面交汇，避免用内暗边堆出厚重凸面。 */
-  box-shadow:
-    0 0 0 var(--lumen-edge-width) var(--lumen-edge-contour-color),
-    -0.5px 0 var(--lumen-edge-blur) -0.25px var(--lumen-edge-side-color),
-    0.5px 0 var(--lumen-edge-blur) -0.25px var(--lumen-edge-side-color),
-    var(--lumen-drop-shadow);
-}
-
-/* 控件表面独立于焦点状态；输入、选择与静止选中块共用。 */
-.lumen-material[data-material-surface="control"],
-.lumen-material:has(> .lumen-material-focus) {
-  --lumen-surface-shade: 0;
 }
 
 /* 控件共用接触阴影与柔和扩散阴影，不按样式或颜色拆分。 */
@@ -99,7 +109,8 @@
 .lumen-material[data-material-edge="none"] {
   box-shadow: var(--lumen-drop-shadow);
 }
-.lumen-material[data-material-edge="none"]::before {
+.lumen-material[data-material-edge="none"]::before,
+.lumen-material[data-material-highlight="none"]::before {
   display: none;
 }
 

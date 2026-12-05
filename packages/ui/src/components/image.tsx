@@ -96,6 +96,8 @@ function ImageRoot({
       : (material ?? {
           preset: "panel",
           tint: "var(--card)",
+          transmission: 0,
+          blur: 0,
           foreground: "var(--card-foreground)",
           edgeTintStrength: 0,
         }),

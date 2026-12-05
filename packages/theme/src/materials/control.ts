@@ -57,5 +57,11 @@ export function controlMaterial(
       shadow: 0,
     };
   }
-  return { preset: surface === "clear" ? "clear" : "balanced", ...edge, tint: fill, foreground };
+  return {
+    preset: surface === "clear" ? "clear" : "balanced",
+    ...edge,
+    tint: fill,
+    foreground,
+    blur: 0,
+  };
 }

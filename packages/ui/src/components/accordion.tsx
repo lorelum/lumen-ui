@@ -5,6 +5,8 @@ import { cn } from "cn";
 import { ChevronDown } from "lucide-react";
 import { type MaterialInput } from "../themes";
 
+import { panelMaterials } from "./shared/panel-material";
+
 export type AccordionProps<Value = string> = Omit<
   AccordionPrimitive.Root.Props<Value>,
   "orientation" | "loopFocus"
@@ -17,12 +19,7 @@ export type AccordionHeaderProps = AccordionPrimitive.Header.Props;
 export type AccordionTriggerProps = AccordionPrimitive.Trigger.Props;
 export type AccordionPanelProps = AccordionPrimitive.Panel.Props;
 
-const neutralPanel = {
-  preset: "panel",
-  tint: "var(--card)",
-  foreground: "var(--card-foreground)",
-  edgeTintStrength: 0,
-} satisfies MaterialInput;
+const neutralPanel = panelMaterials.default;
 
 function AccordionRoot<Value = string>({
   variant = "default",
