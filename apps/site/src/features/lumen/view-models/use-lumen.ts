@@ -1,6 +1,11 @@
 import { useState } from "react";
-import { exportLumenCss, type LumenParameters, type LumenBackground } from "../model/parameters";
 import { getLumenPreset, type LumenPresetId } from "@lorelum/lumen-ui/themes";
+import {
+  exportLumenCss,
+  exportLumenReact,
+  type LumenBackground,
+  type LumenParameters,
+} from "../model/parameters";
 import { materialTargets, type MaterialTargetId } from "../model/examples";
 import { defaultBackgroundSettings, type BackgroundSettings } from "../background/settings";
 
@@ -8,12 +13,13 @@ interface MaterialDraft {
   presetId: LumenPresetId;
   parameters: LumenParameters;
 }
+
 function createDraft(presetId: LumenPresetId): MaterialDraft {
   return {
     presetId,
     parameters: {
       ...getLumenPreset(presetId).parameters,
-      radius: presetId === "panel" || presetId === "smoked" ? 32 : 26,
+      radius: presetId === "panel" || presetId === "smoked" ? 28 : 24,
     },
   };
 }
@@ -27,7 +33,8 @@ export function useLumen() {
   }));
   const [animation, setAnimation] = useState<BackgroundSettings>(defaultBackgroundSettings);
   const [background, setBackground] = useState<LumenBackground>("spectrum");
-  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
+  const [copyMode, setCopyMode] = useState<"idle" | "css" | "react" | "failed">("idle");
+
   const draft = materials[selectedTarget];
   const parameters = draft.parameters;
   const preset = getLumenPreset(draft.presetId);
@@ -43,25 +50,32 @@ export function useLumen() {
         parameters: { ...current[selectedTarget].parameters, [key]: value },
       },
     }));
-    setCopyStatus("idle");
+    setCopyMode("idle");
   }
 
   function selectPreset(id: LumenPresetId) {
     setMaterials((current) => ({ ...current, [selectedTarget]: createDraft(id) }));
-    setCopyStatus("idle");
+    setCopyMode("idle");
   }
 
   function updateAnimation(patch: Partial<BackgroundSettings>) {
     setAnimation((current) => ({ ...current, ...patch }));
   }
 
-  async function copy() {
+  async function copy(format: "css" | "react" = "css"): Promise<boolean> {
     const target = materialTargets.find((item) => item.id === selectedTarget)!;
+    const snippet =
+      format === "react"
+        ? exportLumenReact(parameters, preset.id)
+        : exportLumenCss(parameters, target.selector);
     try {
-      await navigator.clipboard.writeText(exportLumenCss(parameters, target.selector));
-      setCopyStatus("copied");
+      await navigator.clipboard.writeText(snippet);
+      setCopyMode(format);
+      window.setTimeout(() => setCopyMode("idle"), 1800);
+      return true;
     } catch {
-      setCopyStatus("failed");
+      setCopyMode("failed");
+      return false;
     }
   }
 
@@ -73,7 +87,7 @@ export function useLumen() {
     selectedTarget,
     selectTarget: (id: MaterialTargetId) => {
       selectTarget(id);
-      setCopyStatus("idle");
+      setCopyMode("idle");
     },
     selectPreset,
     animation,
@@ -81,12 +95,13 @@ export function useLumen() {
     update,
     background,
     setBackground,
-    copyStatus,
+    copyMode,
     copy,
     reset: () => {
       setMaterials((current) => ({ ...current, [selectedTarget]: createDraft(preset.id) }));
-      setCopyStatus("idle");
+      setCopyMode("idle");
     },
   };
 }
+
 export type LumenModel = ReturnType<typeof useLumen>;

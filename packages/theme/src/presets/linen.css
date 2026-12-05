@@ -25,10 +25,10 @@
   --card-foreground: var(--surface-foreground);
   --popover: var(--surface);
   --popover-foreground: var(--surface-foreground);
-  --brand: #007aff;
+  --brand: #2296f8;
   --brand-ink: var(--brand-700);
   --primary: var(--brand);
-  --primary-foreground: var(--neutral-950);
+  --primary-foreground: #ffffff;
   --material-clear-tint: var(--neutral-50);
   --material-balanced-tint: var(--neutral-100);
   --material-panel-tint: var(--neutral-50);
@@ -58,6 +58,7 @@
   --accent: color-mix(in srgb, currentColor 6%, transparent);
   --accent-foreground: var(--neutral-950);
   --destructive: #ff3b30;
+  --destructive-foreground: #ffffff;
   --separator-opacity: 12%;
   --border: var(--neutral-200);
   --input: var(--neutral-300);
@@ -107,10 +108,11 @@
     from var(--surface) var(--control-glass-lightness) min(c, var(--control-glass-chroma)) h
   );
   --surface-solid: oklch(from var(--surface) 1 c h);
-  --brand: #0a84ff;
+  --brand: #52b2ff;
   --brand-ink: var(--brand-300);
   --primary: var(--brand);
-  --primary-foreground: var(--neutral-950);
+  --primary-foreground: #091524;
+  --control-checked-foreground: #091524;
   --material-clear-tint: var(--neutral-800);
   --material-balanced-tint: var(--neutral-500);
   --material-panel-tint: var(--neutral-800);
@@ -128,6 +130,7 @@
   --muted-foreground: var(--neutral-400);
   --accent-foreground: var(--neutral-50);
   --destructive: #ff453a;
+  --destructive-foreground: #ffffff;
   --border: var(--neutral-700);
   --input: var(--neutral-600);
   --ring: var(--primary);

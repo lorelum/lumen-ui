@@ -9,7 +9,7 @@ import {
   type RegistryComponentName,
   type RegistryFile,
   type RegistryItem,
-} from "./components";
+} from "./components.ts";
 
 export const registryProComponents = {
   "app-shell": "LumenUI AppShell",

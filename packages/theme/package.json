@@ -1,7 +1,8 @@
 {
   "name": "@lorelum/lumen-ui-theme",
   "version": "0.0.1-alpha.0",
-  "license": "UNLICENSED",
+  "private": true,
+  "license": "MIT",
   "files": [
     "dist",
     "README.md"

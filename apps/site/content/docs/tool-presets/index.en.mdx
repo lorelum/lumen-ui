@@ -1,0 +1,52 @@
+---
+title: Tool Presets
+description: Map host tool calls to structured file reads, unified diffs, terminal output, and custom detail views.
+icon: Blocks
+---
+
+## Installation
+
+`@lorelum/lumen-ui-tool-presets` is an optional npm extension built for `ToolCall` and `Conversation` (distributed as an npm package only, separate from shadcn source files):
+
+<InstallCommand
+  kind="pkg-add"
+  args="@lorelum/lumen-ui @lorelum/lumen-ui-tool-presets @pierre/diffs"
+/>
+
+Complete the base [Installation](/en/docs/installation) first, then add the extension's build output to your Tailwind CSS v4 `@source` directives:
+
+```css
+@source "../node_modules/@lorelum/lumen-ui-tool-presets/dist";
+```
+
+For local repository development, run `bun run pack` and install both generated `.tgz` archives from `artifacts/` alongside `@pierre/diffs`.
+
+## Usage
+
+<ComponentPreview name="tool-presets/read/basic" />
+
+## Examples
+
+### Custom web results
+
+Use `kind: "custom"` to keep host result types intact while composing links, icons, or domain-specific views with `ReactNode`. In the preview below, `count: 1` represents one search invocation rather than the number of returned links.
+
+<ComponentPreview name="tool-presets/custom" />
+
+### Available presets
+
+- [Command](/en/docs/tool-presets/command): Recorded command strings, stdout/stderr output, and exit codes.
+- [Edit](/en/docs/tool-presets/edit): Unified patches or multi-file before/after snapshots rendered with `@pierre/diffs`.
+- [Read](/en/docs/tool-presets/read): File contents, empty states, and expandable previews.
+
+## API
+
+### useToolPresetProps
+
+`getPreset` explicitly maps typed host tool calls; return `undefined` for unrecognized tools. Spread the returned props directly onto `ToolCall` or `ToolCall.Item`. The hook only formats existing snapshots — it never executes tools or reads from disk. Call-level `metadata` takes precedence over preset defaults.
+
+<PropsTable name="tool-presets-options" />
+
+### ToolPreset.custom
+
+<PropsTable name="tool-presets-custom" />

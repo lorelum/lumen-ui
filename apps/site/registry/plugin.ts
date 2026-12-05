@@ -4,13 +4,13 @@ import {
   registryComponents,
   registrySources,
   type RegistryComponentName,
-} from "../../../scripts/registry/items/components";
+} from "../../../scripts/registry/items/components.ts";
 import {
   createProRegistry,
   proRegistrySources,
   registryProComponents,
   type RegistryProComponentName,
-} from "../../../scripts/registry/items/pro";
+} from "../../../scripts/registry/items/pro.ts";
 
 const names = Object.keys(registryComponents) as RegistryComponentName[];
 const proNames = Object.keys(registryProComponents) as RegistryProComponentName[];

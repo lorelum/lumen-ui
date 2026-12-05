@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 
 export interface RegistryFile {
   path: string;
-  type: "registry:ui" | "registry:lib";
+  type: "registry:ui" | "registry:lib" | "registry:file";
   target: string;
   content: string;
 }
@@ -19,6 +19,7 @@ export interface RegistryItem {
 }
 
 const themeRoot = new URL("../../../packages/theme/src/", import.meta.url);
+const notices = new URL("../../../packages/ui/THIRD_PARTY_NOTICES.md", import.meta.url);
 export const registryComponents = {
   "token-counter": "LumenUI TokenCounter",
   shimmer: "LumenUI Shimmer",
@@ -104,6 +105,7 @@ const styles = [
 ];
 
 export const registrySources = [
+  notices,
   new URL("shared/use-surface-material.ts", componentRoot),
   new URL("shared/panel-material.ts", componentRoot),
   new URL("shared/textarea-control.tsx", componentRoot),
@@ -188,6 +190,12 @@ export const themeRegistryCss = { '@import "@/lib/lumen/theme.css"': {} };
 
 export function createThemeRegistryFiles(): RegistryFile[] {
   return [
+    {
+      path: "lib/lumen/THIRD_PARTY_NOTICES.md",
+      type: "registry:file",
+      target: "@lib/lumen/THIRD_PARTY_NOTICES.md",
+      content: readFileSync(notices, "utf8"),
+    },
     {
       path: "lib/lumen/index.ts",
       type: "registry:lib",

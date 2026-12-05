@@ -9,15 +9,17 @@ export function AgentHeader({
   onToggleSidebar,
   onNewConversation,
   appearanceControl,
+  embedded = false,
 }: {
   title: string;
   collapsed: boolean;
   onToggleSidebar: () => void;
   onNewConversation: () => void;
   appearanceControl: ReactNode;
+  embedded?: boolean;
 }) {
   return (
-    <PageHeader>
+    <PageHeader variant={embedded ? "plain" : "default"}>
       <PageHeader.Leading>
         <Button
           variant="glass"
@@ -31,7 +33,16 @@ export function AgentHeader({
         </Button>
       </PageHeader.Leading>
       <PageHeader.Content>
-        <PageHeader.Title>{title}</PageHeader.Title>
+        {embedded ? (
+          <h3
+            data-slot="page-header-title"
+            className="text-base leading-6 font-medium tracking-tight text-inherit [overflow-wrap:anywhere]"
+          >
+            {title}
+          </h3>
+        ) : (
+          <PageHeader.Title>{title}</PageHeader.Title>
+        )}
       </PageHeader.Content>
       <PageHeader.Actions>
         <Button variant="glass" color="default" size="sm" onClick={onNewConversation}>

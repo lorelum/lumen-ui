@@ -1,0 +1,145 @@
+---
+title: Materials
+description: Apply Linen optical glass presets, tune physical parameters, and build custom glass surfaces with useMaterial.
+icon: Layers
+---
+
+## Material presets
+
+Neutral controls render with LumenUI's glass surface out of the box (white tint in light mode, neutral dark gray in dark mode). Override any supporting component's surface with the `material` prop:
+
+```tsx
+import { Button } from "@lorelum/lumen-ui";
+
+<Button variant="glass" color="default">
+  Glass
+</Button>;
+```
+
+| Preset     | Visual character                                    |
+| ---------- | --------------------------------------------------- |
+| `clear`    | High transmission, light backdrop blur              |
+| `balanced` | Stronger frosted fill and medium blur               |
+| `tinted`   | Solid brand accent with high-contrast text          |
+| `danger`   | Solid semantic danger surface                       |
+| `panel`    | Denser fill and deeper blur for cards and popovers  |
+| `smoked`   | Dark translucent surface with light foreground text |
+
+## Tuning parameters
+
+Pass an object to override individual parameters on top of any preset:
+
+```tsx
+<Button color="default" material={{ preset: "balanced", blur: 12, highlight: 30 }}>
+  Balanced
+</Button>
+```
+
+| Parameter          | Purpose                                                      | Range / type       |
+| ------------------ | ------------------------------------------------------------ | ------------------ |
+| `tint`             | Surface and edge tint color                                  | Any CSS color      |
+| `edgeTint`         | Independent edge specular color (defaults to `tint`)         | Any CSS color      |
+| `edgeTintStrength` | Edge tint ratio (`24` when tinted, `0` for neutral specular) | `0–100`            |
+| `transmission`     | Transparency amount (higher = clearer)                       | `0–100`            |
+| `blur`             | Backdrop blur radius                                         | `px` (`>= 0`)      |
+| `highlight`        | Edge specular reflection intensity                           | `0–100`            |
+| `edgeSoftness`     | Softness of edge reflection                                  | `px` (`>= 0`)      |
+| `shadow`           | Ambient drop shadow intensity                                | `0–100`            |
+| `foreground`       | Text and icon foreground color                               | Optional CSS color |
+
+Experiment live with every parameter in the [Material Tuner](/en/lumen).
+
+## Global preset overrides
+
+Customize presets globally via `defineTheme` and pass the result to `LumenProvider`:
+
+```tsx
+import { defineTheme, LumenProvider } from "@lorelum/lumen-ui/themes";
+
+const theme = defineTheme({
+  materials: {
+    clear: {
+      blur: 4,
+      highlight: 30,
+      dark: { highlight: 24 },
+    },
+  },
+});
+
+export function App() {
+  return (
+    <LumenProvider theme={theme}>
+      <Application />
+    </LumenProvider>
+  );
+}
+```
+
+## Custom components with `useMaterial`
+
+Call `useMaterial()` and spread the returned attributes (`className`, `style`, `data-material`) onto your own DOM element:
+
+```tsx
+import { cn } from "cn";
+import { useMaterial } from "@lorelum/lumen-ui/themes";
+
+export function Surface() {
+  const material = useMaterial(
+    {
+      preset: "panel",
+      tint: "var(--card)",
+      foreground: "var(--card-foreground)",
+      edgeTintStrength: 0,
+    },
+    { surface: "control", shadow: "md", interactive: false },
+  );
+
+  return (
+    <section {...material} className={cn(material.className, "rounded-2xl p-6")}>
+      Custom surface
+    </section>
+  );
+}
+```
+
+Edge specular highlights are rendered with `::before`, while interactive pointer illumination lives in the background layer — leaving `::after` free for your own styles.
+
+### Pointer illumination
+
+Interactive controls (`Button`, `Input`, `Select.Trigger`) emit a subtle pointer-following highlight by default. Set `{ interactive: false }` on static panels, cards, or popovers. Pointer illumination respects `prefers-reduced-motion` and disables automatically on disabled controls.
+
+### Combining material and color
+
+Combine `material` with semantic or arbitrary CSS colors:
+
+```tsx
+<Button material="clear" color="primary">
+  Primary
+</Button>
+```
+
+```tsx
+const surface = useMaterial("clear", { color: "primary" });
+```
+
+Color precedence is `material.tint` → non-default `color` → preset / theme defaults. Large containers like `Table` use `colorTone: "subtle"` for low-chroma surface fills.
+
+## Registering custom presets
+
+Extend an existing preset with `extends` and augment `MaterialRegistry` for full TypeScript autocomplete:
+
+```ts
+declare module "@lorelum/lumen-ui/themes" {
+  interface MaterialRegistry {
+    frostedBanner: true;
+  }
+}
+```
+
+<ComponentPreview name="theme-materials" />
+
+## Edges, shadows, and focus
+
+- **Edge control (`edge`)**: Pass `edge: "none"` for structural panes (`Sidebar`, `PageHeader`) that keep real glass blur without a full perimeter rim.
+- **Shadows (`shadow`)**: Pick `sm` (controls), `md` (cards), `lg` (dialogs and menus), or `none`, synced to `--shadow-sm` / `--shadow-md` / `--shadow-lg`.
+- **Focus layer (`MaterialFocus`)**: Place `<MaterialFocus active={focused} />` inside any positioned glass surface to illuminate its existing rim and soft outer glow without adding a disjointed outline ring.

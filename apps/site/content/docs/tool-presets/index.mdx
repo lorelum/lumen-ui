@@ -1,24 +1,25 @@
 ---
 title: 工具预设接入
-description: 把宿主工具调用映射为文件、命令和自定义详情。
+description: 把宿主工具调用映射为文件读取、代码差异、命令输出与自定义结果视图。
 icon: Blocks
 ---
 
 ## 安装
 
-`@lorelum/lumen-ui-tool-presets` 是独立 npm 扩展，配合 `@lorelum/lumen-ui` 的 ToolCall 使用。扩展只通过 npm 安装，不提供 shadcn 源码；使用预设时安装扩展及其 peers：
+`@lorelum/lumen-ui-tool-presets` 是独立 npm 扩展，配合 `@lorelum/lumen-ui` 的 `ToolCall` 与 `Conversation` 使用（仅通过 npm 包提供，不随 shadcn 源码安装）：
 
-```bash
-bun add @lorelum/lumen-ui @lorelum/lumen-ui-tool-presets @pierre/diffs
-```
+<InstallCommand
+  kind="pkg-add"
+  args="@lorelum/lumen-ui @lorelum/lumen-ui-tool-presets @pierre/diffs"
+/>
 
-首次使用请先完成 [安装配置](/docs/installation)。
-
-Tailwind CSS v4 消费者需要扫描扩展包的构建产物。将下面的路径加入导入 Tailwind 的 CSS 文件，并按 CSS 文件的位置调整相对路径：
+首次使用请先完成 [安装配置](/docs/installation)。在全局 Tailwind CSS v4 入口中追加扫描路径（按 CSS 文件位置调整相对路径）：
 
 ```css
 @source "../node_modules/@lorelum/lumen-ui-tool-presets/dist";
 ```
+
+本地仓库试用时，可运行 `bun run pack` 并在消费项目中安装 `artifacts/` 下的两个 `.tgz` 归档及 `@pierre/diffs`。
 
 ## 用法
 

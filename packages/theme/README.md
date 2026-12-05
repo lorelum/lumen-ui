@@ -4,7 +4,7 @@ LumenUI 的主题源，提供语义变量、Tailwind v4 映射及唯一预设 **
 
 ## 色彩与组件
 
-默认品牌色为 `#007AFF`。设置 `--brand` 可改变品牌色阶、Primary 和焦点提示。背景、正文、边框使用独立中性灰阶。普通组件共用 `--surface` / `--surface-foreground`，默认填充按用途读取 `--surface-control`、`--card`、`--popover`：亮色以白色为基础，暗色控件使用较浅灰、面板和弹层使用深灰。显式传入 `material` 时采用该材质的完整配色。危险、成功和警告保持独立语义色。
+默认品牌色为天青蓝（亮色 `#2296f8` 配白字，暗色 `#52b2ff` 配深墨字 `#091524`）。设置 `--brand` 可改变品牌色阶、Primary 和焦点提示。背景、正文、边框使用独立中性灰阶。普通组件共用 `--surface` / `--surface-foreground`，默认填充按用途读取 `--surface-control`、`--card`、`--popover`：亮色以白色为基础，暗色控件使用较浅灰、面板和弹层使用深灰。显式传入 `material` 时采用该材质的完整配色。危险、成功和警告保持独立语义色。
 
 Button 的外观与颜色分开：`variant` 为 `solid`、`glass`、`clear`、`flat`，`color` 支持 `default`、`primary`、`danger` 和自定义 CSS 颜色。组件展示文字与示例属性对应，英文首字母大写，例如样式用 Solid、颜色用 Primary、尺寸用 Small、材质用 Clear。
 
@@ -28,7 +28,7 @@ const theme = defineTheme({
     },
   },
   variables: {
-    default: { "--brand": "#007AFF" },
+    default: { "--brand": "#2296f8" },
   },
 });
 
@@ -47,7 +47,7 @@ const theme = defineTheme({
 
 ## 外观参数
 
-`appearanceStyle(settings)` 将 preset、mode、color 和 radius 转成作用域根上的 CSS 变量。`defaultAppearance` 是默认参数；`colorSchemes` 提供品牌蓝、中性灰两种颜色方案，`radiusOptions` 提供 8、16、24 三档。默认品牌蓝直接继承 Linen CSS，不在 JavaScript 中维护第二份默认色值。
+`appearanceStyle(settings)` 将 preset、mode、color 和 radius 转成作用域根上的 CSS 变量。`defaultAppearance` 是默认参数；`colorSchemes` 提供天青蓝（`blue`）与曜石黑（`obsidian`）两套颜色方案，`radiusOptions` 提供 8、16、24 三档。默认天青蓝直接继承 Linen CSS；曜石黑在亮色下使用深炭黑配浅字、在暗色下自动反转为霜白配深字。
 
 这些是 Linen 内的参数，不是新的预设。默认 16px 保留胶囊控件，其他档位通过 `--control-radius` 调整控件圆角，同时调整面板基础半径。模式由应用传入 `LumenProvider`；偏好持久化与 iframe 通信仍由应用负责。
 

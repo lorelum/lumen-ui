@@ -8,19 +8,27 @@
 @source "./";
 
 :root {
-  --color-fd-primary: #0062cc;
-  --color-fd-primary-foreground: #fff;
+  --color-fd-primary: #1a84e0;
+  --color-fd-primary-foreground: #ffffff;
   --color-fd-background: #fff;
   --color-fd-muted: #f5f5f7;
   --color-fd-border: #e5e5ea;
   --font-sans: "Inter Variable", "PingFang SC", ui-sans-serif, system-ui, sans-serif;
 }
 .dark {
-  --color-fd-primary: #70b5ff;
-  --color-fd-primary-foreground: #1c1c1c;
+  --color-fd-primary: #5cb4ff;
+  --color-fd-primary-foreground: #091524;
   --color-fd-background: #1c1c1c;
   --color-fd-muted: #272729;
   --color-fd-border: #38383c;
+}
+:root[data-color-scheme="obsidian"] {
+  --color-fd-primary: #18181b;
+  --color-fd-primary-foreground: #fafafa;
+}
+.dark[data-color-scheme="obsidian"] {
+  --color-fd-primary: #f4f4f5;
+  --color-fd-primary-foreground: #111113;
 }
 body {
   margin: 0;

@@ -30,11 +30,13 @@ location / {
 
 服务器的目录索引应使用 index.html，使 `/examples/agent/`、`/examples/dashboard/` 命中自己的 HTML。不要把 demo 路径统一改写为站点首页。
 
+部署时保留 `licenses/bundled.md` 和 `licenses/inter.txt`：前者记录随站点打包的 JavaScript 依赖许可，后者是自托管 Inter 字体的完整 OFL 许可。
+
 ## 文档开发
 
 先在 `src/examples` 编写真实 TSX，再使用 `ComponentPreview` 引用。预览下方的 Expand code 展开同一个文件原文；参数定义放在 `features/documentation/model/props.ts`，使用 `PropsTable` 展示。中文 MDX 位于 `content/docs`，组件目录通过 meta.json 排序。
 
-`PreviewSurface` 应用外观并为弹层提供同树容器，`AppearanceControls` 共用外观上下文与 Playground 的外观字段。首页的 `ExampleShowcase` 选择 demo，`ExampleFrame` 用同源消息更新模式、颜色、圆角与 pointer，不重载当前页面；iframe 的演示内容归 Playground 管理。
+`PreviewSurface` 应用外观并为弹层提供同树容器，`AppearanceControls` 共用外观上下文与 Playground 的外观字段。首页的 `TemplateShowcase` 通过懒加载直接内嵌渲染 Playground 的 `DashboardDemo` / `AgentDemo`，与站点共享同一外观上下文且不阻塞首屏包体积，同时保留独立示例页用于新窗口打开。
 
 具名预设只有 Linen。颜色方案、基础圆角和亮暗模式是参数。文档 chrome 与组件预览共享模式，改变外观不会修改默认主题源文件。
 

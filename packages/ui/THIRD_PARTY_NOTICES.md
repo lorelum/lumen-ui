@@ -1,6 +1,6 @@
 # 第三方声明
 
-本目录的组件通过官方 shadcn CLI 从 @shadcn registry 引入，基于 Base UI；Chart 组件组合 Recharts。以下许可适用于相关上游代码，不代表 LumenUI 自有代码已采用同一许可。
+本目录的组件通过官方 shadcn CLI 从 @shadcn registry 引入，基于 Base UI；Chart 组件组合 Recharts。LumenUI 自有代码采用 MIT 许可证，以下第三方代码和运行依赖遵循各自的许可证。
 
 ## shadcn/ui — MIT
 

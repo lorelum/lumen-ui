@@ -1,33 +1,38 @@
-# LumenUI Tool Presets
+# @lorelum/lumen-ui-tool-presets
 
-为 ToolCall 和 Conversation 提供 Read、Edit、Command 的展示预设。工具名与业务数据由调用方显式适配，扩展不执行工具。
+Optional presentation presets (`read`, `edit`, `command`, and `custom`) for LumenUI's `ToolCall` and `Conversation` components. Maps host tool snapshots into structured file views, unified diffs (via `@pierre/diffs`), and terminal output without executing tools.
 
-## 安装
+## Installation
 
 ```sh
-bun add @lorelum/lumen-ui @lorelum/lumen-ui-tool-presets @pierre/diffs
+npm install @lorelum/lumen-ui @lorelum/lumen-ui-tool-presets @pierre/diffs
 ```
 
-沿用 LumenUI 的主题配置，在全局 Tailwind CSS 中增加扫描路径（相对 CSS 文件调整）：
+Add the package output to your Tailwind CSS v4 `@source` directives alongside `@lorelum/lumen-ui`:
 
 ```css
+@import "tailwindcss";
+@import "@lorelum/lumen-ui/theme.css";
+@source "../node_modules/@lorelum/lumen-ui/dist";
 @source "../node_modules/@lorelum/lumen-ui-tool-presets/dist";
 ```
 
-## 使用
+## Usage
 
 ```tsx
 import { ToolCall } from "@lorelum/lumen-ui/pro/tool-call";
 import { useToolPresetProps } from "@lorelum/lumen-ui-tool-presets";
+
 const calls = [
   {
-    id: "read",
+    id: "read-1",
     toolName: "Read",
     status: "completed" as const,
     input: { path: "src/app.ts" },
     output: 'export const name = "Lumen";',
   },
 ];
+
 export function Example() {
   const props = useToolPresetProps(calls, {
     getPreset: (call) => ({
@@ -37,10 +42,18 @@ export function Example() {
       language: "typescript",
     }),
   });
+
   return <ToolCall calls={calls} {...props} />;
 }
 ```
 
-Read 的文件名显示在调用行，完整路径通过 Tooltip 查看；展开只显示内容。Edit 接受 unified patch 或 before/after 文件数组，显示真实增删统计和 Pierre diff。Command 展示命令与输出，不重复参数 JSON。custom、renderLabel、renderDetails 保留宿主自定义能力。
+- **Read**: Shows the filename inline with full path tooltip; expands to display file content.
+- **Edit**: Accepts unified patches or before/after file snapshots with line counts and `@pierre/diffs` rendering.
+- **Command**: Renders the command string, terminal output, and exit status cleanly.
+- **Custom**: Preserves host-defined types via `kind: "custom"` and `renderLabel` / `renderDetails`.
 
-此扩展仅通过 npm 包消费，不包含在主包或 shadcn ToolCall 源码安装中。React、LumenUI 与 @pierre/diffs 为 peer dependencies。
+`react`, `@lorelum/lumen-ui`, and `@pierre/diffs` are declared as peer dependencies.
+
+## License
+
+MIT — see [LICENSE](../../LICENSE) and [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).

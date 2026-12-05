@@ -1,0 +1,27 @@
+name: 缺陷报告
+description: 报告可复现的组件、安装或文档问题。
+body:
+  - type: markdown
+    attributes:
+      value: 请一次报告一个问题。不要填写凭据、真实数据或安全漏洞详情。
+  - type: textarea
+    id: behavior
+    attributes:
+      label: 预期和实际结果
+      description: 哪个组件或页面有问题？预期发生什么，实际发生了什么？
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 最小复现
+      description: 提供可运行的复现链接，或能独立执行的步骤与最小代码。
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 版本与环境
+      description: 写明 LumenUI 版本或 commit、npm 或 shadcn 安装方式，以及相关浏览器或构建工具版本。
+    validations:
+      required: true

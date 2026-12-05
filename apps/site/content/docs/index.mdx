@@ -1,22 +1,21 @@
 ---
 title: 介绍
-description: LumenUI 是基于 shadcn/ui 和 Base UI 的 React 组件库，提供组件、主题和表面材质。
+description: 基于 Base UI、shadcn/ui 与 Tailwind CSS v4 的开源 React 组件库，提供 52 个基础组件、13 个 AI 工作台 Pro 组件与 Linen 光学玻璃材质。
 icon: BookOpen
 ---
 
-LumenUI 提供 React 组件及其样式，基于 shadcn/ui 和 Base UI，使用 TypeScript 和 Tailwind CSS v4。支持通过 shadcn CLI 安装组件源码，也可以使用 npm 组件包。
+LumenUI 是一套面向现代应用与 AI 工作台的开源 React 组件库（MIT 协议），基于 Base UI、shadcn/ui 与 Tailwind CSS v4 构建。同一套组件既支持通过 shadcn CLI 按需拷贝源码，也可以直接安装 `@lorelum/lumen-ui` npm 包。
 
-## 提供哪些功能
+## 核心能力
 
-- **组件**：按钮、输入框、选择器、表格、卡片、对话框等。每篇组件文档包含交互预览、代码示例和参数表。
-- **主题**：内置 Linen，支持亮暗模式。通过 CSS 变量定制颜色、圆角等 token，也可以在局部使用不同配置。
-- **材质**：提供玻璃表面预设，可以调整透光、模糊、高光和阴影。内置组件和自定义 React 组件可以使用同一套材质配置。
+- **52 个基础组件**：覆盖表单、操作、浮层、表格、图表、Markdown、CodeBlock、TokenCounter 等原子控件。所有复合组件采用点式子部件 API（如 `Card.Header`、`Dialog.Content`、`Tabs.List`），每篇文档均提供实时预览、源码和参数表。
+- **13 个 AI 工作台 Pro 组件**：包含 `AppShell`、`Conversation`、`Message`、`PromptInput`、`ModelSelector`、`Reasoning`、`ToolCall`、`ToolConfirmation`、`Plan`、`Question`、`Sources`、`Sidebar` 与 `PageHeader`。组件只拥有界面交互状态，不绑定特定模型 SDK、路由或后端协议。
+- **Linen 光学玻璃材质**：内置 `clear`、`balanced`、`panel`、`smoked`、`tinted`、`danger` 表面预设，通过 `LumenProvider` 与 `useMaterial()` 统一控制透射、模糊、边缘高光、指针跟随柔光和亮暗主题。
+- **可选 Tool Presets**：通过独立扩展包 `@lorelum/lumen-ui-tool-presets`，把宿主工具调用映射为文件读取、代码差异（基于 `@pierre/diffs`）与命令行输出视图。
 
-Pro 提供 AppShell 等组合组件，处理固定视口和内容滚动等可复用布局。页面内容、路由、数据请求和业务状态由应用实现。
+## 快速示例
 
-## 安装后如何使用
-
-按照 [安装](/docs/installation) 配好依赖、样式和应用根节点后，在页面中直接使用组件：
+按 [安装指南](/docs/installation) 配好样式与 `LumenProvider` 后，即可直接使用组件：
 
 ```tsx
 import { Button } from "@lorelum/lumen-ui";
@@ -26,11 +25,11 @@ export function App() {
 }
 ```
 
-## 查阅文档
+## 文档导航
 
-- [安装](/docs/installation)：安装依赖、配置 Vite 和引入 CSS。
-- [主题使用与定制](/docs/theme)：切换亮暗模式，修改公共 token。
-- [材质](/docs/theme/materials)：给组件添加材质，调整参数或定义预设。
-- [组件](/docs/components/button)：按需查看用法、状态和参数。
+- [安装](/docs/installation)：选择 shadcn 源码或 npm 包接入，配置 Tailwind CSS v4 与 `LumenProvider`。
+- [主题使用与定制](/docs/theme)：切换亮暗模式、调整品牌色、圆角、滚动条与语义 token。
+- [材质](/docs/theme/materials)：调整玻璃表面参数，或在自定义 React 组件上使用 `useMaterial()`。
+- [基础组件](/docs/components/button) · [Pro 组件](/docs/pro/conversation) · [工具预设](/docs/tool-presets)：查看交互预览与 API。
 
-[Agent 与 Dashboard 示例](/#example) 使用库里的组件组成展示页面，可以切换外观，查看实际组合效果。
+首页中的 [Agent 工作台与 Dashboard 示例](/#example) 全部由本库组件构建，支持在线切换亮暗模式、品牌色与圆角观察组合效果。

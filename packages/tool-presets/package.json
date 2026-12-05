@@ -1,8 +1,22 @@
 {
   "name": "@lorelum/lumen-ui-tool-presets",
   "version": "0.0.1-alpha.0",
-  "description": "LumenUI 工具调用展示预设",
-  "license": "UNLICENSED",
+  "description": "Optional ToolCall presentation presets (diffs, terminal output, file edits) for LumenUI.",
+  "keywords": [
+    "ai-ui",
+    "diff",
+    "lumen-ui",
+    "react",
+    "tool-call"
+  ],
+  "homepage": "https://github.com/lorelum/lumen-ui#readme",
+  "bugs": "https://github.com/lorelum/lumen-ui/issues",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lorelum/lumen-ui.git",
+    "directory": "packages/tool-presets"
+  },
   "files": [
     "dist",
     "README.md",
@@ -18,6 +32,9 @@
       "import": "./dist/index.js"
     }
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "vite build && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit"
@@ -30,7 +47,7 @@
     "vite": "8.3.4"
   },
   "peerDependencies": {
-    "@lorelum/lumen-ui": "0.0.1-alpha.0",
+    "@lorelum/lumen-ui": "^0.0.1-alpha.0",
     "@pierre/diffs": "^1.6.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

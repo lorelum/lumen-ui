@@ -1,142 +1,195 @@
-import { CssColorInput } from "../../appearance/CssColorInput";
-import { Link } from "@tanstack/react-router";
-import { ArrowLeft, Check, Copy, RotateCcw } from "lucide-react";
+import { Check, Code2, Copy, RotateCcw } from "lucide-react";
 import { Button } from "@lorelum/lumen-ui/components/button";
-import { Field } from "@lorelum/lumen-ui/components/field";
-import { backgrounds, parameterControls, type LumenBackground } from "../model/parameters";
+import { ColorPicker } from "@lorelum/lumen-ui/components/color-picker";
+import { Popup } from "@lorelum/lumen-ui/components/popup";
+import { Slider } from "@lorelum/lumen-ui/components/slider";
+import { useToastManager } from "@lorelum/lumen-ui/components/toast";
+import { useSiteLocale } from "../../i18n/locale";
 import { materialTargets } from "../model/examples";
-import { LumenPresetControl } from "./LumenPresetControl";
-import { LumenAnimationControls } from "./LumenAnimationControls";
+import { parameterControls } from "../model/parameters";
 import type { LumenModel } from "../view-models/use-lumen";
+import { LumenAnimationControls } from "./LumenAnimationControls";
+import { LumenPresetControl } from "./LumenPresetControl";
+
+const quickTintSwatches = [
+  "#ffffff",
+  "#2296f8",
+  "#18181b",
+  "#6366f1",
+  "#10b981",
+  "#f59e0b",
+  "#ff3b30",
+] as const;
+
+function resolvePickerHex(value: string): string {
+  return /^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(value.trim()) ? value.trim() : "#2296f8";
+}
 
 export function LumenControls({ model }: { model: LumenModel }) {
+  const locale = useSiteLocale();
+  const isZh = locale === "zh";
+  const toast = useToastManager();
+  const activeTarget = materialTargets.find((item) => item.id === model.selectedTarget)!;
+
+  async function handleCopy(format: "css" | "react") {
+    const ok = await model.copy(format);
+    if (ok) {
+      toast.add({
+        title:
+          format === "react"
+            ? isZh
+              ? "已复制 useMaterial 代码"
+              : "Copied useMaterial snippet"
+            : isZh
+              ? "已复制 CSS 变量"
+              : "Copied CSS variables",
+        description: `${activeTarget.name[locale]} · ${model.preset.id}`,
+        type: "success",
+      });
+    } else {
+      toast.add({
+        title: isZh ? "剪贴板访问失败" : "Clipboard access denied",
+        type: "error",
+      });
+    }
+  }
+
   return (
     <aside
-      className="min-h-0 overflow-y-auto border-l border-border bg-background max-[759px]:overflow-visible max-[759px]:border-t max-[759px]:border-l-0"
-      aria-label="材质参数"
+      className="flex min-h-0 flex-col border-l border-border/80 bg-background max-[860px]:border-t max-[860px]:border-l-0"
+      aria-label={isZh ? "材质参数调校" : "Material inspector"}
     >
-      <div className="p-7 pb-6 max-[759px]:mx-auto max-[759px]:max-w-[520px] [@media(min-width:760px)_and_(max-height:850px)]:py-5">
-        <header>
-          <Link
-            to="/"
-            className="inline-flex items-center gap-[7px] text-[11px] text-muted-foreground hover:text-foreground"
-          >
-            <ArrowLeft size={14} />
-            返回 LumenUI
-          </Link>
-          <div className="mt-[29px] flex items-baseline gap-2.5 [@media(min-width:760px)_and_(max-height:850px)]:mt-[18px]">
-            <h1 className="text-[27px] leading-[1.2] font-medium tracking-[-0.06em]">Lumen</h1>
-            <span className="text-[11px] text-muted-foreground">材质实验</span>
+      {/* Scrollable Inspector Body */}
+      <div className="min-h-0 flex-1 space-y-6 overflow-y-auto px-5 py-5">
+        <div className="flex items-baseline justify-between gap-3">
+          <div>
+            <h1 className="text-base font-semibold tracking-tight text-foreground">
+              {isZh ? "材质调参台" : "Material Studio"}
+            </h1>
+            <p className="mt-0.5 text-xs text-muted-foreground">
+              {activeTarget.name[locale]} · <span className="font-mono">{model.preset.id}</span>
+            </p>
           </div>
-          <p className="mt-2.5 text-xs leading-[1.8] text-muted-foreground">
-            调整材质参数，预览组件效果。
-          </p>
-        </header>
-        <Field.Group className="mt-8 gap-[25px] [@media(min-width:760px)_and_(max-height:850px)]:mt-6 [@media(min-width:760px)_and_(max-height:850px)]:gap-[18px]">
-          <Field>
-            <Field.Label htmlFor="lumen-target">调整对象</Field.Label>
-            <select
-              id="lumen-target"
-              className="h-[34px] w-full rounded-lg border border-input bg-card px-2.5 text-xs text-foreground focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring"
-              value={model.selectedTarget}
-              onChange={(event) => {
-                const target = materialTargets.find((item) => item.id === event.target.value);
-                if (target) model.selectTarget(target.id);
-              }}
-            >
-              {materialTargets.map((target) => (
-                <option key={target.id} value={target.id}>
-                  {target.name}
-                </option>
-              ))}
-            </select>
-          </Field>
-          <LumenPresetControl model={model} />
-          <Field>
-            <Field.Label htmlFor="lumen-background">预览背景</Field.Label>
-            <select
-              id="lumen-background"
-              className="h-[34px] w-full rounded-lg border border-input bg-card px-2.5 text-xs text-foreground focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring"
-              value={model.background}
-              onChange={(event) => model.setBackground(event.target.value as LumenBackground)}
-            >
-              {backgrounds.map((background) => (
-                <option key={background.value} value={background.value}>
-                  {background.label}
-                </option>
-              ))}
-            </select>
-          </Field>
-          {model.background === "spectrum" && <LumenAnimationControls model={model} />}
-          <Field>
-            <div className="flex items-center justify-between gap-4">
-              <Field.Label htmlFor="lumen-tint">玻璃染色</Field.Label>
-              <output
-                className="font-mono text-[11px] text-muted-foreground tabular-nums"
-                htmlFor="lumen-tint"
+          <Button
+            size="sm"
+            variant="clear"
+            color="default"
+            onClick={model.reset}
+            disabled={!model.modified}
+          >
+            <RotateCcw data-icon="inline-start" className="size-3.5" />
+            {isZh ? "重置" : "Reset"}
+          </Button>
+        </div>
+
+        <LumenPresetControl model={model} />
+
+        {/* Glass Tint Color Picker */}
+        <div className="space-y-2">
+          <div className="flex items-center justify-between gap-2 text-xs">
+            <span className="font-medium text-foreground">
+              {isZh ? "玻璃染色" : "Surface Tint"}
+            </span>
+            <span className="max-w-44 truncate font-mono text-[11px] text-muted-foreground">
+              {model.parameters.tint}
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Popup>
+              <Popup.Trigger
+                render={
+                  <button
+                    type="button"
+                    data-lumen-action=""
+                    className="flex h-9 flex-1 items-center gap-2.5 rounded-xl border border-border/80 bg-card/70 px-3 text-xs font-medium text-foreground transition-colors hover:border-border"
+                  />
+                }
               >
-                {model.parameters.tint}
-              </output>
-            </div>
-            <CssColorInput
-              id="lumen-tint"
-              className="h-[30px] w-full cursor-pointer rounded-[7px] border border-input bg-card p-[3px] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring [&::-webkit-color-swatch-wrapper]:p-0 [&::-webkit-color-swatch]:rounded-[3px] [&::-webkit-color-swatch]:border-0 [&::-moz-color-swatch]:rounded-[3px] [&::-moz-color-swatch]:border-0"
-              value={model.parameters.tint}
-              onValueChange={(value) => model.update("tint", value)}
-            />
-          </Field>
-          {parameterControls.map((control) => (
-            <Field key={control.key}>
-              <div className="flex items-center justify-between gap-4">
-                <Field.Label htmlFor={`lumen-${control.key}`}>{control.label}</Field.Label>
-                <output
-                  className="font-mono text-[11px] text-muted-foreground tabular-nums"
-                  htmlFor={`lumen-${control.key}`}
+                <span
+                  aria-hidden="true"
+                  className="size-4 shrink-0 rounded-full border border-black/15 shadow-xs dark:border-white/20"
+                  style={{ backgroundColor: model.parameters.tint }}
+                />
+                <span className="truncate font-mono text-[11px] text-muted-foreground">
+                  {model.parameters.tint}
+                </span>
+              </Popup.Trigger>
+              <Popup.Content align="end" className="w-72">
+                <ColorPicker
+                  variant="plain"
+                  value={resolvePickerHex(model.parameters.tint)}
+                  onValueChange={(value) => model.update("tint", value)}
+                  aria-label={isZh ? "选择玻璃染色" : "Pick glass tint"}
                 >
+                  <ColorPicker.Area className="h-28" />
+                  <div className="flex items-center gap-3">
+                    <ColorPicker.Swatch className="size-8 shrink-0 rounded-lg" />
+                    <ColorPicker.Sliders className="min-w-0 flex-1" />
+                  </div>
+                  <ColorPicker.Fields />
+                  <ColorPicker.Presets colors={quickTintSwatches} />
+                </ColorPicker>
+              </Popup.Content>
+            </Popup>
+          </div>
+        </div>
+
+        {/* Physical Optical Sliders */}
+        <div className="space-y-4 border-t border-border/70 pt-5">
+          {parameterControls.map((control) => (
+            <div key={control.key} className="space-y-1">
+              <div className="flex items-center justify-between gap-4 text-xs">
+                <span className="font-medium text-foreground">{control.label[locale]}</span>
+                <span className="font-mono text-[11px] text-muted-foreground tabular-nums">
                   {model.parameters[control.key]}
-                  <span className="ml-[3px]">{control.unit}</span>
-                </output>
+                  <span className="ml-0.5">{control.unit}</span>
+                </span>
               </div>
-              <input
-                id={`lumen-${control.key}`}
-                className="m-0 block h-5 w-full cursor-pointer p-0 accent-brand-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring"
-                type="range"
+              <Slider
+                value={model.parameters[control.key]}
                 min={control.min}
                 max={control.max}
                 step={"step" in control ? control.step : 1}
-                value={model.parameters[control.key]}
-                aria-describedby={`lumen-${control.key}-description`}
-                onChange={(event) => model.update(control.key, event.target.valueAsNumber)}
+                aria-label={control.label[locale]}
+                onValueChange={(value) => {
+                  if (typeof value === "number") model.update(control.key, value);
+                }}
               />
-              <Field.Description id={`lumen-${control.key}-description`}>
-                {control.description}
-              </Field.Description>
-            </Field>
+              <p className="text-[11px] leading-relaxed text-muted-foreground">
+                {control.description[locale]}
+              </p>
+            </div>
           ))}
-        </Field.Group>
-        <footer className="mt-[30px] grid grid-cols-2 gap-2 [@media(min-width:760px)_and_(max-height:850px)]:mt-6">
-          <Button variant="glass" color="default" onClick={model.reset}>
-            <RotateCcw data-icon="inline-start" />
-            重置当前预设
-          </Button>
-          <Button onClick={() => void model.copy()}>
-            {model.copyStatus === "copied" ? (
-              <Check data-icon="inline-start" />
-            ) : (
-              <Copy data-icon="inline-start" />
-            )}
-            {model.copyStatus === "copied" ? "已复制" : "复制 CSS"}
-          </Button>
-          {model.copyStatus === "failed" && (
-            <p className="col-span-full text-[11px] text-destructive" role="status">
-              复制失败，请允许浏览器访问剪贴板后重试。
-            </p>
-          )}
-        </footer>
-        <p className="mt-[18px] text-[10px] leading-[1.8] text-muted-foreground">
-          点击左侧样板或选择调整对象。各案例独立保留参数；背景动画单独控制。
-        </p>
+        </div>
+
+        {model.background === "spectrum" && <LumenAnimationControls model={model} />}
       </div>
+
+      {/* Sticky Export Footer */}
+      <footer className="grid shrink-0 grid-cols-2 gap-2 border-t border-border/80 bg-background/95 p-4 backdrop-blur-md">
+        <Button variant="glass" color="default" size="sm" onClick={() => void handleCopy("react")}>
+          {model.copyMode === "react" ? (
+            <Check data-icon="inline-start" className="size-3.5" />
+          ) : (
+            <Code2 data-icon="inline-start" className="size-3.5" />
+          )}
+          {model.copyMode === "react"
+            ? isZh
+              ? "已复制"
+              : "Copied"
+            : isZh
+              ? "复制 React"
+              : "Copy React"}
+        </Button>
+        <Button size="sm" onClick={() => void handleCopy("css")}>
+          {model.copyMode === "css" ? (
+            <Check data-icon="inline-start" className="size-3.5" />
+          ) : (
+            <Copy data-icon="inline-start" className="size-3.5" />
+          )}
+          {model.copyMode === "css" ? (isZh ? "已复制" : "Copied") : isZh ? "复制 CSS" : "Copy CSS"}
+        </Button>
+      </footer>
     </aside>
   );
 }

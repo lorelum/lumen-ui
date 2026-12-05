@@ -1,4 +1,8 @@
-import { materialStyle, type MaterialParameters } from "@lorelum/lumen-ui/themes";
+import {
+  materialStyle,
+  type LumenPresetId,
+  type MaterialParameters,
+} from "@lorelum/lumen-ui/themes";
 
 export interface LumenParameters extends MaterialParameters {
   radius: number;
@@ -7,59 +11,78 @@ export interface LumenParameters extends MaterialParameters {
 export const parameterControls = [
   {
     key: "transmission",
-    label: "透光度",
+    label: { zh: "透光度", en: "Transmission" },
     min: 0,
     max: 100,
     unit: "%",
-    description: "越高，背景越明显；越低，越接近实体材质。",
+    description: {
+      zh: "越高越通透；越低越接近实体填充。",
+      en: "Higher values let more backdrop shine through.",
+    },
   },
   {
     key: "blur",
-    label: "背景模糊",
+    label: { zh: "背景模糊", en: "Backdrop Blur" },
     min: 0,
     max: 24,
     unit: "px",
-    description: "只模糊当前材质背后的背景，不影响前景文字。",
+    description: {
+      zh: "模糊玻璃背后的内容，不影响前景文字。",
+      en: "Blurs content behind the surface without softening foreground text.",
+    },
   },
   {
     key: "highlight",
-    label: "边缘高光",
+    label: { zh: "边缘高光", en: "Edge Specular" },
     min: 0,
     max: 100,
     unit: "%",
-    description: "调整边缘高光和表面反光的亮度，不改变边缘柔化范围。",
+    description: {
+      zh: "调整迎光边缘反光强度。",
+      en: "Controls specular reflection intensity along the rim.",
+    },
   },
   {
     key: "edgeSoftness",
-    label: "边缘柔化",
+    label: { zh: "边缘柔化", en: "Edge Softness" },
     min: 0,
     max: 12,
     step: 0.25,
     unit: "px",
-    description: "越小越保留清晰的细反光，越大细反光减弱、内侧柔光变宽；不影响背景模糊。",
+    description: {
+      zh: "越小越锋利，越大内侧柔光越柔和。",
+      en: "Lower values sharpen the rim; higher values widen the inner glow.",
+    },
   },
   {
     key: "shadow",
-    label: "阴影深度",
+    label: { zh: "阴影深度", en: "Elevation Shadow" },
     min: 0,
     max: 100,
     unit: "%",
-    description: "联动阴影的透明度与扩散，不单独暴露偏移参数。",
+    description: {
+      zh: "联动外部阴影透明度与扩散。",
+      en: "Scales ambient shadow opacity and spread.",
+    },
   },
   {
     key: "radius",
-    label: "圆角",
+    label: { zh: "圆角", en: "Corner Radius" },
     min: 8,
     max: 80,
     unit: "px",
-    description: "从圆角矩形到近似胶囊，观察光感如何贴合轮廓。",
+    description: {
+      zh: "从圆角卡片过渡到胶囊轮廓。",
+      en: "Transitions smoothly from rounded cards to pill capsules.",
+    },
   },
 ] as const;
 
 export const backgrounds = [
-  { value: "spectrum", label: "色彩" },
-  { value: "grid", label: "网格" },
-  { value: "plain", label: "纯色" },
+  { value: "spectrum", label: { zh: "流体色场", en: "Spectrum" } },
+  { value: "mist", label: { zh: "光雾画布", en: "Mist" } },
+  { value: "grid", label: { zh: "网格", en: "Grid" } },
+  { value: "plain", label: { zh: "纯色", en: "Plain" } },
 ] as const;
 export type LumenBackground = (typeof backgrounds)[number]["value"];
 
@@ -71,4 +94,19 @@ export function exportLumenCss(parameters: LumenParameters, selector: string): s
     .map(([name, value]) => `  ${name}: ${value};`)
     .join("\n");
   return `${selector} {\n${declarations}\n}`;
+}
+
+export function exportLumenReact(parameters: LumenParameters, presetId: LumenPresetId): string {
+  return [
+    `const surface = useMaterial({`,
+    `  preset: "${presetId}",`,
+    `  tint: "${parameters.tint}",`,
+    `  transmission: ${parameters.transmission},`,
+    `  blur: ${parameters.blur},`,
+    `  highlight: ${parameters.highlight},`,
+    `  edgeSoftness: ${parameters.edgeSoftness},`,
+    `  shadow: ${parameters.shadow},`,
+    `});`,
+    `// borderRadius: ${parameters.radius}px`,
+  ].join("\n");
 }

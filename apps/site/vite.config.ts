@@ -4,13 +4,17 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { fumadocsMdx } from "fumadocs-mdx/vite";
 import { wgslVitePlugin } from "@vgpu/wgsl/loader-vite";
-import { lumenRegistry } from "./registry/plugin";
-import { lumenMarkdown } from "./markdown/plugin";
+import { lumenRegistry } from "./registry/plugin.ts";
+import { lumenMarkdown } from "./markdown/plugin.ts";
+import { lumenSearch } from "./search/plugin.ts";
+import { interLicense } from "../playground/inter-license.ts";
 
 export default defineConfig({
   plugins: [
     lumenRegistry(),
     lumenMarkdown(),
+    lumenSearch(),
+    interLicense(import.meta.url),
     fumadocsMdx({ index: false, macro: { include: ["src/lib/source.ts"] } }),
     react(),
     tailwindcss(),
@@ -35,6 +39,7 @@ export default defineConfig({
     },
   },
   build: {
+    license: { fileName: "licenses/bundled.md" },
     target: "esnext",
     rollupOptions: {
       input: {

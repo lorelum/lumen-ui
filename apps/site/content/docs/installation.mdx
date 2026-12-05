@@ -1,18 +1,18 @@
 ---
 title: 安装
-description: 安装组件包，配置 Tailwind CSS，并在 React 应用中使用组件。
+description: 通过 shadcn CLI 拷贝源码或安装 @lorelum/lumen-ui npm 包，配置 Tailwind CSS v4 与 LumenProvider。
 icon: Download
 ---
 
-## 使用 shadcn 安装源码
+LumenUI 支持两种接入方式：需要自由修改组件源码时使用 **shadcn CLI**；希望通过依赖版本统一升级时安装 **npm 包**。项目需要 React 19、React DOM 19 与 Tailwind CSS v4。
 
-项目需要 React 和 Tailwind CSS v4。在项目根目录初始化 shadcn：
+## 方式一：通过 shadcn CLI 安装源码
 
-```sh
-bunx shadcn@latest init
-```
+在项目根目录初始化 shadcn（选择 Base UI）：
 
-选择 Base UI，并确认 `components.json` 的 CSS 路径和目录别名指向你的项目。在 `components.json` 中添加 registry 配置，保留其他字段：
+<InstallCommand kind="shadcn-init" />
+
+确认 `components.json` 中的 CSS 路径与别名正确，然后加入 `@lumen-ui` registry：
 
 ```json title="components.json"
 {
@@ -22,32 +22,27 @@ bunx shadcn@latest init
 }
 ```
 
-然后安装组件：
+按需添加组件：
 
-```sh
-bunx shadcn@latest add @lumen-ui/button
-```
+<InstallCommand kind="shadcn-add" args="@lumen-ui/button" />
 
-CLI 会安装 Button 源码、共用的主题文件和依赖，并在全局 CSS 中引入主题。导入路径使用项目自己的别名，例如 `@/components/ui/button` 和 `@/lib/lumen`。
+CLI 会将组件源码、共享主题文件与必要依赖写入项目，并在全局 CSS 中自动引入主题。组件与 `LumenProvider` 从项目别名导入（例如 `@/components/ui/button` 和 `@/lib/lumen`）。
 
-`@lumen-ui` 是 shadcn registry 的命名空间，不是 npm 包名。registry JSON 随 `@lorelum/lumen-ui` 发布，通过 npm CDN 读取，不依赖文档站域名。需要固定版本时，将 registry URL 中的 `@latest` 替换为具体版本，例如 `@0.0.1-alpha.0`。
+`@lumen-ui` 是 shadcn registry 命名空间，registry JSON 随 `@lorelum/lumen-ui` 发布并通过 npm CDN 分发，不依赖文档站域名。需要锁定版本时，把 `@latest` 替换为具体版本号（例如 `@0.0.1-alpha.0`）。请保留随源码安装的 `lib/lumen/THIRD_PARTY_NOTICES.md`。
 
-## 安装 npm 组件包
+## 方式二：安装 npm 组件包
 
-如果希望通过依赖升级获取组件更新，而不是将源码安装到项目，可以安装组件包：
+直接安装主包与 Tailwind CSS v4 插件：
 
-```sh
-bun add @lorelum/lumen-ui
-bun add -d tailwindcss @tailwindcss/vite
-```
+<InstallCommand kind="pkg-add" args="@lorelum/lumen-ui" />
 
-应用需要 React 19 和 React DOM 19。以下 Vite 配置、CSS 和使用示例针对 npm 组件包；使用 shadcn 安装时，主题 CSS 已由 CLI 接入，组件从项目内的文件导入。
+<InstallCommand kind="pkg-add-dev" args="tailwindcss @tailwindcss/vite" />
 
-## Vite 配置
+### 配置 Vite
 
-在现有 Vite 配置中加入 Tailwind 插件，保留项目其他插件。
+在 Vite 配置中启用 `@tailwindcss/vite`：
 
-```ts
+```ts title="vite.config.ts"
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
@@ -55,21 +50,21 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({ plugins: [react(), tailwindcss()] });
 ```
 
-## 引入样式
+### 引入样式
 
-在应用 CSS 中引入主题，并扫描安装包产物。下面的扫描路径以 CSS 文件位于 src 目录为例。
+在全局 CSS 中引入主题，并让 Tailwind 扫描组件包产物（按你的 CSS 文件路径调整相对位置）：
 
-```css
+```css title="src/styles.css"
 @import "tailwindcss";
 @import "@lorelum/lumen-ui/theme.css";
 @source "../node_modules/@lorelum/lumen-ui/dist";
 ```
 
-主题 CSS 已包含动画规则和 Linen，不需要额外安装私有主题包。
+`@lorelum/lumen-ui/theme.css` 已内置 Linen 主题变量与动画规则，无需单独安装 `@lorelum/lumen-ui-theme`。
 
 ## 配置应用根节点
 
-在应用入口放置一次 `LumenProvider`。它为所有子组件提供主题、亮暗模式和弹层容器，页面和组件示例无需重复添加。
+在应用入口挂载一次 `LumenProvider`，为所有子组件提供主题、亮暗模式与弹层容器：
 
 ```tsx title="src/main.tsx"
 import { createRoot } from "react-dom/client";
@@ -84,11 +79,11 @@ createRoot(document.getElementById("root")!).render(
 );
 ```
 
-通过 shadcn 安装源码时，Provider 从 `@/lib/lumen` 导入。调整模式和 token 见 [主题使用与定制](/docs/theme)。
+通过 shadcn 安装源码时，从 `@/lib/lumen` 导入 `LumenProvider`。切换亮暗模式与定制 token 见 [主题使用与定制](/docs/theme)。
 
 ## 使用组件
 
-页面中直接导入需要的组件：
+既可以从包根导入，也可以按子路径导入：
 
 ```tsx title="src/App.tsx"
 import { Button } from "@lorelum/lumen-ui";
@@ -98,18 +93,21 @@ export function App() {
 }
 ```
 
-也可以按路径从 `@lorelum/lumen-ui/components/button` 导入。通过 shadcn 安装时，从项目自己的组件文件导入，例如 `@/components/ui/button`。
+子路径示例：`@lorelum/lumen-ui/components/button` 或 `@lorelum/lumen-ui/pro/conversation`。shadcn 源码模式则从项目内路径（如 `@/components/ui/button`）导入。
 
-非 scoped 包 `lumen-ui` 使用相同 API，安装名、导入路径和 CSS 扫描路径统一替换即可。
+## 字体（可选）
 
-## 字体
+主题内置系统字体栈，不强制下载外链字体。若希望英文与数字保持与文档站一致的字形，可按需安装 Inter Variable：
 
-主题提供字体栈，不强制下载字体。文档与示例自托管 Inter Variable；中文使用系统字体。需要一致的英文和数字字形时，可以安装并导入字体。
-
-```sh
-bun add @fontsource-variable/inter
-```
+<InstallCommand kind="pkg-add" args="@fontsource-variable/inter" />
 
 ```ts
 import "@fontsource-variable/inter/wght.css";
 ```
+
+## 本地仓库试用
+
+在克隆的 LumenUI 仓库本地联调时：
+
+- **本地 shadcn registry**：运行 `bun install --frozen-lockfile && bun run dev`，把 `components.json` 中的 registry 地址临时改为 `http://127.0.0.1:5179/r/{name}.json`。
+- **本地 npm 归档**：运行 `bun run pack`，在消费项目中安装 `artifacts/` 下生成的 `.tgz` 归档。

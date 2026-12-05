@@ -11,7 +11,7 @@
 - Agent Pro 以长任务为默认场景：正文、宿主提供的原始 Thinking 或 summary 和连续工具段按顺序组织；几十到上百次调用默认聚合为紧凑摘要，单项明细按需展开。组件设计先于实现，按实际依赖顺序交付，不用单个 Accordion、Card 或通用选择器的薄包装冒充完整交互。文件入口优先复用 Attachment，阅读工作区不等同于产物组件。重设计见[方案](docs/development/pro-demos/redesign/README.md)。
 - Agent 过程数据以有序原始事件为准：一次模型请求可批量产生多条独立工具调用，每条有稳定 ID、参数、状态和结果。Conversation 默认聚合连续工具；显式隐藏 Thinking 时只在渲染层过滤，再聚合因此相邻的工具，不跨正文、压缩标记、custom 或消息边界。上下文压缩独立展示运行/完成/失败，不冒充 Thinking 或工具。Reasoning 支持 raw 原文与 summary 标题，不编造内容或耗时；标题无正文不提供空展开。ToolCall 摘要由宿主明确的活动分类/集成元数据统计，不要求人为标题、不猜工具名或命令内容，不把调用数冒充文件数。ToolCall 是执行记录，不默认提供手动重试、重跑或取消单个工具的入口；失败由 Agent 自行决定后续调用，新调用使用新 ID，原失败保留。独立操作只用于复制或查看记录，整轮停止归输入器。参数流入、待执行、运行、成功、失败与取消分开；typed renderDetails 直接接收单次 payload。
 - 工具展示预设位于独立扩展包 `@lorelum/lumen-ui-tool-presets`，消费者显式安装 `@pierre/diffs`；主包与 shadcn 闭包不引入它。Read 在调用行显示文件名、提示完整路径，详情只显示内容；Edit 使用真实 diff 与解析后的增删统计；命令行已有输入时详情只展示输出。宿主显式适配 payload，不猜工具名称、不统一堆输入/输出 JSON。主包 renderTarget 只定制文件名等目标内容，名称和耗时保持普通文本；renderLabel 在完整默认 Shimmer 外组合静态统计。路径 Tooltip 与下划线只作用于目标，使用自定义标签时不附加原生 title，避免双提示；名称与目标仍共用单一 Shimmer，不复制光效或 Disclosure。
-- React 为 peer dependency，产物不内置 React，不泄漏源码 alias。scoped 与 unscoped 包共用源码，只在临时打包目录改包名，不维护第二套组件。
+- React 为 peer dependency，产物不内置 React，不泄漏源码 alias。只为 `@lorelum/lumen-ui` 和 `@lorelum/lumen-ui-tool-presets` 生成 npm 安装包；主题工作区、文档站和演示应用不发布。
 - 组件包不引入文档站、业务 Router、认证或权限框架，不请求业务接口。不为假设中的扩展预建框架，不保留已废弃 API 的兼容分支。
 
 ## 组件开发

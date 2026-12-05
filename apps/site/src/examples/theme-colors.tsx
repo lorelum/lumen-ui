@@ -5,7 +5,7 @@ import { Field } from "@lorelum/lumen-ui/components/field";
 const steps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const;
 
 export default function ThemeColors() {
-  const [brand, setBrand] = useState("#007aff");
+  const [brand, setBrand] = useState("#2296f8");
   const theme = defineTheme({ variables: { default: { "--brand": brand } } });
   return (
     <LumenProvider theme={theme} className="flex w-full flex-col gap-6">

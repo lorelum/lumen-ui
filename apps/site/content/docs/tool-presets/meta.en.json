@@ -1,0 +1,5 @@
+{
+  "title": "Tool Presets",
+  "pages": ["index", "command", "edit", "read"],
+  "icon": "Blocks"
+}

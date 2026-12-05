@@ -24,7 +24,7 @@ function AvatarArtwork({ color, paused = false, className, style, ...props }: Av
       className={cn("lumen-avatar-artwork block size-full rounded-[inherit]", className)}
       style={
         {
-          "--avatar-artwork-tint": color ?? "var(--avatar-artwork-color, var(--primary, #007aff))",
+          "--avatar-artwork-tint": color ?? "var(--avatar-artwork-color, var(--primary, #2296f8))",
           "--avatar-artwork-pale": "color-mix(in oklab, var(--avatar-artwork-tint) 12%, white)",
           "--avatar-artwork-soft": "color-mix(in oklab, var(--avatar-artwork-tint) 32%, white)",
           "--avatar-artwork-core": "color-mix(in oklab, var(--avatar-artwork-tint) 85%, white)",
