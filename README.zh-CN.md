@@ -2,7 +2,7 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [在线文档](https://ui.lorelum.com/) · [材质调参](https://ui.lorelum.com/lumen) · [llms.txt](https://ui.lorelum.com/llms.txt)
 
-![LumenUI 工作台组件展示](apps/site/public/images/og-preview.png)
+![LumenUI 工作台组件展示](apps/site/public/images/og-preview-zh.png)
 
 基于 **Base UI** 和 **Tailwind CSS v4** 的开源 React 组件库。提供 **52 个基础组件**、**13 个 AI 工作台 Pro 组件**与 **Linen** 光学玻璃材质体系，通过单个按需 Tree-shake 的 npm 包（`@lorelum/lumen-ui`）开箱即用。
 
