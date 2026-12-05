@@ -7,7 +7,6 @@ Please report security vulnerabilities privately through [GitHub Private Vulnera
 When submitting a report, please include:
 
 - Affected package version or commit SHA
-- Installation method (npm package or shadcn registry)
 - Affected component or artifact
 - Reproduction steps and potential impact
 

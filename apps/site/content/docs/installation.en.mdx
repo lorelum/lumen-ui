@@ -1,46 +1,22 @@
 ---
 title: Installation
-description: Install LumenUI via the shadcn CLI or the @lorelum/lumen-ui npm package with Tailwind CSS v4 and LumenProvider.
+description: Install @lorelum/lumen-ui and configure Tailwind CSS v4 and LumenProvider.
 icon: Download
 ---
 
-LumenUI supports two installation paths: copy editable source files into your codebase with the **shadcn CLI**, or install the versioned **npm package** (`@lorelum/lumen-ui`). Projects require React 19, React DOM 19, and Tailwind CSS v4.
+LumenUI ships as a versioned npm package (`@lorelum/lumen-ui`) bundling the Linen optical material runtime, theme stylesheet, and 65 tree-shakeable base and AI workbench Pro components. Projects require React 19, React DOM 19, and Tailwind CSS v4.
 
-## Option 1: Install source via shadcn CLI
+## Install packages
 
-Initialize shadcn in your project root and select **Base UI**:
-
-<InstallCommand kind="shadcn-init" />
-
-Verify your CSS path and aliases in `components.json`, then add the `@lumen-ui` registry:
-
-```json title="components.json"
-{
-  "registries": {
-    "@lumen-ui": "https://cdn.jsdelivr.net/npm/@lorelum/lumen-ui@latest/registry/{name}.json"
-  }
-}
-```
-
-Add any component on demand:
-
-<InstallCommand kind="shadcn-add" args="@lumen-ui/button" />
-
-The CLI copies the component source, shared theme helpers, and required dependencies into your repo and wires the theme CSS automatically. Import components and `LumenProvider` from your project aliases (such as `@/components/ui/button` and `@/lib/lumen`).
-
-`@lumen-ui` is the shadcn registry namespace. Registry JSON manifests ship inside `@lorelum/lumen-ui` and are served through npm CDN independently of the docs domain. To pin a specific version, replace `@latest` with an exact version (e.g. `@1.0.0`). Keep the generated `lib/lumen/THIRD_PARTY_NOTICES.md` file in your repo.
-
-## Option 2: Install the npm package
-
-Install `@lorelum/lumen-ui` alongside Tailwind CSS v4:
+Install `@lorelum/lumen-ui` and the Tailwind CSS v4 plugin:
 
 <InstallCommand kind="pkg-add" args="@lorelum/lumen-ui" />
 
 <InstallCommand kind="pkg-add-dev" args="tailwindcss @tailwindcss/vite" />
 
-### Configure Vite
+## Configure Vite
 
-Add `@tailwindcss/vite` to your Vite plugins:
+Enable `@tailwindcss/vite` in your Vite configuration:
 
 ```ts title="vite.config.ts"
 import { defineConfig } from "vite";
@@ -50,9 +26,9 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({ plugins: [react(), tailwindcss()] });
 ```
 
-### Import styles
+## Import styles
 
-Import the bundled theme CSS and add a `@source` scan path pointing at the installed package (adjust the relative path to match your CSS file location):
+Import the bundled theme stylesheet in your global CSS entry and register the package output as a Tailwind source (adjust the relative path for your CSS file location):
 
 ```css title="src/styles.css"
 @import "tailwindcss";
@@ -60,11 +36,11 @@ Import the bundled theme CSS and add a `@source` scan path pointing at the insta
 @source "../node_modules/@lorelum/lumen-ui/dist";
 ```
 
-`@lorelum/lumen-ui/theme.css` already bundles the Linen preset tokens and animations — you do not need `@lorelum/lumen-ui-theme`.
+`@lorelum/lumen-ui/theme.css` already bundles the Linen design tokens and animations — you do not need to install `@lorelum/lumen-ui-theme` separately.
 
-## Mount LumenProvider
+## Mount `LumenProvider`
 
-Mount `LumenProvider` once at the root of your application to provide theme variables, light/dark mode, and a shared portal root for dialogs and menus:
+Mount `LumenProvider` once near your application root to supply theme tokens, light/dark mode, and a shared portal container:
 
 ```tsx title="src/main.tsx"
 import { createRoot } from "react-dom/client";
@@ -79,35 +55,25 @@ createRoot(document.getElementById("root")!).render(
 );
 ```
 
-When using the shadcn source path, import `LumenProvider` from `@/lib/lumen`. See [Theme & Customization](/en/docs/theme) for modes and CSS tokens.
+See [Theme & Customization](/en/docs/theme) for light/dark mode, accent colors, and custom tokens.
 
-## Use components
+## Import components
 
-Import from the package root or directly by component subpath:
+Import components from either the package root or tree-shakeable subpaths:
 
 ```tsx title="src/App.tsx"
 import { Button } from "@lorelum/lumen-ui";
+import { Conversation } from "@lorelum/lumen-ui/pro/conversation";
 
 export function App() {
-  return <Button onClick={() => console.log("Continue")}>Continue</Button>;
+  return <Button>Continue</Button>;
 }
 ```
 
-Subpath imports such as `@lorelum/lumen-ui/components/button` and `@lorelum/lumen-ui/pro/conversation` are also available. In shadcn source mode, import from your local alias (e.g. `@/components/ui/button`).
+## Optional: Install Tool Presets
 
-## Typography (optional)
+To render structured file reads, unified edit diffs (via `@pierre/diffs`), and terminal outputs inside `ToolCall`, install the companion package:
 
-LumenUI uses a clean system font stack by default without forcing remote font downloads. To match the docs typography for Latin characters and numerals, install Inter Variable:
+<InstallCommand kind="pkg-add" args="@lorelum/lumen-ui-tool-presets @pierre/diffs" />
 
-<InstallCommand kind="pkg-add" args="@fontsource-variable/inter" />
-
-```ts
-import "@fontsource-variable/inter/wght.css";
-```
-
-## Local repository preview
-
-When developing against a local clone of the LumenUI repository:
-
-- **Local shadcn registry**: run `bun install --frozen-lockfile && bun run dev`, then point `components.json` temporarily to `http://127.0.0.1:5179/r/{name}.json`.
-- **Local npm tarballs**: run `bun run pack` and install the `.tgz` archives produced in `artifacts/`.
+See [Tool Presets](/en/docs/tool-presets) for integration details.

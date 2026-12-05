@@ -1,25 +1,6 @@
 import { expect, test } from "bun:test";
 import { formatCliCommand, installCommand, packageManagers } from "./commands";
 
-test("formats shadcn init without trailing whitespace", () => {
-  expect(packageManagers.map((manager) => formatCliCommand(manager, "shadcn-init"))).toEqual([
-    "bunx shadcn@latest init",
-    "pnpm dlx shadcn@latest init",
-    "npx shadcn@latest init",
-    "yarn dlx shadcn@latest init",
-  ]);
-});
-
-test("formats shadcn add and preserves the component install entry point", () => {
-  const target = "@lumen-ui/button @lumen-ui/input";
-  expect(formatCliCommand("pnpm", "shadcn-add", target)).toBe(
-    `pnpm dlx shadcn@latest add ${target}`,
-  );
-  for (const manager of packageManagers) {
-    expect(installCommand(manager, target)).toBe(formatCliCommand(manager, "shadcn-add", target));
-  }
-});
-
 test("formats regular and dev dependencies for each package manager", () => {
   expect(
     packageManagers.map((manager) => formatCliCommand(manager, "pkg-add", "@lorelum/lumen-ui")),
@@ -37,4 +18,10 @@ test("formats regular and dev dependencies for each package manager", () => {
     "npm install -D tailwindcss vite",
     "yarn add -D tailwindcss vite",
   ]);
+});
+
+test("defaults component installation to @lorelum/lumen-ui", () => {
+  for (const manager of packageManagers) {
+    expect(installCommand(manager)).toBe(formatCliCommand(manager, "pkg-add", "@lorelum/lumen-ui"));
+  }
 });

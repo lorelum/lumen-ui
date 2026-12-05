@@ -1,7 +1,7 @@
 {
   "name": "@lorelum/lumen-ui",
   "version": "1.0.0",
-  "description": "React UI component library built on Base UI, shadcn/ui, and Tailwind CSS v4 with Linen optical glass materials and AI workbench Pro components.",
+  "description": "React UI component library built on Base UI and Tailwind CSS v4 with Linen optical glass materials and AI workbench Pro components.",
   "keywords": [
     "ai-ui",
     "base-ui",
@@ -9,7 +9,6 @@
     "glassmorphism",
     "lumen-ui",
     "react",
-    "shadcn",
     "tailwind",
     "ui"
   ],
@@ -24,8 +23,7 @@
   "files": [
     "dist",
     "README.md",
-    "THIRD_PARTY_NOTICES.md",
-    "registry"
+    "THIRD_PARTY_NOTICES.md"
   ],
   "type": "module",
   "sideEffects": [
@@ -57,7 +55,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "vite build && tsc -p tsconfig.build.json && bun ../../scripts/copy-theme.ts && bun ../../scripts/registry/build.ts",
+    "build": "vite build && tsc -p tsconfig.build.json && bun ../../scripts/copy-theme.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

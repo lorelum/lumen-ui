@@ -100,7 +100,7 @@ export function HeroComponentStage() {
   const [trackPos, setTrackPos] = useState(38);
 
   // Interactive Form / Toast Deck state
-  const [deliveryChannel, setDeliveryChannel] = useState("shadcn");
+  const [importMode, setImportMode] = useState("subpath");
   const [syncScroll, setSyncScroll] = useState(true);
   const [autoFocus, setAutoFocus] = useState(false);
   const [toastIndex, setToastIndex] = useState(0);
@@ -116,7 +116,7 @@ export function HeroComponentStage() {
         { id: "2", title: "校验 65 个组件导出与类型", status: "completed" },
         {
           id: "3",
-          title: "生成 shadcn registry 清单",
+          title: "打包 dist 与 theme.css",
           status:
             confirmStatus === "allowed"
               ? "completed"
@@ -130,7 +130,7 @@ export function HeroComponentStage() {
         { id: "2", title: "Verify 65 component exports", status: "completed" },
         {
           id: "3",
-          title: "Emit shadcn registry manifests",
+          title: "Build dist ESM & theme.css",
           status:
             confirmStatus === "allowed"
               ? "completed"
@@ -418,8 +418,8 @@ export function HeroComponentStage() {
               />
               <ToolConfirmation status={confirmStatus} variant="soft">
                 <ToolConfirmation.Header
-                  title={isZh ? "写入 shadcn registry" : "Write shadcn registry"}
-                  description="packages/ui/registry/*.json"
+                  title={isZh ? "构建 npm 发行包" : "Build npm release bundle"}
+                  description="@lorelum/lumen-ui · dist/theme.css"
                 />
                 <ToolConfirmation.Actions className="flex items-center justify-between gap-2 pt-2">
                   <div className="flex items-center gap-2">
@@ -624,20 +624,20 @@ export function HeroComponentStage() {
                   </Label>
                 </div>
                 <Radio.Group
-                  value={deliveryChannel}
+                  value={importMode}
                   onValueChange={(value) => {
-                    if (typeof value === "string") setDeliveryChannel(value);
+                    if (typeof value === "string") setImportMode(value);
                   }}
-                  aria-label={isZh ? "接入方式" : "Install mode"}
+                  aria-label={isZh ? "导入方式" : "Import style"}
                   className="gap-2"
                 >
                   <Label className="text-xs">
-                    <Radio value="shadcn" />
-                    shadcn CLI
+                    <Radio value="subpath" />
+                    {isZh ? "子路径按需导入" : "Subpath imports"}
                   </Label>
                   <Label className="text-xs">
-                    <Radio value="npm" />
-                    npm package
+                    <Radio value="barrel" />
+                    {isZh ? "根入口导入" : "Root entry"}
                   </Label>
                 </Radio.Group>
               </div>

@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { cn } from "cn";
 import { ArrowRight, ArrowUpRight, Check, Copy, Terminal } from "lucide-react";
 import { Button } from "@lorelum/lumen-ui/components/button";
 import { useToastManager } from "@lorelum/lumen-ui/components/toast";
@@ -18,7 +17,7 @@ function InlineCopyCli() {
   const { t } = useTranslation();
   const toast = useToastManager();
   const [copied, setCopied] = useState(false);
-  const command = formatCliCommand("bun", "shadcn-add", "@lumen-ui/button");
+  const command = formatCliCommand("bun", "pkg-add", "@lorelum/lumen-ui");
 
   async function handleCopy() {
     try {
@@ -56,7 +55,6 @@ function InlineCopyCli() {
 function QuickInstallBand() {
   const locale = useSiteLocale();
   const { t } = useTranslation();
-  const [channel, setChannel] = useState<"shadcn" | "npm">("shadcn");
 
   return (
     <section
@@ -72,31 +70,8 @@ function QuickInstallBand() {
         </h2>
         <p className="mt-2 text-sm text-muted-foreground">{t("install.description")}</p>
 
-        <div className="mt-6 inline-flex items-center gap-1 rounded-full border border-border/80 bg-muted/50 p-1 text-xs">
-          {(["shadcn", "npm"] as const).map((item) => (
-            <button
-              key={item}
-              type="button"
-              data-lumen-action=""
-              onClick={() => setChannel(item)}
-              className={cn(
-                "h-7 rounded-full px-3.5 font-medium transition-colors",
-                channel === item
-                  ? "bg-background text-foreground shadow-xs"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {t(`hero.installTabs.${item}`)}
-            </button>
-          ))}
-        </div>
-
-        <div className="mt-5 text-left">
-          {channel === "shadcn" ? (
-            <InstallCommand kind="shadcn-add" args="@lumen-ui/button" />
-          ) : (
-            <InstallCommand kind="pkg-add" args="@lorelum/lumen-ui" />
-          )}
+        <div className="mt-6 text-left">
+          <InstallCommand kind="pkg-add" args="@lorelum/lumen-ui" />
         </div>
 
         <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">

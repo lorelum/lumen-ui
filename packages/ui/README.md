@@ -1,6 +1,6 @@
 # @lorelum/lumen-ui
 
-Open-source React UI component library built on **Base UI**, **shadcn/ui**, and **Tailwind CSS v4** — featuring 52 base components, 13 AI workbench Pro components, and the **Linen** optical glass material system.
+Open-source React UI component library built on **Base UI** and **Tailwind CSS v4** — featuring 52 base components, 13 AI workbench Pro components, and the **Linen** optical glass material system.
 
 ## Installation
 
@@ -86,22 +86,6 @@ declare module "@lorelum/lumen-ui/themes" {
     player: true;
   }
 }
-```
-
-## shadcn Registry
-
-Prefer copying component source files into your repo? Point `components.json` to the registry files bundled with this package:
-
-```json
-{
-  "registries": {
-    "@lumen-ui": "https://cdn.jsdelivr.net/npm/@lorelum/lumen-ui@latest/registry/{name}.json"
-  }
-}
-```
-
-```sh
-npx shadcn@latest add @lumen-ui/button
 ```
 
 ## AI Workbench Pro Components

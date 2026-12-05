@@ -38,23 +38,18 @@ function expandComponents(text: string, locale: SiteLocale) {
       }
       if (component === "InstallCommand") {
         const kind = /(?:^|\s)kind\s*=\s*(["'])(.*?)\1/.exec(attributes)?.[2];
-        if (
-          kind !== "shadcn-init" &&
-          kind !== "shadcn-add" &&
-          kind !== "pkg-add" &&
-          kind !== "pkg-add-dev"
-        )
+        if (kind !== "pkg-add" && kind !== "pkg-add-dev")
           throw new Error("InstallCommand 缺少有效的 kind");
         const args = /(?:^|\s)args\s*=\s*(["'])(.*?)\1/.exec(attributes)?.[2];
         return commandBlocks((manager) => formatCliCommand(manager, kind, args));
+      }
+      if (component === "ComponentInstallation") {
+        return commandBlocks((manager) => installCommand(manager, "@lorelum/lumen-ui"));
       }
       const name = /\bname="([\w-]+(?:\/[\w-]+)*)"/.exec(attributes)?.[1];
       if (!name) throw new Error(`${component} 缺少有效的 name`);
       if (component === "ComponentPreview") {
         return codeBlock("tsx", readFileSync(`${exampleRoot}${name}.tsx`, "utf8"));
-      }
-      if (component === "ComponentInstallation") {
-        return commandBlocks((manager) => installCommand(manager, `@lumen-ui/${name}`));
       }
       if (!Object.hasOwn(componentProps, name)) throw new Error(`没有找到参数表：${name}`);
       const rows = componentProps[name as ComponentName].map((prop) =>
@@ -88,8 +83,8 @@ function createDocuments() {
     }
     const intro =
       locale === "zh"
-        ? "基于 shadcn/ui 和 Base UI 的 React 组件库。以下 Markdown 包含完整示例源码、安装命令和参数。"
-        : "A React component library built on shadcn/ui and Base UI. These Markdown files include complete examples, installation commands, and component props.";
+        ? "基于 Base UI 和 Tailwind CSS v4 的 React 光学玻璃组件库（@lorelum/lumen-ui）。以下 Markdown 包含完整示例源码、安装命令和参数。"
+        : "An open-source React optical glass component library built on Base UI and Tailwind CSS v4 (@lorelum/lumen-ui). These Markdown files include complete examples, installation commands, and component props.";
     assets.set(localePath(locale, "/llms.txt"), `# LumenUI\n\n${intro}\n\n${links.join("\n")}\n`);
     assets.set(localePath(locale, "/llms-full.txt"), pages.join("\n---\n\n"));
   }

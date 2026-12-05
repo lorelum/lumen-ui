@@ -45,10 +45,6 @@ export interface SiteMessages {
     description: string;
     primaryCta: string;
     secondaryCta: string;
-    installTabs: {
-      shadcn: string;
-      npm: string;
-    };
     copy: string;
     copied: string;
     stage: {
@@ -151,13 +147,10 @@ const zh: SiteMessages = {
     eyebrow: "MIT 开源 · React 19 · Base UI · Tailwind v4",
     titleLine1: "光学玻璃质感，",
     titleLine2: "为现代应用与 AI 工作台而生。",
-    description: "65 个可组合组件与 Linen 实时材质系统，支持 shadcn 源码拷贝与 npm 包安装。",
+    description:
+      "65 个可组合组件与 Linen 光学材质系统，一个 npm 包开箱即用，按子路径自动 Tree-shake。",
     primaryCta: "开始使用",
     secondaryCta: "浏览组件",
-    installTabs: {
-      shadcn: "shadcn CLI",
-      npm: "npm 包",
-    },
     copy: "复制",
     copied: "已复制命令",
     stage: {
@@ -192,8 +185,9 @@ const zh: SiteMessages = {
     },
   },
   install: {
-    title: "拷贝源码，或直接安装。",
-    description: "同一套组件与 Linen 主题，两种接入方式零差异。",
+    title: "一行命令即可上手。",
+    description:
+      "安装 @lorelum/lumen-ui，内置 Linen 主题变量、光学材质引擎与完整 TypeScript 类型。",
     guideLink: "完整安装指南",
   },
   docPage: {
@@ -261,13 +255,9 @@ const en: SiteMessages = {
     titleLine1: "Optical glass UI,",
     titleLine2: "built for modern apps & AI.",
     description:
-      "65 composable components and the Linen glass material system — via shadcn CLI or npm.",
+      "65 composable components and the Linen optical glass system in one tree-shakeable npm package.",
     primaryCta: "Get Started",
     secondaryCta: "Components",
-    installTabs: {
-      shadcn: "shadcn CLI",
-      npm: "npm package",
-    },
     copy: "Copy",
     copied: "Command copied",
     stage: {
@@ -304,8 +294,8 @@ const en: SiteMessages = {
     },
   },
   install: {
-    title: "Copy source, or install from npm.",
-    description: "Same components and Linen glass tokens across both workflows.",
+    title: "Install in one command.",
+    description: "Ships with Linen theme CSS, optical material hooks, and full TypeScript types.",
     guideLink: "Full installation guide",
   },
   docPage: {

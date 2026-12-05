@@ -22,6 +22,6 @@ body:
     id: environment
     attributes:
       label: Version & environment
-      description: Specify LumenUI version or commit, install method (npm or shadcn), React/Tailwind/bundler versions, and browser/OS.
+      description: Specify LumenUI version or commit, React/Tailwind/bundler versions, and browser/OS.
     validations:
       required: true
