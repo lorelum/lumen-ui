@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { defineTheme } from "./types";
 import { resolveMaterial, materialStyle } from "./resolve";
-import { controlMotionMaterial } from "./control";
+import { controlMaterial, controlMotionMaterial } from "./control";
 
 describe("材质参数解析", () => {
   test("低色度表面派生色阶，显式 tint 仍优先且不改变其他材质", () => {
@@ -80,5 +80,15 @@ describe("材质参数解析", () => {
     });
     expect(style).toMatchObject({ "--lumen-fill": 0.35, "--lumen-ink": "#fafafa" });
     expect(style.opacity).toBeUndefined();
+  });
+  test("常规行内玻璃与通透控件默认不触发 backdrop-filter，保留透光与高光轮廓", () => {
+    const glass = resolveMaterial(controlMaterial("glass"));
+    const clear = resolveMaterial(controlMaterial("clear"));
+    expect(glass.blur).toBe(0);
+    expect(glass.transmission).toBeGreaterThan(0);
+    expect(glass.highlight).toBeGreaterThan(0);
+    expect(materialStyle(glass)).toMatchObject({ "--lumen-backdrop-filter": "none" });
+    expect(clear.blur).toBe(0);
+    expect(materialStyle(clear)).toMatchObject({ "--lumen-backdrop-filter": "none" });
   });
 });

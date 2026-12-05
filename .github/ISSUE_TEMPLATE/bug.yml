@@ -1,0 +1,27 @@
+name: Bug Report
+description: Report a reproducible component, installation, or documentation bug.
+body:
+  - type: markdown
+    attributes:
+      value: Please report one issue per ticket. Never include credentials, private data, or security vulnerabilities.
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected vs. actual behavior
+      description: Which component or page is affected? What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Share a runnable reproduction link or self-contained minimal code and steps.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Version & environment
+      description: Specify LumenUI version or commit, React/Tailwind/bundler versions, and browser/OS.
+    validations:
+      required: true

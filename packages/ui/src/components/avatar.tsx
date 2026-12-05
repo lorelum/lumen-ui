@@ -128,7 +128,7 @@ function AvatarFallback({ className, ...props }: AvatarPrimitive.Fallback.Props)
 const avatarStatuses = {
   online: { label: "在线", className: "bg-success text-success-foreground" },
   offline: { label: "离线", className: "bg-muted-foreground text-background" },
-  busy: { label: "忙碌", className: "bg-destructive text-primary-foreground" },
+  busy: { label: "忙碌", className: "bg-destructive text-destructive-foreground" },
   away: { label: "离开", className: "bg-warning text-warning-foreground" },
 } as const;
 type AvatarBadgeProps = React.ComponentProps<"span"> & {

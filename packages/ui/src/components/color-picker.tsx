@@ -96,7 +96,10 @@ function ColorPickerRoot({
     onFormatChange?.(next);
   };
   const surface = useSurfaceMaterial(
-    material ?? (variant === "default" ? { preset: "panel", tint: "var(--card)" } : undefined),
+    material ??
+      (variant === "default"
+        ? { preset: "panel", tint: "var(--card)", transmission: 0, blur: 0 }
+        : undefined),
     {
       color: "default",
       shadow: "sm",

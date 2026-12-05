@@ -13,11 +13,19 @@ import {
 
 function readPage(): DashboardPage {
   const value = window.location.hash.slice(1);
-  return value === "projects" || value === "members" ? value : "overview";
+  return value === "projects" || value === "members" || value === "settings" ? value : "overview";
 }
 
-export function useDashboard() {
-  const [page, setPage] = useState(readPage);
+export function useDashboard(options?: { syncHash?: boolean }) {
+  const syncHash = options?.syncHash ?? true;
+  const [page, setPageState] = useState<DashboardPage>(() => (syncHash ? readPage() : "overview"));
+
+  function setPage(next: DashboardPage) {
+    setPageState(next);
+    if (syncHash && window.location.hash !== `#${next}`) {
+      window.history.replaceState(null, "", `#${next}`);
+    }
+  }
   const [projects, setProjects] = useState(initialProjects);
   const [tasks, setTasks] = useState(initialTasks);
   const [query, setQuery] = useState("");
@@ -31,10 +39,11 @@ export function useDashboard() {
   const [notice, setNotice] = useState("");
 
   useEffect(() => {
-    const listener = () => setPage(readPage());
+    if (!syncHash) return;
+    const listener = () => setPageState(readPage());
     window.addEventListener("hashchange", listener);
     return () => window.removeEventListener("hashchange", listener);
-  }, []);
+  }, [syncHash]);
   useEffect(() => {
     if (!notice) return;
     const timer = setTimeout(() => setNotice(""), 4000);
@@ -118,6 +127,7 @@ export function useDashboard() {
 
   return {
     page,
+    setPage,
     projects,
     tasks,
     query,

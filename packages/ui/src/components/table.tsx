@@ -35,6 +35,8 @@ export type TableProps = ComponentProps<"table"> &
 const tableMaterial: MaterialInput = {
   preset: "panel",
   tint: "var(--card)",
+  transmission: 0,
+  blur: 0,
   foreground: "var(--card-foreground)",
   edgeTintStrength: 0,
 };

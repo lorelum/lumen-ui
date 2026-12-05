@@ -1,4 +1,6 @@
 import { useState, type ReactNode } from "react";
+import { cn } from "cn";
+import type { ColorScheme } from "@lorelum/lumen-ui-theme";
 import { AppShell } from "@lorelum/lumen-ui/pro/app-shell";
 import { agentTasks, type AgentTask } from "../model/scenarios";
 import { initialSettings } from "../model/models";
@@ -11,7 +13,15 @@ import { useAgentConversation } from "../hooks/useAgentConversation";
 import { AgentMessages } from "./AgentMessages";
 import { AgentBackdrop } from "./AgentBackdrop";
 
-export function AgentDemo({ appearanceControl }: { appearanceControl: ReactNode }) {
+export function AgentDemo({
+  appearanceControl = null,
+  colorScheme = "blue",
+  embedded = false,
+}: {
+  appearanceControl?: ReactNode;
+  colorScheme?: ColorScheme;
+  embedded?: boolean;
+}) {
   const [collapsed, setCollapsed] = useState(false);
   const [task, setTask] = useState<AgentTask>("release");
   const [settings, setSettings] = useState(initialSettings);
@@ -24,9 +34,19 @@ export function AgentDemo({ appearanceControl }: { appearanceControl: ReactNode 
   };
   const title = agentTasks.find((item) => item.id === task)?.title ?? "新会话";
   return (
-    <AppShell className="relative isolate">
-      <AppShell.Navigation className="relative">
-        <AgentBackdrop region="navigation" />
+    <AppShell
+      className={cn(
+        "@container relative",
+        embedded ? "h-full bg-transparent" : "isolate bg-background",
+      )}
+    >
+      {!embedded && <AgentBackdrop region="shell" colorScheme={colorScheme} />}
+      <AppShell.Navigation
+        className={cn(
+          "relative border-r border-black/[0.06] bg-white/62 backdrop-blur-lg dark:border-white/[0.08] dark:bg-zinc-950/62",
+          embedded && "rounded-tl-[20px]",
+        )}
+      >
         <AgentNavigation
           collapsed={collapsed}
           onCollapsedChange={setCollapsed}
@@ -34,18 +54,22 @@ export function AgentDemo({ appearanceControl }: { appearanceControl: ReactNode 
           onTaskChange={selectTask}
         />
       </AppShell.Navigation>
-      <AppShell.Header className="relative">
-        <AgentBackdrop region="header" />
+      <AppShell.Header
+        className={cn(
+          "relative border-b border-border/60 bg-background",
+          embedded && "overflow-hidden rounded-tr-[20px]",
+        )}
+      >
         <AgentHeader
           title={title}
           collapsed={collapsed}
           onToggleSidebar={() => setCollapsed(!collapsed)}
           onNewConversation={() => selectTask("new")}
           appearanceControl={appearanceControl}
+          embedded={embedded}
         />
       </AppShell.Header>
-      <AppShell.Main scroll="panels" className="relative">
-        <AgentBackdrop region="conversation" />
+      <AppShell.Main scroll="panels" className="relative bg-background">
         <AgentMessages
           key={task}
           messages={conversation.messages}
@@ -75,8 +99,7 @@ export function AgentDemo({ appearanceControl }: { appearanceControl: ReactNode 
         />
       </AppShell.Main>
       {inspection && (
-        <AppShell.Aside className="relative p-3 pl-0">
-          <AgentBackdrop region="inspector" />
+        <AppShell.Aside className="relative bg-background p-3 pl-0">
           <AgentInspector inspection={inspection} onClose={() => setInspection(null)} />
         </AppShell.Aside>
       )}

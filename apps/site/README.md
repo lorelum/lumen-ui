@@ -14,13 +14,20 @@ bun run --cwd apps/site typecheck
 
 开发入口为 http://127.0.0.1:5179，文档入口为 `/docs`。Agent 与 Dashboard 分别使用同源 `/examples/agent/`、`/examples/dashboard/`，各自 HTML 入口调用 Playground 的同一个 mount，不需要第二个开发服务。
 
-构建产物位于 `apps/site/dist`。可用 Vite preview 直接查看实际产物：
+构建产物位于 `apps/site/dist`（生产域名：`https://ui.lorelum.com`，构建时同时生成 `robots.txt`、`sitemap.xml`、`llms.txt` 与 `en/llms.txt`）。可用 Vite preview 直接查看实际产物：
 
 ```sh
 bun run --cwd apps/site vite preview --host 127.0.0.1 --port 5180
 ```
 
-静态服务器需要对文档深链接回退到首页，同时保留两个 demo 的独立 HTML。Nginx 可以使用：
+## 部署到 Cloudflare Workers
+
+线上站点部署在 **Cloudflare Workers Static Assets**（项目名 `lumen-ui`，自定义域 `https://ui.lorelum.com`），配置见 [wrangler.jsonc](wrangler.jsonc)。`assets.not_found_handling: "single-page-application"` 会先命中真实静态文件与目录索引（保留 `/examples/agent/`、`/examples/dashboard/`、`/llms.txt`、`/en/llms.txt`、`/docs/**/*.md`、`/robots.txt`、`/sitemap.xml`），其余前端路由回退到 `/index.html`。
+
+- **正式发布（推荐）**：在 GitHub Actions 手动运行 `Deploy site`（`.github/workflows/deploy-site.yml`），并在仓库 `production` Environment 配置 `CLOUDFLARE_API_TOKEN` 与 `CLOUDFLARE_ACCOUNT_ID`。
+- **本地直传**：完成 `wrangler login` 后在根目录运行 `bun run deploy:site`。
+
+若改用自建 Nginx，同样需要对文档深链接回退到首页，并保留两个 demo 的独立 HTML：
 
 ```nginx
 location / {
@@ -30,11 +37,13 @@ location / {
 
 服务器的目录索引应使用 index.html，使 `/examples/agent/`、`/examples/dashboard/` 命中自己的 HTML。不要把 demo 路径统一改写为站点首页。
 
+部署时保留 `licenses/bundled.md` 和 `licenses/inter.txt`：前者记录随站点打包的 JavaScript 依赖许可，后者是自托管 Inter 字体的完整 OFL 许可。
+
 ## 文档开发
 
 先在 `src/examples` 编写真实 TSX，再使用 `ComponentPreview` 引用。预览下方的 Expand code 展开同一个文件原文；参数定义放在 `features/documentation/model/props.ts`，使用 `PropsTable` 展示。中文 MDX 位于 `content/docs`，组件目录通过 meta.json 排序。
 
-`PreviewSurface` 应用外观并为弹层提供同树容器，`AppearanceControls` 共用外观上下文与 Playground 的外观字段。首页的 `ExampleShowcase` 选择 demo，`ExampleFrame` 用同源消息更新模式、颜色、圆角与 pointer，不重载当前页面；iframe 的演示内容归 Playground 管理。
+`PreviewSurface` 应用外观并为弹层提供同树容器，`AppearanceControls` 共用外观上下文与 Playground 的外观字段。首页的 `TemplateShowcase` 通过懒加载直接内嵌渲染 Playground 的 `DashboardDemo` / `AgentDemo`，与站点共享同一外观上下文且不阻塞首屏包体积，同时保留独立示例页用于新窗口打开。
 
 具名预设只有 Linen。颜色方案、基础圆角和亮暗模式是参数。文档 chrome 与组件预览共享模式，改变外观不会修改默认主题源文件。
 

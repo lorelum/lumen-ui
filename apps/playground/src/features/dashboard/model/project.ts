@@ -1,5 +1,5 @@
 export type ProjectStatus = "active" | "review" | "planned" | "completed";
-export type DashboardPage = "overview" | "projects" | "members";
+export type DashboardPage = "overview" | "projects" | "members" | "settings";
 export type ProjectTab = "all" | "active" | "starred";
 export type DateRange = "month" | "week";
 export type ProjectSort = "updated" | "name" | "progress";
@@ -30,6 +30,7 @@ export interface Task {
   context: string;
   done: boolean;
 }
+
 export interface ProjectDraft {
   name: string;
   ownerId: string;

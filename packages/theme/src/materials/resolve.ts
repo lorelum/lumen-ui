@@ -25,7 +25,10 @@ export function resolveMaterial(
   const name = typeof input === "string" ? input : input.preset;
   const definition = theme.materials?.[name];
   const base = lumenPresets.find((preset) => preset.id === (definition?.extends ?? name));
-  if (!base) throw new Error(`未定义材质「${name}」，请通过 defineTheme 配置。`);
+  if (!base)
+    throw new Error(
+      `Unknown material preset "${name}". Register custom presets via defineTheme().`,
+    );
   const { extends: _base, light, dark, ...shared } = definition ?? {};
   const { preset: _preset, ...overrides } = typeof input === "string" ? { preset: input } : input;
   const parameters = {

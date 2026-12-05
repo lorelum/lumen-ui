@@ -2,9 +2,10 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath, URL } from "node:url";
+import { interLicense } from "./inter-license.ts";
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), interLicense(import.meta.url)],
   resolve: {
     alias: {
       "@lorelum/lumen-ui-tool-presets": fileURLToPath(
@@ -23,6 +24,7 @@ export default defineConfig({
     },
   },
   build: {
+    license: { fileName: "licenses/bundled.md" },
     rollupOptions: {
       input: {
         playground: fileURLToPath(new URL("./index.html", import.meta.url)),

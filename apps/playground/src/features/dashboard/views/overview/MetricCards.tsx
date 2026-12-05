@@ -1,51 +1,72 @@
-import type { Project } from "../../model/project";
+import { TrendingDown, TrendingUp } from "lucide-react";
+import { Badge } from "@lorelum/lumen-ui/components/badge";
+import { Card } from "@lorelum/lumen-ui/components/card";
 import { members } from "../../model/demo-data";
-import { cn } from "cn";
+import type { Project } from "../../model/project";
 
 export function MetricCards({ projects }: { projects: Project[] }) {
   const done = projects.reduce((sum, project) => sum + project.completedTasks, 0);
   const total = projects.reduce((sum, project) => sum + project.totalTasks, 0);
-  const data = [
+  const completionRate = total > 0 ? Math.round((done / total) * 100) : 0;
+  const activeCount = projects.filter((p) => p.status === "active").length;
+  const reviewCount = projects.filter((p) => p.status === "review").length;
+  const onlineCount = members.filter((m) => m.online).length;
+
+  const cards = [
     {
-      label: "进行中",
-      value: projects.filter((p) => p.status === "active").length,
-      note: `${projects.length} 个项目`,
-    },
-    { label: "已完成任务", value: done, note: `共 ${total} 项任务` },
-    {
-      label: "等待评审",
-      value: projects.filter((p) => p.status === "review").length,
-      note: "个项目待确认",
+      label: "已完成任务",
+      value: done.toLocaleString(),
+      delta: "+12.4%",
+      positive: true,
     },
     {
-      label: "团队成员",
-      value: members.length,
-      note: `${members.filter((m) => m.online).length} 位在线`,
+      label: "整体交付率",
+      value: `${completionRate}%`,
+      delta: "+3.8%",
+      positive: true,
     },
-  ];
+    {
+      label: "待评审项目",
+      value: String(reviewCount),
+      delta: "-2.1%",
+      positive: false,
+    },
+    {
+      label: "进行中 / 在线",
+      value: `${activeCount} / ${onlineCount}`,
+      delta: "+4.2%",
+      positive: true,
+    },
+  ] as const;
+
   return (
-    <dl
-      className="grid grid-cols-4 rounded-[calc(var(--radius)+8px)] bg-muted px-2 py-[30px] max-[600px]:grid-cols-2 max-[600px]:gap-y-[26px] max-[600px]:px-1 max-[600px]:py-6"
-      aria-label="工作空间统计"
-    >
-      {data.map(({ label, value, note }, index) => (
-        <div
-          className={cn(
-            "px-7 max-[1150px]:px-5",
-            index > 0 && "border-l border-input",
-            index === 2 && "max-[600px]:border-l-0",
-          )}
-          key={label}
+    <div className="grid grid-cols-2 gap-3.5 lg:grid-cols-4" aria-label="工作空间关键指标">
+      {cards.map((item) => (
+        <Card
+          key={item.label}
+          className="rounded-2xl border border-border/60 bg-card/90 p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
         >
-          <dt className="text-xs text-muted-foreground">{label}</dt>
-          <dd className="mt-[15px] text-[40px] leading-none font-normal tracking-[-0.055em] tabular-nums max-[600px]:text-4xl">
-            {value}
-            <span className="mt-3 block text-[11px] leading-[1.5] tracking-normal text-muted-foreground">
-              {note}
+          <p className="text-xs font-medium text-muted-foreground">{item.label}</p>
+          <div className="mt-3 flex items-baseline justify-between gap-2">
+            <span className="text-2xl font-semibold tracking-[-0.03em] tabular-nums text-foreground sm:text-[26px]">
+              {item.value}
             </span>
-          </dd>
-        </div>
+            <Badge
+              variant="flat"
+              size="sm"
+              color={item.positive ? "success" : "danger"}
+              className="font-mono text-[11px]"
+            >
+              {item.positive ? (
+                <TrendingUp className="size-3" aria-hidden="true" />
+              ) : (
+                <TrendingDown className="size-3" aria-hidden="true" />
+              )}
+              {item.delta}
+            </Badge>
+          </div>
+        </Card>
       ))}
-    </dl>
+    </div>
   );
 }

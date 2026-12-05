@@ -10,7 +10,7 @@ import type { Task } from "../../model/project";
 export function TaskList({ tasks, onToggle }: { tasks: Task[]; onToggle: (id: string) => void }) {
   const done = tasks.filter((task) => task.done).length;
   return (
-    <Card variant="soft">
+    <Card className="rounded-2xl border border-border/60 bg-card/90 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
       <Card.Header>
         <Card.Title>个人待办</Card.Title>
         <Card.Description>

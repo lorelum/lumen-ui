@@ -1,0 +1,18 @@
+{
+  "title": "Pro Components",
+  "pages": [
+    "app-shell",
+    "conversation",
+    "message",
+    "model-selector",
+    "page-header",
+    "plan",
+    "prompt-input",
+    "question",
+    "reasoning",
+    "sidebar",
+    "sources",
+    "tool-call",
+    "tool-confirmation"
+  ]
+}

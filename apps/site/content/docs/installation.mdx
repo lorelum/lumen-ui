@@ -1,53 +1,24 @@
 ---
 title: 安装
-description: 安装组件包，配置 Tailwind CSS，并在 React 应用中使用组件。
+description: 安装 @lorelum/lumen-ui，配置 Tailwind CSS v4 与 LumenProvider。
 icon: Download
 ---
 
-## 使用 shadcn 安装源码
+LumenUI 通过版本化 npm 包 `@lorelum/lumen-ui` 分发，内置完整的 Linen 光学材质运行时、主题 CSS 与 65 个可按子路径 Tree-shake 的组件。项目需要 React 19、React DOM 19 与 Tailwind CSS v4。
 
-项目需要 React 和 Tailwind CSS v4。在项目根目录初始化 shadcn：
+## 安装依赖
 
-```sh
-bunx shadcn@latest init
-```
+安装主包与 Tailwind CSS v4 插件：
 
-选择 Base UI，并确认 `components.json` 的 CSS 路径和目录别名指向你的项目。在 `components.json` 中添加 registry 配置，保留其他字段：
+<InstallCommand kind="pkg-add" args="@lorelum/lumen-ui" />
 
-```json title="components.json"
-{
-  "registries": {
-    "@lumen-ui": "https://cdn.jsdelivr.net/npm/@lorelum/lumen-ui@latest/registry/{name}.json"
-  }
-}
-```
+<InstallCommand kind="pkg-add-dev" args="tailwindcss @tailwindcss/vite" />
 
-然后安装组件：
+## 配置 Vite
 
-```sh
-bunx shadcn@latest add @lumen-ui/button
-```
+在 Vite 配置中启用 `@tailwindcss/vite`：
 
-CLI 会安装 Button 源码、共用的主题文件和依赖，并在全局 CSS 中引入主题。导入路径使用项目自己的别名，例如 `@/components/ui/button` 和 `@/lib/lumen`。
-
-`@lumen-ui` 是 shadcn registry 的命名空间，不是 npm 包名。registry JSON 随 `@lorelum/lumen-ui` 发布，通过 npm CDN 读取，不依赖文档站域名。需要固定版本时，将 registry URL 中的 `@latest` 替换为具体版本，例如 `@0.0.1-alpha.0`。
-
-## 安装 npm 组件包
-
-如果希望通过依赖升级获取组件更新，而不是将源码安装到项目，可以安装组件包：
-
-```sh
-bun add @lorelum/lumen-ui
-bun add -d tailwindcss @tailwindcss/vite
-```
-
-应用需要 React 19 和 React DOM 19。以下 Vite 配置、CSS 和使用示例针对 npm 组件包；使用 shadcn 安装时，主题 CSS 已由 CLI 接入，组件从项目内的文件导入。
-
-## Vite 配置
-
-在现有 Vite 配置中加入 Tailwind 插件，保留项目其他插件。
-
-```ts
+```ts title="vite.config.ts"
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
@@ -57,19 +28,19 @@ export default defineConfig({ plugins: [react(), tailwindcss()] });
 
 ## 引入样式
 
-在应用 CSS 中引入主题，并扫描安装包产物。下面的扫描路径以 CSS 文件位于 src 目录为例。
+在全局 CSS 中引入内置主题，并让 Tailwind 扫描组件包产物（按你的 CSS 文件路径调整相对位置）：
 
-```css
+```css title="src/styles.css"
 @import "tailwindcss";
 @import "@lorelum/lumen-ui/theme.css";
 @source "../node_modules/@lorelum/lumen-ui/dist";
 ```
 
-主题 CSS 已包含动画规则和 Linen，不需要额外安装私有主题包。
+`@lorelum/lumen-ui/theme.css` 已内置 Linen 主题变量与动画规则，无需单独安装 `@lorelum/lumen-ui-theme`。
 
 ## 配置应用根节点
 
-在应用入口放置一次 `LumenProvider`。它为所有子组件提供主题、亮暗模式和弹层容器，页面和组件示例无需重复添加。
+在应用入口挂载一次 `LumenProvider`，为所有子组件提供主题、亮暗模式与弹层容器：
 
 ```tsx title="src/main.tsx"
 import { createRoot } from "react-dom/client";
@@ -84,32 +55,25 @@ createRoot(document.getElementById("root")!).render(
 );
 ```
 
-通过 shadcn 安装源码时，Provider 从 `@/lib/lumen` 导入。调整模式和 token 见 [主题使用与定制](/docs/theme)。
+切换亮暗模式与定制 token 见 [主题使用与定制](/docs/theme)。
 
 ## 使用组件
 
-页面中直接导入需要的组件：
+既可以从包根导入，也可以按子路径按需导入：
 
 ```tsx title="src/App.tsx"
 import { Button } from "@lorelum/lumen-ui";
+import { Conversation } from "@lorelum/lumen-ui/pro/conversation";
 
 export function App() {
-  return <Button onClick={() => console.log("继续")}>继续</Button>;
+  return <Button>继续</Button>;
 }
 ```
 
-也可以按路径从 `@lorelum/lumen-ui/components/button` 导入。通过 shadcn 安装时，从项目自己的组件文件导入，例如 `@/components/ui/button`。
+## 可选：安装 Tool Presets 扩展
 
-非 scoped 包 `lumen-ui` 使用相同 API，安装名、导入路径和 CSS 扫描路径统一替换即可。
+如果需要在 `ToolCall` 内展示文件读取、代码差异（基于 `@pierre/diffs`）或终端命令输出，额外安装扩展包：
 
-## 字体
+<InstallCommand kind="pkg-add" args="@lorelum/lumen-ui-tool-presets @pierre/diffs" />
 
-主题提供字体栈，不强制下载字体。文档与示例自托管 Inter Variable；中文使用系统字体。需要一致的英文和数字字形时，可以安装并导入字体。
-
-```sh
-bun add @fontsource-variable/inter
-```
-
-```ts
-import "@fontsource-variable/inter/wght.css";
-```
+用法见 [工具预设](/docs/tool-presets)。

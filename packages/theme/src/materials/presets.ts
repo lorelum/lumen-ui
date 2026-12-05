@@ -53,7 +53,11 @@ export const lumenPresets = [
     dark: {},
     name: "危险操作",
     description: "危险操作。饱和红色的不透明填充，与强调按钮使用同一材质结构。",
-    parameters: { ...opaqueControl, tint: "var(--destructive)" },
+    parameters: {
+      ...opaqueControl,
+      tint: "var(--destructive)",
+      foreground: "var(--destructive-foreground)",
+    },
   },
   {
     id: "panel",

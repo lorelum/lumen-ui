@@ -22,7 +22,7 @@ type ConversationContextValue = {
 const ConversationContext = React.createContext<ConversationContextValue | null>(null);
 function useConversation() {
   const context = React.useContext(ConversationContext);
-  if (!context) throw new Error("Conversation 部件必须放在 Conversation 内。");
+  if (!context) throw new Error("Conversation parts must be used inside Conversation.");
   return context;
 }
 

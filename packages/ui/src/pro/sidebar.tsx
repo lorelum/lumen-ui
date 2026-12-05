@@ -17,7 +17,7 @@ const SidebarContext = React.createContext<SidebarState | null>(null);
 
 function useSidebar() {
   const value = React.useContext(SidebarContext);
-  if (!value) throw new Error("Sidebar 部件必须放在 Sidebar 内。");
+  if (!value) throw new Error("Sidebar parts must be used inside Sidebar.");
   return value;
 }
 

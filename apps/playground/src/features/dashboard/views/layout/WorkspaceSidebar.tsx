@@ -1,117 +1,123 @@
-import { LayoutGrid, FolderKanban, Users } from "lucide-react";
+import { FolderKanban, LayoutGrid, SlidersHorizontal, Users } from "lucide-react";
 import { cn } from "cn";
 import { Avatar } from "@lorelum/lumen-ui/components/avatar";
-import { Separator } from "@lorelum/lumen-ui/components/separator";
+import { Badge } from "@lorelum/lumen-ui/components/badge";
 import type { DashboardPage } from "../../model/project";
 
 const navigation = [
   { id: "overview", label: "工作概览", icon: LayoutGrid },
-  { id: "projects", label: "项目", icon: FolderKanban },
-  { id: "members", label: "团队成员", icon: Users },
+  { id: "projects", label: "项目推进", icon: FolderKanban },
+  { id: "members", label: "团队成员", icon: Users, badge: "New" },
+  { id: "settings", label: "偏好设置", icon: SlidersHorizontal },
 ] as const;
-const navigationLinkClassName =
-  "flex items-center gap-[11px] rounded-full px-[14px] py-[11px] text-[13px] whitespace-nowrap text-sidebar-foreground transition-[background-color,color] duration-150 hover:bg-muted hover:text-foreground group-data-[sidebar-collapsed=true]/application:justify-center group-data-[sidebar-collapsed=true]/application:p-[13px]";
+
+const linkBase =
+  "flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium whitespace-nowrap text-foreground/70 transition-colors hover:bg-black/[0.04] hover:text-foreground dark:hover:bg-white/[0.06] group-data-[sidebar-collapsed=true]/application:justify-center group-data-[sidebar-collapsed=true]/application:px-0";
 
 export function WorkspaceSidebar({
   page,
   count,
   collapsed,
+  embedded = false,
+  onSelectPage,
 }: {
   page: DashboardPage;
   count: number;
   collapsed: boolean;
+  embedded?: boolean;
+  onSelectPage: (page: DashboardPage) => void;
 }) {
   return (
     <aside
-      className="flex h-full min-h-0 flex-col overflow-hidden border-r border-border bg-sidebar max-[900px]:hidden"
+      className={cn(
+        "flex h-full min-h-0 flex-col overflow-hidden border-r border-black/[0.06] bg-white/62 backdrop-blur-lg @max-[860px]:hidden dark:border-white/[0.08] dark:bg-zinc-950/62",
+        embedded && "rounded-tl-[20px]",
+      )}
       id="workspace-sidebar"
       aria-label="工作空间侧边栏"
     >
-      <div
-        className="flex h-[72px] shrink-0 items-center whitespace-nowrap px-8 group-data-[sidebar-collapsed=true]/application:justify-center group-data-[sidebar-collapsed=true]/application:px-0"
-        aria-label="LumenUI"
-      >
-        <span className="text-xl font-semibold tracking-[-0.055em]" aria-hidden="true">
-          {collapsed ? "L" : "LumenUI"}
-        </span>
+      {/* Profile header echoing HeroUI frosted atmospheric rail */}
+      <div className="flex h-[68px] shrink-0 items-center gap-3 px-4 group-data-[sidebar-collapsed=true]/application:justify-center group-data-[sidebar-collapsed=true]/application:px-0">
+        <Avatar size="default" color="#2296f8">
+          <Avatar.Artwork paused aria-label="林予" />
+        </Avatar>
+        <div className="min-w-0 flex-1 group-data-[sidebar-collapsed=true]/application:hidden">
+          <p className="truncate text-[13px] font-semibold tracking-tight text-foreground">林予</p>
+          <p className="truncate text-[11px] text-muted-foreground">产品设计 · Admin</p>
+        </div>
       </div>
-      <div className="flex min-h-0 flex-1 flex-col overflow-hidden px-5 pt-8 pb-6 group-data-[sidebar-collapsed=true]/application:px-[14px]">
-        <div className="flex items-center gap-3 px-3 pb-7 text-sm group-data-[sidebar-collapsed=true]/application:hidden">
-          <div>
-            <p className="font-medium">林间工作室</p>
-            <p className="mt-0.5 text-xs text-muted-foreground">团队工作空间</p>
-          </div>
-        </div>
-        <Separator className="group-data-[sidebar-collapsed=true]/application:mb-6" />
-        <p className="mx-3 mt-7 mb-3 text-[11px] text-muted-foreground group-data-[sidebar-collapsed=true]/application:hidden">
-          工作空间
-        </p>
+
+      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-3 pt-2 pb-4">
         <nav aria-label="工作空间导航" className="flex flex-col gap-1">
-          {navigation.map(({ id, label, icon: Icon }) => (
-            <a
-              key={id}
-              href={`#${id}`}
-              aria-label={id === "projects" ? `${label}，${count} 个项目` : label}
-              title={collapsed ? label : undefined}
-              aria-current={page === id ? "page" : undefined}
-              className={cn(
-                navigationLinkClassName,
-                page === id &&
-                  "bg-accent font-medium text-accent-foreground hover:bg-accent hover:text-accent-foreground",
-              )}
-            >
-              <Icon className="size-[18px]" strokeWidth={1.6} aria-hidden="true" />
-              <span className="group-data-[sidebar-collapsed=true]/application:hidden">
-                {label}
-              </span>
-              {id === "projects" && (
-                <span className="ml-auto text-xs tabular-nums text-muted-foreground group-data-[sidebar-collapsed=true]/application:hidden">
-                  {count}
+          {navigation.map((item) => {
+            const Icon = item.icon;
+            const active = page === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                data-lumen-action=""
+                title={collapsed ? item.label : undefined}
+                aria-current={active ? "page" : undefined}
+                onClick={() => onSelectPage(item.id)}
+                className={cn(
+                  linkBase,
+                  active &&
+                    "bg-white/80 text-foreground shadow-[0_1px_3px_rgba(0,0,0,0.06)] dark:bg-white/[0.11] dark:text-foreground",
+                )}
+              >
+                <Icon className="size-[16px] shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                <span className="group-data-[sidebar-collapsed=true]/application:hidden">
+                  {item.label}
                 </span>
-              )}
-            </a>
-          ))}
+                {"badge" in item && (
+                  <Badge
+                    variant="flat"
+                    color="success"
+                    size="sm"
+                    className="ml-auto h-5 px-1.5 text-[10px] group-data-[sidebar-collapsed=true]/application:hidden"
+                  >
+                    {item.badge}
+                  </Badge>
+                )}
+                {item.id === "projects" && (
+                  <span className="ml-auto font-mono text-[11px] text-muted-foreground tabular-nums group-data-[sidebar-collapsed=true]/application:hidden">
+                    {count}
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </nav>
-        <div className="mt-auto flex flex-col gap-4 pt-12">
-          <Separator />
-          <div
-            className="flex items-center gap-3 px-2 group-data-[sidebar-collapsed=true]/application:justify-center group-data-[sidebar-collapsed=true]/application:px-0"
-            title={collapsed ? "林予 · 产品设计" : undefined}
-          >
-            <Avatar>
-              <Avatar.Fallback>予</Avatar.Fallback>
-            </Avatar>
-            <div className="min-w-0 flex-1 group-data-[sidebar-collapsed=true]/application:hidden">
-              <p className="text-sm font-medium">林予</p>
-              <p className="mt-0.5 text-xs text-muted-foreground">产品设计</p>
-            </div>
-          </div>
-        </div>
       </div>
     </aside>
   );
 }
 
-export function MobileNavigation({ page }: { page: DashboardPage }) {
+export function MobileNavigation({
+  page,
+  onSelectPage,
+}: {
+  page: DashboardPage;
+  onSelectPage: (page: DashboardPage) => void;
+}) {
   return (
     <nav
-      className="hidden gap-2 overflow-x-auto px-5 py-2 max-[900px]:flex"
+      className="hidden gap-1.5 overflow-x-auto px-4 pb-2.5 @max-[860px]:flex"
       aria-label="工作空间导航"
     >
       {navigation.map(({ id, label, icon: Icon }) => (
-        <a
+        <button
           key={id}
-          href={`#${id}`}
+          type="button"
+          data-lumen-action=""
           aria-current={page === id ? "page" : undefined}
-          className={cn(
-            navigationLinkClassName,
-            page === id &&
-              "bg-accent font-medium text-accent-foreground hover:bg-accent hover:text-accent-foreground",
-          )}
+          onClick={() => onSelectPage(id)}
+          className={cn(linkBase, "px-3 py-1.5", page === id && "bg-accent text-accent-foreground")}
         >
-          <Icon className="size-4" />
+          <Icon className="size-3.5" aria-hidden="true" />
           {label}
-        </a>
+        </button>
       ))}
     </nav>
   );

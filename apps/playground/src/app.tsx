@@ -22,9 +22,12 @@ export function App({ demo }: { demo: DemoKind }) {
       style={appearanceStyle(appearance.settings) as React.CSSProperties}
     >
       {demo === "agent" ? (
-        <AgentDemo appearanceControl={appearanceControl} />
+        <AgentDemo appearanceControl={appearanceControl} colorScheme={appearance.settings.color} />
       ) : (
-        <DashboardDemo appearanceControl={appearanceControl} />
+        <DashboardDemo
+          appearanceControl={appearanceControl}
+          colorScheme={appearance.settings.color}
+        />
       )}
     </LumenProvider>
   );

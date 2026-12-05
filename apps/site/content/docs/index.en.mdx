@@ -1,0 +1,35 @@
+---
+title: Introduction
+description: Open-source React component library built on Base UI and Tailwind CSS v4 — 52 base components, 13 AI workbench Pro components, and Linen optical glass materials.
+icon: BookOpen
+---
+
+LumenUI is an open-source (MIT) React component library built on **Base UI** and **Tailwind CSS v4**. Use one cohesive, versioned npm package (`@lorelum/lumen-ui`) across forms, data dashboards, and AI agent workbenches.
+
+## What is included
+
+- **52 base components**: Accessible Base UI primitives for actions, forms, dialogs, tables, charts, Markdown, `CodeBlock`, `TokenCounter`, and status indicators. Compound components use clean dotted sub-component APIs (`Card.Header`, `Dialog.Content`, `Tabs.List`).
+- **13 AI workbench Pro components**: Production-ready building blocks for agent experiences — `AppShell`, `Conversation`, `Message`, `PromptInput`, `ModelSelector`, `Reasoning`, `ToolCall`, `ToolConfirmation`, `Plan`, `Question`, `Sources`, `Sidebar`, and `PageHeader` — completely decoupled from any specific model SDK or backend protocol.
+- **Linen optical glass materials**: Six curated material presets (`clear`, `balanced`, `panel`, `smoked`, `tinted`, `danger`) powered by `LumenProvider` and `useMaterial()`, supporting real-time pointer illumination, edge specular refraction, light/dark modes, and custom tokens.
+- **Optional Tool Presets**: Pair `ToolCall` with `@lorelum/lumen-ui-tool-presets` to render structured file reads, unified diffs (via `@pierre/diffs`), and terminal output snapshots.
+
+## Quick example
+
+Once styles and `LumenProvider` are configured in [Installation](/en/docs/installation), import and render any component directly:
+
+```tsx
+import { Button } from "@lorelum/lumen-ui";
+
+export function App() {
+  return <Button onClick={() => console.log("Saved")}>Save</Button>;
+}
+```
+
+## Where to go next
+
+- [Installation](/en/docs/installation): Install `@lorelum/lumen-ui` and configure Tailwind CSS v4 and `LumenProvider`.
+- [Theme & Customization](/en/docs/theme): Configure light/dark mode, brand accent colors, radius, scrollbars, and semantic CSS variables.
+- [Materials](/en/docs/theme/materials): Tune glass transmission, blur, and highlights, or apply `useMaterial()` to custom components.
+- [Base Components](/en/docs/components/button) · [Pro Components](/en/docs/pro/conversation) · [Tool Presets](/en/docs/tool-presets): Explore interactive previews and prop tables.
+
+Try the interactive [Agent Workbench & Dashboard live demos](/en#example) on the home page to inspect components across light/dark modes, brand colors, and radii.

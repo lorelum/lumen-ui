@@ -20,16 +20,18 @@ export interface UseMaterialOptions {
 export function useMaterial(material?: MaterialInput, options?: UseMaterialOptions) {
   const { theme, mode } = useLumenTheme();
   const interaction = useMaterialInteraction(Boolean(material) && options?.interactive !== false);
+  const resolved = material
+    ? resolveMaterial(material, theme, mode, options?.color, options?.colorTone)
+    : undefined;
 
   return {
     "data-material-surface": material ? options?.surface : undefined,
     "data-material-shadow": material ? options?.shadow : undefined,
     "data-material-edge": material ? options?.edge : undefined,
+    "data-material-highlight": resolved && resolved.highlight <= 0 ? "none" : undefined,
     "data-material": typeof material === "string" ? material : material?.preset,
     className: material ? "lumen-material relative" : undefined,
-    style: material
-      ? materialStyle(resolveMaterial(material, theme, mode, options?.color, options?.colorTone))
-      : undefined,
+    style: resolved ? materialStyle(resolved) : undefined,
     ...interaction,
   };
 }

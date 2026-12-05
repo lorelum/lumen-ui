@@ -1,0 +1,17 @@
+name: Feature Request
+description: Propose a focused improvement or new capability.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Use case & problem
+      description: Who runs into this problem and when? What existing components or compositions did you try, and why were they insufficient?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+      description: Describe the observable behavior and acceptance criteria. Implementation ideas are welcome as an optional addition.
+    validations:
+      required: true

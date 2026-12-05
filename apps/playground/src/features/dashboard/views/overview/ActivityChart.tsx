@@ -2,83 +2,67 @@ import { useId } from "react";
 import { Area, AreaChart, CartesianGrid, XAxis } from "recharts";
 import { Card } from "@lorelum/lumen-ui/components/card";
 import { Chart, type ChartConfig } from "@lorelum/lumen-ui/components/chart";
-import { Select } from "@lorelum/lumen-ui/components/select";
 import { activity } from "../../model/demo-data";
 import type { DateRange } from "../../model/project";
 
 const config = {
   completed: { label: "已完成", color: "var(--chart-1)" },
-  created: { label: "新增任务", color: "var(--chart-2)" },
+  created: { label: "新增需求", color: "var(--chart-2)" },
 } satisfies ChartConfig;
-const ranges = [
-  { value: "month", label: "10 月完整样本" },
-  { value: "week", label: "最后 7 天样本" },
-];
 
-export function ActivityChart({
-  range,
-  onRangeChange,
-  overlay,
-}: {
-  range: DateRange;
-  onRangeChange: (range: DateRange) => void;
-  overlay: HTMLElement | null;
-}) {
+export function ActivityChart({ range }: { range: DateRange }) {
   const gradientId = useId().replaceAll(":", "");
-  const data = range === "week" ? activity.slice(-4) : activity;
+  const data = range === "week" ? activity.slice(-7) : activity;
+  const totalCreated = data.reduce((sum, item) => sum + item.created, 0);
+
   return (
-    <Card className="min-w-0">
-      <Card.Header>
-        <Card.Title>任务完成趋势</Card.Title>
-        <Card.Description>任务完成与新增数量</Card.Description>
+    <Card className="min-w-0 rounded-2xl border border-border/60 bg-card/90 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+      <Card.Header className="pb-2">
+        <Card.Title className="text-[15px] font-semibold tracking-tight">任务流入与闭环</Card.Title>
         <Card.Action>
-          <Select
-            items={ranges}
-            value={range}
-            onValueChange={(value) => {
-              if (value === "month" || value === "week") onRangeChange(value);
-            }}
-          >
-            <Select.Trigger size="sm" aria-label="图表时间范围">
-              <Select.Value />
-            </Select.Trigger>
-            <Select.Content portalContainer={overlay} alignItemWithTrigger={false}>
-              <Select.Group>
-                {ranges.map((item) => (
-                  <Select.Item key={item.value} value={item.value}>
-                    {item.label}
-                  </Select.Item>
-                ))}
-              </Select.Group>
-            </Select.Content>
-          </Select>
+          <div className="flex items-center gap-3 text-[11px] text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="size-2 rounded-full bg-chart-1" />
+              已完成
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="size-2 rounded-full bg-chart-2" />
+              新增需求
+            </span>
+          </div>
         </Card.Action>
       </Card.Header>
-      <Card.Content>
-        <Chart config={config} className="h-[200px] w-full">
-          <AreaChart data={data} margin={{ left: 4, right: 4, top: 12, bottom: 0 }}>
+      <Card.Content className="pt-1">
+        <div className="mb-4">
+          <div className="text-xl font-semibold tracking-[-0.03em] tabular-nums">
+            {totalCreated.toLocaleString()}
+          </div>
+          <p className="mt-0.5 text-[11px] text-muted-foreground">周期新增工单总量</p>
+        </div>
+
+        <Chart config={config} className="h-[192px] w-full">
+          <AreaChart data={data} margin={{ left: 2, right: 2, top: 8, bottom: 0 }}>
             <defs>
               <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="var(--color-completed)" stopOpacity={0.12} />
+                <stop offset="0%" stopColor="var(--color-completed)" stopOpacity={0.18} />
                 <stop offset="100%" stopColor="var(--color-completed)" stopOpacity={0.01} />
               </linearGradient>
             </defs>
-            <CartesianGrid vertical={false} strokeDasharray="3 5" />
+            <CartesianGrid vertical={false} strokeDasharray="3 5" opacity={0.5} />
             <XAxis
               dataKey="date"
               tickLine={false}
               axisLine={false}
-              minTickGap={28}
-              tickMargin={12}
-              tickFormatter={(value: string) => `${value.slice(3)}日`}
+              minTickGap={24}
+              tickMargin={8}
+              tickFormatter={(value: string) => value.slice(3)}
             />
             <Chart.Tooltip cursor={false} />
             <Area
               dataKey="created"
               type="monotone"
               stroke="var(--color-created)"
-              strokeWidth={1.5}
-              strokeDasharray="5 5"
+              strokeWidth={1.6}
               fill="transparent"
               isAnimationActive={false}
             />
@@ -86,23 +70,12 @@ export function ActivityChart({
               dataKey="completed"
               type="monotone"
               stroke="var(--color-completed)"
-              strokeWidth={1.8}
+              strokeWidth={2}
               fill={`url(#${gradientId})`}
               isAnimationActive={false}
             />
           </AreaChart>
         </Chart>
-        <div className="mt-5 flex items-center gap-5 text-xs text-muted-foreground">
-          <span className="flex items-center gap-2">
-            <span className="h-px w-4 bg-chart-1" />
-            已完成
-          </span>
-          <span className="flex items-center gap-2">
-            <span className="h-px w-4 bg-chart-2" />
-            新增任务
-          </span>
-          <span className="ml-auto hidden sm:inline">10 月演示数据</span>
-        </div>
       </Card.Content>
     </Card>
   );

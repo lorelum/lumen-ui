@@ -1,0 +1,79 @@
+---
+title: Installation
+description: Install @lorelum/lumen-ui and configure Tailwind CSS v4 and LumenProvider.
+icon: Download
+---
+
+LumenUI ships as a versioned npm package (`@lorelum/lumen-ui`) bundling the Linen optical material runtime, theme stylesheet, and 65 tree-shakeable base and AI workbench Pro components. Projects require React 19, React DOM 19, and Tailwind CSS v4.
+
+## Install packages
+
+Install `@lorelum/lumen-ui` and the Tailwind CSS v4 plugin:
+
+<InstallCommand kind="pkg-add" args="@lorelum/lumen-ui" />
+
+<InstallCommand kind="pkg-add-dev" args="tailwindcss @tailwindcss/vite" />
+
+## Configure Vite
+
+Enable `@tailwindcss/vite` in your Vite configuration:
+
+```ts title="vite.config.ts"
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+
+export default defineConfig({ plugins: [react(), tailwindcss()] });
+```
+
+## Import styles
+
+Import the bundled theme stylesheet in your global CSS entry and register the package output as a Tailwind source (adjust the relative path for your CSS file location):
+
+```css title="src/styles.css"
+@import "tailwindcss";
+@import "@lorelum/lumen-ui/theme.css";
+@source "../node_modules/@lorelum/lumen-ui/dist";
+```
+
+`@lorelum/lumen-ui/theme.css` already bundles the Linen design tokens and animations — you do not need to install `@lorelum/lumen-ui-theme` separately.
+
+## Mount `LumenProvider`
+
+Mount `LumenProvider` once near your application root to supply theme tokens, light/dark mode, and a shared portal container:
+
+```tsx title="src/main.tsx"
+import { createRoot } from "react-dom/client";
+import { LumenProvider } from "@lorelum/lumen-ui/themes";
+import { App } from "./App";
+import "./styles.css";
+
+createRoot(document.getElementById("root")!).render(
+  <LumenProvider mode="light">
+    <App />
+  </LumenProvider>,
+);
+```
+
+See [Theme & Customization](/en/docs/theme) for light/dark mode, accent colors, and custom tokens.
+
+## Import components
+
+Import components from either the package root or tree-shakeable subpaths:
+
+```tsx title="src/App.tsx"
+import { Button } from "@lorelum/lumen-ui";
+import { Conversation } from "@lorelum/lumen-ui/pro/conversation";
+
+export function App() {
+  return <Button>Continue</Button>;
+}
+```
+
+## Optional: Install Tool Presets
+
+To render structured file reads, unified edit diffs (via `@pierre/diffs`), and terminal outputs inside `ToolCall`, install the companion package:
+
+<InstallCommand kind="pkg-add" args="@lorelum/lumen-ui-tool-presets @pierre/diffs" />
+
+See [Tool Presets](/en/docs/tool-presets) for integration details.

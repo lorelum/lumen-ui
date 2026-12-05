@@ -1,0 +1,146 @@
+---
+title: Theme & Customization
+description: Configure light and dark modes, brand colors, border radius, scrollbars, and semantic CSS variables.
+icon: Palette
+---
+
+Linen is LumenUI's design preset. Light/dark mode, accent colors, border radius, and interactive pointer cursors are configured at the theme level; per-component glass surfaces are documented in [Materials](/en/docs/theme/materials).
+
+## Live appearance preview
+
+<AppearanceControls />
+
+The controls above only preview settings in the documentation site; in production apps, state persistence is managed by your application.
+
+## Import theme styles
+
+Import the bundled theme CSS alongside Tailwind CSS v4:
+
+```css
+@import "tailwindcss";
+@import "@lorelum/lumen-ui/theme.css";
+```
+
+## Configure LumenProvider
+
+Mount `LumenProvider` once at your application root so all components and portals share theme configuration. Only nest another provider when overriding a local region:
+
+```tsx
+import { defineTheme, LumenProvider } from "@lorelum/lumen-ui/themes";
+
+const appTheme = defineTheme({
+  variables: {
+    default: { "--brand": "#2296f8" },
+  },
+});
+
+<LumenProvider mode="dark" theme={appTheme} className="min-h-screen">
+  <Application />
+</LumenProvider>;
+```
+
+`LumenProvider` accepts `theme?: ThemeDefinition`, `mode?: "light" | "dark"`, `pointer?: boolean`, and standard `div` props. It renders the `.lumen-ui` theme root and a portal container. Your app owns `mode` state and persistence; the provider never reads or writes `localStorage`.
+
+`defineTheme` declares material defaults and mode-scoped CSS variables. `useLumenTheme()` returns the active `theme`, `mode`, and `pointer` from the nearest provider. All theme APIs are exported from both `@lorelum/lumen-ui/themes` and `@lorelum/lumen-ui`.
+
+## Interactive pointer cursor
+
+Clickable controls (buttons, links, menu items, selects, tabs) show a pointer cursor by default. Prefer the standard arrow cursor? Pass `pointer={false}` at the root and re-enable selectively in nested scopes:
+
+```tsx
+import { LumenProvider } from "@lorelum/lumen-ui/themes";
+
+<LumenProvider pointer={false}>
+  <Application />
+  <LumenProvider pointer>
+    <ActionPanel />
+  </LumenProvider>
+</LumenProvider>;
+```
+
+Disabled controls, text inputs, drag handles, and static content retain their native cursors.
+
+## Brand color
+
+Setting `--brand` updates primary actions, links, and focus accents while keeping backgrounds, text, borders, and glass surfaces neutral:
+
+```tsx
+const appTheme = defineTheme({
+  variables: { default: { "--brand": "#8b5cf6" } },
+});
+```
+
+`--brand-50` through `--brand-950` derive automatically from `--brand`, while `--neutral-50` through `--neutral-950` stay achromatic. Linen defaults to Glacier Sky (`#2296f8` light with white text / `#52b2ff` dark with deep ink `#091524`), and also ships an Obsidian monochrome scheme (`#18181b` light / `#f4f4f5` dark). When customizing `--brand`, adjust `--primary-foreground` if needed to maintain text contrast.
+
+<ComponentPreview name="theme-colors" />
+
+## Customizing tokens
+
+Set shared tokens in `variables.default` and mode-specific overrides in `variables.light` and `variables.dark`:
+
+```tsx
+const appTheme = defineTheme({
+  variables: {
+    default: {
+      "--brand": "#2296f8",
+      "--radius": "0.75rem",
+    },
+    light: {
+      "--background": "#ffffff",
+      "--foreground": "#1d231f",
+    },
+    dark: {
+      "--background": "#1c1c1c",
+      "--foreground": "#f2f3f2",
+    },
+  },
+});
+```
+
+| Token                                    | Role                                           |
+| ---------------------------------------- | ---------------------------------------------- |
+| `--background` / `--foreground`          | Page canvas and primary text                   |
+| `--primary` / `--primary-foreground`     | Primary action fill and text                   |
+| `--secondary` / `--secondary-foreground` | Secondary surface and text                     |
+| `--card` / `--card-foreground`           | Card surface and text                          |
+| `--popover` / `--popover-foreground`     | Floating dialogs, dropdowns, and selects       |
+| `--muted` / `--muted-foreground`         | Subtle fills and secondary text                |
+| `--accent` / `--accent-foreground`       | Hover highlight fill and text                  |
+| `--brand` / `--brand-ink`                | Brand accent and brand text ink                |
+| `--border` / `--input` / `--ring`        | Dividers, input borders, and focus ring        |
+| `--surface-control`                      | Default fill for neutral glass controls        |
+| `--radius`                               | Base border radius for derived component radii |
+
+## Scrollbars
+
+Scrollbars inside `LumenProvider` stay hidden at rest, appear as a thin thumb during scroll, fade out after 1 second of idle time, and expand smoothly when hovered directly — without shifting layout width or hijacking scroll physics.
+
+| Token                        | Default                   | Role                                |
+| ---------------------------- | ------------------------- | ----------------------------------- |
+| `--scrollbar-size`           | `8px`                     | Reserved track width/height         |
+| `--scrollbar-thin-size`      | `4px`                     | Active scrolling thumb thickness    |
+| `--scrollbar-hover-size`     | `8px`                     | Hovered thumb thickness             |
+| `--scrollbar-hide-delay`     | `1000ms`                  | Idle delay before fading out        |
+| `--scrollbar-hover-duration` | `180ms`                   | Hover expansion transition duration |
+| `--scrollbar-fade-duration`  | `180ms`                   | Fade-out transition duration        |
+| `--scrollbar-thumb`          | `var(--muted-foreground)` | Thumb color                         |
+| `--scrollbar-track`          | `transparent`             | Track color                         |
+
+<ComponentPreview name="theme-scrollbars" />
+
+`forced-colors` keeps native scrollbars visible; `prefers-reduced-motion` disables fade and hover transitions.
+
+## Default surface colors
+
+Neutral surfaces read from `--surface` and `--surface-foreground` (white in light mode, deep neutral gray in dark mode):
+
+| Token                                            | Role                                                            |
+| ------------------------------------------------ | --------------------------------------------------------------- |
+| `--surface-control`                              | Inputs, select triggers, active tabs, and default glass buttons |
+| `--surface-solid` / `--surface-solid-foreground` | Default solid buttons                                           |
+| `--card` / `--card-foreground`                   | Cards                                                           |
+| `--popover` / `--popover-foreground`             | Dialogs, dropdowns, and select popups                           |
+
+## Portals & nested themes
+
+`Dialog.Content`, `Select.Content`, and `Dropdown.Content` mount inside the nearest `LumenProvider` portal container automatically so popovers inherit active tokens and mode. Pass `portalContainer` explicitly to override.

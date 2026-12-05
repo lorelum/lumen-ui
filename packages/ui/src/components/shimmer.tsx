@@ -30,7 +30,7 @@ export function Shimmer({
     "--lumen-shimmer-base": ink ?? "var(--muted-foreground)",
     "--lumen-shimmer-highlight": ink
       ? `oklch(from ${ink} var(--control-ink-lightness) min(c, var(--control-ink-chroma)) h)`
-      : "var(--foreground)",
+      : "var(--lumen-ink, var(--foreground))",
     color: ink ?? "inherit",
     ...style,
   } as CSSProperties;
