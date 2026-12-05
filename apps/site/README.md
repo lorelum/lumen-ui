@@ -20,7 +20,14 @@ bun run --cwd apps/site typecheck
 bun run --cwd apps/site vite preview --host 127.0.0.1 --port 5180
 ```
 
-静态服务器需要对文档深链接回退到首页，同时保留两个 demo 的独立 HTML。Nginx 可以使用：
+## 部署到 Cloudflare Workers
+
+线上站点部署在 **Cloudflare Workers Static Assets**（项目名 `lumen-ui`，自定义域 `https://ui.lorelum.com`），配置见 [wrangler.jsonc](wrangler.jsonc)。`assets.not_found_handling: "single-page-application"` 会先命中真实静态文件与目录索引（保留 `/examples/agent/`、`/examples/dashboard/`、`/llms.txt`、`/en/llms.txt`、`/docs/**/*.md`、`/robots.txt`、`/sitemap.xml`），其余前端路由回退到 `/index.html`。
+
+- **正式发布（推荐）**：在 GitHub Actions 手动运行 `Deploy site`（`.github/workflows/deploy-site.yml`），并在仓库 `production` Environment 配置 `CLOUDFLARE_API_TOKEN` 与 `CLOUDFLARE_ACCOUNT_ID`。
+- **本地直传**：完成 `wrangler login` 后在根目录运行 `bun run deploy:site`。
+
+若改用自建 Nginx，同样需要对文档深链接回退到首页，并保留两个 demo 的独立 HTML：
 
 ```nginx
 location / {

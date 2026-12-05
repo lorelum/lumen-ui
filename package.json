@@ -16,6 +16,7 @@
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
     "pack": "bun run build && bun scripts/pack.ts",
+    "deploy:site": "bun run build && bun run --cwd apps/site deploy",
     "dev:example": "bun run --cwd apps/playground dev"
   },
   "devDependencies": {
