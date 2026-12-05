@@ -2,6 +2,8 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
+![LumenUI 工作台组件展示](apps/site/public/images/og-preview.png)
+
 基于 **Base UI**、**shadcn/ui** 和 **Tailwind CSS v4** 的开源 React 组件库。提供 **52 个基础组件**、**13 个 AI 工作台 Pro 组件**与 **Linen** 光学玻璃材质体系；既支持通过 shadcn CLI 按需拷贝源码，也可以直接安装 npm 组件包。
 
 ## 核心能力

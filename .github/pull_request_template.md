@@ -1,11 +1,11 @@
-## 改动与影响
+## Summary & Impact
 
-<!-- 解决什么问题？使用者会看到什么变化？相关 Issue、迁移说明按需补充。 -->
+<!-- What problem does this solve? What user-visible changes, linked issues, or migration notes apply? -->
 
-## 验证
+## Verification
 
-<!-- 写明实际执行的命令或操作及其结果；标出未覆盖的路径。 -->
+<!-- List exact commands run and observed results; call out any unverified paths. -->
 
-## AI 协助
+## AI Assistance
 
-<!-- 如有实质协助，说明涉及的代码、测试或审查结论，以及如何核实和处理。没有可写“无”。 -->
+<!-- If AI materially contributed to implementation, tests, or review, describe the scope and how you verified it. Otherwise write "None". -->

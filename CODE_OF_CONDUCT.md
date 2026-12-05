@@ -1,7 +1,8 @@
-# 社区行为准则
+# Code of Conduct
 
-本准则适用于 LumenUI 的 Issue、PR、讨论和其他项目协作场所。对事不对人：说明行为、证据和影响；允许对技术决定提出异议，不骚扰、歧视、威胁或人身攻击，也不要公开他人的非公开信息。
+This Code of Conduct applies to all LumenUI Issues, Pull Requests, Discussions, and community spaces.
 
-遇到违反准则的行为，可用 [GitHub 的举报功能](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam) 或通过已有私密渠道联系项目维护者。请提供相关链接和必要上下文；不要公开转发受害者的个人信息。若举报涉及维护者，可直接向 GitHub 举报。
+- **Critique code and ideas, not people.** Provide clear evidence, context, and observable impact when disagreeing with technical decisions.
+- **Zero tolerance for harassment.** Harassment, discrimination, threats, personal attacks, and sharing others' private information are not tolerated.
 
-维护者可移除违规内容、限制参与或封禁严重或反复违规的账号。处理时尽量减少披露举报人和受影响者的信息。
+To report a violation, use [GitHub's reporting tools](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam) or contact the project maintainers privately with relevant links and context without exposing the reporter's or affected party's personal details. Maintainers may remove content or restrict participation for serious or repeated violations.

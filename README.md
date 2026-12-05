@@ -2,6 +2,8 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
+![LumenUI Workbench Showcase](apps/site/public/images/og-preview.png)
+
 Open-source React component library built on **Base UI**, **shadcn/ui**, and **Tailwind CSS v4** — combining **52 base components**, **13 AI workbench Pro components**, and the **Linen** optical glass material system. Install individual component source files with the shadcn CLI or consume the versioned npm package.
 
 ## Highlights

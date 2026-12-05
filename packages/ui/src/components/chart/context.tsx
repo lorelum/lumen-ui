@@ -23,7 +23,7 @@ export const ChartContext = createContext<{ config: ChartConfig; colors: CSSProp
 
 export function useChart() {
   const context = useContext(ChartContext);
-  if (!context) throw new Error("Chart 子组件必须放在 Chart 内。");
+  if (!context) throw new Error("Chart parts must be used inside Chart.");
   return context;
 }
 

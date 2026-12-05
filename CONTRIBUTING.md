@@ -1,24 +1,26 @@
-# 参与 LumenUI
+# Contributing to LumenUI
 
-## 在本地运行
+Thank you for your interest in contributing to LumenUI.
 
-需要 Node.js 22.12+，以及 [根目录 `package.json`](package.json) 中 `packageManager` 指定的 Bun 版本。文档、Agent 工作台和 Dashboard 不需要 API key 或业务服务。
+## Local Development
+
+Requires Node.js 22.12+ and the Bun version specified in `packageManager` in the root [package.json](package.json). The documentation site, Agent workbench, and Dashboard demos run completely locally with mock data and require no API keys.
 
 ```sh
 bun install --frozen-lockfile
 bun run dev
 ```
 
-打开 [本地文档站](http://127.0.0.1:5179/)。两个示例也可分别从 `/examples/agent/` 和 `/examples/dashboard/` 打开。只开发示例时可运行 `bun run dev:example`。
+Open [http://127.0.0.1:5179/](http://127.0.0.1:5179/) (Chinese at `/`, English at `/en`). Standalone demos are available at `/examples/agent/` and `/examples/dashboard/`. To work only on the playground app, run `bun run dev:example`.
 
-## 提交问题或改动
+## Issues & Pull Requests
 
-- [提 Issue](https://github.com/lorelum/lumen-ui/issues/new/choose)：一次描述一个问题。缺陷请给出版本、安装方式、预期、实际结果及最小复现；组件或 API 建议请解释场景和已有组合为何不够。不要附带真实凭据、业务数据或未脱敏日志。安全问题走[私密报告](SECURITY.md)。
-- 小修可直接开 PR。改动公共 API、主题默认值或安装方式前，先说明使用者会看到什么变化，以及如何迁移和验证。
-- 改动可见行为时，同步对应文档及真实预览。组件开发从[组件开发规范](docs/development/组件开发规范.md)开始；`packages/ui` 负责组件，`packages/theme` 负责主题与材质，`apps/site` 和 `apps/playground` 负责文档及演示。
-- 在 PR 里写明实际运行的检查、未覆盖范围，以及 AI 对实现、测试或审查的实质参与。依赖变更一并提交 `bun.lock`，不提交环境文件、生成产物或日志。
+- **[Open an Issue](https://github.com/lorelum/lumen-ui/issues/new/choose)**: Keep each issue focused on a single problem. For bugs, include the package version, install channel, expected vs. actual behavior, and a minimal reproduction. For feature proposals, explain the use case and why existing components fall short. Never post real credentials, private data, or security vulnerabilities in public issues—use [Private Vulnerability Reporting](SECURITY.md) instead.
+- **Pull Requests**: Small fixes can go straight to a PR. Before changing public APIs, theme defaults, or installation paths, describe the user-visible impact, migration path, and verification steps.
+- **Repository Layout**: `packages/ui` owns components and Pro building blocks, `packages/theme` owns tokens and Linen materials, `packages/tool-presets` owns optional `ToolCall` renderers, and `apps/site` + `apps/playground` own docs and interactive demos. Update docs and live examples whenever observable behavior changes.
+- **Verification & Disclosure**: List the checks you ran, note any unverified areas, and disclose material AI assistance. Commit `bun.lock` when changing dependencies; never commit `.env` files, build artifacts, or logs.
 
-## 本地检查
+## Verification Commands
 
 ```sh
 bun run format:check
@@ -28,4 +30,4 @@ bun run test
 bun run pack
 ```
 
-`pack` 构建文档和示例，并在 `artifacts/` 生成可本地安装的归档，不会发布。修改安装或导出时，用独立消费项目安装归档，或用 shadcn CLI 从本地站点的 `/r/{name}.json` 安装，确认实际入口可用。发布操作见[发布手册](docs/development/开源发布.md)。
+`bun run pack` builds the packages, docs site, and demos, and validates local tarballs without publishing. For release procedures, see [docs/development/开源发布.md](docs/development/开源发布.md).
