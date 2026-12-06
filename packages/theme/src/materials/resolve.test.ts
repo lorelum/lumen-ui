@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { defineTheme } from "./types";
-import { contrastForeground, resolveMaterial, materialStyle } from "./resolve";
+import { defineTheme, type MaterialName } from "./types";
+import { applyMaterialMode, contrastForeground, materialStyle, resolveMaterial } from "./resolve";
 import { controlMaterial, controlMotionMaterial } from "./control";
 
 describe("材质参数解析", () => {
@@ -81,15 +81,40 @@ describe("材质参数解析", () => {
     expect(style).toMatchObject({ "--lumen-fill": 0.35, "--lumen-ink": "#fafafa" });
     expect(style.opacity).toBeUndefined();
   });
-  test("常规行内玻璃与通透控件默认不触发 backdrop-filter，保留透光与高光轮廓", () => {
+  test("常规玻璃与通透控件默认关闭高开销 backdrop-filter，保留透光与高光倒角，主题覆盖仍生效", () => {
     const glass = resolveMaterial(controlMaterial("glass"));
     const clear = resolveMaterial(controlMaterial("clear"));
+    const flat = resolveMaterial(controlMaterial("flat"));
     expect(glass.blur).toBe(0);
-    expect(glass.transmission).toBeGreaterThan(0);
-    expect(glass.highlight).toBeGreaterThan(0);
+    expect(glass.transmission).toBeGreaterThanOrEqual(55);
+    expect(glass.highlight).toBeGreaterThan(50);
     expect(materialStyle(glass)).toMatchObject({ "--lumen-backdrop-filter": "none" });
     expect(clear.blur).toBe(0);
+    expect(clear.highlight).toBeGreaterThan(40);
     expect(materialStyle(clear)).toMatchObject({ "--lumen-backdrop-filter": "none" });
+    expect(flat.blur).toBe(0);
+    expect(materialStyle(flat)).toMatchObject({ "--lumen-backdrop-filter": "none" });
+    const custom = defineTheme({
+      materials: {
+        balanced: { transmission: 20, blur: 10, highlight: 10 },
+        clear: { blur: 6, highlight: 12 },
+      },
+    });
+    expect(resolveMaterial(controlMaterial("glass", "default", custom), custom)).toMatchObject({
+      transmission: 20,
+      blur: 10,
+      highlight: 10,
+    });
+    // 调用 controlMaterial 不传 theme 时（如 Input/Select），resolveMaterial 仍应尊重主题覆盖
+    expect(resolveMaterial(controlMaterial("glass"), custom)).toMatchObject({
+      transmission: 20,
+      blur: 10,
+      highlight: 10,
+    });
+    expect(resolveMaterial(controlMaterial("clear"), custom)).toMatchObject({
+      blur: 6,
+      highlight: 12,
+    });
   });
   test("实心自定义颜色按相对亮度选择对比文字色，不因暗色主色反转成黑字黑底", () => {
     expect(contrastForeground("#18181b")).toBe("#ffffff");
@@ -113,5 +138,48 @@ describe("材质参数解析", () => {
     expect(controlMaterial("solid", "danger", {}, "dark").foreground).toBe(
       "var(--destructive-foreground)",
     );
+  });
+  test("内置 flat 预设与 materialMode 降级按档位关闭模糊和玻璃高光，保留纯透明运动层", () => {
+    const flat = resolveMaterial("flat");
+    expect(flat).toMatchObject({
+      tint: "var(--surface)",
+      foreground: "var(--foreground)",
+      transmission: 0,
+      blur: 0,
+      highlight: 0,
+      shadow: 0,
+    });
+    const extendedFlat = defineTheme({
+      materials: { solidCard: { extends: "flat", tint: "var(--card)" } },
+    });
+    expect(resolveMaterial("solidCard" as MaterialName, extendedFlat)).toMatchObject({
+      tint: "var(--card)",
+      transmission: 0,
+      blur: 0,
+      highlight: 0,
+    });
+
+    const panel = resolveMaterial("panel");
+    expect(applyMaterialMode(panel, "optical")).toEqual(panel);
+    expect(applyMaterialMode(panel, "reduced")).toMatchObject({
+      blur: 0,
+      transmission: 10,
+      highlight: panel.highlight,
+    });
+    expect(applyMaterialMode(panel, "flat")).toMatchObject({
+      blur: 0,
+      transmission: 0,
+      highlight: 0,
+      edgeSoftness: 0,
+      shadow: 0,
+    });
+
+    const motionLens = resolveMaterial(controlMotionMaterial);
+    expect(applyMaterialMode(motionLens, "reduced").transmission).toBe(100);
+    expect(applyMaterialMode(motionLens, "flat").transmission).toBe(100);
+    expect(resolveMaterial("clear", {}, "light", undefined, "default", "reduced")).toMatchObject({
+      blur: 0,
+      transmission: 92,
+    });
   });
 });

@@ -1,0 +1,155 @@
+---
+title: Material Layering Guide
+description: Practical guidelines for combining flat planes, gradients, and optical glass for both visual clarity and 60 FPS performance.
+icon: Sparkles
+---
+
+Optical glass is not a blanket style applied to every container on the page. Putting translucent blur on every card, row, and control creates competing specular edges, muddy contrast, and heavy browser compositing costs. A strong optical interface follows one rule: **calm surfaces below, luminous surfaces above**.
+
+## The Four-Layer Surface Model
+
+Assign every UI element to one of four surface layers before picking a material:
+
+| Layer | Role | Recommended Material | Typical Components |
+| --- | --- | --- | --- |
+| 1. Canvas & Atmosphere | Color, light, and spatial depth | Neutral canvas or soft gradients | Page backdrop, gradient chart bars/areas, hero ambient field |
+| 2. Content & Data Plane | Reading, tables, metrics, and form grouping | `material="flat"` / `variant="flat"` | Metric cards, chart cards, data tables, passive attachments, status badges, multiline composer shells |
+| 3. Interactive Controls | Clear affordance for clicking, picking, or dragging | `variant="glass"` / `variant="solid"` (zero-blur optical bevel) | Card filter triggers, toolbar buttons, model/permission pickers, active `Tabs.Indicator`, primary actions |
+| 4. Navigation & Floating Overlays | Spatial elevation above gradients or scrolling content | Real frosted glass (`backdrop-filter`) | Sidebars over ambient gradients, sticky headers, Dropdown/Select/Popover menus, chart hover tooltips, Dialogs |
+
+> Quick rule of thumb: **optical glass looks best when it sits over a quieter flat plane, or floats over color, gradients, or scrolling content.**
+
+## Layering Combinations: What Works and What Doesn't
+
+Most visual friction comes from how a container's surface pairs with the controls inside it:
+
+### 1. Flat Container + Glass Controls / Overlays (Recommended Default)
+
+The cleanest, highest-contrast pairing for everyday application UI.
+
+- **Use for**: Data cards with filter triggers (`Card material="flat"` + glass `Select.Trigger`), AI prompt composers (`PromptInput material="flat"` + unified `variant="glass"` toolbar pills), and dense form cards.
+- **Why it works**: A crisp 1px flat border eliminates container noise so tactile glass controls immediately stand out as interactive. When a frosted `Chart.Tooltip` floats over soft gradient bars inside that flat card, plane, gradient, and glass each play their natural role.
+- **Performance**: Large containers incur zero blur passes; interactive controls use pure-CSS optical bevels (`blur: 0`), reserving `backdrop-filter` strictly for active overlays.
+
+### 2. Gradient / Colorful Backdrop + Real Frosted Glass (Signature Accent)
+
+Use real backdrop blur where depth and refraction are actually visible.
+
+- **Use for**: Frosted sidebars over subtle ambient gradients, floating top navigation bars over scrolling content, chart tooltips over colorful series, hero showcase cards, and floating dialogs/menus.
+- **Key rule**: Real `backdrop-filter` needs visible color, gradient, or moving content underneath. Applying `blur: 16` over solid `#ffffff` looks identical to plain white while burning GPU render passes.
+
+### 3. Glass Container + Glass Controls (Use Sparingly)
+
+Avoid stacking glass controls inside ordinary glass cards or composers — competing specular rims reduce clarity and flatten hierarchy.
+
+Reserve glass-on-glass for two structural cases:
+
+- **Track & thumb relationships**: Such as `Tabs.List` and its sliding `Tabs.Indicator`, which form one physical control.
+- **Separate Z-axis overlays**: A floating `Dropdown.Content`, `Tooltip.Content`, or `Popover.Content` opening above a frosted sidebar or header, clearly separated by elevation shadow (`md`/`lg`).
+
+### 4. Glass Container + Matte Flat Controls, or Mixed Sibling Rows (Avoid)
+
+- **Don't invert hierarchy**: Putting dull matte `flat` pills inside a luminous glass box makes the container look more elevated than the buttons inside it.
+- **Don't mix surface dialects in one toolbar row**: Keep sibling controls on the same row consistent (for example, all `variant="glass"` tools on the left and a single `variant="solid"` primary submit button on the right) rather than placing a bordered `clear`/`glass` icon button next to matte `flat` pills.
+- **Separate passive info from interactive triggers**: Use `variant="flat"` for passive badges (`+6.4%`, status tags) and keep `variant="glass"` for clickable triggers so users can tell information from action at a glance.
+
+## Reference Patterns
+
+### Data Card: Flat Plane + Gradient Series + Glass Trigger + Frosted Tooltip
+
+```tsx
+import { Badge, Card, Chart, Select } from "@lorelum/lumen-ui";
+
+<Card material="flat" shadow="none">
+  <Card.Header>
+    <Card.Title>Delivery velocity</Card.Title>
+    <Card.Action>
+      {/* Glass trigger pops cleanly off the flat card plane */}
+      <Select defaultValue="30d">
+        <Select.Trigger size="sm">
+          <Select.Value />
+        </Select.Trigger>
+        <Select.Content>
+          <Select.Item value="30d">Last 30 days</Select.Item>
+          <Select.Item value="7d">Last 7 days</Select.Item>
+        </Select.Content>
+      </Select>
+    </Card.Action>
+  </Card.Header>
+
+  <Card.Content>
+    {/* Passive metric badge stays flat */}
+    <Badge variant="flat" color="success" size="sm">
+      +6.4%
+    </Badge>
+    {/* Chart.Tooltip automatically renders frosted glass over the gradient bars */}
+    <Chart config={config}>...</Chart>
+  </Card.Content>
+</Card>;
+```
+
+### AI Composer: Flat Shell + Unified Glass Toolbar + Solid Submit
+
+```tsx
+import { Button } from "@lorelum/lumen-ui/components/button";
+import { Dropdown } from "@lorelum/lumen-ui/components/dropdown";
+import { ModelSelector } from "@lorelum/lumen-ui/pro/model-selector";
+import { PromptInput } from "@lorelum/lumen-ui/pro/prompt-input";
+
+<PromptInput material="flat" onSubmit={handleSubmit}>
+  <PromptInput.Textarea placeholder="Describe your task…" />
+  <PromptInput.Footer>
+    <PromptInput.Tools>
+      {/* Keep sibling tools unified on glass rather than mixing clear and flat */}
+      <PromptInput.Attach variant="glass" />
+      <ModelSelector items={models} value={model} onValueChange={setModel}>
+        <ModelSelector.Trigger variant="glass" />
+        <ModelSelector.Content side="top" align="start" />
+      </ModelSelector>
+      <Dropdown>
+        <Dropdown.Trigger render={<Button variant="glass" color="default" size="sm" />}>
+          Standard
+        </Dropdown.Trigger>
+        <Dropdown.Content side="top" align="start">
+          ...
+        </Dropdown.Content>
+      </Dropdown>
+    </PromptInput.Tools>
+    <PromptInput.Actions>
+      {/* Solid accent primary submit */}
+      <PromptInput.Submit />
+    </PromptInput.Actions>
+  </PromptInput.Footer>
+</PromptInput>;
+```
+
+### Dense Tables & Scoped Downgrading
+
+For large tables, dense dashboards, or low-power views, opt repeated items into `flat` or scope an entire subtree with `LumenProvider`:
+
+```tsx
+import { LumenProvider, Table, Checkbox, Badge } from "@lorelum/lumen-ui";
+
+{/* Per-component flat opt-out */}
+<Table material="flat">
+  ...
+  <Checkbox variant="flat" />
+  <Badge variant="flat" dot color="success">Active</Badge>
+</Table>
+
+{/* Or downgrade an entire dense workspace without affecting surrounding chrome */}
+<LumenProvider materialMode="flat">
+  <DenseDataWorkspace />
+</LumenProvider>
+```
+
+## Pre-Ship Checklist
+
+Before shipping a screen, check these four items:
+
+1. **Keep active `backdrop-filter` layers to single digits per viewport**: Reserve blur for sidebars, sticky headers, open overlays, and focal showcase cards — never on repeated table rows, checkboxes, or row icon buttons.
+2. **Only blur when something is behind it**: Plain cards or composers sitting on solid white backgrounds should use `material="flat"`.
+3. **Never invert container/control hierarchy or mix sibling rows**: Calm container below, unified glass controls above.
+4. **Verify `reduced` and `flat` modes**: Switch `LumenProvider`'s `materialMode` to confirm borders, focus states, and visual hierarchy remain clear (including for users with OS `prefers-reduced-transparency: reduce`).
+
+For the full preset, parameter, `materialMode`, and `useMaterial` API reference, see [Materials](/en/docs/theme/materials).

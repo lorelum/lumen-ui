@@ -7,6 +7,7 @@ export const defaultThemePreset: ThemePreset = "linen";
 export {
   colorSchemes,
   radiusOptions,
+  materialModeOptions,
   defaultAppearance,
   isAppearanceSettings,
   restoreAppearance,
@@ -28,15 +29,22 @@ export type {
   MaterialColor,
   MaterialDefinition,
   MaterialInput,
+  MaterialMode,
   MaterialName,
   MaterialRegistry,
   BuiltinMaterialName,
   ThemeDefinition,
   ThemeVariables,
 } from "./materials/types";
-export { lumenPresets, getLumenPreset, defaultLumenPreset } from "./materials/presets";
+export {
+  lumenPresets,
+  flatMaterialPreset,
+  getLumenPreset,
+  defaultLumenPreset,
+} from "./materials/presets";
 export type { LumenPresetId } from "./materials/presets";
 export {
+  applyMaterialMode,
   contrastForeground,
   materialStyle,
   resolveMaterial,

@@ -1,5 +1,5 @@
 import type { MaterialColor, MaterialInput } from "../materials/types";
-import { materialStyle, resolveMaterial } from "../materials/resolve";
+import { applyMaterialMode, materialStyle, resolveMaterial } from "../materials/resolve";
 import { useLumenTheme } from "./theme-context";
 import { useMaterialInteraction } from "./use-material-interaction";
 
@@ -18,18 +18,38 @@ export interface UseMaterialOptions {
 }
 
 export function useMaterial(material?: MaterialInput, options?: UseMaterialOptions) {
-  const { theme, mode } = useLumenTheme();
-  const interaction = useMaterialInteraction(Boolean(material) && options?.interactive !== false);
-  const resolved = material
+  const { theme, mode, materialMode } = useLumenTheme();
+  const interaction = useMaterialInteraction(
+    Boolean(material) && options?.interactive !== false && materialMode !== "flat",
+  );
+  const presetName = typeof material === "string" ? material : material?.preset;
+  const basePreset =
+    (presetName ? theme.materials?.[presetName]?.extends : undefined) ?? presetName;
+  const raw = material
     ? resolveMaterial(material, theme, mode, options?.color, options?.colorTone)
     : undefined;
+  const resolved = raw ? applyMaterialMode(raw, materialMode) : undefined;
+  const translucent =
+    resolved && resolved.transmission > 0 && resolved.transmission < 100 && resolved.highlight > 0;
+  const isAccentSolid =
+    raw !== undefined &&
+    raw.transmission === 0 &&
+    (basePreset === "tinted" || basePreset === "danger") &&
+    raw.tint !== "var(--surface-solid)";
+  const needsFlatOutline =
+    raw !== undefined &&
+    options?.edge !== "none" &&
+    (basePreset === "flat" || (materialMode === "flat" && raw.highlight > 0 && !isAccentSolid));
 
   return {
     "data-material-surface": material ? options?.surface : undefined,
     "data-material-shadow": material ? options?.shadow : undefined,
     "data-material-edge": material ? options?.edge : undefined,
     "data-material-highlight": resolved && resolved.highlight <= 0 ? "none" : undefined,
-    "data-material": typeof material === "string" ? material : material?.preset,
+    "data-material-translucent": translucent ? "" : undefined,
+    "data-material-blur": resolved && resolved.blur > 0 ? "" : undefined,
+    "data-material-outline": needsFlatOutline ? "" : undefined,
+    "data-material": presetName,
     className: material ? "lumen-material relative" : undefined,
     style: resolved ? materialStyle(resolved) : undefined,
     ...interaction,

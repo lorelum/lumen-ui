@@ -47,9 +47,13 @@ export function PromptInputRoot({
 }: PromptInputProps) {
   const state = { disabled, readOnly, runState, allowQueue, submitDisabled, submitting };
   const focus = useControlFocus({ policy: "input", within: true, disabled });
+  const isFlatSurface =
+    variant === "flat" ||
+    material === "flat" ||
+    (typeof material === "object" && material !== null && material.preset === "flat");
   const surface = useSurfaceMaterial(material ?? controlMaterial(variant), {
     interactive: !disabled && !readOnly,
-    shadow: variant === "flat" ? "none" : "sm",
+    shadow: isFlatSurface ? "none" : "sm",
   });
   const files = usePromptFiles(onFilesSelect, disabled || readOnly);
   const base = cn(
@@ -81,7 +85,7 @@ export function PromptInputRoot({
             : { ...surface.style, ...style }
         }
       >
-        <MaterialFocus active={focus.active || files.dragging} glow={variant !== "flat"} />
+        <MaterialFocus active={focus.active || files.dragging} glow={!isFlatSurface} />
         {files.dragging && (
           <div role="status" className="relative z-1 px-4 pt-3 text-sm text-primary">
             松开添加附件

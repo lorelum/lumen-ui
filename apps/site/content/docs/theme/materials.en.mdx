@@ -16,14 +16,15 @@ import { Button } from "@lorelum/lumen-ui";
 </Button>;
 ```
 
-| Preset     | Visual character                                    |
-| ---------- | --------------------------------------------------- |
-| `clear`    | High transmission, light backdrop blur              |
-| `balanced` | Stronger frosted fill and medium blur               |
-| `tinted`   | Solid brand accent with high-contrast text          |
-| `danger`   | Solid semantic danger surface                       |
-| `panel`    | Denser fill and deeper blur for cards and popovers  |
-| `smoked`   | Dark translucent surface with light foreground text |
+| Preset     | Visual character                                                      |
+| ---------- | --------------------------------------------------------------------- |
+| `clear`    | High transmission, light backdrop blur                                |
+| `balanced` | Stronger frosted fill and medium blur                                 |
+| `tinted`   | Solid brand accent with high-contrast text                            |
+| `danger`   | Solid semantic danger surface                                         |
+| `panel`    | Denser fill and deeper blur for cards and popovers                    |
+| `smoked`   | Dark translucent surface with light foreground text                   |
+| `flat`     | Solid flat surface with 1px semantic border, zero blur or glass bevel |
 
 ## Tuning parameters
 
@@ -47,7 +48,34 @@ Pass an object to override individual parameters on top of any preset:
 | `shadow`           | Ambient drop shadow intensity                                | `0–100`            |
 | `foreground`       | Text and icon foreground color                               | Optional CSS color |
 
-Experiment live with every parameter in the [Material Tuner](/en/lumen).
+Experiment live with every parameter in the [Material Tuner](/en/lumen). For practical rules on pairing flat planes, gradients, and optical glass, see the [Material Layering Guide](/en/docs/theme/material-guidelines).
+
+## Global or scoped material mode (`materialMode`)
+
+Pass `materialMode` to `LumenProvider` to downgrade or disable glass effects globally or inside a nested region (such as a dense table workspace). Nested providers inherit the outer value and can override their own scope:
+
+```tsx
+import { Card, LumenProvider } from "@lorelum/lumen-ui";
+
+<LumenProvider materialMode="reduced">
+  <Application />
+  <LumenProvider materialMode="flat">
+    <DenseTableWorkspace />
+  </LumenProvider>
+</LumenProvider>;
+```
+
+| Mode                | Behavior                                                                                                                      |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `optical` (default) | Floating overlays keep real backdrop blur; controls render pure-CSS optical bevels and translucency                           |
+| `reduced`           | Disables all `backdrop-filter` passes and tightens translucency while keeping edges and shadows (also honors OS `prefers-reduced-transparency: reduce`) |
+| `flat`              | Disables blur, translucency, specular bevels, and pointer glow, rendering clean solid surfaces with 1px `--border` outlines   |
+
+To opt a single component into a clean solid flat surface without stripping its background (unlike `variant="plain"`), pass `material="flat"`:
+
+```tsx
+<Card material="flat">Flat surface card</Card>
+```
 
 ## Global preset overrides
 
@@ -102,7 +130,7 @@ export function Surface() {
 }
 ```
 
-Edge specular highlights are rendered with `::before`, while interactive pointer illumination lives in the background layer — leaving `::after` free for your own styles.
+Edge specular highlights are rendered with a single-pass `box-shadow`, while interactive pointer illumination lives in the background layer — leaving both `::before` and `::after` free for your own styles.
 
 ### Pointer illumination
 

@@ -29,6 +29,7 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
       color: saved.color,
       radius: saved.radius,
       pointer: saved.pointer,
+      materialMode: saved.materialMode,
     };
   });
   const { resolvedTheme, setTheme } = useTheme();
@@ -60,6 +61,7 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
             color: defaultAppearance.color,
             radius: defaultAppearance.radius,
             pointer: defaultAppearance.pointer,
+            materialMode: defaultAppearance.materialMode,
           });
           setTheme(defaultAppearance.mode);
         },

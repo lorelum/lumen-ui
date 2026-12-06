@@ -99,22 +99,7 @@
   }
 }
 
-/* Spinner 采用纯 GPU transform 旋转，避免逐帧重绘 stroke-dasharray。 */
-[data-slot="spinner-ring"] {
-  will-change: transform;
-  animation: lumen-spinner-rotate calc(0.95s / var(--lumen-progress-speed, 1)) linear infinite;
-}
-
-@keyframes lumen-spinner-rotate {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  [data-slot="spinner-ring"] {
-    animation: none;
-  }
   [data-slot="progress-indicator"][data-indeterminate] > [data-slot="progress-surface"] {
     animation: none;
     inset-inline-start: 30%;

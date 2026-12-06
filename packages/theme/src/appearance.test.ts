@@ -17,15 +17,17 @@ describe("appearance preferences", () => {
       color: "obsidian",
       radius: 24,
       pointer: true,
+      materialMode: "optical",
     });
     expect(isAppearanceSettings(saved)).toBe(false);
   });
 
-  test("preserves an explicit pointer preference and rejects invalid messages", () => {
-    const settings = { ...defaultAppearance, pointer: false };
+  test("preserves an explicit pointer and materialMode preference and rejects invalid messages", () => {
+    const settings = { ...defaultAppearance, pointer: false, materialMode: "flat" as const };
     expect(restoreAppearance(settings)).toEqual(settings);
     expect(isAppearanceSettings(settings)).toBe(true);
     expect(isAppearanceSettings({ ...settings, pointer: "false" })).toBe(false);
+    expect(isAppearanceSettings({ ...settings, materialMode: "glass" })).toBe(false);
     expect(restoreAppearance({ ...settings, radius: 99 })).toEqual(defaultAppearance);
   });
 

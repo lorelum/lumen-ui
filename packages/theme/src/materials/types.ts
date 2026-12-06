@@ -20,12 +20,26 @@ export type MaterialColor =
   | "danger"
   | (string & {});
 
-export type BuiltinMaterialName = "clear" | "balanced" | "tinted" | "danger" | "panel" | "smoked";
+export type MaterialMode = "optical" | "reduced" | "flat";
+
+export type BuiltinMaterialName =
+  | "clear"
+  | "balanced"
+  | "tinted"
+  | "danger"
+  | "panel"
+  | "smoked"
+  | "flat";
 
 /** 通过模块扩展登记应用自己的材质名称，获得 props 自动补全。 */
 export interface MaterialRegistry {}
 export type MaterialName = BuiltinMaterialName | Extract<keyof MaterialRegistry, string>;
-export type MaterialInput = MaterialName | ({ preset: MaterialName } & Partial<MaterialParameters>);
+export type MaterialInput =
+  | MaterialName
+  | ({
+      preset: MaterialName;
+      defaults?: Partial<MaterialParameters>;
+    } & Partial<MaterialParameters>);
 
 export type MaterialDefinition = Partial<MaterialParameters> & {
   extends?: BuiltinMaterialName;

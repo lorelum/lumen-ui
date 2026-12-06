@@ -2,6 +2,7 @@ import { FolderKanban, LayoutGrid, SlidersHorizontal, Users } from "lucide-react
 import { cn } from "cn";
 import { Avatar } from "@lorelum/lumen-ui/components/avatar";
 import { Badge } from "@lorelum/lumen-ui/components/badge";
+import { useLumenTheme } from "@lorelum/lumen-ui/themes";
 import type { DashboardPage } from "../../model/project";
 
 const navigation = [
@@ -27,10 +28,16 @@ export function WorkspaceSidebar({
   embedded?: boolean;
   onSelectPage: (page: DashboardPage) => void;
 }) {
+  const { materialMode } = useLumenTheme();
   return (
     <aside
       className={cn(
-        "flex h-full min-h-0 flex-col overflow-hidden border-r border-black/[0.06] bg-white/62 backdrop-blur-lg @max-[860px]:hidden dark:border-white/[0.08] dark:bg-zinc-950/62",
+        "flex h-full min-h-0 flex-col overflow-hidden border-r @max-[860px]:hidden",
+        materialMode === "flat"
+          ? "border-border bg-sidebar"
+          : materialMode === "reduced"
+            ? "border-black/[0.08] bg-white/94 dark:border-white/[0.1] dark:bg-zinc-950/94"
+            : "border-black/[0.06] bg-white/54 shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] backdrop-blur-xl dark:border-white/[0.08] dark:bg-zinc-950/54 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]",
         embedded && "rounded-tl-[20px]",
       )}
       id="workspace-sidebar"

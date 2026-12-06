@@ -1,5 +1,5 @@
 import { useMemo, useState, type ComponentProps, type CSSProperties } from "react";
-import type { ThemeDefinition, ThemeVariables } from "../materials/types";
+import type { MaterialMode, ThemeDefinition, ThemeVariables } from "../materials/types";
 import { useScrollbarActivity } from "./use-scrollbar-activity";
 import { ThemeContext, useLumenTheme } from "./theme-context";
 
@@ -19,12 +19,15 @@ export interface LumenProviderProps extends ComponentProps<"div"> {
   theme?: ThemeDefinition;
   mode?: "light" | "dark";
   pointer?: boolean;
+  /** 全局或局部材质降级档位：optical 保留光学玻璃、reduced 关闭模糊并收紧透光、flat 切换为纯平面轮廓。 */
+  materialMode?: MaterialMode;
 }
 
 export function LumenProvider({
   theme,
   mode,
   pointer,
+  materialMode,
   className,
   style,
   children,
@@ -35,6 +38,7 @@ export function LumenProvider({
   useScrollbarActivity(portalContainer?.parentElement ?? null);
   const resolvedMode = mode ?? parent.mode;
   const resolvedPointer = pointer ?? parent.pointer;
+  const resolvedMaterialMode = materialMode ?? parent.materialMode;
   const resolvedTheme = useMemo<ThemeDefinition>(() => {
     const materials = { ...parent.theme.materials };
     for (const [name, override] of Object.entries(theme?.materials ?? {})) {
@@ -62,8 +66,14 @@ export function LumenProvider({
     };
   }, [parent.theme, theme]);
   const value = useMemo(
-    () => ({ mode: resolvedMode, pointer: resolvedPointer, theme: resolvedTheme, portalContainer }),
-    [resolvedMode, resolvedPointer, resolvedTheme, portalContainer],
+    () => ({
+      mode: resolvedMode,
+      pointer: resolvedPointer,
+      materialMode: resolvedMaterialMode,
+      theme: resolvedTheme,
+      portalContainer,
+    }),
+    [resolvedMode, resolvedPointer, resolvedMaterialMode, resolvedTheme, portalContainer],
   );
   return (
     <ThemeContext value={value}>
@@ -73,6 +83,7 @@ export function LumenProvider({
           .filter(Boolean)
           .join(" ")}
         data-preset="linen"
+        data-material-mode={resolvedMaterialMode}
         style={
           {
             ...resolvedTheme.variables?.default,

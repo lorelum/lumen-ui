@@ -64,6 +64,12 @@ export interface SiteMessages {
     toolbar: {
       accent: string;
       radius: string;
+      materialMode: string;
+      materialModes: {
+        optical: string;
+        reduced: string;
+        flat: string;
+      };
       reset: string;
     };
   };
@@ -170,6 +176,12 @@ const zh: SiteMessages = {
     toolbar: {
       accent: "配色方案",
       radius: "圆角",
+      materialMode: "材质档位",
+      materialModes: {
+        optical: "光学",
+        reduced: "低透",
+        flat: "平面",
+      },
       reset: "重置",
     },
   },
@@ -278,6 +290,12 @@ const en: SiteMessages = {
     toolbar: {
       accent: "Accent",
       radius: "Radius",
+      materialMode: "Material mode",
+      materialModes: {
+        optical: "Optical",
+        reduced: "Reduced",
+        flat: "Flat",
+      },
       reset: "Reset",
     },
   },

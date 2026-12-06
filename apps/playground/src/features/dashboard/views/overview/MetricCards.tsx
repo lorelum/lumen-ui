@@ -42,10 +42,7 @@ export function MetricCards({ projects }: { projects: Project[] }) {
   return (
     <div className="grid grid-cols-2 gap-3.5 lg:grid-cols-4" aria-label="工作空间关键指标">
       {cards.map((item) => (
-        <Card
-          key={item.label}
-          className="rounded-2xl border border-border/60 bg-card/90 p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
-        >
+        <Card key={item.label} material="flat" shadow="none" className="p-4">
           <p className="text-xs font-medium text-muted-foreground">{item.label}</p>
           <div className="mt-3 flex items-baseline justify-between gap-2">
             <span className="text-2xl font-semibold tracking-[-0.03em] tabular-nums text-foreground sm:text-[26px]">

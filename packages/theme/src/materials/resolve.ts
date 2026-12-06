@@ -1,6 +1,12 @@
 import type { CSSProperties } from "react";
-import { lumenPresets } from "./presets";
-import type { MaterialColor, MaterialInput, MaterialParameters, ThemeDefinition } from "./types";
+import { flatMaterialPreset, lumenPresets } from "./presets";
+import type {
+  MaterialColor,
+  MaterialInput,
+  MaterialMode,
+  MaterialParameters,
+  ThemeDefinition,
+} from "./types";
 
 /** 语义色与 CSS 颜色共用入口；品牌与危险色尊重主题材质覆盖。 */
 export function resolveMaterialColor(
@@ -15,25 +21,61 @@ export function resolveMaterialColor(
   return color;
 }
 
+export function applyMaterialMode(
+  parameters: MaterialParameters,
+  materialMode: MaterialMode = "optical",
+): MaterialParameters {
+  if (materialMode === "optical") return parameters;
+  if (materialMode === "reduced") {
+    const transmission =
+      parameters.transmission === 100 || parameters.transmission >= 85
+        ? parameters.transmission
+        : Math.min(parameters.transmission, 10);
+    return {
+      ...parameters,
+      blur: 0,
+      transmission,
+    };
+  }
+  return {
+    ...parameters,
+    blur: 0,
+    transmission: parameters.transmission === 100 ? 100 : 0,
+    highlight: 0,
+    edgeSoftness: 0,
+    shadow: 0,
+  };
+}
+
 export function resolveMaterial(
   input: MaterialInput,
   theme: ThemeDefinition = {},
   mode: "light" | "dark" = "light",
   color?: MaterialColor,
   colorTone: "default" | "subtle" = "default",
+  materialMode: MaterialMode = "optical",
 ): MaterialParameters {
   const name = typeof input === "string" ? input : input.preset;
   const definition = theme.materials?.[name];
-  const base = lumenPresets.find((preset) => preset.id === (definition?.extends ?? name));
+  const baseName = definition?.extends ?? name;
+  const base =
+    baseName === "flat"
+      ? flatMaterialPreset
+      : lumenPresets.find((preset) => preset.id === baseName);
   if (!base)
     throw new Error(
       `Unknown material preset "${name}". Register custom presets via defineTheme().`,
     );
   const { extends: _base, light, dark, ...shared } = definition ?? {};
-  const { preset: _preset, ...overrides } = typeof input === "string" ? { preset: input } : input;
+  const {
+    preset: _preset,
+    defaults,
+    ...overrides
+  } = typeof input === "string" ? { preset: input, defaults: undefined } : input;
   const parameters = {
     ...base.parameters,
     ...(mode === "dark" ? base.dark : {}),
+    ...defaults,
     ...shared,
     ...(mode === "dark" ? dark : light),
     ...overrides,
@@ -45,20 +87,23 @@ export function resolveMaterial(
     (colored && colorTone === "subtle"
       ? `oklch(from ${colorTint} var(--surface-tint-lightness) min(c, var(--surface-tint-chroma)) h)`
       : colorTint);
-  return {
-    ...parameters,
-    tint,
-    edgeTint: parameters.edgeTint ?? tint,
-    edgeTintStrength:
-      parameters.edgeTintStrength ??
-      (colored ||
-      overrides.tint !== undefined ||
-      shared.tint !== undefined ||
-      (mode === "dark" ? dark : light)?.tint !== undefined ||
-      parameters.edgeTint !== undefined
-        ? 24
-        : 0),
-  };
+  return applyMaterialMode(
+    {
+      ...parameters,
+      tint,
+      edgeTint: parameters.edgeTint ?? tint,
+      edgeTintStrength:
+        parameters.edgeTintStrength ??
+        (colored ||
+        overrides.tint !== undefined ||
+        shared.tint !== undefined ||
+        (mode === "dark" ? dark : light)?.tint !== undefined ||
+        parameters.edgeTint !== undefined
+          ? 24
+          : 0),
+    },
+    materialMode,
+  );
 }
 
 function hslToRgb(hue: number, saturation: number, lightness: number): [number, number, number] {

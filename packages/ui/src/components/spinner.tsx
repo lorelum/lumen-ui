@@ -44,17 +44,11 @@ export function Spinner({
         viewBox="0 0 24 24"
         fill="none"
         className="size-full"
-        data-slot="spinner-ring"
+        data-slot="circular-progress-fill"
+        data-indeterminate=""
       >
         <circle
-          cx="12"
-          cy="12"
-          r="9"
-          stroke="currentColor"
-          strokeOpacity="0.18"
-          strokeWidth="2.5"
-        />
-        <circle
+          data-slot="circular-progress-arc"
           cx="12"
           cy="12"
           r="9"
@@ -62,7 +56,7 @@ export function Spinner({
           strokeWidth="2.5"
           strokeLinecap="round"
           pathLength="100"
-          strokeDasharray="34 66"
+          strokeDasharray="25 75"
           transform="rotate(-90 12 12)"
         />
       </svg>

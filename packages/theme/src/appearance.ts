@@ -1,10 +1,15 @@
-import type { ThemeDefinition, ThemeVariables } from "./materials/types";
+import type { MaterialMode, ThemeDefinition, ThemeVariables } from "./materials/types";
 
 export const colorSchemes = [
   { id: "blue", name: "天青蓝", color: "#2296f8" },
   { id: "obsidian", name: "曜石黑", color: "#18181b" },
 ] as const;
 export const radiusOptions = [8, 16, 24] as const;
+export const materialModeOptions = [
+  "optical",
+  "reduced",
+  "flat",
+] as const satisfies readonly MaterialMode[];
 export type ColorScheme = (typeof colorSchemes)[number]["id"];
 export type AppearanceMode = "light" | "dark";
 export interface AppearanceSettings {
@@ -13,6 +18,7 @@ export interface AppearanceSettings {
   color: ColorScheme;
   radius: (typeof radiusOptions)[number];
   pointer: boolean;
+  materialMode: MaterialMode;
 }
 export const defaultAppearance: AppearanceSettings = {
   preset: "linen",
@@ -20,6 +26,7 @@ export const defaultAppearance: AppearanceSettings = {
   color: "blue",
   radius: 16,
   pointer: true,
+  materialMode: "optical",
 };
 export function isAppearanceSettings(value: unknown): value is AppearanceSettings {
   if (!value || typeof value !== "object") return false;
@@ -33,7 +40,9 @@ export function isAppearanceSettings(value: unknown): value is AppearanceSetting
     "radius" in value &&
     radiusOptions.some((radius) => radius === value.radius) &&
     "pointer" in value &&
-    typeof value.pointer === "boolean"
+    typeof value.pointer === "boolean" &&
+    "materialMode" in value &&
+    materialModeOptions.some((mode) => mode === value.materialMode)
   );
 }
 /** 为历史保存的偏好补齐默认值并平滑迁移旧色板标识。 */
@@ -44,6 +53,7 @@ export function restoreAppearance(value: unknown): AppearanceSettings {
     ...record,
     color: record.color === "graphite" ? "obsidian" : record.color,
     pointer: "pointer" in record ? record.pointer : defaultAppearance.pointer,
+    materialMode: "materialMode" in record ? record.materialMode : defaultAppearance.materialMode,
   };
   return isAppearanceSettings(candidate) ? candidate : defaultAppearance;
 }

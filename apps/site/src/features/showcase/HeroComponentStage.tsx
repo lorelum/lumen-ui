@@ -49,6 +49,7 @@ import {
   appearancePrimaryColor,
   contrastForeground,
   LumenProvider,
+  materialModeOptions,
   useMaterial,
 } from "@lorelum/lumen-ui/themes";
 import { useAppearance } from "../appearance/appearance-context";
@@ -79,7 +80,7 @@ const frameworks = ["React 19", "Tailwind CSS v4", "Base UI", "Vite 8", "TypeScr
 export function HeroComponentStage() {
   const locale = useSiteLocale();
   const { t } = useTranslation();
-  const { settings } = useAppearance();
+  const { settings, update } = useAppearance();
   const toast = useToastManager();
   const isZh = locale === "zh";
   const stageRef = useRef<HTMLDivElement>(null);
@@ -209,8 +210,7 @@ export function HeroComponentStage() {
     },
   ];
 
-  const glassCardClass =
-    "rounded-2xl border border-black/[0.06] bg-white/88 shadow-[0_12px_36px_-18px_rgba(15,23,42,0.14)] dark:border-white/[0.09] dark:bg-zinc-900/84 dark:shadow-[0_18px_44px_-20px_rgba(0,0,0,0.62)]";
+  const surfaceCardClass = "p-4";
 
   function fireDemoToast() {
     const samples = isZh
@@ -280,14 +280,57 @@ export function HeroComponentStage() {
             </Tabs.List>
           </Tabs>
 
-          <Link
-            to={localePath(locale, "/lumen")}
-            className="inline-flex h-8 items-center gap-1 rounded-full border border-black/[0.07] bg-white/75 px-3 text-xs font-medium text-foreground/85 backdrop-blur-md transition-colors hover:bg-white hover:text-foreground dark:border-white/10 dark:bg-zinc-900/70 dark:hover:bg-zinc-800"
-          >
-            <SlidersHorizontal size={12} aria-hidden="true" />
-            {t("hero.stage.tunerLink")}
-            <ArrowUpRight size={12} aria-hidden="true" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <div
+              role="group"
+              aria-label={t("showcase.toolbar.materialMode")}
+              className={cn(
+                "inline-flex h-8 items-center gap-0.5 rounded-full border p-0.5",
+                settings.materialMode === "flat"
+                  ? "border-border bg-card"
+                  : settings.materialMode === "reduced"
+                    ? "border-black/[0.08] bg-white/95 dark:border-white/12 dark:bg-zinc-900/95"
+                    : "border-black/[0.07] bg-white/75 backdrop-blur-md dark:border-white/10 dark:bg-zinc-900/70",
+              )}
+            >
+              {materialModeOptions.map((modeOption) => {
+                const active = settings.materialMode === modeOption;
+                return (
+                  <button
+                    key={modeOption}
+                    type="button"
+                    data-lumen-action=""
+                    aria-pressed={active}
+                    onClick={() => update({ materialMode: modeOption })}
+                    className={cn(
+                      "h-6.5 rounded-full px-2.5 text-xs font-medium transition-colors",
+                      active
+                        ? "bg-foreground text-background"
+                        : "text-muted-foreground hover:text-foreground",
+                    )}
+                  >
+                    {t(`showcase.toolbar.materialModes.${modeOption}`)}
+                  </button>
+                );
+              })}
+            </div>
+
+            <Link
+              to={localePath(locale, "/lumen")}
+              className={cn(
+                "inline-flex h-8 items-center gap-1 rounded-full border px-3 text-xs font-medium text-foreground/85 transition-colors hover:text-foreground",
+                settings.materialMode === "flat"
+                  ? "border-border bg-card hover:bg-muted"
+                  : settings.materialMode === "reduced"
+                    ? "border-black/[0.08] bg-white/95 hover:bg-white dark:border-white/12 dark:bg-zinc-900/95 dark:hover:bg-zinc-800"
+                    : "border-black/[0.07] bg-white/75 backdrop-blur-md hover:bg-white dark:border-white/10 dark:bg-zinc-900/70 dark:hover:bg-zinc-800",
+              )}
+            >
+              <SlidersHorizontal size={12} aria-hidden="true" />
+              {t("hero.stage.tunerLink")}
+              <ArrowUpRight size={12} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
 
         {/* 3-column spatial floating desk — pure interactive LumenUI components */}
@@ -383,7 +426,7 @@ export function HeroComponentStage() {
             </div>
 
             {/* Live ColorPicker + Blur Slider + Circular Progress + NumberInput */}
-            <Card className={cn(glassCardClass, "p-4")}>
+            <Card material="flat" shadow="sm" className={surfaceCardClass}>
               <ColorPicker
                 variant="plain"
                 value={activeColor}
@@ -444,7 +487,7 @@ export function HeroComponentStage() {
 
           {/* Column 2: AI Workbench Pro Stack + Live Frosted Calendar & Combobox */}
           <div className="space-y-4 lg:col-span-4">
-            <Card className={cn(glassCardClass, "space-y-3 p-4")}>
+            <Card material="flat" shadow="sm" className={cn(surfaceCardClass, "space-y-3")}>
               <Plan
                 title={isZh ? "开源发布检查计划" : "Release verification plan"}
                 steps={planSteps}
@@ -458,7 +501,7 @@ export function HeroComponentStage() {
                   </div>
                 )}
               />
-              <ToolConfirmation status={confirmStatus} variant="soft">
+              <ToolConfirmation status={confirmStatus}>
                 <ToolConfirmation.Header
                   title={isZh ? "构建 npm 发行包" : "Build npm release bundle"}
                   description="@lorelum/lumen-ui · dist/theme.css"
@@ -536,7 +579,7 @@ export function HeroComponentStage() {
               </div>
             </Card>
 
-            <Card className={cn(glassCardClass, "space-y-3 p-4")}>
+            <Card material="flat" shadow="sm" className={cn(surfaceCardClass, "space-y-3")}>
               <Calendar
                 mode="single"
                 variant="plain"
@@ -571,8 +614,20 @@ export function HeroComponentStage() {
 
           {/* Column 3: Streaming Audio Player + Form, Popover, Accordion & Toast Deck */}
           <div className="space-y-4 lg:col-span-4">
-            {/* Crisp light/dark-adaptive frosted glass streaming audio player */}
-            <Card className={cn(glassCardClass, "p-4")}>
+            {/* Airy frosted optical glass streaming audio player over the glacier-sky backdrop */}
+            <Card
+              material={{
+                preset: "balanced",
+                tint: "var(--card)",
+                transmission: 38,
+                blur: 12,
+                highlight: 54,
+                edgeTintStrength: 0,
+                foreground: "var(--card-foreground)",
+              }}
+              shadow="md"
+              className={surfaceCardClass}
+            >
               <div className="flex items-center justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-3">
                   <Button
@@ -624,7 +679,7 @@ export function HeroComponentStage() {
             </Card>
 
             {/* Interactive Controls + Select + Popover + Toast + Accordion */}
-            <Card className={cn(glassCardClass, "space-y-4 p-4")}>
+            <Card material="flat" shadow="sm" className={cn(surfaceCardClass, "space-y-4")}>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <Badge variant="flat" color="primary" size="sm">
@@ -633,7 +688,7 @@ export function HeroComponentStage() {
                   <Badge variant="flat" color="success" size="sm" dot>
                     MIT
                   </Badge>
-                  <Badge variant="glass" size="sm">
+                  <Badge variant="flat" size="sm">
                     Tailwind v4
                   </Badge>
                 </div>

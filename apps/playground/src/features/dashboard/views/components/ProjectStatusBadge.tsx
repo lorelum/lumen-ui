@@ -10,5 +10,9 @@ export function ProjectStatusBadge({ status }: { status: ProjectStatus }) {
         : status === "active"
           ? "primary"
           : "default";
-  return <Badge color={color}>{statusLabels[status]}</Badge>;
+  return (
+    <Badge variant="flat" dot color={color}>
+      {statusLabels[status]}
+    </Badge>
+  );
 }

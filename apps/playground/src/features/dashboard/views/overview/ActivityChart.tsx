@@ -16,7 +16,7 @@ export function ActivityChart({ range }: { range: DateRange }) {
   const totalCreated = data.reduce((sum, item) => sum + item.created, 0);
 
   return (
-    <Card className="min-w-0 rounded-2xl border border-border/60 bg-card/90 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+    <Card material="flat" shadow="none" className="min-w-0">
       <Card.Header className="pb-2">
         <Card.Title className="text-[15px] font-semibold tracking-tight">任务流入与闭环</Card.Title>
         <Card.Action>

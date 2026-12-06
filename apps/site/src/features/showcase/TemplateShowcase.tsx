@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { cn } from "cn";
 import { ArrowUpRight, Moon, RotateCcw, Sun } from "lucide-react";
-import { colorSchemes, radiusOptions } from "@lorelum/lumen-ui-theme";
+import { colorSchemes, materialModeOptions, radiusOptions } from "@lorelum/lumen-ui-theme";
 import { Skeleton } from "@lorelum/lumen-ui/components/skeleton";
 import { useAppearance } from "../appearance/appearance-context";
 import { localePath, useSiteLocale } from "../i18n/locale";
@@ -105,7 +105,14 @@ export function TemplateShowcase() {
           <div
             role="tablist"
             aria-label={t("showcase.demoSelectLabel")}
-            className="inline-flex items-center gap-1 rounded-full border border-black/[0.06] bg-white/85 p-1 shadow-[0_6px_24px_-12px_rgba(15,23,42,0.16)] backdrop-blur-md dark:border-white/10 dark:bg-zinc-900/80"
+            className={cn(
+              "inline-flex items-center gap-1 rounded-full border p-1",
+              settings.materialMode === "flat"
+                ? "border-border bg-card"
+                : settings.materialMode === "reduced"
+                  ? "border-black/[0.08] bg-white/95 shadow-[0_4px_16px_-10px_rgba(15,23,42,0.14)] dark:border-white/12 dark:bg-zinc-900/95"
+                  : "border-black/[0.06] bg-white/85 shadow-[0_6px_24px_-12px_rgba(15,23,42,0.16)] backdrop-blur-md dark:border-white/10 dark:bg-zinc-900/80",
+            )}
           >
             {(["dashboard", "agent"] as const).map((key) => {
               const active = demo === key;
@@ -140,7 +147,16 @@ export function TemplateShowcase() {
           </div>
 
           {/* Quiet floating appearance capsule */}
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.06] bg-white/80 px-2 py-1 backdrop-blur-md dark:border-white/10 dark:bg-zinc-900/75">
+          <div
+            className={cn(
+              "inline-flex flex-wrap items-center gap-1.5 rounded-full border px-2 py-1",
+              settings.materialMode === "flat"
+                ? "border-border bg-card"
+                : settings.materialMode === "reduced"
+                  ? "border-black/[0.08] bg-white/95 dark:border-white/12 dark:bg-zinc-900/95"
+                  : "border-black/[0.06] bg-white/80 backdrop-blur-md dark:border-white/10 dark:bg-zinc-900/75",
+            )}
+          >
             <button
               type="button"
               data-lumen-action=""
@@ -205,6 +221,32 @@ export function TemplateShowcase() {
                   )}
                 >
                   {radius}
+                </button>
+              ))}
+            </div>
+
+            <span className="h-3.5 w-px bg-border" aria-hidden="true" />
+
+            <div
+              role="group"
+              aria-label={t("showcase.toolbar.materialMode")}
+              className="inline-flex items-center gap-0.5"
+            >
+              {materialModeOptions.map((modeOption) => (
+                <button
+                  key={modeOption}
+                  type="button"
+                  data-lumen-action=""
+                  aria-pressed={settings.materialMode === modeOption}
+                  onClick={() => update({ materialMode: modeOption })}
+                  className={cn(
+                    "h-6 rounded-full px-2 text-[11px] font-medium transition-colors",
+                    settings.materialMode === modeOption
+                      ? "bg-foreground text-background"
+                      : "text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  {t(`showcase.toolbar.materialModes.${modeOption}`)}
                 </button>
               ))}
             </div>

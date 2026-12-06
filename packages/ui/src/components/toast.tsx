@@ -222,7 +222,7 @@ function ToastViewport({
   renderToast,
 }: Omit<ToastProviderProps, "children">) {
   const { toasts } = useToastManager();
-  const { theme, mode, pointer } = useLumenTheme();
+  const { theme, mode, pointer, materialMode } = useLumenTheme();
   const groups = new Map<ToastPlacement, ToastObject[]>();
   for (const toast of toasts) {
     const key = toast.data?.placement ?? placement;
@@ -234,6 +234,7 @@ function ToastViewport({
     <ToastPrimitive.Portal
       className={cn("lumen-ui contents", mode === "dark" && "dark")}
       data-preset="linen"
+      data-material-mode={materialMode}
       style={
         {
           ...theme.variables?.default,
