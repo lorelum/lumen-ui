@@ -52,7 +52,7 @@ export function RadioSurface({
   const selectedRecipe = controlMaterial(selectedVariant, activeColor, theme, mode);
   const selectedMaterial =
     material ??
-    (selectedVariant === "solid" && activeColor !== "default"
+    (selectedVariant === "solid" && (activeColor === "primary" || activeColor === "success")
       ? { ...selectedRecipe, foreground: "var(--control-checked-foreground)" }
       : selectedRecipe);
   const restMaterial =

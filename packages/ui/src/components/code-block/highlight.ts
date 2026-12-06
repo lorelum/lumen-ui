@@ -14,7 +14,7 @@ export async function loadCodeHighlighter(language: string) {
     themes: [
       {
         name: "lumen",
-        fg: "var(--material-foreground, var(--foreground))",
+        fg: "var(--lumen-ink, var(--foreground))",
         bg: "transparent",
         settings: [
           {

@@ -61,17 +61,99 @@ export function resolveMaterial(
   };
 }
 
+function hslToRgb(hue: number, saturation: number, lightness: number): [number, number, number] {
+  const h = ((hue % 360) + 360) % 360;
+  const s = Math.max(0, Math.min(1, saturation));
+  const l = Math.max(0, Math.min(1, lightness));
+  const chroma = (1 - Math.abs(2 * l - 1)) * s;
+  const x = chroma * (1 - Math.abs(((h / 60) % 2) - 1));
+  const m = l - chroma / 2;
+  const [r, g, b] =
+    h < 60
+      ? [chroma, x, 0]
+      : h < 120
+        ? [x, chroma, 0]
+        : h < 180
+          ? [0, chroma, x]
+          : h < 240
+            ? [0, x, chroma]
+            : h < 300
+              ? [x, 0, chroma]
+              : [chroma, 0, x];
+  return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+}
+
+function srgbToLinear(channel: number) {
+  const normalized = Math.max(0, Math.min(255, channel)) / 255;
+  return normalized <= 0.04045 ? normalized / 12.92 : ((normalized + 0.055) / 1.055) ** 2.4;
+}
+
+function rgbLuminance(r: number, g: number, b: number) {
+  return 0.2126 * srgbToLinear(r) + 0.7152 * srgbToLinear(g) + 0.0722 * srgbToLinear(b);
+}
+
+function parseColorLuminance(value: string): number | undefined {
+  const color = value.trim().toLowerCase();
+  if (color === "white") return 1;
+  if (color === "black") return 0;
+  if (color.startsWith("#")) {
+    const hex = color.slice(1);
+    if (/^[0-9a-f]{3,4}$/.test(hex)) {
+      if (hex.length === 4 && Number.parseInt(hex[3]! + hex[3]!, 16) === 0) return undefined;
+      const r = Number.parseInt(hex[0]! + hex[0]!, 16);
+      const g = Number.parseInt(hex[1]! + hex[1]!, 16);
+      const b = Number.parseInt(hex[2]! + hex[2]!, 16);
+      return rgbLuminance(r, g, b);
+    }
+    if (/^[0-9a-f]{6}(?:[0-9a-f]{2})?$/.test(hex)) {
+      if (hex.length === 8 && Number.parseInt(hex.slice(6, 8), 16) === 0) return undefined;
+      const r = Number.parseInt(hex.slice(0, 2), 16);
+      const g = Number.parseInt(hex.slice(2, 4), 16);
+      const b = Number.parseInt(hex.slice(4, 6), 16);
+      return rgbLuminance(r, g, b);
+    }
+    return undefined;
+  }
+  const rgbMatch = /^rgba?\(\s*([\d.]+%?)[,\s]+([\d.]+%?)[,\s]+([\d.]+%?)/.exec(color);
+  if (rgbMatch) {
+    const channel = (raw: string) =>
+      raw.endsWith("%") ? (Number.parseFloat(raw) / 100) * 255 : Number.parseFloat(raw);
+    const r = channel(rgbMatch[1]!);
+    const g = channel(rgbMatch[2]!);
+    const b = channel(rgbMatch[3]!);
+    return Number.isFinite(r + g + b) ? rgbLuminance(r, g, b) : undefined;
+  }
+  const hslMatch = /^hsla?\(\s*(-?[\d.]+)(?:deg)?[,\s]+([\d.]+)%[,\s]+([\d.]+)%/.exec(color);
+  if (hslMatch) {
+    const [r, g, b] = hslToRgb(
+      Number.parseFloat(hslMatch[1]!),
+      Number.parseFloat(hslMatch[2]!) / 100,
+      Number.parseFloat(hslMatch[3]!) / 100,
+    );
+    return rgbLuminance(r, g, b);
+  }
+  const oklchMatch = /^oklch\(\s*([\d.]+%?)/.exec(color);
+  if (oklchMatch) {
+    const raw = oklchMatch[1]!;
+    const lightness = raw.endsWith("%") ? Number.parseFloat(raw) / 100 : Number.parseFloat(raw);
+    return Number.isFinite(lightness) ? Math.max(0, Math.min(1, lightness)) ** 3 : undefined;
+  }
+  return undefined;
+}
+
+/** 为字面量实心底色选择高对比度文字色；CSS 变量交由调用方回退主题语义色。 */
+export function contrastForeground(color: string): string | undefined {
+  const luminance = parseColorLuminance(color);
+  if (luminance === undefined) return undefined;
+  return luminance < 0.34 ? "#ffffff" : "#111113";
+}
+
 export function materialStyle(parameters: MaterialParameters): CSSProperties {
-  const rgb = parameters.tint
-    .slice(1)
-    .match(/.{2}/g)
-    ?.map((channel) => Number.parseInt(channel, 16));
-  const brightness =
-    rgb?.length === 3 ? (rgb[0]! * 299 + rgb[1]! * 587 + rgb[2]! * 114) / 1000 : 255;
+  const luminance = parseColorLuminance(parameters.tint) ?? 1;
   return {
     "--lumen-ink":
       parameters.foreground ??
-      (parameters.transmission < 80 && brightness < 155 ? "#ffffff" : "#192c37"),
+      (parameters.transmission < 80 && luminance < 0.34 ? "#ffffff" : "#192c37"),
     "--lumen-tint": parameters.tint,
     "--lumen-edge-tint": parameters.edgeTint ?? parameters.tint,
     "--lumen-edge-tint-strength": `${parameters.edgeTintStrength ?? 0}%`,

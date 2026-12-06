@@ -2,7 +2,7 @@ import { Avatar } from "@lorelum/lumen-ui/components/avatar";
 import type { Member } from "../../model/project";
 
 const memberColors: Record<string, string> = {
-  lin: "#2296f8",
+  lin: "primary",
   chen: "#6366f1",
   zhou: "#0ea5e9",
   su: "#f59e0b",

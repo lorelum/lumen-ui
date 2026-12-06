@@ -1,6 +1,6 @@
-import type { CSSProperties, ReactNode } from "react";
+import { useMemo, type CSSProperties, type ReactNode } from "react";
 import { cn } from "cn";
-import { appearanceStyle, LumenProvider, useLumenTheme } from "@lorelum/lumen-ui/themes";
+import { appearanceTheme, LumenProvider, useLumenTheme } from "@lorelum/lumen-ui/themes";
 import { useAppearance } from "./appearance-context";
 import tahoeFlow from "../lumen/assets/tahoe-flow.svg";
 
@@ -18,6 +18,11 @@ export function PreviewSurface({
   background?: "white" | "black" | "color";
 }) {
   const { settings } = useAppearance();
+  const mode = background === "white" ? "light" : background === "black" ? "dark" : settings.mode;
+  const theme = useMemo(
+    () => appearanceTheme({ ...settings, mode }),
+    [settings.color, settings.radius, mode],
+  );
   return (
     <LumenProvider
       className={cn(
@@ -25,13 +30,11 @@ export function PreviewSurface({
         "data-[background=white]:bg-white data-[background=black]:bg-black",
         className,
       )}
-      mode={background === "white" ? "light" : background === "black" ? "dark" : settings.mode}
+      mode={mode}
       pointer={settings.pointer}
+      theme={theme}
       data-background={background}
-      style={{
-        ...(appearanceStyle(settings) as CSSProperties),
-        ...(background === "color" ? colorPreviewBackgroundStyle : {}),
-      }}
+      style={background === "color" ? colorPreviewBackgroundStyle : undefined}
     >
       {children}
     </LumenProvider>
