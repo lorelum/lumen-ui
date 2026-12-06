@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { cn } from "cn";
@@ -45,19 +45,41 @@ import {
   ToolConfirmation,
   type ToolConfirmationStatus,
 } from "@lorelum/lumen-ui/pro/tool-confirmation";
-import { useMaterial } from "@lorelum/lumen-ui/themes";
+import {
+  appearancePrimaryColor,
+  contrastForeground,
+  LumenProvider,
+  useMaterial,
+} from "@lorelum/lumen-ui/themes";
+import { useAppearance } from "../appearance/appearance-context";
 import { localePath, useSiteLocale } from "../i18n/locale";
 import { AtmosphericCanvas } from "./AtmosphericCanvas";
 
 const stagePresets = ["clear", "balanced", "panel", "smoked"] as const;
 type StagePreset = (typeof stagePresets)[number];
 
-const swatchPresets = ["#2296f8", "#6366f1", "#10b981", "#f59e0b", "#ec4899", "#18181b"] as const;
+const lightSwatchPresets = [
+  "#2296f8",
+  "#6366f1",
+  "#10b981",
+  "#f59e0b",
+  "#ec4899",
+  "#18181b",
+] as const;
+const darkSwatchPresets = [
+  "#52b2ff",
+  "#6366f1",
+  "#10b981",
+  "#f59e0b",
+  "#ec4899",
+  "#f4f4f5",
+] as const;
 const frameworks = ["React 19", "Tailwind CSS v4", "Base UI", "Vite 8", "TypeScript", "TanStack"];
 
 export function HeroComponentStage() {
   const locale = useSiteLocale();
   const { t } = useTranslation();
+  const { settings } = useAppearance();
   const toast = useToastManager();
   const isZh = locale === "zh";
   const stageRef = useRef<HTMLDivElement>(null);
@@ -77,9 +99,31 @@ export function HeroComponentStage() {
     return () => observer.disconnect();
   }, []);
 
-  // Interactive optical & color state shared across left widgets
+  // Interactive optical & color state synced with site color scheme and live ColorPicker
   const [preset, setPreset] = useState<StagePreset>("balanced");
-  const [orbColor, setOrbColor] = useState("#2296f8");
+  const [customColor, setCustomColor] = useState<string | null>(null);
+  const [trackedScheme, setTrackedScheme] = useState(settings.color);
+  if (trackedScheme !== settings.color) {
+    setTrackedScheme(settings.color);
+    setCustomColor(null);
+  }
+  const schemeColor = appearancePrimaryColor(settings.color, settings.mode);
+  const activeColor = customColor ?? schemeColor;
+  const swatchPresets = settings.mode === "dark" ? darkSwatchPresets : lightSwatchPresets;
+  const stageTheme = useMemo(() => {
+    if (!customColor) return undefined;
+    const foreground = contrastForeground(customColor) ?? "#ffffff";
+    return {
+      variables: {
+        default: {
+          "--brand": customColor,
+          "--brand-ink": `oklch(from ${customColor} var(--control-ink-lightness) min(c, var(--control-ink-chroma)) h)`,
+          "--primary-foreground": foreground,
+          "--control-checked-foreground": foreground,
+        },
+      },
+    };
+  }, [customColor]);
   const [blur, setBlur] = useState(16);
   const [pointerGlow, setPointerGlow] = useState(true);
   const [orbMotion, setOrbMotion] = useState(true);
@@ -210,7 +254,7 @@ export function HeroComponentStage() {
   }
 
   return (
-    <div ref={stageRef}>
+    <LumenProvider ref={stageRef} theme={stageTheme}>
       <AtmosphericCanvas variant="hero" className="p-4 sm:p-6 lg:p-7">
         {/* Floating top preset bar */}
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
@@ -271,7 +315,7 @@ export function HeroComponentStage() {
                         />
                       }
                     >
-                      <Avatar size="lg" color={orbColor}>
+                      <Avatar size="lg" color="primary">
                         <Avatar.Artwork paused={!orbMotion || !inView} aria-hidden="true" />
                       </Avatar>
                     </Tooltip.Trigger>
@@ -321,7 +365,7 @@ export function HeroComponentStage() {
                   />
                 </div>
                 <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                  <Button size="sm" color={orbColor} onClick={fireDemoToast}>
+                  <Button size="sm" onClick={fireDemoToast}>
                     <Sparkles data-icon="inline-start" className="size-3.5" />
                     {isZh ? "应用配方" : "Apply"}
                   </Button>
@@ -342,8 +386,8 @@ export function HeroComponentStage() {
             <Card className={cn(glassCardClass, "p-4")}>
               <ColorPicker
                 variant="plain"
-                value={orbColor}
-                onValueChange={setOrbColor}
+                value={activeColor}
+                onValueChange={setCustomColor}
                 aria-label={isZh ? "实时调色" : "Live tint color"}
               >
                 <ColorPicker.Area className="h-24" />
@@ -358,7 +402,6 @@ export function HeroComponentStage() {
                 <Progress.Circular
                   value={Math.round((blur / 24) * 100)}
                   size="sm"
-                  color={orbColor}
                   showValue
                   aria-label={isZh ? "模糊占比" : "Blur ratio"}
                 />
@@ -374,7 +417,6 @@ export function HeroComponentStage() {
                     min={0}
                     max={24}
                     step={2}
-                    color={orbColor}
                     aria-label={isZh ? "模糊半径" : "Backdrop blur"}
                     onValueChange={(value) => {
                       if (typeof value === "number") setBlur(value);
@@ -535,7 +577,6 @@ export function HeroComponentStage() {
                 <div className="flex min-w-0 items-center gap-3">
                   <Button
                     size="icon-sm"
-                    color={orbColor}
                     onClick={() => setPlaying((v) => !v)}
                     aria-label={playing ? (isZh ? "暂停" : "Pause") : isZh ? "播放" : "Play"}
                   >
@@ -574,7 +615,6 @@ export function HeroComponentStage() {
                   value={trackPos}
                   min={0}
                   max={60}
-                  color={orbColor}
                   aria-label={isZh ? "语音进度" : "Playback progress"}
                   onValueChange={(value) => {
                     if (typeof value === "number") setTrackPos(value);
@@ -698,6 +738,6 @@ export function HeroComponentStage() {
           </div>
         </div>
       </AtmosphericCanvas>
-    </div>
+    </LumenProvider>
   );
 }

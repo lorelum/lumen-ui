@@ -1,4 +1,4 @@
-import { resolveMaterial, resolveMaterialColor } from "./resolve";
+import { contrastForeground, resolveMaterial, resolveMaterialColor } from "./resolve";
 import type { MaterialInput, ThemeDefinition } from "./types";
 
 export type ControlSurface = "solid" | "glass" | "clear" | "flat";
@@ -33,7 +33,7 @@ export function controlMaterial(
         ? "var(--surface-solid-foreground)"
         : color === "success" || color === "warning"
           ? `var(--${color}-foreground)`
-          : (emphasis?.foreground ?? "var(--primary-foreground)"),
+          : (emphasis?.foreground ?? contrastForeground(tint) ?? "var(--primary-foreground)"),
     };
   }
 

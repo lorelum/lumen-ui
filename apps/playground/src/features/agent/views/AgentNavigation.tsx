@@ -24,7 +24,7 @@ export function AgentNavigation({
     >
       <Sidebar.Header>
         <div className="mb-2 flex items-center gap-2.5 px-2 py-1">
-          <Avatar size="sm" color="#2296f8">
+          <Avatar size="sm" color="primary">
             <Avatar.Artwork paused aria-label="Lumen Agent" />
           </Avatar>
           {!collapsed && (

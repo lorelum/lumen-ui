@@ -28,11 +28,11 @@ function AvatarArtwork({ color, paused = false, className, style, ...props }: Av
       style={
         {
           "--avatar-artwork-tint": color ?? "var(--avatar-artwork-color, var(--primary, #2296f8))",
-          "--avatar-artwork-pale": "color-mix(in oklab, var(--avatar-artwork-tint) 14%, white)",
-          "--avatar-artwork-soft": "color-mix(in oklab, var(--avatar-artwork-tint) 36%, white)",
-          "--avatar-artwork-core": "color-mix(in oklab, var(--avatar-artwork-tint) 84%, white)",
+          "--avatar-artwork-pale": "oklch(from var(--avatar-artwork-tint) 0.95 min(c, 0.03) h)",
+          "--avatar-artwork-soft": "oklch(from var(--avatar-artwork-tint) 0.82 min(c, 0.09) h)",
+          "--avatar-artwork-core": "oklch(from var(--avatar-artwork-tint) 0.62 min(c, 0.18) h)",
           "--avatar-artwork-iridescence":
-            "color-mix(in oklab, var(--avatar-artwork-tint) 38%, #d7bfff)",
+            "oklch(from var(--avatar-artwork-tint) 0.84 min(c, 0.1) calc(h + 45))",
           ...style,
         } as CSSProperties
       }

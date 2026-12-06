@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { defineTheme } from "./types";
-import { resolveMaterial, materialStyle } from "./resolve";
+import { contrastForeground, resolveMaterial, materialStyle } from "./resolve";
 import { controlMaterial, controlMotionMaterial } from "./control";
 
 describe("材质参数解析", () => {
@@ -90,5 +90,28 @@ describe("材质参数解析", () => {
     expect(materialStyle(glass)).toMatchObject({ "--lumen-backdrop-filter": "none" });
     expect(clear.blur).toBe(0);
     expect(materialStyle(clear)).toMatchObject({ "--lumen-backdrop-filter": "none" });
+  });
+  test("实心自定义颜色按相对亮度选择对比文字色，不因暗色主色反转成黑字黑底", () => {
+    expect(contrastForeground("#18181b")).toBe("#ffffff");
+    expect(contrastForeground("#6366f1")).toBe("#ffffff");
+    expect(contrastForeground("#2296f8")).toBe("#ffffff");
+    expect(contrastForeground("#10b981")).toBe("#111113");
+    expect(contrastForeground("#f4f4f5")).toBe("#111113");
+    expect(contrastForeground("#52b2ff")).toBe("#111113");
+    expect(contrastForeground("white")).toBe("#111113");
+    expect(contrastForeground("black")).toBe("#ffffff");
+    expect(contrastForeground("#0000")).toBeUndefined();
+    expect(contrastForeground("rgb(24, 24, 27)")).toBe("#ffffff");
+    expect(contrastForeground("rgb(0, 255, 0)")).toBe("#111113");
+    expect(contrastForeground("oklch(0.95 0 0)")).toBe("#111113");
+    expect(contrastForeground("var(--custom-brand)")).toBeUndefined();
+    expect(controlMaterial("solid", "#18181b", {}, "dark").foreground).toBe("#ffffff");
+    expect(controlMaterial("solid", "#f4f4f5", {}, "light").foreground).toBe("#111113");
+    expect(controlMaterial("solid", "var(--custom)", {}, "dark").foreground).toBe(
+      "var(--primary-foreground)",
+    );
+    expect(controlMaterial("solid", "danger", {}, "dark").foreground).toBe(
+      "var(--destructive-foreground)",
+    );
   });
 });

@@ -9,7 +9,7 @@ export function checkboxMaterial(
   mode: "light" | "dark",
 ) {
   const material = controlMaterial(variant, color, theme, mode);
-  return variant === "solid" && color !== "default"
+  return variant === "solid" && (color === "primary" || color === "success")
     ? { ...material, foreground: "var(--control-checked-foreground)" }
     : material;
 }

@@ -42,6 +42,10 @@ test("CheckboxGroup 的禁用状态传到真实表面和材质交互", () => {
 test("Solid Success 使用固定白色符号，未选中错误状态使用淡红玻璃", () => {
   const success = renderToStaticMarkup(<Checkbox defaultChecked color="success" />);
   expect(success).toContain("color:var(--control-checked-foreground)");
+  const danger = renderToStaticMarkup(<Checkbox defaultChecked color="danger" />);
+  expect(danger).toContain("color:var(--destructive-foreground)");
+  const custom = renderToStaticMarkup(<Checkbox defaultChecked color="#18181b" />);
+  expect(custom).toContain("color:#ffffff");
   const invalid = renderToStaticMarkup(<Checkbox aria-invalid />);
   expect(invalid).toContain('aria-checked="false"');
   expect(invalid).toContain(

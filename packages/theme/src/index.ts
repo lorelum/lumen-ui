@@ -10,6 +10,8 @@ export {
   defaultAppearance,
   isAppearanceSettings,
   restoreAppearance,
+  appearancePrimaryColor,
+  appearanceTheme,
   appearanceStyle,
   appearanceReady,
 } from "./appearance";
@@ -34,7 +36,12 @@ export type {
 } from "./materials/types";
 export { lumenPresets, getLumenPreset, defaultLumenPreset } from "./materials/presets";
 export type { LumenPresetId } from "./materials/presets";
-export { materialStyle, resolveMaterial, resolveMaterialColor } from "./materials/resolve";
+export {
+  contrastForeground,
+  materialStyle,
+  resolveMaterial,
+  resolveMaterialColor,
+} from "./materials/resolve";
 
 export { controlMaterial, controlMotionMaterial } from "./materials/control";
 export type { ControlSurface } from "./materials/control";
