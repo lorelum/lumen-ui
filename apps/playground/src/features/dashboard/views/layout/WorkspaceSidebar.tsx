@@ -38,7 +38,7 @@ export function WorkspaceSidebar({
     >
       {/* Profile header echoing HeroUI frosted atmospheric rail */}
       <div className="flex h-[68px] shrink-0 items-center gap-3 px-4 group-data-[sidebar-collapsed=true]/application:justify-center group-data-[sidebar-collapsed=true]/application:px-0">
-        <Avatar size="default" color="#2296f8">
+        <Avatar size="default" color="primary">
           <Avatar.Artwork paused aria-label="林予" />
         </Avatar>
         <div className="min-w-0 flex-1 group-data-[sidebar-collapsed=true]/application:hidden">

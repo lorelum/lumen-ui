@@ -1,8 +1,8 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { Outlet } from "@tanstack/react-router";
 import { I18nextProvider } from "react-i18next";
 import { RootProvider } from "fumadocs-ui/provider/tanstack";
-import { appearanceStyle, LumenProvider } from "@lorelum/lumen-ui/themes";
+import { appearanceTheme, LumenProvider } from "@lorelum/lumen-ui/themes";
 import { Toast } from "@lorelum/lumen-ui/components/toast";
 import { AppearanceProvider, useAppearance } from "../features/appearance/appearance-context";
 import { siteI18n } from "../features/i18n/i18n";
@@ -12,6 +12,11 @@ import { SiteSearchDialog } from "../features/search/SiteSearchDialog";
 
 function SiteShell() {
   const { settings } = useAppearance();
+  const theme = useMemo(
+    () => appearanceTheme(settings),
+    // appearanceTheme only depends on color scheme and radius.
+    [settings.color, settings.radius],
+  );
 
   useEffect(() => {
     document.documentElement.dataset.colorScheme = settings.color;
@@ -22,7 +27,7 @@ function SiteShell() {
       className="min-h-dvh bg-background text-foreground"
       mode={settings.mode}
       pointer={settings.pointer}
-      style={appearanceStyle(settings) as React.CSSProperties}
+      theme={theme}
     >
       <Toast.Provider placement="bottom-end">
         <SiteSearchProvider>

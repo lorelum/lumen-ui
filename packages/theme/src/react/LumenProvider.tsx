@@ -1,7 +1,19 @@
 import { useMemo, useState, type ComponentProps, type CSSProperties } from "react";
-import type { ThemeDefinition } from "../materials/types";
+import type { ThemeDefinition, ThemeVariables } from "../materials/types";
 import { useScrollbarActivity } from "./use-scrollbar-activity";
 import { ThemeContext, useLumenTheme } from "./theme-context";
+
+function stripOverridden(
+  inherited: ThemeVariables | undefined,
+  overrides: ThemeVariables | undefined,
+): ThemeVariables | undefined {
+  if (!inherited || !overrides) return inherited;
+  const next = { ...inherited };
+  for (const key of Object.keys(overrides) as Array<keyof ThemeVariables>) {
+    delete next[key];
+  }
+  return next;
+}
 
 export interface LumenProviderProps extends ComponentProps<"div"> {
   theme?: ThemeDefinition;
@@ -38,8 +50,14 @@ export function LumenProvider({
       materials,
       variables: {
         default: { ...parent.theme.variables?.default, ...theme?.variables?.default },
-        light: { ...parent.theme.variables?.light, ...theme?.variables?.light },
-        dark: { ...parent.theme.variables?.dark, ...theme?.variables?.dark },
+        light: {
+          ...stripOverridden(parent.theme.variables?.light, theme?.variables?.default),
+          ...theme?.variables?.light,
+        },
+        dark: {
+          ...stripOverridden(parent.theme.variables?.dark, theme?.variables?.default),
+          ...theme?.variables?.dark,
+        },
       },
     };
   }, [parent.theme, theme]);

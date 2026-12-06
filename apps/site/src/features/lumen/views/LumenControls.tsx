@@ -4,6 +4,8 @@ import { ColorPicker } from "@lorelum/lumen-ui/components/color-picker";
 import { Popup } from "@lorelum/lumen-ui/components/popup";
 import { Slider } from "@lorelum/lumen-ui/components/slider";
 import { useToastManager } from "@lorelum/lumen-ui/components/toast";
+import { appearancePrimaryColor } from "@lorelum/lumen-ui/themes";
+import { useAppearance } from "../../appearance/appearance-context";
 import { useSiteLocale } from "../../i18n/locale";
 import { materialTargets } from "../model/examples";
 import { parameterControls } from "../model/parameters";
@@ -21,13 +23,27 @@ const quickTintSwatches = [
   "#ff3b30",
 ] as const;
 
-function resolvePickerHex(value: string): string {
-  return /^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(value.trim()) ? value.trim() : "#2296f8";
+function resolvePickerHex(
+  value: string,
+  scheme: "blue" | "obsidian",
+  mode: "light" | "dark",
+): string {
+  const trimmed = value.trim();
+  if (/^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(trimmed)) return trimmed;
+  if (trimmed === "var(--primary)") return appearancePrimaryColor(scheme, mode);
+  if (trimmed === "var(--destructive)") return mode === "dark" ? "#ff453a" : "#ff3b30";
+  if (trimmed === "var(--material-smoked-tint)") return "#282828";
+  if (trimmed === "var(--material-balanced-tint)") return mode === "dark" ? "#737373" : "#f4f4f4";
+  if (trimmed === "var(--material-clear-tint)" || trimmed === "var(--material-panel-tint)") {
+    return mode === "dark" ? "#282828" : "#fafafa";
+  }
+  return appearancePrimaryColor(scheme, mode);
 }
 
 export function LumenControls({ model }: { model: LumenModel }) {
   const locale = useSiteLocale();
   const isZh = locale === "zh";
+  const { settings } = useAppearance();
   const toast = useToastManager();
   const activeTarget = materialTargets.find((item) => item.id === model.selectedTarget)!;
 
@@ -117,7 +133,7 @@ export function LumenControls({ model }: { model: LumenModel }) {
               <Popup.Content align="end" className="w-72">
                 <ColorPicker
                   variant="plain"
-                  value={resolvePickerHex(model.parameters.tint)}
+                  value={resolvePickerHex(model.parameters.tint, settings.color, settings.mode)}
                   onValueChange={(value) => model.update("tint", value)}
                   aria-label={isZh ? "选择玻璃染色" : "Pick glass tint"}
                 >

@@ -122,15 +122,7 @@ function ToastIndicator({ children, className, ...props }: ToastIndicatorProps) 
         ...props.style,
       }}
     >
-      {children === undefined ? (
-        type === "loading" ? (
-          <Spinner color="primary" label={null} />
-        ) : (
-          <Icon />
-        )
-      ) : (
-        children
-      )}
+      {children === undefined ? type === "loading" ? <Spinner label={null} /> : <Icon /> : children}
     </span>
   );
 }

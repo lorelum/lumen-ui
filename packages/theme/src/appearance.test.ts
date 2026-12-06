@@ -1,6 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import {
+  appearancePrimaryColor,
   appearanceStyle,
+  appearanceTheme,
   defaultAppearance,
   isAppearanceSettings,
   restoreAppearance,
@@ -34,5 +36,19 @@ describe("appearance preferences", () => {
     expect(light["--primary-foreground"]).toBe("#fafafa");
     expect(dark["--brand"]).toBe("#f4f4f5");
     expect(dark["--primary-foreground"]).toBe("#111113");
+    expect(appearancePrimaryColor("blue", "light")).toBe("#2296f8");
+    expect(appearancePrimaryColor("blue", "dark")).toBe("#52b2ff");
+    expect(appearancePrimaryColor("obsidian", "light")).toBe("#18181b");
+    expect(appearancePrimaryColor("obsidian", "dark")).toBe("#f4f4f5");
+  });
+
+  test("appearanceTheme includes both light and dark tokens for blue and obsidian schemes", () => {
+    const obsidian = appearanceTheme({ ...defaultAppearance, color: "obsidian", mode: "dark" });
+    expect(obsidian.variables?.light?.["--brand"]).toBe("#18181b");
+    expect(obsidian.variables?.dark?.["--brand"]).toBe("#f4f4f5");
+    const blue = appearanceTheme({ ...defaultAppearance, color: "blue", radius: 8 });
+    expect(blue.variables?.default?.["--radius"]).toBe("8px");
+    expect(blue.variables?.light?.["--brand"]).toBe("#2296f8");
+    expect(blue.variables?.dark?.["--brand"]).toBe("#52b2ff");
   });
 });

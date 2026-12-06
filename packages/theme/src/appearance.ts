@@ -1,3 +1,5 @@
+import type { ThemeDefinition, ThemeVariables } from "./materials/types";
+
 export const colorSchemes = [
   { id: "blue", name: "天青蓝", color: "#2296f8" },
   { id: "obsidian", name: "曜石黑", color: "#18181b" },
@@ -45,28 +47,68 @@ export function restoreAppearance(value: unknown): AppearanceSettings {
   };
   return isAppearanceSettings(candidate) ? candidate : defaultAppearance;
 }
+
+const schemeVariables: Record<ColorScheme, Record<AppearanceMode, ThemeVariables>> = {
+  blue: {
+    light: {
+      "--brand": "#2296f8",
+      "--brand-ink": "var(--brand-700)",
+      "--primary-foreground": "#ffffff",
+      "--control-checked-foreground": "var(--neutral-50)",
+    },
+    dark: {
+      "--brand": "#52b2ff",
+      "--brand-ink": "var(--brand-300)",
+      "--primary-foreground": "#091524",
+      "--control-checked-foreground": "#091524",
+    },
+  },
+  obsidian: {
+    light: {
+      "--brand": "#18181b",
+      "--brand-ink": "#18181b",
+      "--primary-foreground": "#fafafa",
+      "--control-checked-foreground": "#fafafa",
+    },
+    dark: {
+      "--brand": "#f4f4f5",
+      "--brand-ink": "#e4e4e7",
+      "--primary-foreground": "#111113",
+      "--control-checked-foreground": "#111113",
+    },
+  },
+};
+
+export function appearancePrimaryColor(color: ColorScheme, mode: AppearanceMode): string {
+  if (color === "obsidian") return mode === "dark" ? "#f4f4f5" : "#18181b";
+  return mode === "dark" ? "#52b2ff" : "#2296f8";
+}
+
+export function appearanceTheme(settings: AppearanceSettings): ThemeDefinition {
+  const geometry: ThemeVariables = {
+    "--radius": `${settings.radius}px`,
+    "--control-radius": settings.radius === 16 ? "999px" : `${settings.radius}px`,
+  };
+  const palette = schemeVariables[settings.color];
+  return {
+    variables: {
+      default: geometry,
+      light: palette.light,
+      dark: palette.dark,
+    },
+  };
+}
+
 export function appearanceStyle(settings: AppearanceSettings): Record<`--${string}`, string> {
   const geometry = {
     "--radius": `${settings.radius}px`,
     "--control-radius": settings.radius === 16 ? "999px" : `${settings.radius}px`,
   };
-  // 默认钴蓝直接继承 Linen CSS，暗色与亮色由样式表统一管理。
+  // 默认天青蓝直接继承 Linen CSS，暗色与亮色由样式表统一管理。
   if (settings.color === "blue") return geometry;
-  if (settings.mode === "dark") {
-    return {
-      ...geometry,
-      "--brand": "#f4f4f5",
-      "--brand-ink": "#e4e4e7",
-      "--primary-foreground": "#111113",
-      "--control-checked-foreground": "#111113",
-    };
-  }
   return {
     ...geometry,
-    "--brand": "#18181b",
-    "--brand-ink": "#18181b",
-    "--primary-foreground": "#fafafa",
-    "--control-checked-foreground": "#fafafa",
+    ...(schemeVariables.obsidian[settings.mode] as Record<`--${string}`, string>),
   };
 }
 export type AppearanceMessage = { type: "lumen-ui:appearance"; settings: AppearanceSettings };

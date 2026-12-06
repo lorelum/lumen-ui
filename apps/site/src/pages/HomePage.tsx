@@ -43,7 +43,7 @@ function InlineCopyCli() {
         <Check
           size={13}
           aria-hidden="true"
-          className="shrink-0 text-emerald-600 dark:text-emerald-400"
+          className="shrink-0 text-[oklch(from_var(--success)_var(--control-ink-lightness)_min(c,var(--control-ink-chroma))_h)]"
         />
       ) : (
         <Copy size={13} aria-hidden="true" className="shrink-0 opacity-70" />
