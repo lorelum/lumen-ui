@@ -10,12 +10,12 @@ icon: Sparkles
 
 构建页面时，先把元素按视觉层级放进下面四层，再选材质：
 
-| 层级 | 职责 | 推荐材质 | 典型组件 |
-| --- | --- | --- | --- |
-| 1. 画布与氛围底景 | 提供色彩、光线与空间感 | 纯色背景或柔和渐变 | 页面画布、图表渐变柱/面积图、Hero 氛围底 |
-| 2. 内容与数据平面 | 承载阅读、表格、指标和表单分组 | `material="flat"` / `variant="flat"` | 数据卡片、KPI 卡片、表格、只读附件、状态徽标、多行输入框外框 |
-| 3. 交互控件层 | 标明“这里可以点、可以选、可以拖” | `variant="glass"` / `variant="solid"`（零模糊高光倒角） | 卡片内筛选器、工具栏按钮、模型/权限选择器、Tabs 滑块、主操作按钮 |
-| 4. 导航与浮层 | 悬浮在内容或渐变底之上，体现物理层次 | 真实磨砂玻璃（含 `backdrop-filter`） | 侧边栏、顶部导航、Dropdown/Select/Popover 弹层、图表悬停 Tooltip、Dialog |
+| 层级              | 职责                                 | 推荐材质                                                | 典型组件                                                                 |
+| ----------------- | ------------------------------------ | ------------------------------------------------------- | ------------------------------------------------------------------------ |
+| 1. 画布与氛围底景 | 提供色彩、光线与空间感               | 纯色背景或柔和渐变                                      | 页面画布、图表渐变柱/面积图、Hero 氛围底                                 |
+| 2. 内容与数据平面 | 承载阅读、表格、指标和表单分组       | `material="flat"` / `variant="flat"`                    | 数据卡片、KPI 卡片、表格、只读附件、状态徽标、多行输入框外框             |
+| 3. 交互控件层     | 标明“这里可以点、可以选、可以拖”     | `variant="glass"` / `variant="solid"`（零模糊高光倒角） | 卡片内筛选器、工具栏按钮、模型/权限选择器、Tabs 滑块、主操作按钮         |
+| 4. 导航与浮层     | 悬浮在内容或渐变底之上，体现物理层次 | 真实磨砂玻璃（含 `backdrop-filter`）                    | 侧边栏、顶部导航、Dropdown/Select/Popover 弹层、图表悬停 Tooltip、Dialog |
 
 > 一条简单的判断标准：**只有当玻璃位于更安静的平面之上，或位于彩色/渐变/可滚动内容之上时，玻璃才好看。**
 
@@ -130,17 +130,23 @@ import { PromptInput } from "@lorelum/lumen-ui/pro/prompt-input";
 ```tsx
 import { LumenProvider, Table, Checkbox, Badge } from "@lorelum/lumen-ui";
 
-{/* 单组件按需平面化 */}
+{
+  /* 单组件按需平面化 */
+}
 <Table material="flat">
   ...
   <Checkbox variant="flat" />
-  <Badge variant="flat" dot color="success">进行中</Badge>
-</Table>
+  <Badge variant="flat" dot color="success">
+    进行中
+  </Badge>
+</Table>;
 
-{/* 或整块密集区域统一切换材质档位 */}
+{
+  /* 或整块密集区域统一切换材质档位 */
+}
 <LumenProvider materialMode="flat">
   <DenseDataWorkspace />
-</LumenProvider>
+</LumenProvider>;
 ```
 
 ## 性能与验收自查清单

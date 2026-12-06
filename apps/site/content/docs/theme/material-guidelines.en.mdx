@@ -10,12 +10,12 @@ Optical glass is not a blanket style applied to every container on the page. Put
 
 Assign every UI element to one of four surface layers before picking a material:
 
-| Layer | Role | Recommended Material | Typical Components |
-| --- | --- | --- | --- |
-| 1. Canvas & Atmosphere | Color, light, and spatial depth | Neutral canvas or soft gradients | Page backdrop, gradient chart bars/areas, hero ambient field |
-| 2. Content & Data Plane | Reading, tables, metrics, and form grouping | `material="flat"` / `variant="flat"` | Metric cards, chart cards, data tables, passive attachments, status badges, multiline composer shells |
-| 3. Interactive Controls | Clear affordance for clicking, picking, or dragging | `variant="glass"` / `variant="solid"` (zero-blur optical bevel) | Card filter triggers, toolbar buttons, model/permission pickers, active `Tabs.Indicator`, primary actions |
-| 4. Navigation & Floating Overlays | Spatial elevation above gradients or scrolling content | Real frosted glass (`backdrop-filter`) | Sidebars over ambient gradients, sticky headers, Dropdown/Select/Popover menus, chart hover tooltips, Dialogs |
+| Layer                             | Role                                                   | Recommended Material                                            | Typical Components                                                                                            |
+| --------------------------------- | ------------------------------------------------------ | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| 1. Canvas & Atmosphere            | Color, light, and spatial depth                        | Neutral canvas or soft gradients                                | Page backdrop, gradient chart bars/areas, hero ambient field                                                  |
+| 2. Content & Data Plane           | Reading, tables, metrics, and form grouping            | `material="flat"` / `variant="flat"`                            | Metric cards, chart cards, data tables, passive attachments, status badges, multiline composer shells         |
+| 3. Interactive Controls           | Clear affordance for clicking, picking, or dragging    | `variant="glass"` / `variant="solid"` (zero-blur optical bevel) | Card filter triggers, toolbar buttons, model/permission pickers, active `Tabs.Indicator`, primary actions     |
+| 4. Navigation & Floating Overlays | Spatial elevation above gradients or scrolling content | Real frosted glass (`backdrop-filter`)                          | Sidebars over ambient gradients, sticky headers, Dropdown/Select/Popover menus, chart hover tooltips, Dialogs |
 
 > Quick rule of thumb: **optical glass looks best when it sits over a quieter flat plane, or floats over color, gradients, or scrolling content.**
 
@@ -130,17 +130,23 @@ For large tables, dense dashboards, or low-power views, opt repeated items into 
 ```tsx
 import { LumenProvider, Table, Checkbox, Badge } from "@lorelum/lumen-ui";
 
-{/* Per-component flat opt-out */}
+{
+  /* Per-component flat opt-out */
+}
 <Table material="flat">
   ...
   <Checkbox variant="flat" />
-  <Badge variant="flat" dot color="success">Active</Badge>
-</Table>
+  <Badge variant="flat" dot color="success">
+    Active
+  </Badge>
+</Table>;
 
-{/* Or downgrade an entire dense workspace without affecting surrounding chrome */}
+{
+  /* Or downgrade an entire dense workspace without affecting surrounding chrome */
+}
 <LumenProvider materialMode="flat">
   <DenseDataWorkspace />
-</LumenProvider>
+</LumenProvider>;
 ```
 
 ## Pre-Ship Checklist

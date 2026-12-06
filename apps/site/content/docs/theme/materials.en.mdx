@@ -65,11 +65,11 @@ import { Card, LumenProvider } from "@lorelum/lumen-ui";
 </LumenProvider>;
 ```
 
-| Mode                | Behavior                                                                                                                      |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `optical` (default) | Floating overlays keep real backdrop blur; controls render pure-CSS optical bevels and translucency                           |
+| Mode                | Behavior                                                                                                                                                |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `optical` (default) | Floating overlays keep real backdrop blur; controls render pure-CSS optical bevels and translucency                                                     |
 | `reduced`           | Disables all `backdrop-filter` passes and tightens translucency while keeping edges and shadows (also honors OS `prefers-reduced-transparency: reduce`) |
-| `flat`              | Disables blur, translucency, specular bevels, and pointer glow, rendering clean solid surfaces with 1px `--border` outlines   |
+| `flat`              | Disables blur, translucency, specular bevels, and pointer glow, rendering clean solid surfaces with 1px `--border` outlines                             |
 
 To opt a single component into a clean solid flat surface without stripping its background (unlike `variant="plain"`), pass `material="flat"`:
 
