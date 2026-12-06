@@ -32,6 +32,7 @@ export function PreviewSurface({
       )}
       mode={mode}
       pointer={settings.pointer}
+      materialMode={settings.materialMode}
       theme={theme}
       data-background={background}
       style={background === "color" ? colorPreviewBackgroundStyle : undefined}

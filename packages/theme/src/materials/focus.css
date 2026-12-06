@@ -33,11 +33,17 @@
   --lumen-edge-emphasis: 2;
 }
 
-.lumen-material:has(> .lumen-material-focus)::before,
-[data-material-focus] > [data-motion-highlight] > .lumen-material::before {
+.lumen-material:has(> .lumen-material-focus) {
+  transition-property:
+    background-color, color, box-shadow, transform, scale, --lumen-hover-light, --lumen-press-light;
+  transition-duration: var(--focus-duration);
+  transition-timing-function: ease-out;
+}
+
+[data-material-focus] > [data-motion-highlight] > .lumen-material {
   transition:
-    box-shadow var(--focus-duration) ease-out,
-    opacity var(--focus-duration) ease-out;
+    opacity var(--control-motion-duration) var(--control-motion-easing),
+    box-shadow var(--focus-duration) ease-out;
 }
 
 /* 表面淡色向下减弱，保留材质自身的边缘绘制。 */
@@ -73,8 +79,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .lumen-material-focus,
-  .lumen-material:has(> .lumen-material-focus)::before,
-  [data-material-focus] > [data-motion-highlight] > .lumen-material::before {
+  .lumen-material:has(> .lumen-material-focus),
+  [data-material-focus] > [data-motion-highlight] > .lumen-material {
     transition: none;
   }
 }

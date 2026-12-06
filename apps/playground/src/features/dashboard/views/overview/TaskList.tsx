@@ -10,14 +10,14 @@ import type { Task } from "../../model/project";
 export function TaskList({ tasks, onToggle }: { tasks: Task[]; onToggle: (id: string) => void }) {
   const done = tasks.filter((task) => task.done).length;
   return (
-    <Card className="rounded-2xl border border-border/60 bg-card/90 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+    <Card material="flat" shadow="none">
       <Card.Header>
         <Card.Title>个人待办</Card.Title>
         <Card.Description>
           {tasks.length} 项待办，{done} 项已完成
         </Card.Description>
         <Card.Action>
-          <Badge>
+          <Badge variant="flat">
             {done}/{tasks.length}
           </Badge>
         </Card.Action>
@@ -28,6 +28,7 @@ export function TaskList({ tasks, onToggle }: { tasks: Task[]; onToggle: (id: st
             <Field key={task.id} orientation="horizontal">
               <Checkbox
                 id={task.id}
+                variant="flat"
                 checked={task.done}
                 onCheckedChange={() => onToggle(task.id)}
                 aria-label={task.title}

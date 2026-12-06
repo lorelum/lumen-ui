@@ -127,11 +127,12 @@ export function ProjectTable({
           </div>
         )}
         {m.filteredProjects.length ? (
-          <Table>
+          <Table material="flat">
             <Table.Header>
               <Table.Row>
                 <Table.Head className="w-10">
                   <Checkbox
+                    variant="flat"
                     aria-label="选择本页项目"
                     checked={allSelected}
                     indeterminate={
@@ -165,6 +166,7 @@ export function ProjectTable({
                   <Table.Row key={p.id} data-state={m.selected.has(p.id) ? "selected" : undefined}>
                     <Table.Cell>
                       <Checkbox
+                        variant="flat"
                         aria-label={`选择${p.name}`}
                         checked={m.selected.has(p.id)}
                         onCheckedChange={(checked) => m.toggleSelected(p.id, checked)}
@@ -207,7 +209,7 @@ export function ProjectTable({
                     <Table.Cell>
                       <div className="flex items-center gap-1">
                         <Button
-                          variant="clear"
+                          variant="flat"
                           color="default"
                           size="icon-sm"
                           aria-label={`${p.starred ? "取消收藏" : "收藏"}${p.name}`}
@@ -220,7 +222,7 @@ export function ProjectTable({
                           <Dropdown.Trigger
                             render={
                               <Button
-                                variant="clear"
+                                variant="flat"
                                 color="default"
                                 size="icon-sm"
                                 aria-label={`${p.name}的操作`}

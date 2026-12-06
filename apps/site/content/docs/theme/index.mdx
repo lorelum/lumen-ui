@@ -39,9 +39,9 @@ const appTheme = defineTheme({
 </LumenProvider>;
 ```
 
-`LumenProvider` 的 props 为可选的 `theme?: ThemeDefinition`、`mode?: "light" | "dark"`、`pointer?: boolean` 及标准 `div` props。它创建 `.lumen-ui` 主题根和弹层容器。应用负责保存当前 `mode` 并传入 provider；provider 不读取或写入 `localStorage`。嵌套的 `LumenProvider` 继承外层主题、模式和 pointer 配置，也可以传入对应属性覆盖局部值。
+`LumenProvider` 的 props 为可选的 `theme?: ThemeDefinition`、`mode?: "light" | "dark"`、`pointer?: boolean`、`materialMode?: "optical" | "reduced" | "flat"` 及标准 `div` props。它创建 `.lumen-ui` 主题根和弹层容器。应用负责保存当前 `mode` 并传入 provider；provider 不读取或写入 `localStorage`。嵌套的 `LumenProvider` 继承外层主题、模式、pointer 和 `materialMode` 配置，也可以传入对应属性覆盖局部值。
 
-`defineTheme` 用于声明主题配置。`materials` 为具名材质提供基础值及亮暗模式覆盖；`variables` 可按模式设置 CSS 自定义属性。`useLumenTheme()` 返回最近 provider 的有效 `theme`、`mode` 和 `pointer`。应用可从 `@lorelum/lumen-ui/themes` 或 `@lorelum/lumen-ui` 包根导入这些 API。
+`defineTheme` 用于声明主题配置。`materials` 为具名材质提供基础值及亮暗模式覆盖；`variables` 可按模式设置 CSS 自定义属性。`useLumenTheme()` 返回最近 provider 的有效 `theme`、`mode`、`pointer` 和 `materialMode`。应用可从 `@lorelum/lumen-ui/themes` 或 `@lorelum/lumen-ui` 包根导入这些 API。
 
 ## 交互光标
 

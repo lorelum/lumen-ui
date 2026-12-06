@@ -18,14 +18,15 @@ import { Button } from "@lorelum/lumen-ui";
 
 需要替换时使用 `material`，Card 等表面组件也支持此属性。预设列表描述可用的材质，不代表所有组件都适合逐一使用；普通输入和选择入口沿用默认 Glass，内容容器沿用默认 Panel。圆角、尺寸和布局由组件控制。
 
-| 预设       | 效果                         |
-| ---------- | ---------------------------- |
-| `clear`    | 高透明、低模糊的玻璃         |
-| `balanced` | 填充与模糊更明显的玻璃       |
-| `tinted`   | 不透明品牌色，白色文字       |
-| `danger`   | 不透明危险红，白色文字       |
-| `panel`    | 填充更厚、模糊更强的浮层表面 |
-| `smoked`   | 深色半透明表面，浅色文字     |
+| 预设       | 效果                                              |
+| ---------- | ------------------------------------------------- |
+| `clear`    | 高透明、低模糊的玻璃                              |
+| `balanced` | 填充与模糊更明显的玻璃                            |
+| `tinted`   | 不透明品牌色，白色文字                            |
+| `danger`   | 不透明危险红，白色文字                            |
+| `panel`    | 填充更厚、模糊更强的浮层表面                      |
+| `smoked`   | 深色半透明表面，浅色文字                          |
+| `flat`     | 无模糊、无透光的纯平面实色表面，保留 1px 语义边框 |
 
 ## 调整参数
 
@@ -51,7 +52,34 @@ import { Button } from "@lorelum/lumen-ui";
 
 `blur` 模糊组件背后的内容，`edgeSoftness` 只柔化边缘反光。纯色背景上不容易看出背景模糊的差别。
 
-可以在 [材质调参页](/lumen) 调整参数、查看效果。
+可以在 [材质调参页](/lumen) 调整参数、查看效果。关于平面容器、渐变底景与光学玻璃如何分层搭配，参阅 [材质搭配最佳实践](/docs/theme/material-guidelines)。
+
+## 全局或局部降级材质（`materialMode`）
+
+可以通过 `LumenProvider` 的 `materialMode` 在全站或单个工作区（例如大表格、低功耗设备）统一切换材质档位，支持嵌套覆盖：
+
+```tsx
+import { Card, LumenProvider } from "@lorelum/lumen-ui";
+
+<LumenProvider materialMode="reduced">
+  <Application />
+  <LumenProvider materialMode="flat">
+    <DenseTableWorkspace />
+  </LumenProvider>
+</LumenProvider>;
+```
+
+| 档位              | 行为                                                                                                                     |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `optical`（默认） | 浮层保留背景模糊，控件使用轻量光学高光与透光                                                                             |
+| `reduced`         | 关闭全部 `backdrop-filter` 并收紧半透明填充，保留细腻轮廓与阴影（也自动响应系统 `prefers-reduced-transparency: reduce`） |
+| `flat`            | 关闭模糊、透光、玻璃倒角和指针跟随柔光，退化为带 1px `--border` 轮廓的纯平面实色表面                                     |
+
+单个组件想临时关闭玻璃效果、但保留正常实色表面与边框时，直接传入 `material="flat"`（与完全去掉表面的 `variant="plain"` 相互独立）：
+
+```tsx
+<Card material="flat">纯平面卡片</Card>
+```
 
 ## 统一修改预设
 
@@ -107,7 +135,7 @@ export function Surface() {
 }
 ```
 
-返回值包含 `className`、`style` 和 `data-material`。有自己的 className 或 style 时，合并它们，保留材质的值。材质使用 `::before` 绘制边缘反光，鼠标光效直接绘制在背景层，不占用 `::after`。
+返回值包含 `className`、`style` 和 `data-material`。有自己的 className 或 style 时，合并它们，保留材质的值。边缘反光由单层 `box-shadow` 绘制，鼠标光效直接绘制在背景层，不占用 `::before` 与 `::after`。
 
 ### 交互反馈
 

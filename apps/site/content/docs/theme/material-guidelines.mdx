@@ -1,0 +1,161 @@
+---
+title: 材质搭配最佳实践
+description: 如何在平面、渐变与光学玻璃之间做分层取舍，兼顾界面质感与滚动性能。
+icon: Sparkles
+---
+
+光学玻璃不是给所有容器统一加一层半透明和模糊。整屏堆满玻璃会让边界互相打架、层次发灰，并迅速拉高浏览器合成开销；合理的材质系统讲究 **底层克制、上层通透**——让平面、渐变和玻璃各自承担清晰的职责。
+
+## 核心原则：四层表面模型
+
+构建页面时，先把元素按视觉层级放进下面四层，再选材质：
+
+| 层级              | 职责                                 | 推荐材质                                                | 典型组件                                                                 |
+| ----------------- | ------------------------------------ | ------------------------------------------------------- | ------------------------------------------------------------------------ |
+| 1. 画布与氛围底景 | 提供色彩、光线与空间感               | 纯色背景或柔和渐变                                      | 页面画布、图表渐变柱/面积图、Hero 氛围底                                 |
+| 2. 内容与数据平面 | 承载阅读、表格、指标和表单分组       | `material="flat"` / `variant="flat"`                    | 数据卡片、KPI 卡片、表格、只读附件、状态徽标、多行输入框外框             |
+| 3. 交互控件层     | 标明“这里可以点、可以选、可以拖”     | `variant="glass"` / `variant="solid"`（零模糊高光倒角） | 卡片内筛选器、工具栏按钮、模型/权限选择器、Tabs 滑块、主操作按钮         |
+| 4. 导航与浮层     | 悬浮在内容或渐变底之上，体现物理层次 | 真实磨砂玻璃（含 `backdrop-filter`）                    | 侧边栏、顶部导航、Dropdown/Select/Popover 弹层、图表悬停 Tooltip、Dialog |
+
+> 一条简单的判断标准：**只有当玻璃位于更安静的平面之上，或位于彩色/渐变/可滚动内容之上时，玻璃才好看。**
+
+## 常见叠层组合的取舍
+
+界面显得高级还是杂乱，往往取决于“容器”和“内部控件”两层的材质关系：
+
+### 1. 平面容器 + 玻璃控件 / 浮层（推荐默认）
+
+最稳妥、最容易出高级感的组合。
+
+- **适用场景**：数据卡片里的筛选器（如 `Card material="flat"` + 顶部 `Select.Trigger` 玻璃按钮）、AI 输入框（`PromptInput material="flat"` + 底部一排 `variant="glass"` 工具按钮）、表单卡片里的输入与操作控件。
+- **为什么好看**：安静的 1px 平面边框把视觉噪音降到最低，落在上面的玻璃控件立刻获得清晰的触感与可点击暗示；悬停在渐变图表上的磨砂 `Chart.Tooltip` 会把底层色彩柔和折射出来，平面、渐变、玻璃三者层次分明。
+- **性能收益**：大面积容器零模糊、零复杂合成层，交互控件只用纯 CSS 光学高光（`blur: 0`），只有浮层在出现时启用真实模糊。
+
+### 2. 渐变或彩色底景 + 真实磨砂玻璃（标志性用法）
+
+适合用来建立产品识别度与空间景深。
+
+- **适用场景**：覆在柔和氛围渐变上的左侧边栏、覆在页面滚动内容上的顶栏、悬停在彩色图表上的 Tooltip、Hero 首屏的重点展示卡片、弹出在主内容之上的 Dialog / Popover。
+- **关键前提**：真实 `backdrop-filter` 必须背后有颜色变化、渐变或滚动内容。把 `blur: 16` 盖在一整块纯白 `#ffffff` 上几乎看不出任何通透感，只会白白消耗 GPU 合成层。
+
+### 3. 玻璃容器 + 玻璃控件（谨慎使用）
+
+默认不要在普通卡片或输入框里“玻璃套玻璃”。两层高光边缘贴在一起会让界面显得发黏、层次模糊。
+
+仅在以下两种有明确结构区分的场景使用：
+
+- **轨道与滑块关系**：例如 `Tabs.List` 与移动的 `Tabs.Indicator`，两者本身就是“槽位 + 滑块”的物理嵌套。
+- **跨 Z 轴浮层**：在磨砂侧边栏或顶栏上方弹出的 `Dropdown.Content`、`Tooltip.Content`、`Popover.Content`，由更深的阴影（`md`/`lg`）和偏移明确拉开空间距离。
+
+### 4. 玻璃容器 + 哑光平面控件，或同排混用（避免）
+
+- **避免层级倒置**：外层容器发光有倒角，里面的按钮却是灰暗的 `variant="flat"`，会让容器看起来比可交互按钮更突出。
+- **避免同排混用表面语言**：同一行工具栏里的平级按钮应保持一致的 `variant`（例如全部用 `variant="glass"`，仅最右侧的主提交按钮用 `variant="solid"`），不要把圆形 `clear`/`glass` 按钮和 `flat` 胶囊并排混在一起。
+- **标签与按钮区分**：静态展示徽标（如 `+6.4%`、状态标签）使用 `variant="flat"`，把 `variant="glass"` 留给真正可点击的触发器，用户一眼就能分辨“信息”和“操作”。
+
+## 推荐代码范式
+
+### 数据卡片：平面卡片 + 渐变图表 + 玻璃控件 + 磨砂提示
+
+```tsx
+import { Badge, Card, Chart, Select } from "@lorelum/lumen-ui";
+
+<Card material="flat" shadow="none">
+  <Card.Header>
+    <Card.Title>交付速率</Card.Title>
+    <Card.Action>
+      {/* 平面容器上使用默认玻璃触发器，交互入口一目了然 */}
+      <Select defaultValue="30d">
+        <Select.Trigger size="sm">
+          <Select.Value />
+        </Select.Trigger>
+        <Select.Content>
+          <Select.Item value="30d">近 30 天</Select.Item>
+          <Select.Item value="7d">近 7 天</Select.Item>
+        </Select.Content>
+      </Select>
+    </Card.Action>
+  </Card.Header>
+
+  <Card.Content>
+    {/* 被动指标徽标用 flat，不与玻璃筛选器抢焦点 */}
+    <Badge variant="flat" color="success" size="sm">
+      +6.4%
+    </Badge>
+    {/* 图表渐变柱上方悬停时，Chart.Tooltip 自动呈现真实磨砂玻璃 */}
+    <Chart config={config}>...</Chart>
+  </Card.Content>
+</Card>;
+```
+
+### AI 输入框：平面外框 + 统一玻璃工具栏 + 实色发送
+
+```tsx
+import { Button } from "@lorelum/lumen-ui/components/button";
+import { Dropdown } from "@lorelum/lumen-ui/components/dropdown";
+import { ModelSelector } from "@lorelum/lumen-ui/pro/model-selector";
+import { PromptInput } from "@lorelum/lumen-ui/pro/prompt-input";
+
+<PromptInput material="flat" onSubmit={handleSubmit}>
+  <PromptInput.Textarea placeholder="描述你的任务…" />
+  <PromptInput.Footer>
+    <PromptInput.Tools>
+      {/* 同排平级工具统一使用 glass，避免 clear / flat 混搭 */}
+      <PromptInput.Attach variant="glass" />
+      <ModelSelector items={models} value={model} onValueChange={setModel}>
+        <ModelSelector.Trigger variant="glass" />
+        <ModelSelector.Content side="top" align="start" />
+      </ModelSelector>
+      <Dropdown>
+        <Dropdown.Trigger render={<Button variant="glass" color="default" size="sm" />}>
+          标准推理
+        </Dropdown.Trigger>
+        <Dropdown.Content side="top" align="start">
+          ...
+        </Dropdown.Content>
+      </Dropdown>
+    </PromptInput.Tools>
+    <PromptInput.Actions>
+      {/* 主操作使用 solid 品牌色收尾 */}
+      <PromptInput.Submit />
+    </PromptInput.Actions>
+  </PromptInput.Footer>
+</PromptInput>;
+```
+
+### 高密度表格与工作区降级
+
+在长表格、密集审批列表或低功耗设备上，可以把重复项退回平面，或直接用局部 `LumenProvider` 统一降级，不影响页面其他区域的光学层次：
+
+```tsx
+import { LumenProvider, Table, Checkbox, Badge } from "@lorelum/lumen-ui";
+
+{
+  /* 单组件按需平面化 */
+}
+<Table material="flat">
+  ...
+  <Checkbox variant="flat" />
+  <Badge variant="flat" dot color="success">
+    进行中
+  </Badge>
+</Table>;
+
+{
+  /* 或整块密集区域统一切换材质档位 */
+}
+<LumenProvider materialMode="flat">
+  <DenseDataWorkspace />
+</LumenProvider>;
+```
+
+## 性能与验收自查清单
+
+上线或评审页面前，可以用这 4 条快速核对：
+
+1. **单屏真实 `backdrop-filter` 控制在个位数**：主要留给侧边栏、顶栏、当前打开的弹层与重点展示卡片；滚动列表行内禁止给每个复选框、徽标或图标按钮开模糊。
+2. **模糊背后必须有内容或色彩**：纯白背景上的普通卡片或输入框，优先改用 `material="flat"`。
+3. **同容器内不倒置、同排不混搭**：容器用平面、交互控件用玻璃；同一排平级按钮保持一致的 `variant`。
+4. **切到 `reduced` 和 `flat` 仍完整可读**：切换 `LumenProvider` 的 `materialMode` 检查界面是否依然有清晰的边界、焦点和主次关系（同时自动兼容系统的“降低透明度”无障碍偏好）。
+
+需要了解参数、`materialMode` 和 `useMaterial` 的完整 API，请继续阅读 [材质](/docs/theme/materials)。

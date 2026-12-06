@@ -100,6 +100,29 @@ export const lumenPresets = [
 export type LumenPresetId = (typeof lumenPresets)[number]["id"];
 export const defaultLumenPreset = lumenPresets[1];
 
+/** 单组件按需退化为实色平面表面，保留 1px 轮廓与文字对比度，区别于移除表面的 plain。 */
+export const flatMaterialPreset = {
+  id: "flat",
+  dark: {},
+  name: "平面实色",
+  description: "关闭模糊、透光与玻璃高光倒角的纯平面表面，保留清晰轮廓与文字对比度。",
+  parameters: {
+    tint: "var(--surface)",
+    foreground: "var(--foreground)",
+    transmission: 0,
+    blur: 0,
+    highlight: 0,
+    edgeSoftness: 0,
+    shadow: 0,
+  },
+} as const satisfies {
+  id: "flat";
+  name: string;
+  description: string;
+  parameters: MaterialParameters;
+  dark: Partial<MaterialParameters>;
+};
+
 export function getLumenPreset(id: LumenPresetId) {
   return lumenPresets.find((item) => item.id === id) ?? defaultLumenPreset;
 }

@@ -69,10 +69,12 @@ function ProgressRoot({
   );
 }
 
+const defaultTrackMaterial: MaterialInput = { preset: "clear", blur: 0 };
+
 function ProgressTrack({
   className,
   children,
-  material = "clear",
+  material = defaultTrackMaterial,
   color = "default",
   style,
   ...props

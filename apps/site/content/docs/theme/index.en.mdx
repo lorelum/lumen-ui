@@ -39,9 +39,9 @@ const appTheme = defineTheme({
 </LumenProvider>;
 ```
 
-`LumenProvider` accepts `theme?: ThemeDefinition`, `mode?: "light" | "dark"`, `pointer?: boolean`, and standard `div` props. It renders the `.lumen-ui` theme root and a portal container. Your app owns `mode` state and persistence; the provider never reads or writes `localStorage`.
+`LumenProvider` accepts `theme?: ThemeDefinition`, `mode?: "light" | "dark"`, `pointer?: boolean`, `materialMode?: "optical" | "reduced" | "flat"`, and standard `div` props. It renders the `.lumen-ui` theme root and a portal container. Your app owns `mode` state and persistence; the provider never reads or writes `localStorage`.
 
-`defineTheme` declares material defaults and mode-scoped CSS variables. `useLumenTheme()` returns the active `theme`, `mode`, and `pointer` from the nearest provider. All theme APIs are exported from both `@lorelum/lumen-ui/themes` and `@lorelum/lumen-ui`.
+`defineTheme` declares material defaults and mode-scoped CSS variables. `useLumenTheme()` returns the active `theme`, `mode`, `pointer`, and `materialMode` from the nearest provider. All theme APIs are exported from both `@lorelum/lumen-ui/themes` and `@lorelum/lumen-ui`.
 
 ## Interactive pointer cursor
 

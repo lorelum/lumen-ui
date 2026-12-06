@@ -215,9 +215,19 @@ const navLinkClass =
 export function SiteHeader({ fullWidth = false }: { fullWidth?: boolean }) {
   const locale = useSiteLocale();
   const { t } = useTranslation();
+  const { settings } = useAppearance();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/88 backdrop-blur-md">
+    <header
+      className={cn(
+        "sticky top-0 z-40 border-b",
+        settings.materialMode === "flat"
+          ? "border-border bg-background"
+          : settings.materialMode === "reduced"
+            ? "border-border/80 bg-background/96"
+            : "border-border/70 bg-background/88 backdrop-blur-md",
+      )}
+    >
       <div
         className={cn(
           "mx-auto flex h-15 w-full items-center justify-between gap-4 px-5 sm:px-8",

@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { cn } from "cn";
 import type { ColorScheme } from "@lorelum/lumen-ui-theme";
+import { useLumenTheme } from "@lorelum/lumen-ui/themes";
 import { AppShell } from "@lorelum/lumen-ui/pro/app-shell";
 import { agentTasks, type AgentTask } from "../model/scenarios";
 import { initialSettings } from "../model/models";
@@ -22,6 +23,7 @@ export function AgentDemo({
   colorScheme?: ColorScheme;
   embedded?: boolean;
 }) {
+  const { materialMode } = useLumenTheme();
   const [collapsed, setCollapsed] = useState(false);
   const [task, setTask] = useState<AgentTask>("release");
   const [settings, setSettings] = useState(initialSettings);
@@ -43,7 +45,12 @@ export function AgentDemo({
       {!embedded && <AgentBackdrop region="shell" colorScheme={colorScheme} />}
       <AppShell.Navigation
         className={cn(
-          "relative border-r border-black/[0.06] bg-white/62 backdrop-blur-lg dark:border-white/[0.08] dark:bg-zinc-950/62",
+          "relative border-r",
+          materialMode === "flat"
+            ? "border-border bg-sidebar"
+            : materialMode === "reduced"
+              ? "border-black/[0.08] bg-white/94 dark:border-white/[0.1] dark:bg-zinc-950/94"
+              : "border-black/[0.06] bg-white/54 shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] backdrop-blur-xl dark:border-white/[0.08] dark:bg-zinc-950/54 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]",
           embedded && "rounded-tl-[20px]",
         )}
       >

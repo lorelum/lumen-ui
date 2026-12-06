@@ -1,5 +1,5 @@
 {
   "title": "Theme & Appearance",
-  "pages": ["index", "materials"],
+  "pages": ["index", "materials", "material-guidelines"],
   "icon": "Palette"
 }

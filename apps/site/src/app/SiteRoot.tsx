@@ -27,6 +27,7 @@ function SiteShell() {
       className="min-h-dvh bg-background text-foreground"
       mode={settings.mode}
       pointer={settings.pointer}
+      materialMode={settings.materialMode}
       theme={theme}
     >
       <Toast.Provider placement="bottom-end">

@@ -91,9 +91,19 @@
   );
   --sidebar: var(--neutral-50);
   --sidebar-foreground: var(--neutral-500);
-  --shadow-md: 0 2px 12px #0000000a, 0 8px 24px -4px #00000007;
-  --shadow-lg: 0 4px 24px #0000000a, 0 16px 48px -8px #00000007;
-  --shadow-sm: 0 1px 4px #00000006, 0 2px 8px -2px #00000004;
+  --shadow-md: 0 2px 12px #00000014, 0 8px 24px -4px #0000000f;
+  --shadow-lg: 0 4px 24px #00000014, 0 16px 48px -8px #0000000f;
+  --shadow-sm: 0 1px 4px #0000000a, 0 2px 8px -2px #00000008;
+  --lumen-edge-contour-rgb: 0 0 0;
+  --lumen-edge-contour-alpha: 0.2;
+  --lumen-edge-side-base: black;
+  --lumen-edge-side-alpha: 34%;
+  --lumen-control-glass-sheen: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.56) 0%,
+    rgb(255 255 255 / 0.14) 46%,
+    rgb(15 23 42 / 0.045) 100%
+  );
 }
 
 /* 暗色是此主题的配套设计，不是参考网站提供的配色。 */
@@ -146,7 +156,17 @@
   --chart-chroma: 0.13;
   --sidebar: var(--neutral-900);
   --sidebar-foreground: var(--neutral-400);
-  --shadow-md: 0 2px 12px #ffffff0a, 0 8px 24px -4px #ffffff07;
-  --shadow-lg: 0 4px 24px #ffffff0a, 0 16px 48px -8px #ffffff07;
-  --shadow-sm: 0 1px 4px #ffffff06, 0 2px 8px -2px #ffffff04;
+  --shadow-md: 0 2px 12px #ffffff12, 0 8px 24px -4px #ffffff0d;
+  --shadow-lg: 0 4px 24px #ffffff12, 0 16px 48px -8px #ffffff0d;
+  --shadow-sm: 0 1px 4px #ffffff0a, 0 2px 8px -2px #ffffff07;
+  --lumen-edge-contour-rgb: 255 255 255;
+  --lumen-edge-contour-alpha: 0.24;
+  --lumen-edge-side-base: white;
+  --lumen-edge-side-alpha: 24%;
+  --lumen-control-glass-sheen: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.15) 0%,
+    rgb(255 255 255 / 0.03) 46%,
+    rgb(0 0 0 / 0.14) 100%
+  );
 }

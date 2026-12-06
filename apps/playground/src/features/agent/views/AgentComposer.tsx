@@ -45,6 +45,7 @@ export function AgentComposer(props: AgentComposerProps) {
         onResume={props.onResumeQueue}
       />
       <PromptInput
+        material="flat"
         runState={props.generating ? "running" : "idle"}
         allowQueue
         submitDisabled={!props.draft.trim() && !files.length}
@@ -69,7 +70,7 @@ export function AgentComposer(props: AgentComposerProps) {
         />
         <PromptInput.Footer>
           <PromptInput.Tools>
-            <PromptInput.Attach />
+            <PromptInput.Attach variant="glass" />
             <ModelSelector
               items={agentModels}
               value={settings.model}
@@ -78,13 +79,13 @@ export function AgentComposer(props: AgentComposerProps) {
                 if (model) props.onSettingsChange(selectDemoModel(settings, model));
               }}
             >
-              <ModelSelector.Trigger />
+              <ModelSelector.Trigger variant="glass" />
               <ModelSelector.Content side="top" align="start" />
             </ModelSelector>
             {reasoning && (
               <Dropdown>
                 <Dropdown.Trigger
-                  render={<Button variant="clear" color="default" size="sm" />}
+                  render={<Button variant="glass" color="default" size="sm" />}
                   aria-label="推理强度"
                 >
                   <Brain data-icon="inline-start" />
@@ -109,7 +110,7 @@ export function AgentComposer(props: AgentComposerProps) {
             )}
             <Dropdown>
               <Dropdown.Trigger
-                render={<Button variant="clear" color="default" size="sm" />}
+                render={<Button variant="glass" color="default" size="sm" />}
                 aria-label="权限模式"
               >
                 <ShieldCheck data-icon="inline-start" />

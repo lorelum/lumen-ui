@@ -35,7 +35,12 @@ export function AgentMessages(props: AgentMessagesProps) {
         content = (
           <div className="flex flex-wrap gap-2">
             {part.files.map((file, index) => (
-              <Attachment key={`${file.name}-${index}`} data={file} variant="chip" />
+              <Attachment
+                key={`${file.name}-${index}`}
+                data={file}
+                variant="chip"
+                material="flat"
+              />
             ))}
           </div>
         );
@@ -45,6 +50,7 @@ export function AgentMessages(props: AgentMessagesProps) {
           <Attachment
             data={{ name: part.file.filename, type: part.file.mimeType }}
             variant="card"
+            material="flat"
             onOpen={() => props.onInspect({ type: "artifact", artifact: part.file })}
           />
         );

@@ -3,6 +3,7 @@ import { Progress as ProgressPrimitive } from "@base-ui/react/progress";
 import { cn } from "cn";
 import {
   controlMaterial,
+  resolveMaterial,
   useLumenTheme,
   useMaterial,
   type MaterialColor,
@@ -38,7 +39,7 @@ type RingProps = {
   slot: string;
 };
 
-/** SVG 只定义圆弧轮廓，表面仍由共享材质渲染。 */
+/** 实色与不确定旋转圆弧直接由 SVG 描边绘制，避免动态遮罩闪烁；静态玻璃轨道保留材质表面并补齐 360° 轮廓。 */
 function Ring({
   diameter,
   thickness,
@@ -48,9 +49,55 @@ function Ring({
   indeterminate,
   slot,
 }: RingProps) {
+  const { theme, mode, materialMode } = useLumenTheme();
   const maskId = `progress-ring-${React.useId().replace(/:/g, "")}`;
+  const resolved = resolveMaterial(material, theme, mode, color, undefined, materialMode);
   const surface = useMaterial(material, { ...progressSurfaceOptions, color });
-  const radius = (diameter - thickness) / 2;
+  const radius = Math.max(1, (diameter - thickness) / 2 - 0.5);
+  const center = diameter / 2;
+  const isOpaque = resolved.transmission === 0 && resolved.blur === 0;
+  const isTrack = slot === "circular-progress-track";
+
+  if (isOpaque || (indeterminate && resolved.transmission < 100)) {
+    const strokeColor = isOpaque
+      ? "var(--lumen-tint)"
+      : "color-mix(in srgb, var(--lumen-tint) calc(var(--lumen-fill) * 100%), transparent)";
+    return (
+      <div
+        data-slot={slot}
+        data-indeterminate={indeterminate || undefined}
+        className="pointer-events-none absolute inset-0"
+        style={surface.style}
+      >
+        <svg
+          aria-hidden="true"
+          className="absolute size-full overflow-visible"
+          viewBox={`0 0 ${diameter} ${diameter}`}
+        >
+          <circle
+            data-slot="circular-progress-arc"
+            cx={center}
+            cy={center}
+            r={radius}
+            fill="none"
+            stroke={strokeColor}
+            strokeWidth={thickness}
+            strokeLinecap="round"
+            pathLength="100"
+            strokeDasharray="100 100"
+            strokeDashoffset={100 - percentage}
+            transform={`rotate(-90 ${center} ${center})`}
+            className="transition-[stroke-dashoffset] duration-200 ease-out motion-reduce:transition-none"
+            visibility={percentage === 0 ? "hidden" : undefined}
+          />
+        </svg>
+      </div>
+    );
+  }
+
+  const outerRimRadius = radius + thickness / 2 - 0.375;
+  const innerRimRadius = Math.max(0.5, radius - thickness / 2 + 0.375);
+
   return (
     <div
       data-slot={slot}
@@ -58,6 +105,12 @@ function Ring({
       className="pointer-events-none absolute inset-0"
       style={surface.style}
     >
+      <div
+        {...surface}
+        data-slot="circular-progress-surface"
+        className={cn(surface.className, "absolute inset-0 rounded-full")}
+        style={{ ...surface.style, maskImage: `url(#${maskId})`, maskMode: "alpha" }}
+      />
       <svg
         aria-hidden="true"
         className="absolute size-full overflow-visible"
@@ -92,16 +145,42 @@ function Ring({
             />
           </mask>
         </defs>
+        {isTrack && resolved.highlight > 0 && (
+          <>
+            <circle
+              cx={center}
+              cy={center}
+              r={radius}
+              fill="none"
+              stroke="color-mix(in srgb, color-mix(in srgb, var(--lumen-edge-tint) var(--lumen-edge-tint-strength), var(--lumen-ink)) calc(var(--lumen-highlight) * 14%), transparent)"
+              strokeWidth={thickness}
+            />
+            <circle
+              cx={center}
+              cy={center}
+              r={outerRimRadius}
+              fill="none"
+              stroke="color-mix(in srgb, color-mix(in srgb, var(--lumen-edge-tint) var(--lumen-edge-tint-strength), var(--lumen-ink)) calc(var(--lumen-highlight) * 22%), transparent)"
+              strokeWidth={0.75}
+            />
+            {innerRimRadius > 1 && (
+              <circle
+                cx={center}
+                cy={center}
+                r={innerRimRadius}
+                fill="none"
+                stroke="color-mix(in srgb, color-mix(in srgb, var(--lumen-edge-tint) var(--lumen-edge-tint-strength), var(--lumen-ink)) calc(var(--lumen-highlight) * 18%), transparent)"
+                strokeWidth={0.75}
+              />
+            )}
+          </>
+        )}
       </svg>
-      <div
-        {...surface}
-        data-slot="circular-progress-surface"
-        className={cn(surface.className, "absolute inset-0 rounded-full")}
-        style={{ ...surface.style, maskImage: `url(#${maskId})`, maskMode: "alpha" }}
-      />
     </div>
   );
 }
+
+const defaultTrackMaterial: MaterialInput = { preset: "clear", blur: 0 };
 
 export function CircularProgress({
   size = "default",
@@ -110,7 +189,7 @@ export function CircularProgress({
   color = "primary",
   showValue = false,
   material,
-  trackMaterial = "clear",
+  trackMaterial = defaultTrackMaterial,
   trackColor = "default",
   children,
   className,

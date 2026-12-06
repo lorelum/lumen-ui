@@ -13,14 +13,21 @@
 
 /* 材质负责表面与光效。形状、排版与操作行为由组件拥有。 */
 .lumen-material {
-  --lumen-edge-width: 1px;
-  /* 柔化只作用于窄轮廓，不把高光扩展成面内光带。 */
-  --lumen-edge-blur: clamp(0.2px, calc(var(--lumen-edge-softness) * 0.12), 1.2px);
-  --lumen-edge-contour-color: rgb(0 0 0 / calc(var(--lumen-highlight) * 0.17));
+  --lumen-edge-width: 0.5px;
+  --lumen-edge-contour-color: rgb(
+    var(--lumen-edge-contour-rgb, 0 0 0) /
+      calc(var(--lumen-highlight) * var(--lumen-edge-contour-alpha, 0.2))
+  );
   --lumen-edge-side-color: color-mix(
     in srgb,
-    color-mix(in srgb, var(--lumen-edge-tint) var(--lumen-edge-tint-strength), black)
-      calc(var(--lumen-highlight) * var(--lumen-edge-definition) * 33%),
+    color-mix(
+        in srgb,
+        var(--lumen-edge-tint) var(--lumen-edge-tint-strength),
+        var(--lumen-edge-side-base, black)
+      )
+      calc(
+        var(--lumen-highlight) * var(--lumen-edge-definition) * var(--lumen-edge-side-alpha, 34%)
+      ),
     transparent
   );
   --lumen-edge-reflection-color: color-mix(
@@ -29,7 +36,12 @@
     white
   );
   --lumen-edge-emphasis: 1;
-  --lumen-drop-shadow: 0 8px 15px rgb(0 0 0 / calc(var(--lumen-shadow) * 0.04));
+  --lumen-edge-alpha: min(
+    1,
+    calc(var(--lumen-highlight) * var(--lumen-edge-definition) * 1.85 * var(--lumen-edge-emphasis))
+  );
+  --lumen-glass-sheen: linear-gradient(transparent, transparent);
+  --lumen-drop-shadow: 0 8px 15px rgb(0 0 0 / calc(var(--lumen-shadow) * 0.08));
   --muted-foreground: color-mix(in srgb, var(--lumen-ink) 65%, transparent);
   --separator: color-mix(
     in srgb,
@@ -52,23 +64,95 @@
   );
   -webkit-backdrop-filter: var(--lumen-backdrop-filter, blur(var(--lumen-blur)) saturate(1.08));
   backdrop-filter: var(--lumen-backdrop-filter, blur(var(--lumen-blur)) saturate(1.08));
-  /* 细外沿与横向偏移的轮廓在弧面交汇，避免用内暗边堆出厚重凸面。 */
+  /* 单次 box-shadow 绘制外轮廓、两侧弧面折射与左上/右下方向性内高光，不使用 ::before mask-image 避免多 Mask RenderPass 引发合成器丢块。 */
   box-shadow:
     0 0 0 var(--lumen-edge-width) var(--lumen-edge-contour-color),
-    -0.5px 0 var(--lumen-edge-blur) -0.25px var(--lumen-edge-side-color),
-    0.5px 0 var(--lumen-edge-blur) -0.25px var(--lumen-edge-side-color),
+    -1.25px 0 calc(var(--lumen-edge-softness) * 0.08) -0.75px var(--lumen-edge-side-color),
+    1.25px 0 calc(var(--lumen-edge-softness) * 0.08) -0.75px var(--lumen-edge-side-color),
+    inset 0 0 0 0.5px
+      color-mix(
+        in srgb,
+        var(--lumen-edge-reflection-color) calc(var(--lumen-edge-alpha) * 20%),
+        transparent
+      ),
+    inset 0.75px 1.25px calc(0.25px + var(--lumen-edge-softness) * 0.16) -0.25px
+      color-mix(
+        in srgb,
+        var(--lumen-edge-reflection-color) calc(var(--lumen-edge-alpha) * 78%),
+        transparent
+      ),
+    inset 0 2.5px calc(1.8px + var(--lumen-edge-softness) * 0.55) -1px
+      color-mix(
+        in srgb,
+        var(--lumen-edge-reflection-color) calc(var(--lumen-edge-alpha) * 38%),
+        transparent
+      ),
+    inset -0.75px -1px calc(0.3px + var(--lumen-edge-softness) * 0.15) -0.25px
+      color-mix(
+        in srgb,
+        var(--lumen-edge-reflection-color) calc(var(--lumen-edge-alpha) * 42%),
+        transparent
+      ),
+    inset 0 -2px calc(1.8px + var(--lumen-edge-softness) * 0.5) -1px
+      color-mix(
+        in srgb,
+        var(--lumen-edge-reflection-color) calc(var(--lumen-edge-alpha) * 16%),
+        transparent
+      ),
     var(--lumen-drop-shadow);
+}
+
+/* 已有背景模糊的容器内，普通子控件不再叠第二层 backdrop-filter，避免嵌套重采样卡顿；portals 浮层自身保留模糊。 */
+.lumen-material[data-material-blur] .lumen-material:not([data-material-shape="fill"]) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+[data-slot="theme-portals"] .lumen-material[data-material-blur]:not([data-material-shape="host"]) {
+  -webkit-backdrop-filter: var(--lumen-backdrop-filter, blur(var(--lumen-blur)) saturate(1.08));
+  backdrop-filter: var(--lumen-backdrop-filter, blur(var(--lumen-blur)) saturate(1.08));
+}
+
+[data-slot="theme-portals"]
+  .lumen-material[data-material-blur]
+  .lumen-material:not([data-material-shape="fill"]) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 /* 控件表面独立于焦点状态；输入、选择与静止选中块共用。 */
 .lumen-material[data-material-surface="control"],
 .lumen-material:has(> .lumen-material-focus) {
+  --lumen-edge-width: 1px;
   --lumen-surface-shade: 0;
   background-image: none;
 }
 
+/* 透光玻璃表面叠加轻盈的顶部受光与底部折射深度，在纯白与彩色背景上都能清晰辨认玻璃质感。 */
+.lumen-material[data-material-surface="control"][data-material-translucent],
+.lumen-material[data-material-shape="host"][data-material-translucent]
+  .lumen-material[data-material-shape="fill"] {
+  --lumen-glass-sheen: var(
+    --lumen-control-glass-sheen,
+    linear-gradient(
+      180deg,
+      rgb(255 255 255 / 0.56) 0%,
+      rgb(255 255 255 / 0.14) 46%,
+      rgb(15 23 42 / 0.045) 100%
+    )
+  );
+}
+
+.lumen-material[data-material-surface="control"][data-material-translucent]:not(
+    [data-material-interactive]
+  ):not([data-material-shape="host"]),
+.lumen-material[data-material-shape="host"][data-material-translucent]
+  .lumen-material[data-material-shape="fill"] {
+  background-image: var(--lumen-glass-sheen);
+}
+
 /* 只有可交互材质在需要时绘制悬停柔光与按压提亮，静态容器不额外绘制多层渐变。 */
-.lumen-material[data-material-interactive] {
+.lumen-material[data-material-interactive]:not([data-material-shape="host"]) {
   background-image:
     linear-gradient(
       rgb(255 255 255 / var(--lumen-press-light)),
@@ -81,6 +165,7 @@
       rgb(255 255 255 / calc(var(--lumen-hover-light) * 0.06)) 75%,
       transparent 100%
     ),
+    var(--lumen-glass-sheen),
     linear-gradient(
       180deg,
       rgb(0 0 0 / var(--lumen-surface-shade, calc(var(--lumen-highlight) * 0.1))),
@@ -105,41 +190,30 @@
   --lumen-drop-shadow: 0 0 transparent;
 }
 
-/* 结构表面保留填充与模糊，仅关闭轮廓、侧光和内高光。 */
+/* 结构表面保留填充与阴影，仅关闭轮廓、侧光和内高光。 */
 .lumen-material[data-material-edge="none"] {
   box-shadow: var(--lumen-drop-shadow);
 }
-.lumen-material[data-material-edge="none"]::before,
-.lumen-material[data-material-highlight="none"]::before {
-  display: none;
+
+/* 平面模式或显式 material="flat" 保留干净的 1px 语义边框，不退化成无边界白块。 */
+.lumen-material[data-material-outline] {
+  --lumen-edge-contour-color: var(--border);
+  --lumen-edge-width: 1px;
 }
 
-/* 贴边反射与细轮廓形成厚度；方向遮罩保留沿弧面的明暗变化。 */
-.lumen-material::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
+.lumen-material[data-material-outline]:not([data-material-edge="none"]):not([data-material-shape]) {
   box-shadow:
-    inset 0 0 0 0.5px color-mix(in srgb, var(--lumen-edge-reflection-color) 12%, transparent),
-    inset 0 1px var(--lumen-edge-blur) -0.35px
-      color-mix(in srgb, var(--lumen-edge-reflection-color) 60%, transparent),
-    inset 0 -0.75px var(--lumen-edge-blur) -0.25px
-      color-mix(in srgb, var(--lumen-edge-reflection-color) 32%, transparent);
-  mask-image: linear-gradient(
-    125deg,
-    rgb(0 0 0 / 0.12),
-    #000 30%,
-    #000 48%,
-    rgb(0 0 0 / 0.08) 66%,
-    rgb(0 0 0 / 0.6) 87%,
-    rgb(0 0 0 / 0.16)
-  );
-  opacity: min(
-    1,
-    calc(var(--lumen-highlight) * var(--lumen-edge-definition) * 1.8 * var(--lumen-edge-emphasis))
-  );
+    0 0 0 var(--lumen-edge-width) var(--lumen-edge-contour-color),
+    var(--lumen-drop-shadow);
+}
+
+.lumen-ui[data-material-mode="flat"] {
+  --material-clear-tint: var(--muted);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.04);
+}
+
+.lumen-ui.dark[data-material-mode="flat"] {
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.28);
 }
 
 /* 所有材质共用背景光层，不占用 ::after，也不盖住文字与图标。 */
@@ -167,9 +241,24 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lumen-material[data-material-interactive],
-  .lumen-material[data-material-interactive]::before {
+  .lumen-material[data-material-interactive] {
     transition: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .lumen-material {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .lumen-material[data-material-translucent]:not([data-material="clear"]):not(
+      [data-material-shape="host"]
+    ),
+  .lumen-material[data-material-shape="host"][data-material-translucent]:not(
+      [data-material="clear"]
+    )
+    .lumen-material[data-material-shape="fill"] {
+    background-color: color-mix(in srgb, var(--lumen-tint) 92%, transparent);
   }
 }
 
@@ -211,7 +300,4 @@
 }
 .lumen-material[data-material-shape="fill"] {
   box-shadow: none;
-}
-.lumen-material[data-material-shape]::before {
-  display: none;
 }

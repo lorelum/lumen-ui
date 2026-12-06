@@ -1,5 +1,5 @@
 {
   "title": "主题与外观",
-  "pages": ["index", "materials"],
+  "pages": ["index", "materials", "material-guidelines"],
   "icon": "Palette"
 }
